@@ -354,6 +354,12 @@ unsymmetrical-faults:
 
 stability:
   - title: Read three different stability indicators
+    check:
+      question: Which stability questions match the three traces in order?
+      choices:
+        - {label: "Frequency, voltage, rotor angle", feedback: "Match the variable being observed to the category. The first trace describes machine rotor angles."}
+        - {label: "Rotor angle, voltage, frequency", feedback: "The second trace is measured in hertz. The third is a bus voltage magnitude."}
+        - {label: "Rotor angle, frequency, voltage", correct: true, feedback: "Machine synchronism, frequency recovery, and sustained bus voltage are separate questions."}
     prompt: >
       After a disturbance, one machine's rotor angle keeps separating from the
       others, frequency falls to 59.6 Hz before beginning to recover, and one
@@ -364,6 +370,9 @@ stability:
       - "The frequency dip and recovery raise a frequency stability question. Check the trajectory and recovery, not just the 59.6 Hz value."
       - "The persistently low bus voltage raises a voltage stability question. Examine its trajectory and reactive support; one low value alone does not prove voltage collapse."
   - title: Integrate the initial swing
+    check:
+      numbers:
+        - {label: "Electrical angle at fault clearing (degrees)", value: 28.1, tolerance: 0.08, hint: "Use the power imbalance in the swing equation. Integrate constant acceleration from zero speed deviation, convert the angle change to degrees, and add 20°."}
     prompt: >
       A 60 Hz machine has H = 4 s, begins at a 20° electrical angle with no speed
       deviation, and has constant mechanical input of 0.90 p.u. and electrical
@@ -374,6 +383,14 @@ stability:
       - "With no initial speed deviation, Δδ = ½ × 28.27 × 0.10² ≈ 0.1414 rad, or 8.10°."
       - "Add the initial angle to get 28.10°. This is the fault-clearing angle, not a statement about postfault stability."
   - title: Compare available braking and acceleration
+    check:
+      numbers:
+        - {label: "Accelerating area A₁ (p.u.·rad)", value: 0.279253, tolerance: 0.006, hint: "Fault-on output is zero. Multiply mechanical input by the change from 30° to 50° in radians."}
+        - {label: "Available decelerating area A₂ (p.u.·rad)", value: 0.434412, tolerance: 0.008, hint: "Integrate postfault electrical power minus mechanical input from clearing to the upper unstable equilibrium, not just to the power peak at 90°."}
+      question: Is the available braking sufficient in the stated model?
+      choices:
+        - {label: "Yes. A₂ exceeds A₁.", correct: true, feedback: "The postfault system can remove the gained kinetic energy before the rotor reaches the upper unstable equilibrium."}
+        - {label: "No. A₂ is smaller than A₁.", feedback: "Compare the areas, not just the power values at clearing. The postfault braking is available over a larger angle interval."}
     prompt: >
       In a single-machine model with no damping, mechanical input is 0.80 p.u.
       The power angle starts at 30° and reaches 50° at clearing. Electrical
@@ -385,6 +402,13 @@ stability:
       - "The upper unstable equilibrium satisfies 1.20 sin δ = 0.80 on the descending branch, giving δu ≈ 138.19°. Above 50° and below δu the postfault electrical power exceeds the mechanical input."
       - "Integrate the difference from clearing to δu: A₂ = 1.20(cos δc − cos δu) − 0.80(δu − δc) ≈ 0.434 p.u.·rad. Since A₂ exceeds A₁, the classical first swing can turn back before the unstable equilibrium."
   - title: Combine inertia only when the machines swing together
+    check:
+      numbers:
+        - {label: "Equivalent inertia on the 100 MVA base (s)", value: 19, tolerance: 0.05, hint: "Convert each machine's H to the common MVA base before adding. The machines have different ratings."}
+      question: When is the single-equation representation appropriate?
+      choices:
+        - {label: "Whenever both machines have synchronous speed before the fault.", feedback: "They can share the initial speed but develop different angles and speeds after a disturbance."}
+        - {label: "When the two machines can be approximated as swinging together.", correct: true, feedback: "A common trajectory lets you add their inertial terms in one swing equation."}
     prompt: >
       Machine A has H = 3 s on 300 MVA, and machine B has H = 5 s on 200 MVA.
       Express their total inertia on a 100 MVA base. When can that number be
@@ -396,6 +420,13 @@ stability:
 
 protection:
   - title: Compare pickup on the correct side of the CT
+    check:
+      numbers:
+        - {label: "Current seen by the relay (A secondary)", value: 4, tolerance: 0.025, hint: "Divide primary current by the CT's 600:5 ratio. Do not compare primary amperes directly with the relay setting."}
+      question: Does the overcurrent element pick up?
+      choices:
+        - {label: "Yes, because the primary current exceeds 5 A.", feedback: "The 5 A setting is on the secondary side. Compare it with the scaled current."}
+        - {label: "No, because the secondary current is below the setting.", correct: true, feedback: "With ideal scaling the relay sees less than 5 A secondary."}
     prompt: >
       A current transformer rated 600:5 A measures a primary current of 480 A.
       The overcurrent relay pickup is 5 A secondary. Assuming ideal scaling,
@@ -405,6 +436,13 @@ protection:
       - "The relay receives 480/120 = 4 A secondary. Compare that value with the 5 A secondary setting."
       - "Since 4 A is below pickup, this overcurrent element does not issue a trip. The breaker, not the measuring transformer or relay, would interrupt the current if commanded."
   - title: Check a coordination margin
+    check:
+      numbers:
+        - {label: "Coordination margin (s)", value: 0.26, tolerance: 0.004, hint: "Subtract the primary clearing time from the backup relay operating time. Both are already measured from fault inception."}
+      question: Does the calculated margin meet the exercise target?
+      choices:
+        - {label: "Yes, for this stated study current.", correct: true, feedback: "The margin exceeds 0.25 s here; other fault currents and configurations still need checking."}
+        - {label: "No, because primary clearing must occur after backup operation.", feedback: "Primary protection is meant to clear first. The target is the time from primary clearing to backup operation."}
     prompt: >
       At one study fault current, a primary breaker clears in 0.18 s and its
       backup relay operates in 0.44 s, both measured from fault inception.
@@ -414,6 +452,12 @@ protection:
       - "Subtract the times: 0.44 − 0.18 = 0.26 s. That is 0.01 s above the exercise target."
       - "This meets the target for the stated fault current only. A coordination study also checks the margin at other currents and operating conditions."
   - title: Set the forward direction at both line terminals
+    check:
+      question: Which directions and east-relay classification are correct?
+      choices:
+        - {label: "Both relays face east; the east relay sees the external contribution as forward.", feedback: "Forward is toward the protected line at each terminal, not one shared compass direction."}
+        - {label: "The west relay faces west and the east relay faces east; the east relay sees the contribution as reverse.", feedback: "Those reference directions point out of the protected line. Start by defining forward into the line."}
+        - {label: "The west relay faces east and the east relay faces west; the east relay sees the contribution as reverse.", correct: true, feedback: "At the east terminal, the west source's contribution is flowing out of the protected line toward the external fault."}
     prompt: >
       A protected line runs west to east between two sources. Each terminal has
       a directional relay. Which way is forward at each terminal? If an external
@@ -424,6 +468,12 @@ protection:
       - "At the east terminal, forward into the line is west. For an internal fault, both relays can see contributions directed into the line."
       - "For the fault beyond the east terminal, the west source's contribution passes out of the protected line toward the east. The east relay sees that contribution in its reverse direction."
   - title: Account for an overlapping breaker zone
+    check:
+      question: What is the purpose and effect of the overlap?
+      choices:
+        - {label: "Both schemes can identify the fault as internal; without overlap, part of the breaker could lack primary coverage.", correct: true, feedback: "The overlap includes the breaker in both measurement boundaries and avoids an unprotected gap."}
+        - {label: "Only the line scheme sees the fault because a breaker can belong to only one zone.", feedback: "Protection zones are set by instrument-transformer locations and can overlap physically."}
+        - {label: "The overlap makes the fault external to both schemes and forces backup clearing.", feedback: "A fault inside the overlap is inside both protected regions, not outside both."}
     prompt: >
       A line protection zone overlaps the adjacent bus protection zone at their
       shared breaker. A fault is inside the overlap. Why might both schemes
@@ -435,6 +485,12 @@ protection:
 
 distribution:
   - title: Restore the healthy end of a normally open loop
+    check:
+      question: Which study conclusion is justified?
+      choices:
+        - {label: "A normally open tie already supplies the downstream section in normal operation.", feedback: "An open tie does not provide an electrical connection in the normal arrangement."}
+        - {label: "After isolating the faulted section, the tie can provide a feasible alternate path if capacity, voltage, and protection permit it.", correct: true, feedback: "Topology makes restoration possible; system limits determine whether the alternate configuration is usable."}
+        - {label: "Any connected tie guarantees restoration once the original source is unavailable.", feedback: "The alternate configuration still needs enough capacity, acceptable voltage, and suitable protection."}
     prompt: >
       A feeder has a normally open tie to another supply. A permanent fault
       lies between the normal source and a healthy downstream section. Explain
@@ -445,6 +501,10 @@ distribution:
       - "In the study model, isolate the faulted segment from both sides. The healthy downstream part then has a potential supply path through the tie without energizing the fault."
       - "The alternate path must still have sufficient thermal capacity, acceptable voltage, and suitable protection. A network connection alone does not establish feasibility."
   - title: Estimate voltage drop before and after compensation
+    check:
+      numbers:
+        - {label: "Drop before compensation (kV line-to-line)", value: 0.112269, tolerance: 0.0025, hint: "Use both RP and XQ in the numerator. MW, Mvar, ohms, and kV are consistent here."}
+        - {label: "Drop after compensation (kV line-to-line)", value: 0.0834002, tolerance: 0.002, hint: "Subtract the capacitor's reactive injection from the original upstream Mvar; keep the real load unchanged."}
     prompt: >
       A balanced 12.47 kV radial section has R = 0.40 Ω and X = 0.60 Ω per phase.
       It supplies 2.0 MW and 1.0 Mvar. Estimate the line-to-line voltage drop
@@ -454,6 +514,10 @@ distribution:
       - "The capacitor reduces upstream reactive flow to 1.0 − 0.60 = 0.40 Mvar. Keep real power and nominal voltage unchanged in this approximation."
       - "The new drop is (0.40 × 2.0 + 0.60 × 0.40)/12.47 ≈ 0.0834 kV. The drop falls by about 0.029 kV."
   - title: Apply the two-thirds rule
+    check:
+      numbers:
+        - {label: "Candidate bank rating (kvar)", value: 600, tolerance: 1, hint: "Take two-thirds of total reactive demand, not two-thirds of length."}
+        - {label: "Distance from the substation (km)", value: 8, tolerance: 0.04, hint: "Use two-thirds of the feeder's length and measure from the substation, not the far end."}
     prompt: >
       A 12 km radial feeder has a total reactive demand of 900 kvar distributed
       uniformly along its length. Use the two-thirds rule to propose a capacitor
@@ -463,6 +527,10 @@ distribution:
       - "Measure distance from the substation. Two-thirds of 12 km is 8 km, so place the candidate bank 8 km from the substation."
       - "The result assumes uniform reactive demand. A feeder with clustered loads or large variation over the day should be studied with its actual load distribution."
   - title: Distinguish customer interruption frequency and duration
+    check:
+      numbers:
+        - {label: "SAIFI (interruptions per customer)", value: 0.15, tolerance: 0.003, hint: "Count customer interruptions without weighting by minutes. Divide by all customers served."}
+        - {label: "SAIDI (minutes per customer)", value: 6, tolerance: 0.05, hint: "Multiply each duration by the number interrupted, add the customer-minutes, and divide by 1000."}
     prompt: >
       A utility serves 1000 customers. In one reporting period, 100 customers
       each lose service once for 30 minutes, and a different group of 50 customers
@@ -475,6 +543,11 @@ distribution:
 
 load-flow:
   - title: Build the admittance matrix of an untapped branch
+    check:
+      numbers:
+        - {label: "Signed imaginary part of each diagonal entry (p.u.)", value: -4, tolerance: 0.02, hint: "The series admittance is 1/(j0.25). Here it contributes unchanged to each incident diagonal."}
+        - {label: "Signed imaginary part of each off-diagonal entry (p.u.)", value: 4, tolerance: 0.02, hint: "The off-diagonal entries are the negative of the series admittance."}
+        - {label: "Magnitude of either current injection (p.u.)", value: 0, tolerance: 0.002, hint: "With equal complex bus voltages there is no difference across the branch, and there is no shunt."}
     prompt: >
       Two buses are connected by one lossless series branch of impedance j0.25 p.u.
       There is no shunt admittance. Write the four entries of Ybus and determine
@@ -484,6 +557,12 @@ load-flow:
       - "Add y to each diagonal and −y to each off-diagonal. Thus Y11 = Y22 = −j4 and Y12 = Y21 = +j4 p.u."
       - "Each row multiplied by [1, 1] sums to zero. There is no voltage difference across the branch, so both bus current injections are zero."
   - title: Fill in the known and unknown bus quantities
+    check:
+      question: Which bus types and unknowns match the problem?
+      choices:
+        - {label: "1 slack (P, Q); 2 PV (angle, Q); 3 PQ (voltage magnitude, angle).", correct: true, feedback: "At each bus, solve for the quantities that are not prescribed."}
+        - {label: "1 slack (voltage magnitude, angle); 2 PV (P, voltage magnitude); 3 PQ (P, Q).", feedback: "Those are the specified quantities. The question asks for the quantities still unknown."}
+        - {label: "1 PQ (P, Q); 2 slack (angle, Q); 3 PV (voltage magnitude, angle).", feedback: "Fixing voltage magnitude and angle defines the slack bus; prescribing real and reactive injection defines a PQ bus."}
     prompt: >
       Bus 1 fixes its voltage magnitude and angle. Bus 2 specifies net real
       injection and a regulated voltage magnitude. Bus 3 specifies net real
@@ -494,6 +573,9 @@ load-flow:
       - "Bus 2 is a PV bus. Its voltage angle and reactive injection must be found, assuming it can meet the voltage target within its limits."
       - "Bus 3 is a PQ bus. Both voltage magnitude and angle must be found."
   - title: Take one Newton correction
+    check:
+      numbers:
+        - {label: "Updated angle after one Newton step (rad)", value: 0.2006695, tolerance: 0.0012, hint: "Divide target minus calculated power by 4 cos(0.10), then add the correction to the original guess."}
     prompt: >
       A simplified lossless branch has Pcalc = 4 sin δ p.u., with δ measured in
       radians. The target is 0.80 p.u., and the current guess is δ = 0.10 rad.
@@ -503,6 +585,10 @@ load-flow:
       - "The slope is 4 cos(0.10) ≈ 3.9800 p.u. per radian. Divide the mismatch by the slope to get a correction of about +0.10067 rad."
       - "Add the correction: δnew ≈ 0.20067 rad. Re-evaluate the mismatch at that angle before declaring convergence."
   - title: Quantify the small-angle approximation error
+    check:
+      numbers:
+        - {label: "Exact AC flow (p.u.)", value: 1.25, tolerance: 0.008, hint: "Use sin(30°) in the exact model and divide by the branch reactance."}
+        - {label: "Linearized flow (p.u.)", value: 1.308997, tolerance: 0.008, hint: "Replace sine with its argument measured in radians, not degrees."}
     prompt: >
       Two buses are held at 1.0 p.u. voltage magnitude and connected through
       a lossless reactance of 0.40 p.u. Their sending-minus-receiving angle
@@ -514,6 +600,13 @@ load-flow:
 
 state-estimation:
   - title: Separate the reading from the model prediction
+    check:
+      numbers:
+        - {label: "Signed residual (p.u.)", value: -0.02, tolerance: 0.001, hint: "Subtract the predicted reading from the measured reading; pay attention to the sign."}
+      question: Should you apply this residual directly as a state correction?
+      choices:
+        - {label: "Yes. Subtract 0.02 p.u. from the state without considering other measurements.", feedback: "The residual is a difference in measurement space. A state update generally combines multiple readings and their model sensitivities."}
+        - {label: "No. It is a measurement mismatch, which the estimator uses to compute a correction.", correct: true, feedback: "The residual contributes to the update, but is not itself the state correction."}
     prompt: >
       At a bus, a voltage meter reports 0.99 p.u. The current estimated state,
       when passed through the meter's measurement model, predicts 1.01 p.u.
@@ -523,6 +616,11 @@ state-estimation:
       - "Use measured minus predicted: r = z − h(x) = −0.02 p.u. The meter reads below the prediction."
       - "The residual is a mismatch in measurement space. An estimator uses it with other readings and their weights to compute a state correction; the residual itself is not that correction."
   - title: Fit two different-precision meters
+    check:
+      numbers:
+        - {label: "Weighted voltage estimate (p.u.)", value: 1.006, tolerance: 0.0007, hint: "Weight by inverse variance. Tripling standard deviation divides the weight by nine."}
+        - {label: "Signed residual for meter 1 (p.u.)", value: 0.004, tolerance: 0.0007, hint: "Subtract the same weighted estimate from the 1.010 p.u. reading."}
+        - {label: "Signed residual for meter 2 (p.u.)", value: -0.036, tolerance: 0.0007, hint: "Subtract the weighted estimate from 0.970 p.u. It should have the opposite sign to meter 1's residual."}
     prompt: >
       Two independent meters measure the same voltage. One reads 1.010 p.u.
       with standard deviation 0.010 p.u.; the other reads 0.970 p.u. with
@@ -532,6 +630,12 @@ state-estimation:
       - "The estimate is (9 × 1.010 + 0.970)/(9 + 1) = 1.006 p.u. It lies closer to the more precise reading."
       - "Subtract the estimate from each reading. The residuals are +0.004 and −0.036 p.u.; as a check, 9 × 0.004 − 0.036 = 0."
   - title: Decide whether another meter adds independent information
+    check:
+      question: Are both states observable, and what reading would resolve any missing state?
+      choices:
+        - {label: "Yes. Three independent meters always identify two unknowns.", feedback: "Independent errors do not mean independent sensitivities. Each of these meters responds to the same state variable."}
+        - {label: "No. Add a fourth measurement of the same magnitude.", feedback: "More magnitude readings improve the estimate of magnitude, but none responds to angle."}
+        - {label: "No. Add an independent angle measurement on the same reference.", correct: true, feedback: "An angle reading adds sensitivity to the missing state and makes the two columns independent in this simplified model."}
     prompt: >
       A simplified state has two unknowns at one bus: voltage magnitude and
       angle relative to a fixed reference. Three meters independently measure
@@ -542,6 +646,14 @@ state-estimation:
       - "The sensitivity rows all have the form [1, 0]. Their matrix has rank 1 for two unknowns, so angle is not observable in this model."
       - "An independent angle measurement on the same reference adds a row [0, 1]. In this simplified model, the two states then have independent measurement sensitivity."
   - title: Compare normalized residuals
+    check:
+      numbers:
+        - {label: "First absolute normalized residual", value: 2, tolerance: 0.02, hint: "Divide the absolute residual by its own residual standard deviation."}
+        - {label: "Second absolute normalized residual", value: 3, tolerance: 0.02, hint: "Use 0.005 p.u. as the denominator for the second reading, not the first reading's uncertainty."}
+      question: Which reading would you investigate first using this rule?
+      choices:
+        - {label: "The first reading, because its raw residual is larger.", feedback: "This rule compares residuals relative to their uncertainties rather than their raw magnitudes."}
+        - {label: "The second reading, because its normalized residual is larger.", correct: true, feedback: "The second mismatch is larger relative to its expected spread. Investigate rather than automatically removing it."}
     prompt: >
       One residual is −0.040 p.u. with residual standard deviation 0.020 p.u.
       Another is +0.015 p.u. with residual standard deviation 0.005 p.u.
