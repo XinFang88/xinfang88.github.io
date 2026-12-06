@@ -7,6 +7,8 @@ layout: default
 {% assign lesson = site.data.elct751_lessons[page.module_id] %}
 {% assign topic_index = page.submodule | minus: 1 %}
 {% assign topic = lesson.topics[topic_index] %}
+{% assign module_practice = site.data.elct751_practice[page.module_id] %}
+{% assign exercise = module_practice[topic_index] %}
 {% assign first_example = lesson.first_example %}
 {% assign second_example = lesson.second_example %}
 {% for item in modules %}
@@ -61,6 +63,7 @@ layout: default
       <p class="elct-label"><a href="{{ course_path }}#{{ page.module_id }}">{{ current.title | escape }}</a> / {{ module_number }}.{{ page.submodule }}</p>
       <h1 id="elct-topic-title">{{ topic.title | escape }}</h1>
       <p class="elct-submodule-count">Submodule {{ page.submodule }} of {{ lesson.topics.size }}</p>
+      {% if exercise %}<a class="elct-secondary elct-practice-jump" href="#practice">Practice problem</a>{% endif %}
     </header>
     <div class="elct-lesson elct-topic-body">
       <p>{{ topic.text | strip | escape }}</p>
@@ -81,6 +84,19 @@ layout: default
       {% if second_example.topic == page.submodule %}
         {% include elct751-worked-example.html anchor='worked-example-2' title=second_example.title source=second_example.source setup=second_example.setup steps=second_example.steps figure=second_example.figure %}
       {% endif %}
+      {% if exercise %}
+        <section class="elct-submodule-practice" aria-labelledby="practice">
+          <h2 id="practice">Practice problem</h2>
+          <h3>{{ exercise.title | escape }}</h3>
+          <p>{{ exercise.prompt | strip | escape }}</p>
+          <details class="elct-practice-solution">
+            <summary>Show step-by-step solution</summary>
+            <ol class="elct-steps">
+              {% for step in exercise.steps %}<li>{{ step | escape }}</li>{% endfor %}
+            </ol>
+          </details>
+        </section>
+      {% endif %}
       <nav class="elct-lesson-nav" aria-label="Module resources">
         <a href="{{ course_path }}#{{ page.module_id }}--lesson">Submodule contents</a>
         {% if first_example and first_example.topic != page.submodule %}
@@ -90,7 +106,7 @@ layout: default
           <a href="{{ course_path }}{{ page.module_id }}/{{ second_example.topic }}/#worked-example-2">Example: {{ second_example.title | escape }}</a>
         {% endif %}
         {% if current.lab %}<a href="{{ course_path }}#{{ page.module_id }}--experiment">Experiment</a>{% endif %}
-        <a href="{{ course_path }}#{{ page.module_id }}--practice">Practice</a>
+        <a href="{{ course_path }}#{{ page.module_id }}--practice">Module review</a>
       </nav>
     </div>
     <nav class="elct-page-turn" aria-label="Adjacent submodules">

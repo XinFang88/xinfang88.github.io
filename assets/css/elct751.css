@@ -133,6 +133,12 @@
 .elct-steps { padding-left: 1.4em; }
 .elct .elct-takeaway { margin-top: 1em; padding-left: .85em; border-left: 3px solid var(--course-garnet); }
 .elct .elct-example-source { margin: -.2em 0 .45em; color: var(--course-muted); font-size: .84rem; }
+.elct-practice-jump { margin-top: .85em; }
+.elct-submodule-practice { margin: 1.4em 0 1em; border-top: 1px solid var(--course-line); }
+.elct-submodule-practice h2 { margin-top: 1.05em; scroll-margin-top: 75px; }
+.elct-submodule-practice h3 { margin-top: .65em; }
+.elct .elct-practice-solution { padding: .75em .9em; background: var(--course-paper); }
+.elct-practice-solution .elct-steps { margin: .7em 0 .15em; }
 .elct-lab { margin-top: 1.4em; padding: 1rem; background: var(--course-paper); border: 1px solid var(--course-line); border-radius: 6px; }
 .elct-lab h2 { margin-top: 0; }
 .elct-lab output { display: block; min-height: 2em; margin-top: .9em; color: var(--course-success); }
