@@ -1,0 +1,28 @@
+<form class="elct-practice-check" data-elct-practice-check hidden>
+  {% if include.check.numbers %}
+    <div class="elct-inputs">
+      {% for field in include.check.numbers %}
+        <label>
+          {{ field.label | escape }}
+          <input type="number" name="answer-{{ forloop.index }}" step="any" autocomplete="off" required
+            data-practice-number="{{ field.value }}" data-tolerance="{{ field.tolerance }}"
+            data-label="{{ field.label | escape }}" data-hint="{{ field.hint | escape }}">
+        </label>
+      {% endfor %}
+    </div>
+  {% endif %}
+  {% if include.check.choices %}
+    <fieldset class="elct-practice-choices">
+      <legend>{{ include.check.question | escape }}</legend>
+      {% for option in include.check.choices %}
+        <label class="elct-practice-choice">
+          <input type="radio" name="practice-choice" value="{{ forloop.index }}" required
+            data-feedback="{{ option.feedback | escape }}"{% if option.correct %} data-correct{% endif %}>
+          <span>{{ option.label | escape }}</span>
+        </label>
+      {% endfor %}
+    </fieldset>
+  {% endif %}
+  <button type="submit" class="elct-primary" aria-controls="practice-feedback practice-solution">Check answer</button>
+  <div id="practice-feedback" class="elct-practice-feedback" role="status" aria-atomic="true"></div>
+</form>

@@ -137,6 +137,17 @@
 .elct-submodule-practice { margin: 1.4em 0 1em; border-top: 1px solid var(--course-line); }
 .elct-submodule-practice h2 { margin-top: 1.05em; scroll-margin-top: 75px; }
 .elct-submodule-practice h3 { margin-top: .65em; }
+.elct .elct-practice-check { margin-bottom: .8em; }
+.elct .elct-practice-choices { padding: 0; margin: 0 0 .9em; border: 0; }
+.elct-practice-choices legend { margin: 0 0 .35em; padding: 0; font-size: .9rem; font-weight: 700; }
+.elct .elct-practice-choice { display: grid; grid-template-columns: 1rem minmax(0, 1fr); gap: .65em; align-items: start; margin: 0 0 .45em; padding: .65em .75em; border: 1px solid var(--course-line); border-radius: 5px; cursor: pointer; }
+.elct .elct-practice-choice:has(input:checked) { background: var(--course-tint); border-color: var(--course-garnet); }
+.elct .elct-practice-choice input[type="radio"] { appearance: auto; width: 1rem; height: 1rem; margin: .24em 0 0; padding: 0; accent-color: var(--course-garnet); }
+.elct-practice-feedback:not(:empty) { margin-top: .75em; padding: .65em .85em; border-left: 3px solid var(--course-line); background: var(--course-paper); font-size: .9rem; }
+.elct .elct-practice-feedback p { margin: 0; font-weight: 700; }
+.elct .elct-practice-feedback ul { margin: .3em 0 0; }
+.elct-practice-correct { color: var(--course-success); }
+.elct-practice-revisit { color: var(--course-garnet); }
 .elct .elct-practice-solution { padding: .75em .9em; background: var(--course-paper); }
 .elct-practice-solution .elct-steps { margin: .7em 0 .15em; }
 .elct-lab { margin-top: 1.4em; padding: 1rem; background: var(--course-paper); border: 1px solid var(--course-line); border-radius: 6px; }

@@ -56,6 +56,7 @@ layout: default
 
 <link rel="stylesheet" href="{{ '/assets/css/elct751.css' | relative_url }}">
 <script src="{{ '/assets/js/elct751.js' | relative_url }}" defer></script>
+{% if exercise.check %}<script src="{{ '/assets/js/elct751-practice.js' | relative_url }}" defer></script>{% endif %}
 <main class="elct" id="course-workspace" data-course-path="{{ course_path }}" data-elct-submodule="{{ page.module_id }}">
   {% include elct751-sidebar.html module_id=page.module_id submodule=page.submodule %}
   <article class="elct-content" aria-labelledby="elct-topic-title">
@@ -89,7 +90,8 @@ layout: default
           <h2 id="practice">Practice problem</h2>
           <h3>{{ exercise.title | escape }}</h3>
           <p>{{ exercise.prompt | strip | escape }}</p>
-          <details class="elct-practice-solution">
+          {% if exercise.check %}{% include elct751-practice-check.html check=exercise.check %}{% endif %}
+          <details id="practice-solution" class="elct-practice-solution">
             <summary>Show step-by-step solution</summary>
             <ol class="elct-steps">
               {% for step in exercise.steps %}<li>{{ step | escape }}</li>{% endfor %}
