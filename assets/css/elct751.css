@@ -127,7 +127,8 @@
 .elct-contents .elct-index { margin-right: .4em; }
 .elct [data-course-section] { scroll-margin-top: 75px; }
 .elct-lesson h3 { margin-top: 1.4em; }
-.elct-second-example { margin: 1.25em 0 0; border-top: 1px solid var(--course-line); }
+.elct-worked-example { margin-top: 1.4em; border-top: 1px solid var(--course-line); }
+.elct-worked-example h2 { margin-top: 1.05em; scroll-margin-top: 75px; }
 .elct-formula { padding: .6em .85em; border-left: 3px solid var(--course-garnet); background: var(--course-paper); }
 .elct-steps { padding-left: 1.4em; }
 .elct .elct-takeaway { margin-top: 1em; padding-left: .85em; border-left: 3px solid var(--course-garnet); }
@@ -150,6 +151,9 @@
 .elct-figure { margin: 1.2em 0; }
 .elct-figure img { display: block; width: min(100%, 38rem); height: auto; }
 .elct-figure figcaption { margin-top: .3em; color: var(--course-muted); font-size: .85rem; }
+.elct-example-figure { width: min(100%, 40rem); }
+.elct-example-figure img { width: 100%; border: 1px solid var(--course-line); }
+.elct-example-figure figcaption a { display: inline-block; }
 
 @media (max-width: 850px) {
   .elct { grid-template-columns: minmax(0, 1fr); gap: 16px; padding: 16px 18px 40px; }

@@ -7,6 +7,8 @@ layout: default
 {% assign lesson = site.data.elct751_lessons[page.module_id] %}
 {% assign topic_index = page.submodule | minus: 1 %}
 {% assign topic = lesson.topics[topic_index] %}
+{% assign first_example = lesson.first_example %}
+{% assign second_example = lesson.second_example %}
 {% for item in modules %}
   {% if item.id == page.module_id %}
     {% assign module_index = forloop.index0 %}
@@ -70,9 +72,20 @@ layout: default
           <figcaption>One-line diagram of a generator supplying a load through a transmission corridor.</figcaption>
         </figure>
       {% endif %}
+      {% if first_example.topic == page.submodule %}
+        {% include elct751-worked-example.html anchor='worked-example-1' title=first_example.title source=current.example_source setup=current.example steps=lesson.steps figure=first_example.figure %}
+      {% endif %}
+      {% if second_example.topic == page.submodule %}
+        {% include elct751-worked-example.html anchor='worked-example-2' title=second_example.title source=second_example.source setup=second_example.setup steps=second_example.steps figure=second_example.figure %}
+      {% endif %}
       <nav class="elct-lesson-nav" aria-label="Module resources">
         <a href="{{ course_path }}#{{ page.module_id }}--lesson">Submodule contents</a>
-        <a href="{{ course_path }}#{{ page.module_id }}--example">Worked examples</a>
+        {% if first_example and first_example.topic != page.submodule %}
+          <a href="{{ course_path }}{{ page.module_id }}/{{ first_example.topic }}/#worked-example-1">Example: {{ first_example.title | escape }}</a>
+        {% endif %}
+        {% if second_example and second_example.topic != page.submodule %}
+          <a href="{{ course_path }}{{ page.module_id }}/{{ second_example.topic }}/#worked-example-2">Example: {{ second_example.title | escape }}</a>
+        {% endif %}
         {% if current.lab %}<a href="{{ course_path }}#{{ page.module_id }}--experiment">Experiment</a>{% endif %}
         <a href="{{ course_path }}#{{ page.module_id }}--practice">Practice</a>
       </nav>

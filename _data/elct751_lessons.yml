@@ -1,4 +1,11 @@
 introduction:
+  first_example:
+    topic: 4
+    title: Pumping and generating at Raccoon Mountain
+    figure:
+      file: pumped-storage.png
+      alt: During pumping, water travels from the lower reservoir to the upper reservoir. During generation, it travels in the opposite direction.
+      caption: Pumping draws electricity from the grid; generation returns electricity as the water flows downhill.
   objectives:
     - Trace the path from bulk generation to a customer and identify where voltage levels change.
     - Read a one-line diagram and distinguish a physical asset from its study model.
@@ -39,6 +46,7 @@ introduction:
     - In generating mode, water drives the turbine and the bus injection is positive. Compare the two modes with the same sign convention rather than changing signs case by case.
   takeaway: A one-line diagram tells you what is connected. The study question tells you which electrical model to use.
   second_example:
+    topic: 1
     title: Trace power through an HVDC link
     source: "Chapter 1, HVDC Converter Stations"
     setup: Consider the point-to-point case in the lecture. The sending and receiving AC systems exchange power over a DC transmission line.
@@ -48,6 +56,7 @@ introduction:
       - "Model the AC terminals as converter interfaces. A single AC line impedance between the two buses would incorrectly impose a direct AC phase relationship across the link."
 
 fundamentals:
+  first_example: {topic: 4, title: "Correct a lagging power factor"}
   formula_topic: 3
   objectives:
     - Convert a sinusoid to an RMS phasor and preserve its phase reference.
@@ -91,8 +100,13 @@ fundamentals:
     - "Subtract source Q from load Q. The capacitor must supply about 42.13 kvar; equivalently its absorbed Q is −42.13 kvar."
   takeaway: Use RMS quantities and a consistent power sign convention; do not omit the conjugate in complex-power calculations.
   second_example:
+    topic: 2
     title: Add currents in a parallel R–L load
     source: "Chapter 2, Example 2.1"
+    figure:
+      file: parallel-branch-current.png
+      alt: The resistor current is 10 A to the right. The inductor current is 26.53 A downward. The total is a diagonal phasor of magnitude 28.35 A.
+      caption: The two branch currents are 90° apart, so their vector sum is smaller than the sum of their magnitudes.
     setup: Use the lecture's 100 V RMS source, 10 Ω resistor, and 3.77 Ω inductive reactance connected in parallel.
     steps:
       - Both branches see 100∠0° V. Their currents are 100 / 10 = 10 A and 100 / (j3.77) ≈ −j26.53 A.
@@ -100,6 +114,7 @@ fundamentals:
       - "Multiply voltage by I*. The result is about 1,000 W + j2,653 var. The power factor is about 0.353 lagging."
 
 transformers:
+  first_example: {topic: 2, title: "Calculate transformer voltage drop in per unit"}
   formula_topic: 2
   objectives:
     - Refer an impedance from one side of an ideal transformer to the other.
@@ -142,8 +157,13 @@ transformers:
     - "Subtract that complex drop from 1∠0° p.u. The receiving voltage is 0.952 − j0.064 p.u., whose magnitude is about 0.954 p.u."
   takeaway: Draw voltage zones and write each zone's base before putting impedances from different equipment on one diagram.
   second_example:
+    topic: 1
     title: Refer a load to the 480 V winding
     source: "Chapter 3, Example 3.1"
+    figure:
+      file: transformer-ratio.png
+      alt: A 4 to 1 ideal transformer links the high-side voltage of 472 V to the measured load-side voltage of 118 V.
+      caption: Referring the load impedance to the high side multiplies it by the square of the turns ratio, 16.
     setup: An ideal 480/120 V transformer serves a load at 118 V. The load draws 15 kVA at 0.8 lagging power factor.
     steps:
       - The turns ratio is 4, so the high-side voltage is 4 × 118 = 472 V.
@@ -151,6 +171,7 @@ transformers:
       - Multiply the impedance by 4² to obtain 14.85∠36.87° Ω as seen from the high side. The impedance angle does not change.
 
 symmetrical-faults:
+  first_example: {topic: 2, title: "Find the subtransient current at a faulted bus"}
   formula_topic: 2
   objectives:
     - Separate the symmetrical RMS fault current from the effect of a transient DC offset.
@@ -191,8 +212,13 @@ symmetrical-faults:
     - "The bus current base is 100 / (√3 × 13.8) ≈ 4.184 kA. Multiplying gives about 38.0 kA symmetrical RMS."
   takeaway: At a faulted bus, reduce the network first; do not simply divide by the nearest machine's reactance if other paths also feed the fault.
   second_example:
+    topic: 1
     title: Separate symmetrical and offset current
     source: "Chapter 8, Example 8.1"
+    figure:
+      file: fault-current.png
+      alt: The AC component oscillates about zero. The positive DC offset decays, and the summed fault current approaches the symmetrical AC waveform.
+      caption: Instantaneous waveform for the lecture’s maximum-offset R–L case. The decay explains why the asymmetrical RMS estimate falls as clearing time increases.
     setup: The series R–L example uses a 20 kV source, 0.8 Ω resistance, 8 Ω reactance, and maximum initial DC offset.
     steps:
       - "Use the impedance magnitude √(0.8² + 8²) ≈ 8.040 Ω. The symmetrical AC component is about 2.488 kA RMS."
@@ -200,6 +226,13 @@ symmetrical-faults:
       - Compare those values with the symmetrical current. As the offset decays, the asymmetrical RMS estimate approaches the AC-only value.
 
 sequence-networks:
+  first_example:
+    topic: 2
+    title: Resolve balanced voltages into sequence components
+    figure:
+      file: balanced-voltages.png
+      alt: Three 277 V phasors have angles of 0 degrees (A), minus 120 degrees (B), and plus 120 degrees (C).
+      caption: The three original phasors cancel in the zero-sequence sum. The positive-sequence transform brings all three to the phase-A angle.
   formula_topic: 2
   objectives:
     - Identify positive, negative, and zero sequence from three phase phasors.
@@ -240,6 +273,7 @@ sequence-networks:
     - "The negative-sequence rotations instead produce three phasors 120° apart, so V₂ = 0. Reconstruct the input with just V₁ and its phase rotations."
   takeaway: Verify phase names, angle convention, and the zero-sequence return path before connecting sequence networks for a fault.
   second_example:
+    topic: 4
     title: Grounded Y load with a delta capacitor bank
     source: "Chapter 9, Example 9.4"
     setup: The lecture connects a 3 + j4 Ω per-phase Y load, grounded through j2 Ω at the neutral, in parallel with a delta capacitor bank of −j30 Ω per branch.
@@ -249,6 +283,7 @@ sequence-networks:
       - "The delta has no external zero-sequence current. Include 3 × j2 Ω in the grounded Y path, for Z₀ = 3 + j10 Ω."
 
 unsymmetrical-faults:
+  first_example: {topic: 2, title: "Calculate a bolted phase-A-to-ground fault"}
   formula_topic: 2
   objectives:
     - Translate fault conditions in phase variables into connections between sequence networks.
@@ -289,8 +324,13 @@ unsymmetrical-faults:
     - "Add the three sequence currents for phase A to obtain −j5.8928 p.u. On the local base, the magnitude is about 24.65 kA. The B and C fault currents cancel on reconstruction."
   takeaway: Different fault connections require different sequence-network combinations. Reconstruct the phase quantities to check your result.
   second_example:
+    topic: 4
     title: Recover the unfaulted phase voltages
     source: "Chapter 10, voltage reconstruction in Example 10.3"
+    figure:
+      file: ground-fault-voltages.png
+      alt: The phase-A voltage is zero. Phase-B and phase-C voltage phasors are 1.179 per unit and lie on opposite sides of the real axis.
+      caption: The faulted phase collapses to zero at bus 2, while both unfaulted phase magnitudes rise above the 1.05 p.u. prefault level.
     setup: Carry the bus 2 ground-fault case one calculation further. Use the same three sequence currents of approximately −j1.9643 p.u.
     steps:
       - "Subtract each sequence's impedance drop from its source. This gives V₀ ≈ −0.4911, V₁ ≈ 0.7771, and V₂ ≈ −0.2860 p.u."
@@ -298,6 +338,13 @@ unsymmetrical-faults:
       - "Rotate the sequence components for phases B and C and then add. Each magnitude is about 1.179 p.u., even though neither phase supplies current directly to the fault."
 
 stability:
+  first_example:
+    topic: 2
+    title: Calculate the power angle during a fault
+    figure:
+      file: swing-angle.png
+      alt: The power angle increases from 10 degrees at zero cycles to 16.75 degrees at three cycles along an upward-curving line.
+      caption: With constant accelerating power and zero initial speed deviation, the power-angle change grows with time squared. The plot stops at clearing.
   formula_topic: 3
   objectives:
     - Distinguish rotor-angle, frequency, and voltage stability questions.
@@ -341,6 +388,7 @@ stability:
     - "The initial speed deviation is zero, so the change is ½ × 94.25 × 0.05² ≈ 0.1178 rad, or 6.75°. Add the initial 10° to get 16.75°."
   takeaway: Use the swing equation for the fault-on trajectory, then analyze the postfault system before making a stability claim.
   second_example:
+    topic: 4
     title: Put two machine inertias on a common base
     source: "Chapter 12, Example 12.2"
     setup: Two machines rated 500 and 300 MVA have inertia constants of 2.0 and 2.5 s on their own ratings. Use the lecture's 100 MVA system base.
@@ -350,6 +398,13 @@ stability:
       - "Check the stored energy: 2 × 500 + 2.5 × 300 = 1,750 MW·s. Dividing by 100 MVA gives the same common-base value."
 
 protection:
+  first_example:
+    topic: 2
+    title: Coordinate primary and backup protection
+    figure:
+      file: protection-timing.png
+      alt: A timing diagram marks primary clearing at 0.20 seconds and backup operation at 0.55 seconds, a 0.35 second margin.
+      caption: The experiment’s illustrative times show how the coordination margin is measured from primary clearing to backup relay operation.
   objectives:
     - Distinguish an instrument transformer, a relay, and a circuit breaker.
     - Explain primary and backup protection on a radial feeder.
@@ -390,6 +445,7 @@ protection:
     - If the primary clears, the upstream device should not trip. If it fails, the upstream breaker clears a larger section as backup.
   takeaway: The goal is selective interruption. A relay seeing fault current does not necessarily mean its breaker should open first.
   second_example:
+    topic: 3
     title: Select the faulted line with two sources
     source: "Chapter 11, Protection of a Two-Source System with Directional Relays"
     setup: A line can be fed from both ends. A fault inside the line draws current from both sources toward the fault.
@@ -399,6 +455,13 @@ protection:
       - For a fault beyond one terminal, that local relay can see a reverse fault. A non-directional pickup alone cannot make that distinction; directional restraint and coordination preserve selectivity.
 
 distribution:
+  first_example:
+    topic: 3
+    title: Size and place a capacitor bank on a uniform feeder
+    figure:
+      file: feeder-capacitor.png
+      alt: A radial feeder has evenly spaced load arrows and a capacitor bank two-thirds of the way from the substation.
+      caption: For uniformly distributed reactive demand Q, the lecture’s two-thirds rule places a bank rated 2Q/3 two-thirds of the way down the feeder.
   formula_topic: 2
   objectives:
     - Distinguish primary feeders from secondary networks and customer service.
@@ -442,6 +505,7 @@ distribution:
     - Treat the result as a candidate. Check whether the actual demand is close to uniform and whether all bus voltages remain acceptable after the bank is added.
   takeaway: Apply the capacitor rule only to the assumed load pattern; compare voltage and reliability outcomes using the feeder topology that actually operates.
   second_example:
+    topic: 2
     title: Compare local and substation reactive compensation
     source: "Chapter 15, Shunt Capacitors in Distribution Systems; Fig. 15.22"
     setup: The lecture shows a receiving-end load and a shunt capacitor on the 13.8 kV side of a 138/13.8 kV substation. The feeder series impedance is 3 + j6 Ω per phase.
@@ -451,6 +515,13 @@ distribution:
       - A bank at the substation can reduce reactive flow farther upstream, but it does not remove the load's reactive current from the downstream feeder.
 
 load-flow:
+  first_example:
+    topic: 4
+    title: Compare AC and linearized two-bus flow
+    figure:
+      file: two-bus-flow.png
+      alt: Lossless AC and linearized flows nearly coincide around zero degrees. The linear approximation has a larger magnitude at larger angle differences.
+      caption: Supplemental plot of the two-bus model. The point marks the 10° case used in the example.
   formula_topic: 4
   objectives:
     - Build a bus-admittance model from branch impedances and known connections.
@@ -499,6 +570,13 @@ load-flow:
     url: https://matpower.app/manual/matpower/ACPowerFlow.html
 
 state-estimation:
+  first_example:
+    topic: 2
+    title: Fit two voltage measurements
+    figure:
+      file: estimated-voltage.png
+      alt: Two sensors measure 1.02 and 0.98 per unit, with uncertainty bars of 0.01 and 0.02 respectively. The estimate at 1.012 is closer to sensor 1.
+      caption: Supplemental plot. The bars show one standard deviation on either side of each reading. The dashed line is the inverse-variance estimate.
   formula_topic: 2
   objectives:
     - Distinguish measured data, estimated states, and predicted measurements.

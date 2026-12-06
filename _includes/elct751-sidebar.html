@@ -28,7 +28,12 @@
           {% for nav_topic in nav_lesson.topics %}
             <li><a data-elct-page data-legacy-fragment="{{ nav_module.id }}--submodule-{{ forloop.index }}" href="{{ course_path }}{{ nav_module.id }}/{{ forloop.index }}/"{% if include.module_id == nav_module.id and include.submodule == forloop.index %} aria-current="page"{% endif %}><span aria-hidden="true">{{ nav_number }}.{{ forloop.index }}</span><span>{{ nav_topic.title | escape }}</span></a></li>
           {% endfor %}
-          <li><a data-course-nav href="{{ hub_prefix }}#{{ nav_module.id }}--example">Worked examples</a></li>
+          {% if nav_lesson.first_example %}
+            <li><a href="{{ course_path }}{{ nav_module.id }}/{{ nav_lesson.first_example.topic }}/#worked-example-1">Worked example{% if nav_lesson.second_example %} 1{% endif %}</a></li>
+          {% endif %}
+          {% if nav_lesson.second_example %}
+            <li><a href="{{ course_path }}{{ nav_module.id }}/{{ nav_lesson.second_example.topic }}/#worked-example-2">Worked example 2</a></li>
+          {% endif %}
           {% if nav_module.lab %}<li><a data-course-nav href="{{ hub_prefix }}#{{ nav_module.id }}--experiment">Experiment</a></li>{% endif %}
           <li><a data-course-nav href="{{ hub_prefix }}#{{ nav_module.id }}--practice">Practice</a></li>
         </ul>

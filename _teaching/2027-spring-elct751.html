@@ -148,17 +148,12 @@ comments: false
         </section>
         <section class="elct-lesson" aria-labelledby="{{ module.id }}--example">
           <h2 id="{{ module.id }}--example" data-course-section tabindex="-1">{% if module.deck %}Lecture examples{% else %}Supplemental example{% endif %}</h2>
-          {% if module.example_source %}<p class="elct-example-source">Lecture slides: {{ module.example_source | escape }}</p>{% endif %}
-          <p>{{ module.example | escape }}</p>
-          <ol class="elct-steps">{% for step in lesson.steps %}<li>{{ step | escape }}</li>{% endfor %}</ol>
-          {% if lesson.second_example %}
-            <div class="elct-second-example">
-              <h3>{{ lesson.second_example.title | escape }}</h3>
-              <p class="elct-example-source">Lecture slides: {{ lesson.second_example.source | escape }}</p>
-              <p>{{ lesson.second_example.setup | escape }}</p>
-              <ol class="elct-steps">{% for step in lesson.second_example.steps %}<li>{{ step | escape }}</li>{% endfor %}</ol>
-            </div>
-          {% endif %}
+          <ul class="elct-example-links">
+            <li><a href="{{ course_path }}{{ module.id }}/{{ lesson.first_example.topic }}/#worked-example-1">{{ lesson.first_example.title | escape }}</a></li>
+            {% if lesson.second_example %}
+              <li><a href="{{ course_path }}{{ module.id }}/{{ lesson.second_example.topic }}/#worked-example-2">{{ lesson.second_example.title | escape }}</a></li>
+            {% endif %}
+          </ul>
         </section>
         {% if module.lab %}
           <section class="elct-lab" id="{{ module.id }}--experiment" data-course-section aria-labelledby="{{ module.id }}-lab">
@@ -175,7 +170,7 @@ comments: false
               <div class="elct-actions"><button type="submit" class="elct-primary">Calculate</button><button type="reset" class="elct-secondary">Reset</button></div>
               <output aria-live="polite"></output>
             </form>
-            <noscript><p>Enable JavaScript to try different inputs, or follow the worked examples above.</p></noscript>
+            <noscript><p>Enable JavaScript to try different inputs, or use the linked worked examples.</p></noscript>
           </section>
         {% endif %}
         <section class="elct-lesson" aria-labelledby="{{ module.id }}--practice">
