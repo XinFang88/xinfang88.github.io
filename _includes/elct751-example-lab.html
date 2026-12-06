@@ -1,0 +1,20 @@
+<div class="elct-example-lab" data-example-lab="{{ include.id }}" hidden>
+  <h3>Interactive calculation</h3>
+  <p class="elct-example-assumption">{{ include.lab.assumption | escape }}</p>
+  <form>
+    <div class="elct-inputs">
+      {% for input in include.lab.inputs %}
+        <label>
+          {{ input.label | escape }}
+          <input type="number" name="{{ input.name }}" value="{{ input.value }}" min="{{ input.min }}" max="{{ input.max }}" step="{{ input.step }}" inputmode="decimal" required>
+        </label>
+      {% endfor %}
+    </div>
+    <button class="elct-secondary" type="reset">Reset inputs</button>
+  </form>
+  <p class="elct-example-result" data-example-result role="status" aria-atomic="true"></p>
+  <h4 data-example-plot-title></h4>
+  <div class="elct-example-chart" data-example-chart></div>
+  <ul class="elct-example-legend" data-example-legend aria-label="Plot legend" hidden></ul>
+  <ol class="elct-steps elct-calculation-steps" aria-label="Calculation steps" data-example-steps></ol>
+</div>

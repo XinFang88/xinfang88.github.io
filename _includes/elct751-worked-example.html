@@ -2,8 +2,19 @@
   <h2 id="{{ include.anchor }}">Worked example: {{ include.title | escape }}</h2>
   {% if include.source %}<p class="elct-example-source">Lecture slides: {{ include.source | escape }}</p>{% endif %}
   <p>{{ include.setup | escape }}</p>
-  {% if include.figure %}
-    {% include elct751-figure.html kind='example' title=include.title figure=include.figure %}
+  {% capture solution %}
+    {% if include.figure %}
+      {% include elct751-figure.html kind='example' title=include.title figure=include.figure %}
+    {% endif %}
+    <ol class="elct-steps">{% for step in include.steps %}<li>{{ step | escape }}</li>{% endfor %}</ol>
+  {% endcapture %}
+  {% if include.lab %}
+    {% include elct751-example-lab.html lab=include.lab id=include.module_id %}
+    <details class="elct-example-reference" data-example-reference open>
+      <summary>Original worked solution</summary>
+      {{ solution }}
+    </details>
+  {% else %}
+    {{ solution }}
   {% endif %}
-  <ol class="elct-steps">{% for step in include.steps %}<li>{{ step | escape }}</li>{% endfor %}</ol>
 </section>

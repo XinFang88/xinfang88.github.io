@@ -9,6 +9,7 @@ layout: default
 {% assign topic = lesson.topics[topic_index] %}
 {% assign walkthroughs = site.data.elct751_walkthroughs[page.module_id] %}
 {% assign walkthrough = walkthroughs[topic_index] %}
+{% assign example_lab = site.data.elct751_example_labs[page.module_id] %}
 {% assign module_practice = site.data.elct751_practice[page.module_id] %}
 {% assign exercise = module_practice[topic_index] %}
 {% assign first_example = lesson.first_example %}
@@ -60,6 +61,7 @@ layout: default
 <script src="{{ '/assets/js/elct751.js' | relative_url }}" defer></script>
 {% if exercise.check %}<script src="{{ '/assets/js/elct751-practice.js' | relative_url }}" defer></script>{% endif %}
 {% if topic.equal_area_simulation %}<script type="module" src="{{ '/assets/js/elct751/equal-area.js' | relative_url }}?v=2"></script>{% endif %}
+{% if walkthrough.example and example_lab %}<script type="module" src="{{ '/assets/js/elct751/example-lab.js' | relative_url }}"></script>{% endif %}
 <main class="elct" id="course-workspace" data-course-path="{{ course_path }}" data-elct-submodule="{{ page.module_id }}">
   {% include elct751-sidebar.html module_id=page.module_id submodule=page.submodule %}
   <article class="elct-content" aria-labelledby="elct-topic-title">
@@ -95,7 +97,7 @@ layout: default
       {% endif %}
       {% if walkthrough.example %}
         {% assign worked = walkthrough.example %}
-        {% include elct751-worked-example.html anchor='lecture-example' title=worked.title source=worked.source setup=worked.setup steps=worked.steps figure=worked.figure %}
+        {% include elct751-worked-example.html anchor='lecture-example' title=worked.title source=worked.source setup=worked.setup steps=worked.steps figure=worked.figure lab=example_lab module_id=page.module_id %}
       {% endif %}
       {% if topic.equal_area_simulation %}{% include elct751-equal-area.html %}{% endif %}
       {% if topic.video_cases %}
