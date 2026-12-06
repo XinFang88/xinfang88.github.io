@@ -57,20 +57,28 @@
 
   function show(moveFocus) {
     const hash = location.hash.slice(1);
-    const selected = views.find(view => view.id === hash) || views[0];
+    const anchor = document.getElementById(hash);
+    const section = anchor?.matches('[data-course-section]') ? anchor : null;
+    const selected = views.find(view => view === anchor) || section?.closest('[data-course-view]') || views[0];
     views.forEach(view => { view.hidden = view !== selected; });
     nav.forEach(link => {
-      if (link.hash === '#' + selected.id) link.setAttribute('aria-current', 'location');
+      if (link.hash === '#' + selected.id || (section && link.hash === '#' + section.id)) link.setAttribute('aria-current', 'location');
       else link.removeAttribute('aria-current');
     });
+    root.querySelectorAll('[data-subnav]').forEach(list => { list.hidden = list.dataset.subnav !== selected.id; });
     if (ids.has(selected.id)) {
       last = selected.id;
       save();
     }
     updateProgress();
     if (moveFocus) {
-      selected.querySelector('h1').focus({preventScroll: true});
-      window.scrollTo(0, 0);
+      if (section) {
+        (section.matches('h2, h3') ? section : section.querySelector('h2')).focus({preventScroll: true});
+        section.scrollIntoView({block: 'start'});
+      } else {
+        selected.querySelector('h1').focus({preventScroll: true});
+        window.scrollTo(0, 0);
+      }
     }
   }
 
@@ -96,7 +104,8 @@
   root.addEventListener('click', event => {
     const link = event.target.closest('a[href^="#"]');
     if (!link || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    if (!views.some(view => '#' + view.id === link.hash)) return;
+    const target = document.getElementById(link.hash.slice(1));
+    if (!target?.matches('[data-course-view], [data-course-section]') || !root.contains(target)) return;
     event.preventDefault();
     event.stopPropagation();
     if (location.hash === link.hash) show(true);
@@ -111,6 +120,16 @@
   const baseCurrent = (mva, kv) => mva / (Math.sqrt(3) * kv);
 
   const models = {
+    introduction({power, hours, efficiency}) {
+      const input = power * hours;
+      const returned = input * efficiency / 100;
+      return [['Grid energy used for pumping', input, 'MWh'], ['Grid energy returned', returned, 'MWh'], ['Cycle energy loss', input - returned, 'MWh']];
+    },
+    fundamentals({power, initial, target}) {
+      const qLoad = power * Math.tan(Math.acos(initial));
+      const qSource = power * Math.tan(Math.acos(target));
+      return [['Load reactive demand', qLoad, 'kvar'], ['Source reactive power at target', qSource, 'kvar'], ['Required reactive injection', qLoad - qSource, 'kvar']];
+    },
     transformers({mva, kv, x}) {
       const z = kv ** 2 / mva;
       return [['Impedance base', z, 'Ω'], ['Current base', baseCurrent(mva, kv), 'kA'], ['Reactance', x / z, 'p.u.']];
@@ -118,6 +137,18 @@
     'symmetrical-faults'({v, x, mva, kv}) {
       const i = v / x;
       return [['Fault current', i, 'p.u.'], ['Symmetrical RMS current', i * baseCurrent(mva, kv), 'kA']];
+    },
+    'sequence-networks'({r, x, neutral, capacitor}) {
+      const c = capacitor / 3;
+      const g = r / (r ** 2 + x ** 2);
+      const b = -x / (r ** 2 + x ** 2) + 1 / c;
+      // Add the parallel branch admittances before inverting back to impedance.
+      return [
+        ['Positive- and negative-sequence impedance magnitude', 1 / Math.hypot(g, b), 'Ω'],
+        ['Positive- and negative-sequence impedance angle', Math.atan2(-b, g) * 180 / Math.PI, '°'],
+        ['Zero-sequence resistance', r, 'Ω'],
+        ['Zero-sequence reactance', x + 3 * neutral, 'Ω']
+      ];
     },
     'unsymmetrical-faults'({v, x1, x2, x0, xf, mva, kv}) {
       const i = v / (x1 + x2 + x0 + 3 * xf);
@@ -128,6 +159,9 @@
       const acceleration = Math.PI * 60 * (pm - pe) / h;
       const offset = 0.5 * acceleration * seconds ** 2 * 180 / Math.PI;
       return [['Fault-on duration', seconds, 's'], ['Accelerating power', pm - pe, 'p.u.'], ['Change in power angle', offset, '°'], ['Power angle at clearing', angle + offset, '°']];
+    },
+    protection({primary, backup}) {
+      return [['Backup relay time minus primary clearing time', backup - primary, 's']];
     },
     distribution({length, q}) {
       return [['Capacitor bank size', 2 * q / 3, 'Mvar'], ['Distance from substation', 2 * length / 3, 'km']];

@@ -7,6 +7,13 @@
   concept: A one-line diagram identifies the buses, equipment, and connections needed for a study. The same diagram can support several studies, but the model changes with the question. A steady-state voltage study needs operating loads and controls; a fault study additionally needs source and branch impedances.
   example_source: "Chapter 1, Pumped Storage Hydro Power Plant"
   example: The Raccoon Mountain case shows how one plant can serve two roles. When pumping, it draws electrical power to move water to the upper reservoir. When generating, water flows back downhill through a turbine and the plant injects power into the grid.
+  lab:
+    title: Pumped-storage energy balance
+    prompt: Apply the lecture's pumping and generating modes to an illustrative cycle. The input values are not plant ratings. Assume the reservoir returns to its initial state and use one round-trip efficiency.
+    inputs:
+      - {name: power, label: Pumping power (MW), value: 100, min: 0, max: 3000}
+      - {name: hours, label: Pumping duration (h), value: 2, min: 0, max: 24}
+      - {name: efficiency, label: Round-trip efficiency (%), value: 80, min: 0, max: 100}
   practice: How would you represent the plant at its grid bus in a steady-state model for each operating mode?
   solution: Model it as a real-power load while pumping and a real-power source while generating. Use the appropriate reactive-power behavior for the mode and equipment model.
 
@@ -19,6 +26,13 @@
   formula: "S₃φ = 3 Vφ Iφ*; |S₃φ| = √3 |VLL| |IL|; power factor = P / |S|"
   example_source: "Chapter 2, Example 2.3"
   example: A 100 kW single-phase load starts at 0.80 lagging power factor. Its reactive demand is 75 kvar. To raise the source power factor to 0.95 lagging without changing the load or source voltage, the source should supply only 32.87 kvar. A shunt capacitor supplies the remaining 42.13 kvar.
+  lab:
+    title: Power-factor correction
+    prompt: Reproduce Example 2.3, then try a different target. Both power factors are lagging or unity. A positive injection calls for capacitive compensation; a negative injection calls for reactive absorption.
+    inputs:
+      - {name: power, label: Real load (kW), value: 100, min: 1, max: 2000}
+      - {name: initial, label: Initial power factor, value: 0.8, min: 0.1, max: 1}
+      - {name: target, label: Target source power factor, value: 0.95, min: 0.1, max: 1}
   practice: At fixed source voltage, what is the ratio of source current after compensation to source current before compensation?
   solution: The ratio is 0.80 / 0.95 = 0.842. Source current falls by about 15.8%, while the real power stays at 100 kW.
 
@@ -70,6 +84,14 @@
   formula: "I₀ = (Ia + Ib + Ic) / 3; I₁ = (Ia + a Ib + a² Ic) / 3; a = 1∠120°"
   example_source: "Chapter 9, Examples 9.1 and 9.2"
   example: The 277 V line-to-neutral voltages in Example 9.1 have angles 0°, −120°, and +120° in phases A, B, and C. Their sum is zero. The positive-sequence transform aligns all three contributions, so V₁ = 277∠0° V. The negative- and zero-sequence components are both zero.
+  lab:
+    title: Sequence impedance of a grounded Y load with delta compensation
+    prompt: Use the load and bank from Example 9.4. Change the neutral reactance first, then change the capacitor bank and compare which sequences respond.
+    inputs:
+      - {name: r, label: Y load resistance per phase (Ω), value: 3, min: 0.01, max: 100}
+      - {name: x, label: Y load inductive reactance per phase (Ω), value: 4, min: 0, max: 100}
+      - {name: neutral, label: Neutral inductive reactance (Ω), value: 2, min: 0, max: 100}
+      - {name: capacitor, label: Delta capacitive reactance magnitude per branch (Ω), value: 30, min: 0.01, max: 300}
   practice: The 10 A currents in Example 9.2 instead have angles 0°, +120°, and −120°. Which sequence remains after transformation?
   solution: Only the negative sequence remains, I₂ = 10∠0° A. The three phases still sum to zero, so I₀ is zero as well.
 
@@ -125,6 +147,12 @@
   concept: Protection should clear the faulted element selectively while preserving healthy equipment when possible. An overcurrent relay measures through a current transformer, applies pickup and timing logic, and sends a trip signal to a breaker. Coordination requires a credible range of fault and load currents rather than a single operating point.
   example_source: "Chapter 11, Radial System Protection"
   example: For a fault downstream of two breakers on a radial feeder, the nearest breaker is the primary device. Set the upstream backup to wait until the primary breaker has had time to clear. The lecture gives a typical margin of 0.2 to 0.5 seconds between primary clearing and backup relay operation.
+  lab:
+    title: Compare primary and backup timing
+    prompt: Use a single illustrative fault current. Both input times are measured from fault inception. The margin here does not replace checking settings over the full range of fault currents and operating conditions.
+    inputs:
+      - {name: primary, label: Primary total clearing time (s), value: 0.20, min: 0, max: 10}
+      - {name: backup, label: Backup relay operating time (s), value: 0.55, min: 0, max: 10}
   practice: Which breaker should open if the primary device sees the fault and clears it within the coordination interval?
   solution: Only the primary breaker should open. The upstream relay can see the fault, but should reset after clearance rather than interrupting healthy sections upstream of the primary breaker.
 

@@ -1,0 +1,545 @@
+introduction:
+  objectives:
+    - Trace the path from bulk generation to a customer and identify where voltage levels change.
+    - Read a one-line diagram and distinguish a physical asset from its study model.
+    - Choose between a load-flow, short-circuit, and stability study.
+  topics:
+    - title: From the plant to the customer
+      text: >
+        Generators and storage inject power at buses. A step-up transformer raises voltage before
+        bulk transmission; at a given balanced three-phase power and power factor, higher line voltage
+        means lower current and lower resistive loss for the same conductor. Substations step voltage
+        down for distribution feeders and, eventually, customer service. Tie lines connect areas so
+        that they can exchange power and share some operating reserves.
+    - title: Read the one-line diagram as a model
+      text: >
+        A bus is a common electrical node, not merely a point on a map. A branch connects two
+        nodes through equipment such as a line, transformer, or switch. A single line can represent
+        a balanced three-phase system; it does not mean only one conductor exists. Start by marking
+        bus names, voltage levels, and breaker status. An open breaker changes what is electrically
+        connected even though the physical line remains in place.
+    - title: Match the study to the question
+      text: >
+        Ask what quantity must be predicted. Use load flow for steady-state bus voltages and line
+        loadings; short-circuit analysis for the current immediately after a fault; and dynamic
+        simulation for frequency or rotor-angle behavior after a disturbance. The same network
+        topology appears in all three, but the loads, sources, and controls are represented
+        differently. The course slides introduce PowerWorld and ANDES as examples of tools that
+        implement power-system studies.
+    - title: Dispatch, storage, and grid operation
+      text: >
+        Scheduling decides when equipment should run; real-time operation responds to actual demand
+        and disturbances. Storage can be either a load or a source, depending on its operating
+        mode. Its energy limit matters over hours, whereas a study of the operating point at one
+        instant may treat its power injection as given. HVDC links likewise require converter
+        models rather than the same branch model used for an AC line.
+  steps:
+    - Identify the plant's grid connection and choose positive real power to mean injection into the grid.
+    - In pumping mode, the grid drives the pump and the upper reservoir stores energy, so the bus injection is negative.
+    - In generating mode, water drives the turbine and the bus injection is positive. Compare the two modes with the same sign convention rather than changing signs case by case.
+  takeaway: A one-line diagram tells you what is connected. The study question tells you which electrical model to use.
+  second_example:
+    title: Trace power through an HVDC link
+    source: "Chapter 1, HVDC Converter Stations"
+    setup: Consider the point-to-point case in the lecture. The sending and receiving AC systems exchange power over a DC transmission line.
+    steps:
+      - Start on the sending AC bus. The sending converter transfers power from AC to DC.
+      - Follow the DC line to the receiving converter, which transfers power back into the receiving AC system.
+      - "Model the AC terminals as converter interfaces. A single AC line impedance between the two buses would incorrectly impose a direct AC phase relationship across the link."
+
+fundamentals:
+  formula_topic: 3
+  objectives:
+    - Convert a sinusoid to an RMS phasor and preserve its phase reference.
+    - Compute complex power and distinguish real power, reactive power, and apparent power.
+    - Use Y and delta voltage-current relationships before calculating three-phase power.
+  topics:
+    - title: From waveforms to phasors
+      text: >
+        Write a voltage as a cosine with a magnitude and phase angle at a single frequency. Divide
+        its peak by the square root of two to obtain the RMS magnitude. Use rectangular form
+        for addition and polar form for multiplication or division. Multiplying by j rotates a
+        phasor by 90°. Do not add phasors that represent different frequencies or that use
+        inconsistent angle references.
+      equation: "v(t) = √2 |V| cos(ωt + θ)  →  V = |V|∠θ (RMS)"
+    - title: Complex power and sign conventions
+      text: >
+        Under the load convention, current enters the terminal used as the positive voltage reference.
+        Multiply the RMS voltage by the conjugate of current. Real power P is the average energy
+        transfer rate; reactive power Q describes the alternating exchange of energy with electric
+        and magnetic fields. An inductive load draws lagging current and has positive Q; a
+        capacitive load under the same convention has negative Q. The apparent power magnitude
+        is √(P² + Q²), not P + Q.
+      equation: "S = VI* = P + jQ; power factor = P / |S| for a consuming load"
+    - title: Balanced three-phase circuits
+      text: >
+        If the three phases have equal magnitudes and are 120° apart, solve one phase and
+        reconstruct the rest by rotation. In Y, the line current is the winding current and
+        the line-to-line magnitude is √3 times the phase-to-neutral magnitude. In delta, the
+        winding sees the line-to-line voltage and line-current magnitude is √3 times the winding
+        current. The angle also shifts when taking a difference of phasors; use the actual phasor
+        subtraction when phase angle matters.
+    - title: Why shunt compensation reduces current
+      text: >
+        A capacitor at the load supplies part of the reactive demand locally. With load real
+        power and source voltage unchanged in the lecture example, reducing source Q reduces
+        source apparent power and therefore source current. It does not reduce the real power
+        consumed by that idealized load. Real feeders add voltage-drop and loss effects.
+  steps:
+    - "Find the initial load angle: cos⁻¹(0.80) ≈ 36.87°. Then Qload = 100 tan(36.87°) = 75 kvar."
+    - "At the desired source power factor, cos⁻¹(0.95) ≈ 18.19°, so Qsource ≈ 100 tan(18.19°) = 32.87 kvar."
+    - "Subtract source Q from load Q. The capacitor must supply about 42.13 kvar; equivalently its absorbed Q is −42.13 kvar."
+  takeaway: Use RMS quantities and a consistent power sign convention; do not omit the conjugate in complex-power calculations.
+  second_example:
+    title: Add currents in a parallel R–L load
+    source: "Chapter 2, Example 2.1"
+    setup: Use the lecture's 100 V RMS source, 10 Ω resistor, and 3.77 Ω inductive reactance connected in parallel.
+    steps:
+      - Both branches see 100∠0° V. Their currents are 100 / 10 = 10 A and 100 / (j3.77) ≈ −j26.53 A.
+      - "Add the currents in rectangular form: I ≈ 10 − j26.53 A. Its magnitude is about 28.35 A, not 36.53 A."
+      - "Multiply voltage by I*. The result is about 1,000 W + j2,653 var. The power factor is about 0.353 lagging."
+
+transformers:
+  formula_topic: 2
+  objectives:
+    - Refer an impedance from one side of an ideal transformer to the other.
+    - Build a common per-unit model and convert impedances to a new base.
+    - Calculate a balanced voltage drop and explain when a winding phase shift matters.
+  topics:
+    - title: Ideal ratio and leakage reactance
+      text: >
+        For an ideal transformer let a be high-side turns divided by low-side turns.
+        Voltage scales by a and current magnitude scales in inverse proportion for the same
+        apparent power. A low-side impedance viewed from the high side is multiplied by a².
+        A practical equivalent circuit adds leakage reactance and winding resistance; an excitation
+        branch can model magnetizing current and core loss. The lecture example keeps leakage
+        but neglects resistance and excitation.
+      equation: "a = NH / NL; Z referred to the high side = a² ZL"
+    - title: Choose coherent per-unit bases
+      text: >
+        Pick one three-phase power base for the study and one line-to-line voltage base in
+        a starting voltage zone. Use the rated line-to-line ratio to propagate the base into
+        the other zone. Divide actual voltage, current, or impedance by its own base.
+        With matching bases, the ideal ratio is absorbed into the bases; leakage remains in
+        the network. A value in percent must be divided by 100 to become per-unit.
+    - title: Change base without changing the equipment
+      text: >
+        Nameplate impedance usually comes on the device's own rating. Start from the same
+        physical impedance and divide by the new impedance base. Raising the power base increases
+        the per-unit impedance at fixed voltage base; raising the voltage base decreases it.
+        The old and new voltage bases in the conversion must refer to the same side.
+      equation: "Zpu,new = Zpu,old (Sbase,new / Sbase,old)(Vbase,old / Vbase,new)²"
+    - title: Connection and phase displacement
+      text: >
+        A winding ratio compares winding voltages, not necessarily line-to-line voltages.
+        Account for the √3 conversion for a Y side. A delta-to-Y connection introduces a
+        30° displacement in the usual configurations, with the sign set by how the windings
+        are connected. It can be omitted for the isolated magnitude calculation below, but
+        must be accounted for when comparing terminal phasors across the transformer.
+  steps:
+    - "Use the transformer rating as the base. On the 34.5 kV side, Zbase = 34.5² / 200 = 5.95125 Ω; multiplying by 0.08 gives 0.4761 Ω."
+    - "Write the rated lagging current as 0.8 − j0.6 p.u. The series drop is j0.08(0.8 − j0.6) = 0.048 + j0.064 p.u."
+    - "Subtract that complex drop from 1∠0° p.u. The receiving voltage is 0.952 − j0.064 p.u., whose magnitude is about 0.954 p.u."
+  takeaway: Draw voltage zones and write each zone's base before putting impedances from different equipment on one diagram.
+  second_example:
+    title: Refer a load to the 480 V winding
+    source: "Chapter 3, Example 3.1"
+    setup: An ideal 480/120 V transformer serves a load at 118 V. The load draws 15 kVA at 0.8 lagging power factor.
+    steps:
+      - The turns ratio is 4, so the high-side voltage is 4 × 118 = 472 V.
+      - The load current magnitude is 15,000 / 118 ≈ 127.12 A. It lags voltage by 36.87°, so the load impedance is about 0.9283∠36.87° Ω.
+      - Multiply the impedance by 4² to obtain 14.85∠36.87° Ω as seen from the high side. The impedance angle does not change.
+
+symmetrical-faults:
+  formula_topic: 2
+  objectives:
+    - Separate the symmetrical RMS fault current from the effect of a transient DC offset.
+    - Build and reduce the positive-sequence network at a faulted bus.
+    - Convert per-unit fault current to amperes and identify limits of a bolted-fault estimate.
+  topics:
+    - title: What happens in an R–L short circuit
+      text: >
+        The AC component is set by the source and impedance, but inductor current cannot jump at
+        the switching instant. A decaying offset supplies the difference between the initial
+        current and the new sinusoid. Its initial size depends on where the voltage is in its
+        cycle when the fault occurs. The time constant is L/R, so a high X/R ratio lets the
+        offset persist longer. Symmetrical RMS current alone is therefore not a complete
+        description of the first current peak.
+    - title: Use the network appropriate to the first few cycles
+      text: >
+        A balanced three-phase fault produces a positive-sequence current set. For the initial
+        AC component, represent synchronous machines with subtransient reactance, including relevant
+        rotating loads that can feed the fault. At the faulted bus find the prefault voltage and
+        the driving-point impedance with independent sources suppressed. A metal-to-metal fault
+        is modeled as zero fault impedance.
+    - title: How a study scales to many buses
+      text: >
+        A bus-impedance matrix relates injected current to bus voltage. With a consistent bus and
+        reference definition, the diagonal at the selected bus gives its driving-point impedance.
+        The column for the faulted bus describes how a current change there moves voltages at
+        the other buses. For a small circuit, series-parallel reduction often gives the same
+        driving-point value more transparently.
+    - title: Read the result before applying it
+      text: >
+        Report the current base, fault type, and whether the current is an initial symmetrical
+        RMS quantity. Equipment selection also depends on duties such as making, interrupting,
+        and withstanding current, along with timing, voltage, and applicable ratings. Do not
+        equate the current from a simple bolted-fault model with the entire equipment duty.
+  steps:
+    - "Suppress the source voltages and look back from the faulted bus. The two reactance paths share the same endpoints, so Xth = (0.15 × 0.505) / (0.15 + 0.505) ≈ 0.11565 p.u."
+    - "Divide the 1.05 p.u. prefault voltage by j0.11565. The fault current has magnitude about 9.079 p.u. and angle −90° on the chosen reference."
+    - "The bus current base is 100 / (√3 × 13.8) ≈ 4.184 kA. Multiplying gives about 38.0 kA symmetrical RMS."
+  takeaway: At a faulted bus, reduce the network first; do not simply divide by the nearest machine's reactance if other paths also feed the fault.
+  second_example:
+    title: Separate symmetrical and offset current
+    source: "Chapter 8, Example 8.1"
+    setup: The series R–L example uses a 20 kV source, 0.8 Ω resistance, 8 Ω reactance, and maximum initial DC offset.
+    steps:
+      - "Use the impedance magnitude √(0.8² + 8²) ≈ 8.040 Ω. The symmetrical AC component is about 2.488 kA RMS."
+      - "The X/R ratio is 10. In the lecture's maximum-offset case, the asymmetrical RMS estimate is about 3.576 kA at half a cycle and 2.544 kA after three cycles."
+      - Compare those values with the symmetrical current. As the offset decays, the asymmetrical RMS estimate approaches the AC-only value.
+
+sequence-networks:
+  formula_topic: 2
+  objectives:
+    - Identify positive, negative, and zero sequence from three phase phasors.
+    - Compute and reconstruct sequence components using one phase order convention.
+    - Decide whether grounding and transformer connections allow zero-sequence current.
+  topics:
+    - title: Three patterns, one phase set
+      text: >
+        With positive phase order ABC, the phase-B phasor lags phase A by 120° and C leads A by
+        120°. Negative sequence reverses that order. In zero sequence the three phasors are equal
+        and in phase. The original phasor of any one phase is the sum of its contributions from
+        all three patterns. A balanced set is not necessarily positive sequence.
+    - title: Transform and reconstruct
+      text: >
+        Let a rotate a phasor by +120°. To extract positive sequence, rotate B forward by
+        120° and C forward by 240° before averaging with A. Negative sequence interchanges
+        the two rotations; zero sequence needs no rotations. To reconstruct, apply the original
+        sequence's B and C rotations to each component and sum. The identity 1 + a + a² = 0
+        is a useful check.
+      equation: "I₂ = (Ia + a² Ib + a Ic) / 3; Ia = I₀ + I₁ + I₂"
+    - title: Build three separate network models
+      text: >
+        Positive and negative sequence see the same impedance in a balanced passive element whose
+        phases are modeled symmetrically, but need not see the same machine impedance. The
+        positive-sequence model ordinarily contains the prefault source; the negative and zero
+        networks are unexcited until the fault connects them. Select the impedance and source
+        assumptions for each sequence explicitly rather than copying the positive network.
+    - title: Ground and the transformer matter
+      text: >
+        Three equal zero-sequence currents require a return for their sum. In a grounded
+        wye, that return can be the neutral: a neutral impedance Zn contributes 3Zn in the
+        per-phase zero-sequence model. A delta provides a path for circulating current inside
+        the winding but no zero-sequence line current at its three terminals. Consult the actual
+        winding and grounding connections before deciding which zero-sequence branches exist.
+  steps:
+    - "For the lecture's 277 V ABC set, average the three unrotated phasors. They cancel, so V₀ = 0."
+    - "In the positive-sequence calculation, the +120° rotation cancels phase B's −120° angle, and +240° brings phase C back to 0°. The average is 277∠0° V."
+    - "The negative-sequence rotations instead produce three phasors 120° apart, so V₂ = 0. Reconstruct the input with just V₁ and its phase rotations."
+  takeaway: Verify phase names, angle convention, and the zero-sequence return path before connecting sequence networks for a fault.
+  second_example:
+    title: Grounded Y load with a delta capacitor bank
+    source: "Chapter 9, Example 9.4"
+    setup: The lecture connects a 3 + j4 Ω per-phase Y load, grounded through j2 Ω at the neutral, in parallel with a delta capacitor bank of −j30 Ω per branch.
+    steps:
+      - "For positive and negative sequence, the neutral carries no current. Convert the bank to its Y equivalent of −j10 Ω per phase and put it in parallel with 3 + j4 Ω."
+      - The parallel impedance is 6.667 + j3.333 Ω, or 7.454∠26.57° Ω, for both of those sequences.
+      - "The delta has no external zero-sequence current. Include 3 × j2 Ω in the grounded Y path, for Z₀ = 3 + j10 Ω."
+
+unsymmetrical-faults:
+  formula_topic: 2
+  objectives:
+    - Translate fault conditions in phase variables into connections between sequence networks.
+    - Calculate a bolted single-line-to-ground fault and reconstruct phase current.
+    - Explain how grounding can change both the fault current and unfaulted phase voltages.
+  topics:
+    - title: Start at the fault terminals
+      text: >
+        The prefault network is modeled as balanced here. Reduce each sequence network to the
+        impedance seen at the faulted bus. Then write down exactly which phase terminals are
+        connected and which fault currents must be zero. Sequence coupling happens at that
+        connection even though the unfaulted parts of the networks are modeled separately.
+    - title: Single line to ground
+      text: >
+        For an A-to-ground fault, B and C do not inject current into the fault and the phase-A
+        voltage there is Zf Ia. Transforming [Ia, 0, 0] gives three equal sequence currents.
+        The three networks therefore carry the same current in series. The fault impedance is
+        multiplied by three in that series connection because the current through the physical
+        fault path is Ia, not Ia/3.
+    - title: Compare phase-to-phase and double-ground faults
+      text: >
+        A B-to-C fault without ground has equal and opposite B and C currents and no A current
+        into the fault. Their sum is zero, so the zero-sequence network is not involved.
+        In a bolted B-and-C-to-ground fault, both faulted phase voltages are zero. The connection
+        then presents the negative- and zero-sequence impedances in parallel to the positive-sequence
+        network. Nonzero fault impedance must be handled with the particular fault's boundary
+        conditions, not by reusing the single-ground formula.
+    - title: Reconstruct and check the phase results
+      text: >
+        Obtain the sequence voltages at the faulted bus from the source and impedance drops;
+        rotate and sum them to recover phase voltages. Check the original boundary conditions:
+        a bolted phase-A-to-ground fault should have zero phase-A voltage at that bus, but
+        phase B and C voltages need not stay at their prefault values. Return-path impedance
+        affects how far those voltages move.
+  steps:
+    - "The lecture's bus 2 case gives X₁ + X₂ + X₀ = 0.13893 + 0.14562 + 0.250 = 0.53455 p.u. The fault is bolted, so Zf = 0."
+    - "Use the source in the positive-sequence network: 1.05 / j0.53455 ≈ −j1.9643 p.u. in each sequence."
+    - "Add the three sequence currents for phase A to obtain −j5.8928 p.u. On the local base, the magnitude is about 24.65 kA. The B and C fault currents cancel on reconstruction."
+  takeaway: Different fault connections require different sequence-network combinations. Reconstruct the phase quantities to check your result.
+  second_example:
+    title: Recover the unfaulted phase voltages
+    source: "Chapter 10, voltage reconstruction in Example 10.3"
+    setup: Carry the bus 2 ground-fault case one calculation further. Use the same three sequence currents of approximately −j1.9643 p.u.
+    steps:
+      - "Subtract each sequence's impedance drop from its source. This gives V₀ ≈ −0.4911, V₁ ≈ 0.7771, and V₂ ≈ −0.2860 p.u."
+      - Add the three terms to obtain the phase-A voltage. They sum to zero apart from rounding, as required by the bolted fault.
+      - "Rotate the sequence components for phases B and C and then add. Each magnitude is about 1.179 p.u., even though neither phase supplies current directly to the fault."
+
+stability:
+  formula_topic: 3
+  objectives:
+    - Distinguish rotor-angle, frequency, and voltage stability questions.
+    - Use the swing equation to estimate the initial response of a synchronous machine.
+    - Explain what the equal-area criterion and a time-domain simulation each tell you.
+  topics:
+    - title: Identify the quantity that must recover
+      text: >
+        Rotor-angle stability asks whether synchronous machines remain in step. Frequency
+        stability concerns the frequency excursion after an imbalance between supply and demand.
+        Voltage stability concerns whether bus voltages can be sustained after a change or
+        disturbance. A system can have a problem in one category even while the others look
+        acceptable. Choose the time scale and model according to the question.
+    - title: Where rotor acceleration comes from
+      text: >
+        The power angle δ is measured relative to a synchronously rotating reference. At
+        equilibrium, mechanical input and electrical output balance, and the rotor has no
+        speed deviation. If a fault reduces electrical output faster than input can change,
+        the difference goes into rotor kinetic energy and δ begins to increase. The inertia
+        constant H is stored kinetic energy at rated speed divided by machine MVA rating.
+        Use electrical radians and ωs = 2πf when integrating the per-unit model shown here.
+    - title: From the power-angle curve to equal areas
+      text: >
+        For a classical machine connected to a strong grid through a lossless reactance,
+        electrical power follows the sine curve below. Use separate prefault, fault-on, and
+        postfault curves when the network changes. Integrate the power imbalance with respect
+        to angle. During acceleration the rotor gains kinetic energy; past clearing it can
+        lose that energy if postfault electrical power exceeds mechanical input. The critical
+        case equates the accelerating area to the available decelerating area before the
+        postfault unstable equilibrium. The criterion is not a general multimachine test.
+    - title: When to simulate in time
+      text: >
+        A more detailed study integrates angle, speed, and control states while solving the
+        network equations as the fault is applied and cleared. Multiple machines may not
+        swing together; converter controls and dynamic loads can also materially change the
+        response. State the fault, clearing action, dynamic models, and integration time step.
+        A fault-on angle alone cannot tell you whether the postfault trajectory is stable.
+  steps:
+    - "Three cycles at 60 Hz last 3 / 60 = 0.05 s. The terminal fault leaves a constant accelerating power of 1.0 − 0 = 1.0 p.u. in this example."
+    - "With H = 2 s and ωs = 2π × 60 rad/s, the angular acceleration is ωs × 1.0 / (2H) ≈ 94.25 rad/s²."
+    - "The initial speed deviation is zero, so the change is ½ × 94.25 × 0.05² ≈ 0.1178 rad, or 6.75°. Add the initial 10° to get 16.75°."
+  takeaway: Use the swing equation for the fault-on trajectory, then analyze the postfault system before making a stability claim.
+  second_example:
+    title: Put two machine inertias on a common base
+    source: "Chapter 12, Example 12.2"
+    setup: Two machines rated 500 and 300 MVA have inertia constants of 2.0 and 2.5 s on their own ratings. Use the lecture's 100 MVA system base.
+    steps:
+      - "On the system base, the inertia terms are 2.0 × 500/100 = 10 and 2.5 × 300/100 = 7.5."
+      - If the electrical angles swing together, add their common-base terms. The equivalent inertia term is 17.5 s on the 100 MVA base.
+      - "Check the stored energy: 2 × 500 + 2.5 × 300 = 1,750 MW·s. Dividing by 100 MVA gives the same common-base value."
+
+protection:
+  objectives:
+    - Distinguish an instrument transformer, a relay, and a circuit breaker.
+    - Explain primary and backup protection on a radial feeder.
+    - Select the principle behind overcurrent, directional, distance, and differential relaying.
+  topics:
+    - title: From measurement to interruption
+      text: >
+        Current transformers and voltage transformers provide scaled signals. A relay decides
+        whether a trip is warranted and issues the command; a breaker interrupts the
+        current. Convert currents to the same side of the current transformer before comparing
+        them with a relay pickup. Secondary burden and saturation can affect what the relay
+        sees during a high-current fault.
+    - title: Pickup and time coordination
+      text: >
+        Pickup sets the threshold above which an overcurrent element can operate. A time
+        delay distinguishes a nearby fault from one that a downstream device should clear.
+        Compare time-current curves across the relevant fault-current range, not at a single
+        value. The upstream backup must allow enough time for the primary relay and
+        breaker to clear, with allowance for equipment and measurement uncertainties.
+    - title: Choose the signal that locates the fault
+      text: >
+        Simple overcurrent often works when the source is at one end of a radial feeder.
+        With two sources, a directional element can use a voltage reference to distinguish
+        forward from reverse current. A distance element uses apparent impedance V/I to
+        estimate whether a fault is within its reach under its model. A differential
+        scheme compares currents at the boundaries of a zone; for a healthy zone or
+        external fault, the boundary currents should balance after ratio and phase correction.
+    - title: Protection zones and feeder devices
+      text: >
+        Adjacent protection zones overlap to avoid leaving equipment near a breaker unprotected.
+        A recloser can restore service after a temporary fault; a sectionalizer can isolate
+        a section during an upstream device's open interval. A fuse operates once and needs
+        replacement. Which device operates and when depends on the coordination plan and
+        equipment ratings, not on distance alone.
+  steps:
+    - Trace the radial feeder from the source to the fault. Identify the downstream breaker nearest the fault and the upstream backup.
+    - Set the primary device to clear first. Measure coordination margin from primary clearing time, not simply from the instant the primary relay asserts.
+    - If the primary clears, the upstream device should not trip. If it fails, the upstream breaker clears a larger section as backup.
+  takeaway: The goal is selective interruption. A relay seeing fault current does not necessarily mean its breaker should open first.
+  second_example:
+    title: Select the faulted line with two sources
+    source: "Chapter 11, Protection of a Two-Source System with Directional Relays"
+    setup: A line can be fed from both ends. A fault inside the line draws current from both sources toward the fault.
+    steps:
+      - Define forward at each terminal as looking into the protected line. The two relays look in opposite geographic directions.
+      - For a fault inside the line, both relays see forward faults and the local protection can trip both ends to isolate the line.
+      - For a fault beyond one terminal, that local relay can see a reverse fault. A non-directional pickup alone cannot make that distinction; directional restraint and coordination preserve selectivity.
+
+distribution:
+  formula_topic: 2
+  objectives:
+    - Distinguish primary feeders from secondary networks and customer service.
+    - Compare radial, loop, and network layouts and explain feeder voltage drop.
+    - Use the lecture's capacitor-placement rule only under its uniform-load assumption.
+  topics:
+    - title: Primary, secondary, and feeder topology
+      text: >
+        A substation supplies primary feeders. Distribution transformers step primary
+        voltage down to secondary mains or individual services. A radial feeder has one
+        supply path in normal operation. A loop may be operated with a normally open
+        point so healthy sections can be restored from the other side after an isolation.
+        Networked supply offers multiple paths but requires more elaborate protection and
+        operation. The appropriate layout depends on load density and reliability needs.
+    - title: Why voltage drops along a feeder
+      text: >
+        In a balanced short-line approximation, the receiving voltage is close to nominal
+        and the real part of the series drop dominates the voltage-magnitude change. Both
+        the R·P and X·Q terms matter. Inductive demand increases upstream reactive flow;
+        local capacitive injection reduces that flow, but exporting too much reactive power
+        can raise voltage. The approximation below uses line-to-line voltage, total three-phase
+        power, and per-phase impedances. Keep their units consistent.
+    - title: Compensate at the location that needs it
+      text: >
+        For one downstream load, putting the bank at that load reduces reactive current
+        through the upstream line. With uniformly distributed demand, the preferred position
+        is not necessarily the feeder end. The lecture's two-thirds rule gives a starting
+        point for that special case. With uneven loading, seasonal variation, or switched banks,
+        compare alternatives in a feeder model and check voltage at both peak and light load.
+    - title: Reliability and distribution automation
+      text: >
+        SAIFI divides the total number of sustained customer interruptions by the number
+        of customers served. SAIDI divides total customer interruption time by the same
+        customer count. An automation scheme that restores healthy sections quickly can
+        improve interruption duration without eliminating the initiating fault. Voltage
+        regulators, capacitor controls, and switching should be studied together because
+        one device can change the conditions another senses.
+  steps:
+    - Label the feeder length L and let Q be its total uniformly distributed reactive demand.
+    - Assign a bank rating of 2Q/3 and place it 2L/3 from the substation, not from the feeder end.
+    - Treat the result as a candidate. Check whether the actual demand is close to uniform and whether all bus voltages remain acceptable after the bank is added.
+  takeaway: Apply the capacitor rule only to the assumed load pattern; compare voltage and reliability outcomes using the feeder topology that actually operates.
+  second_example:
+    title: Compare local and substation reactive compensation
+    source: "Chapter 15, Shunt Capacitors in Distribution Systems; Fig. 15.22"
+    setup: The lecture shows a receiving-end load and a shunt capacitor on the 13.8 kV side of a 138/13.8 kV substation. The feeder series impedance is 3 + j6 Ω per phase.
+    steps:
+      - At the load bus, a capacitor offsets part of the local inductive demand. The upstream feeder carries the difference between the load's kvar and the bank's supplied kvar.
+      - For the same real power and approximately the same voltage, less upstream reactive flow reduces current magnitude, resistive losses, and the reactive part of the voltage drop.
+      - A bank at the substation can reduce reactive flow farther upstream, but it does not remove the load's reactive current from the downstream feeder.
+
+load-flow:
+  formula_topic: 4
+  objectives:
+    - Build a bus-admittance model from branch impedances and known connections.
+    - Identify the specified and unknown variables at slack, PV, and PQ buses.
+    - Explain how an AC solution uses mismatches and distinguish it from the simplified branch exercise.
+  topics:
+    - title: Build the network equations
+      text: >
+        Convert each series impedance to admittance on a common base. For an untapped
+        line with series admittance y, add y to both incident diagonals in the bus-admittance
+        matrix and −y to the two off-diagonals. Model shunts and transformer taps separately.
+        Multiply the matrix by the bus-voltage vector to obtain complex current injections.
+        Use injection signs consistently: generation adds and consumption subtracts.
+      equation: "I = Ybus V; Si = Vi Ii* = Pi + jQi"
+    - title: Decide what is known at each bus
+      text: >
+        At a PQ bus, specify net real and reactive power and solve for voltage magnitude
+        and angle. At a PV bus, specify net real power and voltage magnitude and solve
+        for reactive injection and angle. At the slack bus, specify voltage magnitude
+        and the reference angle; its real and reactive injections follow from the solution.
+        A generator that reaches a reactive limit cannot keep regulating voltage to its
+        setpoint in the same way; a common approach fixes its reactive output at the limit
+        and treats the bus as PQ.
+    - title: Iterate on the power mismatch
+      text: >
+        Start from a voltage guess. Calculate injections and form real-power mismatches
+        at non-slack buses and reactive-power mismatches at PQ buses. Newton's method
+        uses a Jacobian of the calculated injections to determine a voltage correction
+        that reduces these mismatches. Iterate to a specified tolerance, then inspect
+        bus limits, generator reactive power, and branch loading. Convergence is not
+        the same as an acceptable operating point.
+    - title: Interpret a simplified branch model
+      text: >
+        The exercise keeps voltage magnitudes fixed and neglects line resistance and shunt
+        charging. For small angle differences in radians, sin θ is close to θ. That
+        helps explain real-power sharing, but the approximation cannot predict voltage
+        magnitudes, reactive-power limits, or real losses. A full AC solution determines
+        the unknown bus voltages rather than assuming both ends.
+  steps:
+    - "Use the lossless branch factor |V₁||V₂| / X = 1 × 1 / 0.25 = 4."
+    - "For an angle of 10°, multiply by sin(10°) ≈ 0.17365. The AC branch flow from 1 to 2 is 0.6946 p.u."
+    - "Convert 10° to 0.17453 radians before applying the small-angle approximation. It gives 0.6981 p.u., about 0.0035 p.u. higher."
+  takeaway: A branch flow formula explains a relationship; a load-flow solution enforces the specified power and voltage conditions across all buses.
+  reference:
+    title: MATPOWER manual — AC power flow
+    url: https://matpower.app/manual/matpower/ACPowerFlow.html
+
+state-estimation:
+  formula_topic: 2
+  objectives:
+    - Distinguish measured data, estimated states, and predicted measurements.
+    - Fit two voltage measurements using inverse-variance weights.
+    - Explain why network observability and residual checks are both necessary.
+  topics:
+    - title: Start from measured quantities
+      text: >
+        A conventional network state contains voltage magnitudes and angles, with one
+        angle fixed as the reference for each connected island. Meters can measure voltage,
+        branch flow, or injections. A measurement model predicts those readings from a
+        proposed state and the network topology. Measurements have error; they are not
+        treated as exact constraints in the weighted fit.
+      equation: "z = h(x) + e; residual r = z − h(x)"
+    - title: Trust measurements in proportion to their precision
+      text: >
+        With independent errors, weight each squared residual by the inverse of its
+        measurement variance. Halving a meter's standard deviation quadruples its weight,
+        provided the standard deviations are in the same units as the respective readings.
+        In the one-state demo both meters measure the same scalar directly, so the solution
+        is the weighted mean. Network measurements are often nonlinear and need iteration.
+      equation: "Minimize Σ [(zi − hi(x))² / σi²] over the estimated states"
+    - title: Check what the measurements can actually see
+      text: >
+        It is possible to have many readings and still be unable to determine some states.
+        For example, several voltage-magnitude readings at one bus cannot by themselves
+        resolve an unmeasured remote voltage angle. For local observability, the measurement
+        Jacobian needs independent columns for the unknown states after fixing the reference.
+        Meter placement and topology therefore matter as much as the raw number of readings.
+    - title: Inspect residuals before accepting the state
+      text: >
+        Compare predicted readings with actual ones. Residuals can reveal inconsistency,
+        but their size also depends on the meter uncertainties and redundancy. Check
+        normalized residuals and investigate suspect measurements or topology before
+        discarding a reading. A small residual by itself does not prove both the model
+        and data are correct: an unobservable state or common bias can be missed.
+  steps:
+    - "Standard deviations of 0.01 and 0.02 p.u. give inverse-variance weights of 10,000 and 2,500, equivalent to a 4:1 ratio."
+    - "The weighted voltage is (4 × 1.02 + 0.98) / 5 = 1.012 p.u., closer to the more precise meter."
+    - "Subtract the estimate from each reading. The residuals are +0.008 and −0.032 p.u.; their weighted sum is zero in this scalar example."
+  takeaway: Weighting decides how strongly each meter pulls the solution. Observability decides whether there is enough independent information to solve for it at all.
+  reference:
+    title: pandapower documentation — state estimation
+    url: https://pandapower.readthedocs.io/en/stable/estimation.html
