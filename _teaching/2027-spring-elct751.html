@@ -15,41 +15,9 @@ comments: false
 <link rel="stylesheet" href="{{ '/assets/css/elct751.css' | relative_url }}">
 <script src="{{ '/assets/js/elct751.js' | relative_url }}" defer></script>
 {% assign modules = site.data.elct751 %}
-<main class="elct" id="course-workspace">
-  <aside class="elct-side" aria-label="Course navigation">
-    <a class="elct-back" href="{{ '/teaching/' | relative_url }}">&larr; All courses</a>
-    <p class="elct-label">University of South Carolina</p>
-    <a class="elct-code" data-course-nav href="#overview">ELCT 751</a>
-    <div class="elct-progress" hidden>
-      <label for="elct-reading">Reading progress</label>
-      <span id="elct-reading-count">0 / {{ modules.size }}</span>
-      <progress id="elct-reading" value="0" max="{{ modules.size }}"></progress>
-    </div>
-    <nav class="elct-nav" aria-label="Course sections">
-      <a data-course-nav href="#overview">Course overview</a>
-      <a data-course-nav href="#syllabus">Syllabus</a>
-      {% assign previous_group = "" %}
-      {% for module in modules %}
-        {% if previous_group != module.group %}
-          <p class="elct-label">{{ module.group | escape }}</p>
-          {% assign previous_group = module.group %}
-        {% endif %}
-        {% assign lesson = site.data.elct751_lessons[module.id] %}
-        {% assign module_number = forloop.index %}
-        <div class="elct-nav-module">
-          <a data-course-nav href="#{{ module.id }}"><span aria-hidden="true" class="elct-index">{{ module_number | prepend: '0' | slice: -2, 2 }}</span><span>{{ module.title | escape }}</span><span class="elct-tick" data-tick="{{ module.id }}" hidden aria-label="Reviewed">&#10003;</span></a>
-          <ul class="elct-subnav" data-subnav="{{ module.id }}" hidden>
-            {% for topic in lesson.topics %}
-              <li><a data-course-nav href="#{{ module.id }}--submodule-{{ forloop.index }}"><span aria-hidden="true">{{ module_number }}.{{ forloop.index }}</span><span>{{ topic.title | escape }}</span></a></li>
-            {% endfor %}
-            <li><a data-course-nav href="#{{ module.id }}--example">Worked examples</a></li>
-            {% if module.lab %}<li><a data-course-nav href="#{{ module.id }}--experiment">Experiment</a></li>{% endif %}
-            <li><a data-course-nav href="#{{ module.id }}--practice">Practice</a></li>
-          </ul>
-        </div>
-      {% endfor %}
-    </nav>
-  </aside>
+{% assign course_path = '/teaching/elct751/' | relative_url %}
+<main class="elct" id="course-workspace" data-course-path="{{ course_path }}">
+  {% include elct751-sidebar.html hub=true %}
   <div class="elct-content">
     <section data-course-view id="overview" aria-labelledby="overview-title">
       <header class="elct-heading">
@@ -172,24 +140,10 @@ comments: false
           <h2 id="{{ module.id }}--lesson" data-course-section tabindex="-1">Submodules</h2>
           <nav class="elct-contents" aria-label="Submodule contents">
             <ol>{% for topic in lesson.topics %}
-              <li><a href="#{{ module.id }}--submodule-{{ forloop.index }}"><span class="elct-index">{{ module_number }}.{{ forloop.index }}</span> {{ topic.title | escape }}</a></li>
+              <li id="{{ module.id }}--submodule-{{ forloop.index }}"><a href="{{ course_path }}{{ module.id }}/{{ forloop.index }}/"><span class="elct-index">{{ module_number }}.{{ forloop.index }}</span> {{ topic.title | escape }}</a></li>
             {% endfor %}</ol>
           </nav>
           <p>{{ module.concept | escape }}</p>
-          {% if module.id == 'introduction' %}
-            <figure class="elct-figure">
-              <img src="{{ '/assets/images/elct751-one-line.svg' | relative_url }}" width="760" height="225" loading="lazy" alt="A synchronous generator connects through a step-up transformer, a transmission line, and a step-down transformer to a load. Vertical bars mark the line buses.">
-              <figcaption>One-line diagram of a generator supplying a load through a transmission corridor.</figcaption>
-            </figure>
-          {% endif %}
-          {% for topic in lesson.topics %}
-            <section class="elct-submodule" aria-labelledby="{{ module.id }}--submodule-{{ forloop.index }}">
-              <h3 id="{{ module.id }}--submodule-{{ forloop.index }}" data-course-section tabindex="-1"><span class="elct-index">{{ module_number }}.{{ forloop.index }}</span> {{ topic.title | escape }}</h3>
-              <p>{{ topic.text | strip | escape }}</p>
-              {% if topic.equation %}<p class="elct-formula">{{ topic.equation | escape }}</p>{% endif %}
-              {% if module.formula and forloop.index == lesson.formula_topic %}<p class="elct-formula">{{ module.formula | escape }}</p>{% endif %}
-            </section>
-          {% endfor %}
           {% if lesson.reference %}<p class="elct-example-source">Reference: <a href="{{ lesson.reference.url | escape }}">{{ lesson.reference.title | escape }}</a></p>{% endif %}
         </section>
         <section class="elct-lesson" aria-labelledby="{{ module.id }}--example">

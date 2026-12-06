@@ -5,24 +5,28 @@
   const views = [...root.querySelectorAll('[data-course-view]')];
   const cards = [...root.querySelectorAll('[data-course-card]')];
   const nav = [...root.querySelectorAll('[data-course-nav]')];
-  const ids = new Set(cards.map(card => card.dataset.courseCard));
+  const ids = new Set(nav.filter(link => link.dataset.courseModule).map(link => link.dataset.courseModule));
+  const submodules = new Map([...root.querySelectorAll('[data-elct-page]')].map(link => [link.dataset.legacyFragment, link]));
+  const topicPaths = new Set([...submodules.values()].map(link => link.pathname));
   const filters = root.querySelector('.elct-filters');
-  const search = filters.querySelector('input');
+  const search = filters?.querySelector('input');
   const match = root.querySelector('#elct-match');
   const progress = root.querySelector('#elct-reading');
   const resume = root.querySelector('#elct-resume');
-  const defaultModule = cards[0].dataset.courseCard;
+  const defaultModule = ids.values().next().value;
   const key = 'elct751-spring2027-progress';
   let saved;
   try { saved = JSON.parse(localStorage.getItem(key)); } catch (_) { /* In-memory fallback. */ }
   const read = new Set(Array.isArray(saved?.read) ? saved.read.filter(id => ids.has(id)) : []);
   let last = ids.has(saved?.last) ? saved.last : null;
+  let lastPage = topicPaths.has(saved?.lastPage) ? saved.lastPage : null;
 
   function save() {
-    try { localStorage.setItem(key, JSON.stringify({read: [...read], last})); } catch (_) { /* In-memory fallback. */ }
+    try { localStorage.setItem(key, JSON.stringify({read: [...read], last, lastPage})); } catch (_) { /* In-memory fallback. */ }
   }
 
   function filter() {
+    if (!filters) return;
     const terms = search.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
     const topic = filters.elements.topic.value;
     const status = filters.elements.reading.value;
@@ -44,8 +48,10 @@
   function updateProgress() {
     progress.value = read.size;
     root.querySelector('#elct-reading-count').textContent = `${read.size} / ${ids.size}`;
-    resume.href = '#' + (last || defaultModule);
-    resume.textContent = last ? 'Resume reading' : 'Start with Module 01';
+    if (resume) {
+      resume.href = lastPage || root.dataset.coursePath + '#' + (last || defaultModule);
+      resume.textContent = last ? 'Resume reading' : 'Start with Module 01';
+    }
     root.querySelectorAll('[data-tick]').forEach(tick => { tick.hidden = !read.has(tick.dataset.tick); });
     root.querySelectorAll('[data-review]').forEach(button => {
       const done = read.has(button.dataset.review);
@@ -57,6 +63,11 @@
 
   function show(moveFocus) {
     const hash = location.hash.slice(1);
+    const legacyLink = submodules.get(hash);
+    if (legacyLink) {
+      location.replace(legacyLink.href);
+      return;
+    }
     const anchor = document.getElementById(hash);
     const section = anchor?.matches('[data-course-section]') ? anchor : null;
     const selected = views.find(view => view === anchor) || section?.closest('[data-course-view]') || views[0];
@@ -68,6 +79,7 @@
     root.querySelectorAll('[data-subnav]').forEach(list => { list.hidden = list.dataset.subnav !== selected.id; });
     if (ids.has(selected.id)) {
       last = selected.id;
+      lastPage = null;
       save();
     }
     updateProgress();
@@ -82,11 +94,7 @@
     }
   }
 
-  filters.hidden = false;
-  match.hidden = false;
   progress.parentElement.hidden = false;
-  filters.addEventListener('input', filter);
-  filters.addEventListener('submit', event => event.preventDefault());
   root.querySelectorAll('[data-review]').forEach(button => {
     button.hidden = false;
     button.addEventListener('click', () => {
@@ -97,22 +105,33 @@
       updateProgress();
     });
   });
-  const print = root.querySelector('#elct-print');
-  print.hidden = false;
-  print.addEventListener('click', () => window.print());
-  // The site-wide smooth-scroll handler otherwise intercepts section links.
-  root.addEventListener('click', event => {
-    const link = event.target.closest('a[href^="#"]');
-    if (!link || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    const target = document.getElementById(link.hash.slice(1));
-    if (!target?.matches('[data-course-view], [data-course-section]') || !root.contains(target)) return;
-    event.preventDefault();
-    event.stopPropagation();
-    if (location.hash === link.hash) show(true);
-    else location.hash = link.hash;
-  }, true);
-  window.addEventListener('hashchange', () => show(true));
-  show(Boolean(location.hash));
+  if (views.length) {
+    filters.hidden = false;
+    match.hidden = false;
+    filters.addEventListener('input', filter);
+    filters.addEventListener('submit', event => event.preventDefault());
+    const print = root.querySelector('#elct-print');
+    print.hidden = false;
+    print.addEventListener('click', () => window.print());
+    // The site-wide smooth-scroll handler otherwise intercepts hub section links.
+    root.addEventListener('click', event => {
+      const link = event.target.closest('a[href^="#"]');
+      if (!link || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      const target = document.getElementById(link.hash.slice(1));
+      if (!target?.matches('[data-course-view], [data-course-section]') || !root.contains(target)) return;
+      event.preventDefault();
+      event.stopPropagation();
+      if (location.hash === link.hash) show(true);
+      else location.hash = link.hash;
+    }, true);
+    window.addEventListener('hashchange', () => show(true));
+    show(Boolean(location.hash));
+  } else {
+    last = root.dataset.elctSubmodule;
+    lastPage = location.pathname;
+    save();
+    updateProgress();
+  }
 
   const format = new Intl.NumberFormat('en', {maximumSignificantDigits: 5});
   const showNumber = (value, unit) => `${format.format(value)} ${unit}`;
