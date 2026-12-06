@@ -193,6 +193,7 @@
 .elct-ea { margin: 1.4em 0 2em; border-top: 1px solid var(--course-line); }
 .elct #equal-area-simulation { scroll-margin-top: 75px; }
 .elct-ea-controls { padding: .85em 0; border-block: 1px solid var(--course-line); }
+.elct .elct-ea-controls [aria-pressed="true"] { color: white; background: var(--course-garnet); border-color: var(--course-garnet); }
 .elct-ea-label { font-weight: 700; }
 .elct-ea-time { display: grid; grid-template-columns: minmax(0, 1fr) 7.2rem; align-items: center; gap: .85rem; margin-bottom: .6em; }
 .elct .elct-ea-exact { display: flex; gap: .4em; align-items: center; margin: 0; }

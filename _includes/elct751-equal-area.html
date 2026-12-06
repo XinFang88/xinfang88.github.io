@@ -13,9 +13,10 @@
           <span aria-hidden="true">ms</span>
         </label>
       </div>
-      <div class="elct-actions">
-        <button class="elct-secondary" type="button" data-ea-preset="186.3">Early clearing</button>
-        <button class="elct-secondary" type="button" data-ea-preset="284.6">Late clearing</button>
+      <div class="elct-actions" role="group" aria-label="Clearing time presets">
+        <button class="elct-secondary" type="button" data-ea-preset="186.3" aria-pressed="false">Early clearing</button>
+        <button class="elct-secondary" type="button" data-ea-preset="critical" aria-pressed="false">Critical clearing</button>
+        <button class="elct-secondary" type="button" data-ea-preset="284.6" aria-pressed="false">Late clearing</button>
       </div>
     </div>
     <p class="elct-ea-result" role="status" aria-atomic="true"><strong data-ea-status></strong> <span data-ea-outcome></span></p>

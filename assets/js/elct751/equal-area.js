@@ -10,12 +10,15 @@ const areas = root.querySelector('[data-ea-areas]');
 const status = root.querySelector('[data-ea-status]');
 const outcome = root.querySelector('[data-ea-outcome]');
 const readings = Object.fromEntries([...root.querySelectorAll('[data-ea-value]')].map(node => [node.dataset.eaValue, node]));
+const presets = [...root.querySelectorAll('[data-ea-preset]')].map(button => [
+  button, button.dataset.eaPreset === 'critical' ? criticalTimeMs : Number(button.dataset.eaPreset)
+]);
 const height = 248;
 const svgNamespace = 'http://www.w3.org/2000/svg';
 const outcomes = {
-  stable: ['Stable first swing.', 'The rotor slows to zero relative speed before 150° and swings back.'],
-  critical: ['At the critical limit.', 'The two areas balance. The rotor approaches the unstable equilibrium.'],
-  unstable: ['Loss of synchronism.', 'The rotor passes 150° with positive relative speed and keeps advancing.']
+  stable: ['Stable first swing.', 'A₁ is smaller than A₂. The rotor slows to zero relative speed before 150° and swings back.'],
+  critical: ['At the critical limit.', 'The shaded areas are equal (A₁ = A₂). The rotor approaches 150° without swinging back.'],
+  unstable: ['Loss of synchronism.', 'A₁ is larger than A₂. The rotor passes 150° with positive relative speed and keeps advancing.']
 };
 
 function element(parent, tag, attributes, text) {
@@ -74,7 +77,7 @@ function renderPlots(result) {
 
   const powerChart = chart(areas, {
     title: 'Power-angle diagram',
-    description: `Accelerating area ${result.accelerationArea.toFixed(4)} and available decelerating area ${result.brakingArea.toFixed(4)} per-unit radians.`,
+    description: `Accelerating area ${result.accelerationArea.toFixed(5)} and available decelerating area ${result.brakingArea.toFixed(5)} per-unit radians.`,
     xTicks: [0, 30, 60, 90, 120, 150, 180], yTicks: [0, .4, .8, 1.2, 1.6],
     xLabel: 'Rotor angle (degrees)', yLabel: 'Power (p.u.)',
   });
@@ -94,9 +97,12 @@ function renderPlots(result) {
 
 let pending;
 let result;
-function update() {
-  const time = slider.valueAsNumber;
-  slider.setAttribute('aria-valuetext', `${time} milliseconds`);
+function update(time = slider.valueAsNumber) {
+  slider.setAttribute('aria-valuetext', time === criticalTimeMs ?
+    `Critical clearing, approximately ${slider.value} milliseconds` : `${time} milliseconds`);
+  for (const [button, presetTime] of presets) {
+    button.setAttribute('aria-pressed', String(time === presetTime));
+  }
   result = simulate(time);
   const [headline, detail] = outcomes[result.stability];
   if (status.textContent !== headline) {
@@ -105,14 +111,14 @@ function update() {
     root.dataset.stability = result.stability;
   }
   readings.angle.textContent = `${result.clearingAngle.toFixed(1)}°`;
-  readings.acceleration.textContent = `${result.accelerationArea.toFixed(4)} p.u.·rad`;
-  readings.braking.textContent = `${result.brakingArea.toFixed(4)} p.u.·rad`;
+  readings.acceleration.textContent = `${result.accelerationArea.toFixed(5)} p.u.·rad`;
+  readings.braking.textContent = `${result.brakingArea.toFixed(5)} p.u.·rad`;
   renderPlots(result);
 }
 
-function queueUpdate() {
+function queueUpdate(time) {
   cancelAnimationFrame(pending);
-  pending = requestAnimationFrame(update);
+  pending = requestAnimationFrame(() => update(time));
 }
 
 slider.addEventListener('input', () => {
@@ -125,12 +131,14 @@ exact.addEventListener('input', () => {
   queueUpdate();
 });
 exact.addEventListener('change', () => { exact.value = slider.value; });
-root.querySelectorAll('[data-ea-preset]').forEach(button => {
+for (const [button, time] of presets) {
   button.addEventListener('click', () => {
-    slider.value = exact.value = button.dataset.eaPreset;
-    queueUpdate();
+    // The controls show hundredths of a millisecond, but the critical case uses the exact threshold.
+    slider.value = time.toFixed(2);
+    exact.value = String(slider.valueAsNumber);
+    queueUpdate(time);
   });
-});
+}
 
 readings.critical.textContent = `≈ ${criticalTimeMs.toFixed(2)} ms`;
 root.hidden = false;
