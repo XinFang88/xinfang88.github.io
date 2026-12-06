@@ -1,6 +1,11 @@
 # Exercises are in the same order as topics in elct751_lessons.yml.
 introduction:
   - title: Why step the voltage up?
+    check:
+      numbers:
+        - {label: "Current at 13.8 kV (kA)", value: 1.394566, tolerance: 0.01, hint: "Use line-to-line voltage and include both √3 and the 0.90 power factor."}
+        - {label: "Current at 138 kV (kA)", value: 0.139457, tolerance: 0.001, hint: "At fixed power and power factor, a tenfold voltage increase divides current by ten."}
+        - {label: "Higher-voltage loss ÷ lower-voltage loss", value: 0.01, tolerance: 0.0005, hint: "Use a decimal, not a percentage. With the same resistance, square the current ratio."}
     prompt: >
       A balanced three-phase line carries 30 MW at 0.90 power factor. Compare its
       current at 13.8 kV and at 138 kV (line-to-line). With the same conductor
@@ -11,6 +16,12 @@ introduction:
       - "Raising voltage to 138 kV with the same power and power factor reduces current to one-tenth, about 0.1395 kA."
       - "Three-phase conductor loss is 3I²R. The loss ratio is (0.1)² = 0.01, so resistive loss is one percent of the lower-voltage case."
   - title: Trace an open breaker
+    check:
+      question: Which statement describes the resulting connection?
+      choices:
+        - {label: "The generator still supplies both buses through the line.", feedback: "Trace the path from bus 1 through the line breaker. An open breaker interrupts that path."}
+        - {label: "The generator remains connected to the transformer and bus 1, but it cannot supply bus 2.", correct: true, feedback: "The breaker interrupts only the path from bus 1 to the line; it does not disconnect the generator from bus 1."}
+        - {label: "Opening the line breaker disconnects the generator from bus 1 as well.", feedback: "The transformer connection to bus 1 is upstream of the breaker and was not opened."}
     prompt: >
       A generator feeds bus 1 through a transformer. A single line from bus 1
       feeds a load at bus 2, which has no local generation or alternate supply.
@@ -21,6 +32,12 @@ introduction:
       - "The open line breaker removes the connection from bus 1 to the line. The physical conductor remains on the one-line diagram, but it no longer connects the two buses electrically."
       - "Bus 2 and its load have no energized path to the generator or another source. The generator cannot supply that load."
   - title: Pick the right study
+    check:
+      question: Which sequence of studies matches the three questions, in order?
+      choices:
+        - {label: "Load flow, short-circuit analysis, dynamic simulation", correct: true, feedback: "These match steady-state voltage, initial fault current, and the postfault rotor-angle trajectory."}
+        - {label: "Short-circuit analysis, load flow, dynamic simulation", feedback: "Normal bus voltage is a steady-state quantity. Initial breaker current requires a faulted network model."}
+        - {label: "Load flow, dynamic simulation, short-circuit analysis", feedback: "The last question needs a trajectory over time. An initial short-circuit calculation does not show whether generators stay in step."}
     prompt: >
       A utility wants to check the normal voltage at a remote bus, estimate the
       current a breaker sees just after a three-phase fault, and see whether
@@ -31,6 +48,10 @@ introduction:
       - "Use short-circuit analysis for the fault. Its initial symmetrical current is an input to the breaker-duty check."
       - "Use dynamic simulation for the postfault response. Its rotor-angle trajectories show whether the machines continue to move coherently or separate."
   - title: Close the pumped-storage energy balance
+    check:
+      numbers:
+        - {label: "Energy returned to the grid (MWh)", value: 600, tolerance: 0.5, hint: "Find pumping energy from power and time, then apply round-trip efficiency once."}
+        - {label: "Generating time (hours)", value: 3, tolerance: 0.01, hint: "Divide the energy available for generation by 200 MW, not by the pumping power."}
     prompt: >
       In an illustrative cycle, a plant pumps at 250 MW for three hours. Its
       round-trip efficiency is 80%, and it later generates at 200 MW. How much
@@ -42,6 +63,11 @@ introduction:
 
 fundamentals:
   - title: Find the RMS phasor and the next crest
+    check:
+      numbers:
+        - {label: "Phasor magnitude (V RMS)", value: 120.208, tolerance: 0.25, hint: "Convert peak to RMS by dividing by √2."}
+        - {label: "Phasor angle (degrees)", value: 30, tolerance: 0.1, hint: "Use the phase in the cosine expression at t = 0 on the given reference."}
+        - {label: "Time to the next crest (ms)", value: 15.2778, tolerance: 0.06, hint: "Find the remaining phase advance to 360°, then convert seconds to milliseconds."}
     prompt: >
       A voltage is v(t) = 170 cos(360° × 60t + 30°) V. Find its RMS phasor and the
       first positive crest strictly after t = 0. Use degrees consistently for the
@@ -51,6 +77,15 @@ fundamentals:
       - "A positive crest occurs when the cosine argument reaches a multiple of 360°. Starting at 30°, the next one needs another 330° of phase advance."
       - "At 60 Hz the phase advances by 360 × 60 = 21,600°/s, so t = 330 / 21,600 ≈ 15.28 ms."
   - title: Use the current conjugate
+    check:
+      numbers:
+        - {label: "Real power (kW)", value: 2.49415, tolerance: 0.02, hint: "Use the real part of VI* and convert watts to kilowatts."}
+        - {label: "Reactive power (kvar)", value: 1.44, tolerance: 0.02, hint: "Conjugating the current reverses its angle. Pay attention to the sign of Q."}
+        - {label: "Power factor (decimal)", value: 0.866025, tolerance: 0.005, hint: "Take the cosine of the angle between voltage and current."}
+      question: What kind of load does the phase relation indicate?
+      choices:
+        - {label: "Capacitive; the current leads the voltage.", feedback: "Compare −30° for current to 0° for voltage. The current is behind voltage, not ahead."}
+        - {label: "Inductive; the current lags the voltage.", correct: true, feedback: "Lagging current gives positive reactive consumption with the passive sign convention."}
     prompt: >
       A single-phase load has RMS terminal voltage 240∠0° V and RMS current
       12∠−30° A entering its positive terminal. Find P, Q, and the power factor,
@@ -60,6 +95,10 @@ fundamentals:
       - "Resolve S into rectangular form: P = 2880 cos(30°) ≈ 2.49 kW, and Q = 2880 sin(30°) = 1.44 kvar."
       - "The current lags the voltage, so the power factor is cos(30°) = 0.866 lagging. Positive Q is consistent with an inductive load."
   - title: Calculate three-phase power from a wye load
+    check:
+      numbers:
+        - {label: "Line current magnitude (A)", value: 160.118, tolerance: 0.6, hint: "In wye, divide line-to-line voltage by √3 before using the per-phase impedance. Then line and phase currents are equal."}
+        - {label: "Total real power (kW)", value: 922.965, tolerance: 3, hint: "Use all three phase resistances and the phase current: 3I²R. Convert W to kW."}
     prompt: >
       A balanced wye-connected load has 12 + j9 Ω per phase and is supplied at
       4.16 kV line-to-line. Find the line current magnitude and total real power.
@@ -68,6 +107,9 @@ fundamentals:
       - "The winding current magnitude is 2401.8 / 15 ≈ 160.1 A. In wye it is also the line current magnitude."
       - "Only the resistance consumes real power. Add all three phase contributions: P = 3 × (160.118 A)² × 12 Ω ≈ 923 kW."
   - title: Size compensation to a target power factor
+    check:
+      numbers:
+        - {label: "Capacitive reactive injection (kvar)", value: 36.6667, tolerance: 0.15, hint: "Use the real power times the tangent of each power-factor angle, then subtract target Q from load Q."}
     prompt: >
       An 80 kW load operates at 0.80 lagging power factor. Size a shunt capacitor
       to raise the source power factor to 0.96 lagging. Assume the voltage and
@@ -79,6 +121,12 @@ fundamentals:
 
 transformers:
   - title: Refer an impedance through an ideal transformer
+    check:
+      numbers:
+        - {label: "Referred resistance (Ω)", value: 2700, tolerance: 1, hint: "Impedance scales with the square of the high-to-low turns ratio."}
+        - {label: "Referred reactance (Ω)", value: 3600, tolerance: 1, hint: "Apply the same squared ratio to both the resistance and the reactance."}
+        - {label: "Low-side current magnitude (A)", value: 48, tolerance: 0.1, hint: "Divide the given load voltage by the magnitude of 3 + j4 Ω."}
+        - {label: "High-side current magnitude (A)", value: 1.6, tolerance: 0.02, hint: "An ideal transformer steps up voltage and steps down current by the same ratio."}
     prompt: >
       An ideal single-phase 7200/240 V transformer feeds a load of 3 + j4 Ω.
       Find the load impedance seen from the high side and the current magnitude
@@ -88,6 +136,10 @@ transformers:
       - "The low-side load magnitude is 5 Ω, so its current magnitude is 240 / 5 = 48 A."
       - "Current scales inversely to voltage for the ideal transformer. The high-side current is 48 / 30 = 1.6 A."
   - title: Carry a power base through a transformer
+    check:
+      numbers:
+        - {label: "Low-side impedance base (Ω)", value: 1.9044, tolerance: 0.006, hint: "Use the low-side line-to-line kV squared divided by the common three-phase MVA."}
+        - {label: "Low-side reactance (p.u.)", value: 0.10, tolerance: 0.002, hint: "Divide the given physical reactance by the low-side impedance base, not the high-side one."}
     prompt: >
       A balanced network uses a 100 MVA three-phase base and 115 kV line-to-line
       on the high side of a 115/13.8 kV transformer. Find the low-side impedance
@@ -97,6 +149,9 @@ transformers:
       - "With line-to-line kV and three-phase MVA, Zbase = 13.8² / 100 = 1.9044 Ω."
       - "Divide the physical reactance by its own zone's base: 0.19044 / 1.9044 = 0.10 p.u."
   - title: Change both voltage and power base
+    check:
+      numbers:
+        - {label: "Reactance on the new base (p.u.)", value: 0.174876, tolerance: 0.002, hint: "Find the ohmic reactance on the old base, then divide by the new impedance base. Remember that 8% is 0.08 p.u."}
     prompt: >
       A branch reactance is 8% on a 50 MVA, 13.8 kV base. Find its per-unit
       reactance on a 100 MVA, 13.2 kV base on the same side of the transformer.
@@ -105,6 +160,12 @@ transformers:
       - "The new impedance base is 13.2² / 100 = 1.7424 Ω. The equipment impedance itself has not changed."
       - "Divide: 0.304704 / 1.7424 ≈ 0.1749 p.u. Both the larger MVA base and the smaller kV base increase the per-unit value."
   - title: Subtract phases, not voltage magnitudes
+    check:
+      numbers:
+        - {label: "VAB real component (kV)", value: 3.6, tolerance: 0.02, hint: "Subtract B's real component, which is negative, from A's real component."}
+        - {label: "VAB imaginary component (kV)", value: 2.078461, tolerance: 0.015, hint: "B has a negative imaginary component. Use A minus B."}
+        - {label: "VAB magnitude (kV)", value: 4.156922, tolerance: 0.02, hint: "Take the magnitude of the vector difference, not the difference of two magnitudes."}
+        - {label: "VAB angle (degrees)", value: 30, tolerance: 0.5, hint: "Use the angle of the rectangular result. The line-to-line phasor leads phase A in this positive-sequence set."}
     prompt: >
       On a positive-sequence wye side, VAN = 2.4∠0° kV and VBN = 2.4∠−120° kV.
       Calculate VAB in rectangular and polar form.
@@ -115,6 +176,13 @@ transformers:
 
 symmetrical-faults:
   - title: Track the decaying DC offset
+    check:
+      numbers:
+        - {label: "DC offset after 0.10 s (kA)", value: 0.676676, tolerance: 0.005, hint: "Calculate the time constant L/R and apply exponential decay to the initial offset."}
+      question: Does this give the total instantaneous fault current?
+      choices:
+        - {label: "Yes. The DC offset is the only current once the fault starts.", feedback: "The AC source still drives a sinusoidal component after the fault."}
+        - {label: "No. The AC component at the same instant must be added.", correct: true, feedback: "The exponential term is only the DC offset; the total also includes the sinusoid."}
     prompt: >
       In a series R–L fault model, R = 0.4 Ω, L = 0.020 H, and the initial DC
       offset is +5 kA. Find the offset after 0.10 s. Does this calculation also
@@ -124,6 +192,10 @@ symmetrical-faults:
       - "At 0.10 s, two time constants have elapsed. The offset is 5e⁻² ≈ +0.677 kA."
       - "That is only the decaying component. Add the AC sinusoidal current at the same instant to get the total."
   - title: Combine two source paths at a faulted bus
+    check:
+      numbers:
+        - {label: "Symmetrical current magnitude (p.u.)", value: 8.5, tolerance: 0.03, hint: "Reduce the two source paths in parallel before dividing the prefault voltage by the equivalent impedance."}
+        - {label: "Symmetrical RMS current (kA)", value: 35.561, tolerance: 0.16, hint: "Convert with the 100 MVA, 13.8 kV three-phase current base."}
     prompt: >
       A bolted three-phase fault occurs at a 13.8 kV bus. Its prefault voltage
       is 1.02∠0° p.u. and its two source paths have impedances j0.20 and j0.30
@@ -134,6 +206,9 @@ symmetrical-faults:
       - "The fault is bolted, so If = 1.02 / j0.12 = −j8.50 p.u., with magnitude 8.50 p.u."
       - "The reference current is 100/(√3 × 13.8) ≈ 4.184 kA. Multiply by 8.50 to get about 35.56 kA symmetrical RMS."
   - title: Use the fault column of Zbus
+    check:
+      numbers:
+        - {label: "Voltage magnitude at bus i (p.u.)", value: 0.75, tolerance: 0.005, hint: "A fault draws current out, so the injection change is −If. Use Zik for the voltage drop at the nearby bus, not Zkk."}
     prompt: >
       For a bolted three-phase fault at bus k, Zkk = j0.20 p.u. and Zik = j0.05
       p.u. for a nearby bus i. Both buses begin at 1∠0° p.u. Treat fault current
@@ -143,6 +218,12 @@ symmetrical-faults:
       - "The change in the injection into the network is ΔIk = −If = +j5 p.u. Use the off-diagonal term: ΔVi = Zik ΔIk = (j0.05)(j5) = −0.25 p.u."
       - "Add the change to the prefault voltage: Vi = 1 − 0.25 = 0.75∠0° p.u. The faulted bus itself drops to zero in this model."
   - title: Interpret a breaker-duty comparison
+    check:
+      question: What can the comparison establish?
+      choices:
+        - {label: "The breaker is suitable for all conditions because 18 kA is below 20 kA.", feedback: "The values describe one symmetrical RMS comparison. Peak, asymmetrical, and other study duties still matter."}
+        - {label: "The breaker fails because the fault current must be converted to peak before comparison.", feedback: "Both numbers are given as symmetrical RMS. Changing only one to a peak would compare different quantities."}
+        - {label: "This symmetrical RMS comparison is below the rating, but other duties still need to be checked.", correct: true, feedback: "The numerical comparison passes for the stated quantities; it does not establish overall suitability."}
     prompt: >
       A study reports 18 kA initial symmetrical RMS at a bus. A candidate breaker's
       symmetrical interrupting rating at the applicable voltage is 20 kA. What
@@ -154,6 +235,12 @@ symmetrical-faults:
 
 sequence-networks:
   - title: Identify a balanced reverse-order set
+    check:
+      question: Which sequence remains and what is the zero-sequence current?
+      choices:
+        - {label: "Negative sequence only; zero-sequence current is 0 A.", correct: true, feedback: "B leads A while C lags A, and all three currents sum to zero."}
+        - {label: "Positive sequence only; zero-sequence current is 0 A.", feedback: "The magnitudes balance, but inspect the phase order. B leads A in this set."}
+        - {label: "Zero sequence only; zero-sequence current is 12 A.", feedback: "Zero-sequence phasors point together. These three phasors are separated by 120°."}
     prompt: >
       Relative to phase A, the currents in A, B, and C are 12∠0°, 12∠+120°,
       and 12∠−120° A. Identify the sequence and state its zero-sequence current.
@@ -162,6 +249,11 @@ sequence-networks:
       - "Relative to A, B leads and C lags. This reverses the usual positive ABC order, so only the negative-sequence component remains, I₂ = 12∠0° A."
       - "The three phasors sum to zero. Their average, and therefore I₀, is zero."
   - title: Decompose a single nonzero phase current
+    check:
+      numbers:
+        - {label: "I₀ real component (A)", value: 3, tolerance: 0.02, hint: "Average the three phase currents; only phase A is nonzero."}
+        - {label: "I₁ real component (A)", value: 3, tolerance: 0.02, hint: "Rotating the zero B and C terms does not change the average."}
+        - {label: "I₂ real component (A)", value: 3, tolerance: 0.02, hint: "The negative-sequence transform also averages phase A with two zero terms."}
     prompt: >
       At a faulted terminal, Ia = 9∠0° A and Ib = Ic = 0. Find the three sequence
       currents and check that they reconstruct phase A.
@@ -170,6 +262,12 @@ sequence-networks:
       - "The B and C terms vanish in both rotated sums, so I₁ = I₂ = 9/3 = 3∠0° A."
       - "Add the three components: Ia = I₀ + I₁ + I₂ = 9∠0° A. In B and C the three rotated terms cancel."
   - title: Keep the machine's sequence models separate
+    check:
+      question: Which assignment of independent source and impedances is correct?
+      choices:
+        - {label: "All three sequences have independent sources behind j0.18 p.u.", feedback: "A balanced prefault model excites only positive sequence, and the machine can have different sequence impedances."}
+        - {label: "Positive sequence has the source and j0.18 p.u.; negative and zero have no source and use j0.22 and j0.07 p.u.", correct: true, feedback: "Use the separate sequence impedances and retain the balanced prefault source only in the positive network."}
+        - {label: "Positive and negative have sources; zero sequence is removed before grounding is considered.", feedback: "A balanced prefault source is positive-sequence only. Keep the assigned zero-sequence impedance separate from the question of its ground return."}
     prompt: >
       A synchronous generator is represented by reactances X₁ = 0.18, X₂ = 0.22,
       and X₀ = 0.07 p.u. The prefault system is balanced and its positive-sequence
@@ -180,6 +278,14 @@ sequence-networks:
       - "For negative sequence, use j0.22 p.u. but no independent prefault source. A balanced prefault state does not excite it."
       - "For zero sequence, use j0.07 p.u. with no independent prefault source. Add a neutral return path only if the connection permits it."
   - title: Include the neutral return
+    check:
+      numbers:
+        - {label: "Zero-sequence resistance (p.u.)", value: 0.10, tolerance: 0.002, hint: "The given neutral impedance is purely reactive; it does not add resistance."}
+        - {label: "Zero-sequence reactance (p.u.)", value: 0.38, tolerance: 0.004, hint: "The neutral carries the sum of the three equal phase currents. Account for 3Zn in each phase's sequence model."}
+      question: What is the external zero-sequence path for a delta connection?
+      choices:
+        - {label: "It is open at the line terminals.", correct: true, feedback: "Internal circulation can occur without an external return path for equal line currents."}
+        - {label: "It has the same neutral impedance as the grounded-wye connection.", feedback: "A delta has no neutral terminal through which the sum of the line currents can return."}
     prompt: >
       A balanced grounded-wye load has a phase impedance of 0.10 + j0.20 p.u.
       Its neutral is grounded through j0.06 p.u. Find the zero-sequence input
@@ -192,6 +298,11 @@ sequence-networks:
 
 unsymmetrical-faults:
   - title: Write the phase boundary conditions
+    check:
+      numbers:
+        - {label: "Magnitude of Ib and Ic into the fault (p.u.)", value: 0, tolerance: 0.002, hint: "Only phase A is physically attached to the fault path."}
+        - {label: "Va real component (p.u.)", value: 0.30, tolerance: 0.005, hint: "Use the product of j0.10 with −j3 for the real component; j² is −1."}
+        - {label: "Va imaginary component (p.u.)", value: 0.20, tolerance: 0.005, hint: "Use Va = ZfIa. Multiply the fault impedance by the real term of Ia to obtain the imaginary component."}
     prompt: >
       Phase A is connected to ground through j0.10 p.u. at a faulted bus.
       The phase-A current into the fault is 2 − j3 p.u. What are Ib and Ic into
@@ -201,6 +312,10 @@ unsymmetrical-faults:
       - "The voltage across the fault path is Va = Zf Ia, because the other terminal of the impedance is ground."
       - "Multiply: (j0.10)(2 − j3) = 0.30 + j0.20 p.u. Nonzero fault impedance means the faulted phase voltage need not be zero."
   - title: Include fault impedance in a ground-fault calculation
+    check:
+      numbers:
+        - {label: "Signed imaginary component of each sequence current (p.u.)", value: -1.111111, tolerance: 0.008, hint: "Include all three sequence impedances and 3Zf. Dividing a positive real voltage by a positive j reactance gives a negative imaginary current."}
+        - {label: "Signed imaginary component of Ia (p.u.)", value: -3.333333, tolerance: 0.015, hint: "The three equal sequence currents add directly in phase A. Keep the sign."}
     prompt: >
       For an A-to-ground fault, let Vpre = 1∠0° p.u., Z₁ = j0.20 p.u.,
       Z₂ = j0.25 p.u., Z₀ = j0.30 p.u., and Zf = j0.05 p.u. Find the sequence
@@ -210,6 +325,10 @@ unsymmetrical-faults:
       - "The total series impedance is j(0.20 + 0.25 + 0.30 + 3 × 0.05) = j0.90 p.u. Thus I₀ = I₁ = I₂ ≈ −j1.111 p.u."
       - "Add the sequence currents in phase A: Ia ≈ −j3.333 p.u. The other two phase currents into the fault cancel."
   - title: Compare two bolted fault connections
+    check:
+      numbers:
+        - {label: "B-to-C fault: |I₁| (p.u.)", value: 2, tolerance: 0.015, hint: "A line-to-line fault has no ground path; use the positive and negative impedances in series."}
+        - {label: "B-and-C-to-ground fault: |I₁| (p.u.)", value: 3.636364, tolerance: 0.02, hint: "Place negative and zero sequence in parallel, then add the positive-sequence impedance in series."}
     prompt: >
       At one bus, Vpre = 1∠0° p.u., Z₁ = j0.20 p.u., Z₂ = j0.30 p.u., and
       Z₀ = j0.10 p.u. Compare the positive-sequence current magnitude for a
@@ -219,6 +338,11 @@ unsymmetrical-faults:
       - "For B and C to ground, Z₂ and Z₀ are in parallel: their equivalent is j(0.30 × 0.10)/(0.30 + 0.10) = j0.075 p.u."
       - "Add Z₁ and divide the source voltage by the resulting j0.275 p.u. impedance: |I₁| ≈ 3.64 p.u. These are sequence currents, not individual phase currents."
   - title: Reconstruct the phases and check the fault
+    check:
+      numbers:
+        - {label: "Va on the stated real axis (p.u.)", value: 0, tolerance: 0.002, hint: "For phase A, add V₀, V₁, and V₂ without rotating them."}
+        - {label: "|Vb| (p.u.)", value: 1.081665, tolerance: 0.008, hint: "Rotate V₁ by a² and V₂ by a, then add all three contributions before taking the magnitude."}
+        - {label: "|Vc| (p.u.)", value: 1.081665, tolerance: 0.008, hint: "With all three sequence quantities real, the B and C results are complex conjugates."}
     prompt: >
       At a bolted A-to-ground fault, suppose V₀ = −0.20, V₁ = 0.70, and
       V₂ = −0.50 p.u. on the same real-axis reference. Calculate Va and the
