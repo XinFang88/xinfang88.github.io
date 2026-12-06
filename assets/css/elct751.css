@@ -126,10 +126,13 @@
 .elct-lesson-nav a { line-height: 1.5; padding: .28em 0; }
 .elct-contents ol { list-style: none; padding: .4em 0 .4em 1em; margin: 0 0 1.1em; border-left: 2px solid var(--course-line); }
 .elct-contents .elct-index { margin-right: .4em; }
+.elct-lecture-focus { display: block; margin: .15em 0 .5em 2em; color: var(--course-muted); font-size: .88rem; }
 .elct [data-course-section] { scroll-margin-top: 75px; }
 .elct-lesson h3 { margin-top: 1.4em; }
 .elct-worked-example { margin-top: 1.4em; border-top: 1px solid var(--course-line); }
 .elct-worked-example h2 { margin-top: 1.05em; scroll-margin-top: 75px; }
+.elct-walkthrough h2 { scroll-margin-top: 75px; }
+.elct-walkthrough .elct-steps > li { margin-bottom: .65em; }
 .elct-formula { padding: .6em .85em; border-left: 3px solid var(--course-garnet); background: var(--course-paper); }
 .elct-steps { padding-left: 1.4em; }
 .elct .elct-takeaway { margin-top: 1em; padding-left: .85em; border-left: 3px solid var(--course-garnet); }

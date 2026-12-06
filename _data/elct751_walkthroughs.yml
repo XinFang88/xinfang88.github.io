@@ -1,0 +1,356 @@
+# Entries follow the existing submodule numbering so URLs and practice problems stay in place.
+introduction:
+  - title: "Follow the voltage changes"
+    steps:
+      - label: "Start where power enters"
+        text: "The lecture begins with generation and interconnection. In a balanced three-phase corridor, compare line-to-line voltages at the same real power and power factor."
+      - label: "Separate current from power"
+        text: "A step-up transformer does not multiply the power. It raises voltage and lowers current; for the same line resistance, this lowers I²R loss."
+    example:
+      title: "Compare current at two transmission voltages"
+      source: "Chapter 1, transmission voltage and interconnection; illustrative values"
+      setup: "Transfer 10 MW at unity power factor. Compare balanced three-phase line currents at 13.8 and 138 kV."
+      steps:
+        - "Use I = P / (√3 VLL). At 13.8 kV the line current is 418.4 A."
+        - "At 138 kV the current is 41.8 A. It falls by a factor of ten for the same power."
+        - "If the conductor resistance is unchanged, its resistive loss falls to one-hundredth. This comparison does not include the cost or loss of the transformers."
+      figure:
+        file: voltage-transfer-current.png
+        alt: "The required line current decreases from about 418 A at 13.8 kV to about 42 A at 138 kV for the same 10 MW transfer."
+        caption: "Holding power and power factor fixed isolates the effect of transmission voltage on current."
+  - title: "Turn the physical system into buses and branches"
+    steps:
+      - label: "Locate the buses"
+        text: "Treat everything joined by a closed, ideal connection as a common electrical node. Show each change of voltage level across a transformer branch."
+      - label: "Read connectivity before calculating"
+        text: "Trace a continuous path to the load. An open switch interrupts the path, even if it is still drawn on the map."
+  - title: "Choose a model from the output you need"
+    steps:
+      - label: "Start with the operating point"
+        text: "Load flow gives the initial bus voltages and branch loading. Those voltages can become the prefault condition for a short-circuit study."
+      - label: "Decide whether time matters"
+        text: "Use a fault model for the initial current at a fault. If the question is whether machines remain in step after it clears, give the machines dynamic states and simulate the disturbance."
+  - title: "Separate the schedule from the operating point"
+    steps:
+      - label: "Choose an injection sign"
+        text: "At a bus, count power delivered to the network as positive. The pumped-storage plant changes sign when it changes from generating to pumping."
+      - label: "Match the decision horizon"
+        text: "A load flow needs the plant's injection at one instant. A schedule across many hours also needs the reservoir energy limits and conversion losses."
+
+fundamentals:
+  - title: "Keep RMS magnitude and phase together"
+    steps:
+      - label: "Establish a common reference"
+        text: "Use cosine at one frequency and an agreed zero of phase. A sine reference must be converted before it is combined with cosine phasors."
+      - label: "Choose the form for the operation"
+        text: "Convert peak to RMS. Keep polar magnitude and angle for multiplication or division; use real and imaginary components to add branch currents."
+  - title: "Go from instantaneous power to complex power"
+    steps:
+      - label: "Separate average and alternating exchange"
+        text: "The resistor in the parallel R–L example absorbs nonnegative instantaneous power. The inductor alternately stores and returns energy, so its average power is zero even though its current is nonzero."
+      - label: "Apply the load convention"
+        text: "Use current into the positive voltage terminal in S = VI*. The inductor then has positive Q. Do not remove its contribution when calculating total current or apparent power."
+    figure:
+      file: rl-branch-power.png
+      alt: "Over one voltage cycle the resistor's instantaneous power stays nonnegative. The inductor's power oscillates above and below zero with zero average."
+      caption: "Calculated from the 100 V RMS, 10 Ω resistor, and 3.77 Ω inductor in Example 2.1. The dashed line is the resistor's 1 kW average."
+  - title: "Reduce the balanced circuit to one phase"
+    steps:
+      - label: "Identify the winding and line quantities"
+        text: "A wye winding sees line-to-neutral voltage; a delta winding sees line-to-line voltage. For a balanced delta load, convert each impedance to its wye equivalent by dividing by three."
+      - label: "Solve one phase, then check total power"
+        text: "Obtain the line current from the equivalent phase circuit. Use either 3Vphase Iphase* or the magnitude relation |S| = √3 VLL IL with the appropriate power factor."
+  - title: "Size compensation from the source reactive demand"
+    steps:
+      - label: "Add load powers, not power factors"
+        text: "Sum real powers and reactive powers independently. Form the magnitude of the resulting complex power before computing the combined power factor."
+      - label: "Distinguish branch from bank ratings"
+        text: "Subtract the requested source Q from load Q to find the bank rating. In delta, each capacitor sees VLL and supplies one-third of the total bank kvar."
+    example:
+      title: "Correct the combined three-phase motor load"
+      source: "Chapter 2, Example 2.5"
+      setup: "At 4.16 kV line-to-line, the combined motors use 535 kW and 234.6 kvar. Find the source current before and after adding a delta bank for unity power factor."
+      steps:
+        - "Combine P and Q: |S| = √(535² + 234.6²) ≈ 584.2 kVA. The initial power factor is 535 / 584.2 ≈ 0.916 lagging."
+        - "The initial line current is 584.2 kVA / (√3 × 4.16 kV) ≈ 81.1 A."
+        - "The bank supplies 234.6 kvar. Each delta branch needs a capacitive reactance magnitude of 3(4.16 kV)² / (0.2346 Mvar) ≈ 221 Ω."
+        - "At unity power factor the source supplies 535 kVA, so line current falls to about 74.3 A. The motors still use 535 kW."
+      figure:
+        file: motor-bank-power-triangle.png
+        alt: "At 535 kW, the uncompensated power triangle has a height of 234.6 kvar and a 584.2 kVA hypotenuse. Compensation removes the source reactive component."
+        caption: "Example 2.5: the capacitor removes the source's reactive component, not its real-power demand."
+
+transformers:
+  - title: "Refer impedance before adding series elements"
+    steps:
+      - label: "Choose a side"
+        text: "Move all impedances in the circuit to the same winding before adding them. Going from the low-voltage to the high-voltage side multiplies by a²; referring the other way divides by a²."
+      - label: "Name the nonideal elements"
+        text: "Keep the series leakage drop for loaded-voltage and fault studies. Keep the excitation branch only when core loss or magnetizing current is material to the question."
+  - title: "Define one base per voltage zone"
+    steps:
+      - label: "Pick the reference zone"
+        text: "Fix a common power base and choose voltage in one zone. Propagate the voltage through transformer ratios, even when a propagated base differs from a particular nameplate rating."
+      - label: "Convert on the correct side"
+        text: "Compute Zbase = Vbase² / Sbase for each zone. Convert an impedance in ohms with that zone's base; convert a nameplate per-unit value from its own rating before combining it with the others."
+  - title: "Build one series circuit across three voltage zones"
+    steps:
+      - label: "Propagate the voltage bases first"
+        text: "The lecture's three-zone circuit uses a common single-phase power base. T2's high-side voltage base is 480 V in that circuit, although its nameplate says 460 V."
+      - label: "Change both bases where they differ"
+        text: "Do not just scale by kVA when the voltage base also changes. Solve for the same per-unit series current, then use the local current base to recover amperes."
+    example:
+      title: "Solve the three-zone per-unit circuit"
+      source: "Chapter 3, Example 3.4"
+      setup: "Use 30 kVA and 240 V in zone 1. T1 is 30 kVA, 240/480 V; T2 is 20 kVA, 460/115 V. Both have 0.10 p.u. reactance on their own ratings. The source is 220 V, the middle line is j2 Ω, and the load is 0.9 + j0.2 Ω."
+      steps:
+        - "Use the turns ratios to get bases of 240, 480, and 120 V. These give impedance bases of 1.92, 7.68, and 0.48 Ω, respectively."
+        - "T1 remains j0.10 p.u. Convert the line to j0.2604 p.u. and T2 to j0.10 × (30/20)(460/480)² = j0.1378 p.u."
+        - "The load becomes 1.875 + j0.4167 p.u. Add the series impedances and divide the 0.9167∠0° p.u. source by about 1.875 + j0.915 p.u. to get 0.4394∠−26.0° p.u."
+        - "Zone 3 has a 30,000 / 120 = 250 A base. The load current is about 110∠−26.0° A. The per-unit current is common to all three zones; the current in amperes is not."
+      figure:
+        file: three-zone-conversion.png
+        alt: "Three voltage zones have bases of 240, 480, and 120 V but share a 30 kVA base. T1 steps up and T2 steps down."
+        caption: "Example 3.4: follow the ratio of each transformer to propagate the base. The 480 V base at T2 is not its 460 V nameplate voltage."
+  - title: "Check winding connection before comparing phasors"
+    steps:
+      - label: "Convert winding voltage to line voltage"
+        text: "Use the wye or delta relationship separately on each side before comparing line-to-line magnitudes."
+      - label: "Carry the angular displacement when it matters"
+        text: "Check polarity and connection labels before comparing terminal currents. The magnitude-only per-unit equivalent does not, by itself, specify a transformer vector group."
+
+symmetrical-faults:
+  - title: "Separate the offset from the symmetrical current"
+    steps:
+      - label: "Enforce current continuity"
+        text: "The current of an inductive branch cannot jump at fault inception. Add an exponentially decaying term to the sinusoidal short-circuit solution to match the initial current."
+      - label: "Keep the two timescales distinct"
+        text: "The initial offset depends on the fault inception angle. Its decay time for the series R–L circuit is L/R; a larger X/R at the same frequency means slower decay."
+  - title: "Choose the subtransient network before reducing it"
+    steps:
+      - label: "Match the stage of the fault"
+        text: "For the first few cycles, represent synchronous machines by their internal voltages behind subtransient reactances. Later currents need a model appropriate to the later time."
+      - label: "Look back into the faulted bus"
+        text: "Use only the positive-sequence network for a balanced three-phase fault. Reduce the driving-point impedance seen at that bus, including all paths that can feed the fault."
+  - title: "Read a bus-impedance column as a voltage response"
+    steps:
+      - label: "Start at the diagonal"
+        text: "For a fault at bus k, Zkk is the driving-point impedance. Use the prefault voltage of that bus to calculate the current, adding the fault impedance if it is not bolted."
+      - label: "Use the same column at other buses"
+        text: "Zmk gives the transfer impedance to bus m. Subtract Zmk times the fault current from the prefault voltage there to obtain the during-fault voltage."
+    equation: "If = Vk,prefault / (Zkk + Zf); Vm,fault = Vm,prefault − Zmk If"
+  - title: "Connect fault contributions to the equipment question"
+    steps:
+      - label: "Distinguish bus current from branch current"
+        text: "A bus fault is fed by every connected source path. The current seen by one breaker depends on which paths actually flow through that breaker."
+      - label: "Check the quantity being compared"
+        text: "Initial symmetrical RMS current is not the peak current with DC offset. Specify the time and rating basis before comparing a calculation with equipment limits."
+    example:
+      title: "Separate the generator and motor contributions"
+      source: "Chapter 8, Example 8.3; branch contributions"
+      setup: "For the bolted fault with 1.05 p.u. prefault voltage, split the total into the j0.15 p.u. generator path and the j0.505 p.u. motor path used in the lecture."
+      steps:
+        - "With the prefault circuit approximation used here, divide 1.05 by j0.15 and j0.505. The path currents are −j7.000 and −j2.079 p.u."
+        - "Because both paths are purely reactive, the currents have the same angle and sum to −j9.079 p.u."
+        - "On the 100 MVA, 13.8 kV base, multiply by 4.184 kA per unit: about 29.3 kA from the generator and 8.7 kA from the motor, or 38.0 kA total."
+      figure:
+        file: fault-contributions.png
+        alt: "A stacked bar shows a generator contribution of 7.000 per unit and motor contribution of 2.079 per unit, for a total of 9.079 per unit."
+        caption: "Example 8.3: the motor also feeds the fault. In this lossless example the branch currents share an angle, so their magnitudes add."
+
+sequence-networks:
+  - title: "Recognize the three sequence patterns"
+    steps:
+      - label: "Use the order of the phases"
+        text: "With phase A as the reference, the B and C angles are −120° and +120° in the positive sequence. Swapping their positions gives negative sequence."
+      - label: "Identify the in-phase part"
+        text: "Zero-sequence currents have identical magnitude and angle. They can sum in a neutral, unlike either balanced positive or negative sequence."
+  - title: "Transform an unbalanced set and reconstruct it"
+    steps:
+      - label: "Form the three sums"
+        text: "Use a = 1∠120°. The zero-sequence row takes the direct average. The other two rows rotate B and C in opposite directions before averaging."
+      - label: "Test the inverse against the circuit"
+        text: "After reconstructing the phase currents, confirm that every open phase still has zero current. A balanced example can hide errors in the order of the sequence terms."
+    example:
+      title: "Resolve the currents with phase B open"
+      source: "Chapter 9, Example 9.3"
+      setup: "A grounded wye load has phase B open. The line currents are Ia = 10∠0° A, Ib = 0, and Ic = 10∠120° A."
+      steps:
+        - "Add the phase currents, then divide by three: I₀ = 3.333∠60° A. The neutral return current is 3I₀ = 10∠60° A."
+        - "Rotate C by a² for the positive-sequence sum and by a for the negative-sequence sum. The results are I₁ = 6.667∠0° A and I₂ = 3.333∠−60° A."
+        - "Apply the inverse in phase B: I₀ + a²I₁ + aI₂ = 0. The three nonzero sequence currents are consistent with an open phase."
+      figure:
+        file: open-phase-sequence.png
+        alt: "The zero-, positive-, and negative-sequence current magnitudes are 3.333, 6.667, and 3.333 A. Their angles are plus 60, zero, and minus 60 degrees."
+        caption: "Example 9.3: losing phase B excites all three sequence components, even though phase B carries no current."
+  - title: "Assign an impedance in each sequence network"
+    steps:
+      - label: "Begin with the balanced device"
+        text: "For a symmetric static load, positive and negative sequence see the same phase impedance. A rotating machine can have different positive- and negative-sequence parameters."
+      - label: "Model the neutral explicitly"
+        text: "If each phase carries I₀, the neutral carries 3I₀. Its impedance therefore enters the per-phase zero-sequence branch as 3Zn."
+  - title: "Test for a zero-sequence return path"
+    steps:
+      - label: "Trace ground and winding connections"
+        text: "An ungrounded wye can block zero-sequence line current. A grounded wye can pass it when the complete return circuit exists."
+      - label: "Distinguish delta circulation from terminal current"
+        text: "A closed delta can carry circulating current inside the winding without exporting zero-sequence current through its line terminals. This is why the branches differ in Example 9.4."
+
+unsymmetrical-faults:
+  - title: "Write the fault constraints in phase variables"
+    steps:
+      - label: "Sketch the actual connection"
+        text: "Mark the phases that are shorted, whether they touch ground, and where the fault impedance sits. An unfaulted phase has no current into the fault, but its voltage need not be zero."
+      - label: "Then connect sequence networks"
+        text: "Translate those voltage and current constraints to sequence variables. The connection follows from the fault boundary conditions, not from the physical layout of the generator and lines."
+  - title: "Add the three impedances for a ground fault"
+    steps:
+      - label: "Use the phase-A current constraint"
+        text: "When Ib = Ic = 0 at the fault, all three sequence currents are one-third of Ia. That equality gives a series connection driven by the positive-sequence prefault voltage."
+      - label: "Account for a nonzero fault impedance"
+        text: "The drop is Zf × Ia. Because Ia = 3I₀, its contribution to the series sequence circuit is 3Zf. For a bolted fault that term is zero."
+  - title: "Change the connection when the ground path is removed"
+    steps:
+      - label: "For B–C, eliminate zero sequence"
+        text: "The phase currents sum to zero, so I₀ = 0. The positive and negative sequence networks meet at equal fault-terminal voltages, with currents equal and opposite."
+      - label: "For B–C–ground, keep the return path"
+        text: "With a bolted double-line-to-ground fault, the negative- and zero-sequence networks form a parallel load for the positive-sequence model. Do not reuse the series connection from the single-line-to-ground case."
+    example:
+      title: "Find the B–C fault current at the same bus"
+      source: "Chapter 10, Example 10.4"
+      setup: "At bus 2, use 1.05∠0° p.u. prefault voltage and positive- and negative-sequence reactances of 0.13893 and 0.14562 p.u. Compare with the phase-A-to-ground case in Example 10.3."
+      steps:
+        - "For a bolted B–C fault, I₀ = 0 and I₁ = −I₂ = 1.05 / j(0.13893 + 0.14562) ≈ 3.690∠−90° p.u."
+        - "Reconstruct phase B: Ib = (a² − a)I₁ = −j√3 I₁ ≈ 6.391∠180° p.u. Phase C is equal and opposite; phase A is zero."
+        - "With a 4.184 kA current base, each faulted phase carries about 26.74 kA. For the phase-A-to-ground case, the current is about 24.65 kA in A, with a nonzero ground return."
+      figure:
+        file: compare-fault-phases.png
+        alt: "The A-to-ground case carries about 24.65 kA in phase A only. The B-to-C case carries about 26.74 kA in each of phases B and C and zero in phase A."
+        caption: "Examples 10.3 and 10.4 use the same bus. Bars show magnitudes; the B and C phasors in the phase-to-phase fault are opposite."
+  - title: "Reassemble the phase voltages and check the fault"
+    steps:
+      - label: "Work in sequence at other buses"
+        text: "Subtract each sequence drop, using that sequence's transfer impedance and fault current. Then transform all three sequence voltages back to phase voltages."
+      - label: "Verify the limiting conditions"
+        text: "For a bolted phase-A-to-ground fault, Va at the fault must be zero. For a bolted B–C fault, Vb and Vc at the fault must be equal. Use these as calculation checks."
+
+stability:
+  - title: "Specify the disturbance and what must recover"
+    steps:
+      - label: "Start at equilibrium"
+        text: "A load flow supplies the prefault operating point. Specify the disturbance and the clearing action before deciding which dynamic response to simulate."
+      - label: "Choose the state to watch"
+        text: "Rotor-angle stability asks whether machines stay in synchronism. A voltage or frequency trace answers a different question, so one acceptable trace does not verify all forms of stability."
+  - title: "Integrate acceleration to obtain the rotor angle"
+    steps:
+      - label: "Determine the sign of accelerating power"
+        text: "In the lecture's terminal fault, electrical power falls nearly instantaneously and mechanical input stays fixed. The surplus initially increases rotor speed."
+      - label: "Carry both states into the next network"
+        text: "Rotor speed and angle are continuous at clearing even if electrical power jumps. Constant fault-on acceleration gives angle proportional to time squared only when initial speed deviation is zero."
+  - title: "Use the power curves before interpreting the swing"
+    steps:
+      - label: "Assign a curve to each network condition"
+        text: "Replace the generator by an internal voltage behind reactance and connect it to a fixed-voltage bus. The pre-fault operating point satisfies Pₘ = Pₑ; the fault and the clearing action can each change the electrical-power curve."
+      - label: "Compare two integrals over angle"
+        text: "A₁ measures the kinetic energy gained up to clearing. A₂ measures the energy the postfault network can remove before the unstable equilibrium. If A₁ is smaller, the rotor turns before that equilibrium; equality marks the limit."
+      - label: "Keep the cases separate"
+        text: "The critical-clearing calculation below uses the Chapter 12 machine. The interactive example and videos use a different inertia and power curve, so they have a different critical clearing time."
+    figure:
+      file: classical-machine-model.png
+      alt: "An internal generator voltage at rotor angle delta connects to a fixed-voltage bus through a transfer reactance X. Increasing X lowers the maximum electrical power."
+      caption: "Classical one-machine equivalent from the lecture. In the lossless model the transferred power is (E′V/X) sin δ."
+    example:
+      title: "Find the first-swing maximum and critical clearing time"
+      source: "Chapter 12, Examples 12.4 and 12.5"
+      setup: "Use the lecture's 60 Hz generator with H = 3 s and Pₘ = 1.0 p.u. The temporary fault reduces Pₑ to zero and extinguishes without changing the network, restoring Pₑ = 2.4638 sin δ."
+      steps:
+        - "Start at δ₀ = sin⁻¹(1 / 2.4638) ≈ 23.95°. The unstable postfault equilibrium is 180° − δ₀ ≈ 156.05°."
+        - "For three cycles, t = 0.05 s. The swing equation gives δc = δ₀ + (2π × 60)/(4 × 3) × t² ≈ 28.44°. With angles in radians, A₁ = 1.0(δc − δ₀) ≈ 0.0785 p.u.·rad."
+        - "Integrate 2.4638 sin δ − 1.0 from δc until the decelerating area equals A₁. The first turning angle is about 40.12°, below 156.05°."
+        - "For critical clearing, let that upper integration limit reach 156.05° instead. Rebalancing the two areas gives a critical clearing angle of about 88.74° and a clearing time of 0.1897 s (11.38 cycles)."
+      figure:
+        file: lecture-critical-clearing.png
+        alt: "The Chapter 12 critical case shows an accelerating area from 23.95 to 88.74 degrees and an equal available decelerating area from 88.74 to 156.05 degrees."
+        caption: "Example 12.5: the temporary fault clears at the boundary where the shaded areas balance. This lecture example has a critical time of 189.7 ms, not the value used in the simulator."
+  - title: "Step through time when the network cannot be reduced to one machine"
+    steps:
+      - label: "Solve the network and the machines together"
+        text: "At each time step, use the current topology and machine states to compute electrical power. Then integrate each machine's angle and speed using its resulting power imbalance."
+      - label: "Check event timing and convergence"
+        text: "Start from the same prefault point, switch networks at the actual fault and clearing instants, and compare with a smaller step. Do not collapse machines to a common inertia unless their angles move together."
+
+protection:
+  - title: "Follow the signal from the primary circuit to the breaker"
+    steps:
+      - label: "Convert to the relay side"
+        text: "The current transformer supplies a secondary current proportional to primary current. The voltage transformer supplies a scaled voltage. Refer values to the same side before checking pickup."
+      - label: "Keep decision and interruption separate"
+        text: "The relay decides and issues a trip. The breaker interrupts the primary current. The total clearing time includes more than the relay's operating time."
+  - title: "Coordinate the primary and backup devices"
+    steps:
+      - label: "Choose the primary by location"
+        text: "On the radial feeder, the downstream breaker should clear its own fault first. The upstream relay can also see the same fault current."
+      - label: "Compare times across the fault-current range"
+        text: "Give the downstream relay and breaker time to clear. Allow a coordination margin before the upstream backup operates, and check both heavy load and the weakest fault."
+  - title: "Use a directional or distance quantity when current alone is ambiguous"
+    steps:
+      - label: "Define forward at each terminal"
+        text: "For a line with sources at both ends, forward means into the protected line. A directional relay uses a reference quantity to distinguish an in-zone direction from a reverse fault."
+      - label: "Interpret apparent impedance as reach"
+        text: "A distance relay uses a voltage-to-current ratio to locate faults on an impedance plane. Compare against the characteristic, not just the magnitude of current."
+    example:
+      title: "Locate a fault on the line impedance locus"
+      source: "Chapter 11, Line Protection with Impedance Relays; illustrative values"
+      setup: "In the lecture's ideal line-locus model, take a line with Z = 4 + j20 Ω. A forward bolted fault gives apparent impedance 2.4 + j12 Ω. Neglect fault resistance and infeed."
+      steps:
+        - "The apparent impedance is 0.60 times the total line impedance in both its R and X parts. The fault is 60% of the line length from the measuring relay."
+        - "An illustrative reach of 0.8Z is 3.2 + j16 Ω. Along the ideal line locus, the apparent point lies inside that reach."
+        - "Off the locus, check the relay characteristic. Fault resistance or a different current distribution can change the apparent impedance."
+      figure:
+        file: distance-relay-locus.png
+        alt: "On an R–X diagram, the measured 60% fault, the 80% example reach, and the remote bus lie in order along one straight line from the origin."
+        caption: "The ideal bolted-fault case puts apparent impedance on the line locus. The 80% reach is illustrative, not a field setting."
+  - title: "Check the boundary of each protection zone"
+    steps:
+      - label: "Locate instrument transformers and breakers"
+        text: "Current transformers mark measurement boundaries. Overlap adjacent zones so that equipment near a boundary is not left unprotected."
+      - label: "Test the current balance"
+        text: "A differential relay compares currents into the zone after matching CT ratio and transformer phase shift. Through-current should cancel for an external fault; an internal fault produces a nonzero differential current."
+
+distribution:
+  - title: "Trace the primary feeder into the secondary system"
+    steps:
+      - label: "Find the distribution transformer"
+        text: "The primary feeder is upstream of the distribution transformer; the service and secondary mains are downstream. A spot network can use more than one primary feeder for a concentrated load."
+      - label: "Separate normal from restoration topology"
+        text: "Mark the normally open point on a loop. A feeder can operate radially on a daily basis and use its tie only after a faulted section has been isolated."
+  - title: "Calculate the two contributions to feeder voltage drop"
+    steps:
+      - label: "Use the receiving-end power"
+        text: "In the short-line approximation, real power contributes through R and reactive power through X. Use total three-phase powers and line-to-line receiving voltage with per-phase series impedance."
+      - label: "Change the upstream Q, not the load P"
+        text: "A receiving-end capacitor changes the net Q carried by the feeder. The resistive R·P term still remains, even with complete reactive compensation."
+    example:
+      title: "Estimate the voltage benefit of a receiving-end bank"
+      source: "Chapter 15, Fig. 15.22 (Example 15.3 circuit); illustrative demand and bank size"
+      setup: "Keep the lecture's 13.8 kV line-to-line voltage and 3 + j6 Ω feeder. For a short-line calculation, use a 1.0 MW, 0.50 Mvar load and compare with a 0.30 Mvar bank at the receiving bus."
+      steps:
+        - "Before compensation, approximate the line-to-line voltage drop using (RP + XQ)/VLL. The real and reactive terms each contribute about 217 V, for 435 V total."
+        - "The bank reduces feeder Q to 0.20 Mvar. The real term remains 217 V and the reactive term falls to about 87 V, so the total drop is about 304 V."
+        - "The approximate voltage benefit is 130 V. Use a full feeder model when checking actual voltage limits, large drops, or regulator actions."
+      figure:
+        file: feeder-drop-components.png
+        alt: "Before compensation the approximate voltage drop is 435 V, from nearly equal real and reactive terms. After local compensation it is 304 V, with the real term unchanged."
+        caption: "Calculated using the lecture's feeder impedance. Receiving-end compensation reduces X·Q/V, not R·P/V."
+  - title: "Choose a capacitor location from the load distribution"
+    steps:
+      - label: "Sketch Q along the feeder"
+        text: "For a point load, the feeder carries reactive power all the way to that load. For a uniform load, the remaining reactive demand decreases along the feeder."
+      - label: "Check whether the two-thirds case applies"
+        text: "Use the lecture's two-thirds rating and location only for the uniform case. Verify the candidate against actual load, light-load voltage, and switching conditions."
+  - title: "Separate interruption frequency from duration"
+    steps:
+      - label: "Count affected customers"
+        text: "SAIFI counts sustained customer interruptions per customer served. Repeated interruptions to one customer count as separate interruptions."
+      - label: "Weight each event by duration"
+        text: "SAIDI uses customer-minutes interrupted per customer served. Reconfiguring the feeder can shorten a sustained outage without changing the number of customers counted as interrupted."

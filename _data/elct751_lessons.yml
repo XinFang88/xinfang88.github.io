@@ -419,7 +419,7 @@ stability:
       figure:
         file: equal-area-criterion.png
         alt: A1 is shaded between mechanical input and zero electrical output from the initial angle to the clearing angle. A2 is shaded between the postfault power curve and mechanical input from clearing to the unstable equilibrium.
-        caption: Illustrative single-machine curves for the lecture’s equal-area method. At critical clearing the lost electrical output during the fault and the available postfault braking give equal areas A1 and A2.
+        caption: "Illustration with a weaker postfault network. The two areas balance at critical clearing. The worked lecture example and the simulator below both restore the original network; use the power curve appropriate to each case."
       video_cases:
         - title: "Case 1: Stable first swing"
           file: equal-area-stable.mp4

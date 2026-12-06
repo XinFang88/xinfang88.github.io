@@ -111,6 +111,7 @@ comments: false
 
     {% for module in modules %}
       {% assign lesson = site.data.elct751_lessons[module.id] %}
+      {% assign walkthroughs = site.data.elct751_walkthroughs[module.id] %}
       {% assign quiz = site.data.elct751_quizzes[module.id] %}
       {% assign module_number = forloop.index %}
       <article data-course-view id="{{ module.id }}" aria-labelledby="{{ module.id }}-title">
@@ -143,7 +144,11 @@ comments: false
           <h2 id="{{ module.id }}--lesson" data-course-section tabindex="-1">Submodules</h2>
           <nav class="elct-contents" aria-label="Submodule contents">
             <ol>{% for topic in lesson.topics %}
-              <li id="{{ module.id }}--submodule-{{ forloop.index }}"><a href="{{ course_path }}{{ module.id }}/{{ forloop.index }}/"><span class="elct-index">{{ module_number }}.{{ forloop.index }}</span> {{ topic.title | escape }}</a></li>
+              {% assign walkthrough = walkthroughs[forloop.index0] %}
+              <li id="{{ module.id }}--submodule-{{ forloop.index }}">
+                <a href="{{ course_path }}{{ module.id }}/{{ forloop.index }}/"><span class="elct-index">{{ module_number }}.{{ forloop.index }}</span> {{ topic.title | escape }}</a>
+                {% if walkthrough %}<span class="elct-lecture-focus">{{ walkthrough.title | escape }}</span>{% endif %}
+              </li>
             {% endfor %}</ol>
           </nav>
           <p>{{ module.concept | escape }}</p>
@@ -152,11 +157,15 @@ comments: false
         <section class="elct-lesson" aria-labelledby="{{ module.id }}--example">
           <h2 id="{{ module.id }}--example" data-course-section tabindex="-1">{% if module.deck %}Lecture examples{% else %}Supplemental example{% endif %}</h2>
           <ul class="elct-example-links">
-            <li><a href="{{ course_path }}{{ module.id }}/{{ lesson.first_example.topic }}/#worked-example-1">{{ lesson.first_example.title | escape }}</a></li>
-            {% if lesson.second_example %}
-              <li><a href="{{ course_path }}{{ module.id }}/{{ lesson.second_example.topic }}/#worked-example-2">{{ lesson.second_example.title | escape }}</a></li>
-            {% endif %}
             {% for topic in lesson.topics %}
+              {% assign walkthrough = walkthroughs[forloop.index0] %}
+              {% if lesson.first_example.topic == forloop.index %}
+                <li><a href="{{ course_path }}{{ module.id }}/{{ forloop.index }}/#worked-example-1">{{ lesson.first_example.title | escape }}</a></li>
+              {% endif %}
+              {% if lesson.second_example.topic == forloop.index %}
+                <li><a href="{{ course_path }}{{ module.id }}/{{ forloop.index }}/#worked-example-2">{{ lesson.second_example.title | escape }}</a></li>
+              {% endif %}
+              {% if walkthrough.example %}<li><a href="{{ course_path }}{{ module.id }}/{{ forloop.index }}/#lecture-example">{{ walkthrough.example.title | escape }}</a></li>{% endif %}
               {% if topic.equal_area_simulation %}<li><a href="{{ course_path }}{{ module.id }}/{{ forloop.index }}/#equal-area-simulation">Interactive equal-area simulation</a></li>{% endif %}
               {% if topic.video_cases %}<li><a href="{{ course_path }}{{ module.id }}/{{ forloop.index }}/#equal-area-videos">Equal-area example videos</a></li>{% endif %}
             {% endfor %}

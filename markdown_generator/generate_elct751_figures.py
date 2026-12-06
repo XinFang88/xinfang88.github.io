@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Regenerate the public ELCT 751 figures from the lesson and example values."""
 
+from argparse import ArgumentParser
 from pathlib import Path
 
 import matplotlib
@@ -500,13 +501,170 @@ def receiving_end_compensation():
     return fig
 
 
+def voltage_transfer_current():
+    fig, ax = plot("Line-to-line voltage (kV)", "Line current (A)")
+    voltage = np.linspace(13.8, 138, 241)
+    current = 10_000 / (np.sqrt(3) * voltage)
+    ax.plot(voltage, current, color=BLUE, lw=3)
+    ax.scatter(voltage[[0, -1]], current[[0, -1]], color=GARNET, zorder=3)
+    ax.annotate("418.4 A at 13.8 kV", (13.8, current[0]), xytext=(23, 414), color=GARNET)
+    ax.annotate("41.8 A at 138 kV", (138, current[-1]), xytext=(135, 83), ha="right", color=GARNET)
+    ax.set(xlim=(8, 145), ylim=(0, 465))
+    return fig
+
+
+def rl_branch_power():
+    fig, ax = plot("Time (voltage cycles)", "Branch power (kW)")
+    t = np.linspace(0, 1, 401)
+    p = (100 ** 2 / 10) / 1000
+    q = (100 ** 2 / 3.77) / 1000
+    ax.plot(t, p * (1 + np.cos(4 * np.pi * t)), color=GARNET, lw=2.8, label="Resistor")
+    ax.plot(t, q * np.sin(4 * np.pi * t), color=TEAL, lw=2.8, label="Inductor")
+    ax.axhline(p, color=GARNET, lw=1.4, ls="--", label="Resistor average")
+    ax.axhline(0, color=MUTED, lw=1.4)
+    ax.set(xlim=(0, 1), ylim=(-3.1, 3.75), xticks=[0, .25, .5, .75, 1])
+    ax.legend(loc="upper center", ncols=3, fontsize=12.5)
+    return fig
+
+
+def motor_bank_power_triangle():
+    fig, ax = plot("Real power (kW)", "Reactive power (kvar)")
+    p, q = 535, 234.6
+    arrow(ax, (0, 0), (p, q), GARNET)
+    arrow(ax, (0, 0), (p, 0), TEAL)
+    ax.vlines(p, 0, q, color=BLUE, lw=2.4, ls="--")
+    ax.text(128, 123, "Before: 584.2 kVA", color=GARNET)
+    ax.text(124, 17, "After: 535 kVA", color=TEAL)
+    ax.text(527, 255, "234.6 kvar", color=BLUE, ha="right")
+    ax.set(xlim=(0, 595), ylim=(-9, 290), yticks=[0, 50, 100, 150, 200, 250])
+    return fig
+
+
+def three_zone_conversion():
+    fig, ax = diagram()
+    for x, zone, voltage, impedance in [(0.3, 1, 240, "1.92"), (3.85, 2, 480, "7.68"), (7.4, 3, 120, "0.48")]:
+        box(ax, x, 1.65, 2.3, 1.7, f"Zone {zone}\n{voltage} V\n{impedance} Ω", PALE_BLUE)
+    arrow(ax, (2.6, 2.5), (3.85, 2.5))
+    arrow(ax, (6.15, 2.5), (7.4, 2.5))
+    label(ax, 3.24, 3.06, "T1: ×2")
+    label(ax, 6.76, 3.06, "T2: ÷4")
+    label(ax, 5, 4.2, "Common power base: 30 kVA", weight="semibold")
+    label(ax, 5, .8, "Voltage and impedance bases differ by zone")
+    return fig
+
+
+def fault_contributions():
+    fig, ax = plot("Initial symmetrical current (p.u.)", "")
+    g, m = 1.05 / .15, 1.05 / .505
+    ax.barh(0, g, color=BLUE, height=.54)
+    ax.barh(0, m, left=g, color=TEAL, height=.54)
+    label(ax, g / 2, 0, f"Generator\n{g:.3f} p.u.", color="white", weight="semibold")
+    label(ax, g + m / 2, 0, f"Motor\n{m:.3f} p.u.", color="white", weight="semibold", fontsize=13)
+    label(ax, g + m, .49, f"Total: {g + m:.3f} p.u.", weight="semibold")
+    ax.set(xlim=(0, 10.4), ylim=(-.73, .77), yticks=[], xticks=[0, 2, 4, 6, 8, 10])
+    ax.spines["left"].set_visible(False)
+    return fig
+
+
+def open_phase_sequence():
+    fig, ax = plot("Sequence and phasor angle", "Current magnitude (A)")
+    a = np.exp(2j * np.pi / 3)
+    ib_open = np.array([10, 0, 10 * a])
+    seq = np.array([[1, 1, 1], [1, a, a ** 2], [1, a ** 2, a]]) @ ib_open / 3
+    values = np.abs(seq)
+    bars = ax.bar(["Zero\n+60°", "Positive\n0°", "Negative\n−60°"], values, color=[BLUE, TEAL, GARNET], width=.5)
+    ax.bar_label(bars, labels=[f"{value:.3f} A" for value in values], padding=4, weight="semibold")
+    ax.set(ylim=(0, 8))
+    ax.xaxis.grid(False)
+    return fig
+
+
+def compare_fault_phases():
+    fig, ax = plot("Phase", "Initial symmetrical current (kA)")
+    base = 100 / (np.sqrt(3) * 13.8)
+    a_ground = 3 * 1.05 / (.13893 + .14562 + .25) * base
+    bc = np.sqrt(3) * 1.05 / (.13893 + .14562) * base
+    x = np.arange(3)
+    ag_bar = ax.bar(x - .18, [a_ground, 0, 0], color=GARNET, width=.34, label="A to ground")
+    bc_bar = ax.bar(x + .18, [0, bc, bc], color=TEAL, width=.34, label="B to C")
+    ax.bar_label(ag_bar, labels=[f"{a_ground:.2f}", "", ""], padding=4)
+    ax.bar_label(bc_bar, labels=["", f"{bc:.2f}", f"{bc:.2f}"], padding=4)
+    ax.set(xticks=x, xticklabels=["A", "B", "C"], ylim=(0, 36))
+    ax.xaxis.grid(False)
+    ax.legend(loc="upper center", ncols=2, fontsize=13)
+    return fig
+
+
+def classical_machine_model():
+    fig, ax = diagram()
+    box(ax, .32, 1.65, 2.65, 1.65, "Generator\ninternal voltage\n" + r"$E' \,\angle\delta$", PALE_RED)
+    box(ax, 3.84, 1.9, 2.32, 1.15, "Transfer\nreactance X")
+    box(ax, 7.03, 1.65, 2.65, 1.65, "Infinite bus\nfixed voltage\n" + r"$V\,\angle 0$", PALE_BLUE)
+    arrow(ax, (2.97, 2.48), (3.84, 2.48))
+    arrow(ax, (6.16, 2.48), (7.03, 2.48))
+    label(ax, 5, 4.06, "Classical lossless machine model", weight="semibold")
+    label(ax, 5, .86, r"$P_e = E'V\sin\delta / X$")
+    return fig
+
+
+def lecture_critical_clearing():
+    fig, ax = plot("Rotor angle (degrees)", "Power (p.u.)")
+    pm, limit = 1, 2.4638
+    initial = np.arcsin(pm / limit)
+    unstable = np.pi - initial
+    clearing = np.arccos(np.cos(unstable) + (pm / limit) * (unstable - initial))
+    deg = np.rad2deg
+    angles = np.linspace(0, np.pi, 401)
+    brake = np.linspace(clearing, unstable, 121)
+    ax.plot(deg(angles), limit * np.sin(angles), color=TEAL, lw=3, label="Restored electrical power")
+    ax.axhline(pm, color=GARNET, lw=1.8, ls="--", label="Mechanical input")
+    ax.fill_between(deg([initial, clearing]), 0, pm, color=GARNET, alpha=.22)
+    ax.fill_between(deg(brake), pm, limit * np.sin(brake), color=TEAL, alpha=.25)
+    ax.vlines(deg(clearing), 0, limit * np.sin(clearing), color=MUTED, lw=1.7, ls=":")
+    label(ax, 55, .45, "A₁", weight="bold", color=GARNET)
+    label(ax, 112, 1.57, "A₂", weight="bold", color=TEAL)
+    ticks = [0, deg(initial), 60, deg(clearing), 120, deg(unstable), 180]
+    ax.set(xlim=(0, 180), ylim=(0, 2.98), xticks=ticks,
+           xticklabels=["0", "23.95", "60", "88.74", "120", "156.05", "180"])
+    ax.legend(loc="upper center", ncols=2, fontsize=13)
+    return fig
+
+
+def distance_relay_locus():
+    fig, ax = plot("Resistance R (Ω)", "Reactance X (Ω)")
+    ax.plot([0, 4], [0, 20], color=BLUE, lw=2.6)
+    ax.scatter([2.4, 3.2, 4], [12, 16, 20], color=[GARNET, TEAL, BLUE], s=75, zorder=3)
+    for point, text, xy, color in [
+        ((2.4, 12), "Fault: 60%", (.67, 11.5), GARNET),
+        ((3.2, 16), "Reach: 80%", (3.52, 14.5), TEAL),
+        ((4, 20), "Remote bus", (2.66, 22.3), BLUE),
+    ]:
+        ax.annotate(text, xy=point, xytext=xy, color=color,
+                    arrowprops={"arrowstyle": "-", "color": color, "lw": 1.1})
+    ax.set(xlim=(0, 5), ylim=(0, 24), xticks=[0, 1, 2, 3, 4, 5])
+    return fig
+
+
+def feeder_drop_components():
+    fig, ax = plot("", "Approximate line-to-line drop (V)")
+    real = 3 * 1e6 / 13_800
+    reactive = 6 * np.array([.50, .20]) * 1e6 / 13_800
+    x = ["Without bank", "With local bank"]
+    ax.bar(x, [real] * 2, width=.5, color=BLUE, label="Real-power term")
+    total = ax.bar(x, reactive, bottom=real, width=.5, color=TEAL, label="Reactive-power term")
+    ax.bar_label(total, labels=[f"{real + q:.0f} V" for q in reactive], padding=4, weight="semibold")
+    ax.set(ylim=(0, 550))
+    ax.xaxis.grid(False)
+    ax.legend(loc="upper center", ncols=2, fontsize=13)
+    return fig
+
+
 def main():
     plt.rcParams.update({
         "font.size": 15, "axes.labelcolor": INK, "text.color": INK,
         "axes.edgecolor": MUTED, "xtick.color": MUTED, "ytick.color": MUTED,
     })
-    OUT.mkdir(parents=True, exist_ok=True)
-    for make in (
+    figures = (
         pumped_storage, parallel_branch_current, transformer_ratio, fault_current,
         balanced_voltages, ground_fault_voltages, swing_angle, protection_timing,
         feeder_capacitor, two_bus_flow, estimated_voltage,
@@ -515,9 +673,22 @@ def main():
         sequence_patterns, zero_sequence_return, ground_fault_series, fault_sequence_connections,
         equal_area_criterion, common_base_inertia, relay_trip_chain, directional_relays,
         feeder_topologies, receiving_end_compensation,
-    ):
+        voltage_transfer_current, rl_branch_power, motor_bank_power_triangle, three_zone_conversion,
+        fault_contributions, open_phase_sequence, compare_fault_phases, classical_machine_model,
+        lecture_critical_clearing, distance_relay_locus, feeder_drop_components,
+    )
+    by_name = {make.__name__.replace("_", "-"): make for make in figures}
+    parser = ArgumentParser(description=__doc__)
+    parser.add_argument("figures", nargs="*", metavar="FIGURE", help="Figure basenames to render (default: all)")
+    args = parser.parse_args()
+    unknown = set(args.figures) - by_name.keys()
+    if unknown:
+        parser.error("unknown figure(s): " + ", ".join(sorted(unknown)))
+    OUT.mkdir(parents=True, exist_ok=True)
+    for name in args.figures or by_name:
+        make = by_name[name]
         fig = make()
-        fig.savefig(OUT / (make.__name__.replace("_", "-") + ".png"), dpi=150)
+        fig.savefig(OUT / (name + ".png"), dpi=150)
         plt.close(fig)
 
 

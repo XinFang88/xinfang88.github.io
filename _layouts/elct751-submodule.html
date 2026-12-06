@@ -7,6 +7,8 @@ layout: default
 {% assign lesson = site.data.elct751_lessons[page.module_id] %}
 {% assign topic_index = page.submodule | minus: 1 %}
 {% assign topic = lesson.topics[topic_index] %}
+{% assign walkthroughs = site.data.elct751_walkthroughs[page.module_id] %}
+{% assign walkthrough = walkthroughs[topic_index] %}
 {% assign module_practice = site.data.elct751_practice[page.module_id] %}
 {% assign exercise = module_practice[topic_index] %}
 {% assign first_example = lesson.first_example %}
@@ -72,8 +74,28 @@ layout: default
       <p>{{ topic.text | strip | escape }}</p>
       {% if topic.equation %}<p class="elct-formula">{{ topic.equation | escape }}</p>{% endif %}
       {% if current.formula and page.submodule == lesson.formula_topic %}<p class="elct-formula">{{ current.formula | escape }}</p>{% endif %}
-      {% if topic.figure %}
+      {% if topic.figure and topic.equal_area_simulation != true %}
         {% include elct751-figure.html kind='concept' title=topic.title figure=topic.figure %}
+      {% endif %}
+      {% if page.module_id == 'introduction' and page.submodule == 2 %}
+        <figure class="elct-figure">
+          <img src="{{ '/assets/images/elct751-one-line.svg' | relative_url }}" width="760" height="225" alt="A synchronous generator connects through a step-up transformer, a transmission line, and a step-down transformer to a load. Vertical bars mark the line buses.">
+          <figcaption>One-line diagram of a generator supplying a load through a transmission corridor.</figcaption>
+        </figure>
+      {% endif %}
+      {% if walkthrough %}{% include elct751-walkthrough.html guide=walkthrough %}{% endif %}
+      {% if topic.figure and topic.equal_area_simulation %}
+        {% include elct751-figure.html kind='concept' title=topic.title figure=topic.figure %}
+      {% endif %}
+      {% if first_example.topic == page.submodule %}
+        {% include elct751-worked-example.html anchor='worked-example-1' title=first_example.title source=current.example_source setup=current.example steps=lesson.steps figure=first_example.figure %}
+      {% endif %}
+      {% if second_example.topic == page.submodule %}
+        {% include elct751-worked-example.html anchor='worked-example-2' title=second_example.title source=second_example.source setup=second_example.setup steps=second_example.steps figure=second_example.figure %}
+      {% endif %}
+      {% if walkthrough.example %}
+        {% assign worked = walkthrough.example %}
+        {% include elct751-worked-example.html anchor='lecture-example' title=worked.title source=worked.source setup=worked.setup steps=worked.steps figure=worked.figure %}
       {% endif %}
       {% if topic.equal_area_simulation %}{% include elct751-equal-area.html %}{% endif %}
       {% if topic.video_cases %}
@@ -93,18 +115,6 @@ layout: default
             </figure>
           {% endfor %}
         </section>
-      {% endif %}
-      {% if page.module_id == 'introduction' and page.submodule == 2 %}
-        <figure class="elct-figure">
-          <img src="{{ '/assets/images/elct751-one-line.svg' | relative_url }}" width="760" height="225" alt="A synchronous generator connects through a step-up transformer, a transmission line, and a step-down transformer to a load. Vertical bars mark the line buses.">
-          <figcaption>One-line diagram of a generator supplying a load through a transmission corridor.</figcaption>
-        </figure>
-      {% endif %}
-      {% if first_example.topic == page.submodule %}
-        {% include elct751-worked-example.html anchor='worked-example-1' title=first_example.title source=current.example_source setup=current.example steps=lesson.steps figure=first_example.figure %}
-      {% endif %}
-      {% if second_example.topic == page.submodule %}
-        {% include elct751-worked-example.html anchor='worked-example-2' title=second_example.title source=second_example.source setup=second_example.setup steps=second_example.steps figure=second_example.figure %}
       {% endif %}
       {% if exercise %}
         <section class="elct-submodule-practice" aria-labelledby="practice">

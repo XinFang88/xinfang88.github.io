@@ -1,0 +1,12 @@
+<section class="elct-walkthrough" aria-labelledby="lecture-walkthrough">
+  <h2 id="lecture-walkthrough">{{ include.guide.title | escape }}</h2>
+  {% if include.guide.equation %}<p class="elct-formula">{{ include.guide.equation | escape }}</p>{% endif %}
+  <ol class="elct-steps">
+    {% for step in include.guide.steps %}
+      <li><strong>{{ step.label | escape }}.</strong> {{ step.text | escape }}</li>
+    {% endfor %}
+  </ol>
+  {% if include.guide.figure %}
+    {% include elct751-figure.html kind='walkthrough' title=include.guide.title figure=include.guide.figure %}
+  {% endif %}
+</section>
