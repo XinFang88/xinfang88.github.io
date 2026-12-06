@@ -39,7 +39,7 @@ author_profile: true
 
 03/20/2026, our paper (first authored by my student Yuxin Deng) titled “[Analytical Small-signal Stability Analysis of Low-Inertia Power System Frequency Response Considering Secondary Frequency Regulation](https://www.sciencedirect.com/science/article/pii/S0378779626003184),” has been accepted by Electric Power Systems Research.
 
-02/25/2026, our paper (first authored by my student Prasant Basnet) titled “[Distributed Optimization and Control for Autonomous Distributed Energy Resource Power Dispatch and Frequency Regulation Considering Communication Failures](https://www.sciencedirect.com/science/article/pii/S2352467726000524),” has been accepted by Sustainable Energy, Grids and Networks.
+02/25/2026, our paper (first authored by my student Prasant Basnet) titled “[Distributed Optimization and Control for Autonomous Distributed Energy Resource Power Dispatch and Frequency Regulation Considering Communication Failures](https://www.sciencedirect.com/science/article/pii/S2352467726000524),” has been accepted by Sustainable Energy, Grids and Networks. [Code on GitHub](https://github.com/XinFang88/Distributed_opt).
 
 02/20/2026, my PhD student Bishal Rijal will work at Idaho National Laboratory in this summer as an intern. 
 
