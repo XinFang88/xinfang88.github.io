@@ -133,7 +133,11 @@ comments: false
           <h1 id="{{ module.id }}-title" tabindex="-1">{{ module.title | escape }}</h1>
           <p>{{ module.summary | escape }}</p>
           <div class="elct-actions">
-            {% if module.deck %}<a class="elct-secondary" href="https://blackboard.sc.edu/">Slides on Blackboard <span aria-hidden="true">&#8599;</span></a>{% endif %}
+            {% if module.blackboard_url %}
+              <a class="elct-secondary" href="{{ module.blackboard_url | escape }}">Open lecture slides in Blackboard <span aria-hidden="true">&#8599;</span></a>
+            {% elsif module.deck %}
+              <a class="elct-secondary" href="https://blackboard.sc.edu/">USC Blackboard sign-in <span aria-hidden="true">&#8599;</span></a>
+            {% endif %}
             <button type="button" class="elct-secondary elct-review" data-review="{{ module.id }}" aria-pressed="false" hidden>Mark as reviewed</button>
           </div>
         </header>
@@ -146,7 +150,8 @@ comments: false
           </figure>
         {% endif %}
         {% if module.formula %}<p class="elct-formula">{{ module.formula | escape }}</p>{% endif %}
-        <h2>Worked example</h2>
+        <h2>{% if module.deck %}Lecture example{% else %}Supplemental example{% endif %}</h2>
+        {% if module.example_source %}<p class="elct-example-source">Lecture slides: {{ module.example_source | escape }}</p>{% endif %}
         <p>{{ module.example | escape }}</p>
         {% if module.lab %}
           <section class="elct-lab" aria-labelledby="{{ module.id }}-lab">

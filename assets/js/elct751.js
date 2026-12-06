@@ -119,20 +119,18 @@
       const i = v / x;
       return [['Fault current', i, 'p.u.'], ['Symmetrical RMS current', i * baseCurrent(mva, kv), 'kA']];
     },
-    'unsymmetrical-faults'({x1, x2, x0, xf}) {
-      const i = 1 / (x1 + x2 + x0 + 3 * xf);
-      return [['Phase A current magnitude', 3 * i, 'p.u.'], ['Each sequence current magnitude', i, 'p.u.'], ['Bolted three-phase comparison', 1 / x1, 'p.u.']];
+    'unsymmetrical-faults'({v, x1, x2, x0, xf, mva, kv}) {
+      const i = v / (x1 + x2 + x0 + 3 * xf);
+      return [['Phase A current magnitude', 3 * i, 'p.u.'], ['Phase A RMS current', 3 * i * baseCurrent(mva, kv), 'kA'], ['Each sequence current magnitude', i, 'p.u.'], ['Bolted three-phase comparison', v / x1, 'p.u.']];
     },
-    stability({pm, before, during, h}) {
-      if (pm >= before) return 'These inputs do not give a stable prefault equilibrium below 90°. Reduce the mechanical input or raise the prefault limit.';
-      const angle = Math.asin(pm / before);
-      const pe = during * Math.sin(angle);
-      return [['Initial rotor angle', angle * 180 / Math.PI, '°'], ['Fault-on electrical power', pe, 'p.u.'], ['Accelerating power', pm - pe, 'p.u.'], ['Initial acceleration (60 Hz)', Math.PI * 60 * (pm - pe) / h, 'rad/s²']];
+    stability({pm, pe, h, angle, cycles}) {
+      const seconds = cycles / 60;
+      const acceleration = Math.PI * 60 * (pm - pe) / h;
+      const offset = 0.5 * acceleration * seconds ** 2 * 180 / Math.PI;
+      return [['Fault-on duration', seconds, 's'], ['Accelerating power', pm - pe, 'p.u.'], ['Change in power angle', offset, '°'], ['Power angle at clearing', angle + offset, '°']];
     },
-    distribution({kv, r, x, p, q}) {
-      const drop = (r * p + x * q) / kv;
-      if (Math.abs(drop) > 0.1 * kv) return 'The estimated voltage change exceeds 10%. Use a full feeder power-flow model for this operating point.';
-      return [['Estimated drop', drop, 'kV'], ['Drop relative to nominal', 100 * drop / kv, '%'], ['Approximate receiving voltage', kv - drop, 'kV']];
+    distribution({length, q}) {
+      return [['Capacitor bank size', 2 * q / 3, 'Mvar'], ['Distance from substation', 2 * length / 3, 'km']];
     },
     'load-flow'({v1, v2, x, angle}) {
       const scale = v1 * v2 / x;
@@ -154,10 +152,6 @@
       const inputs = Object.fromEntries([...new FormData(form)].map(([k, v]) => [k, Number(v)]));
       const result = models[form.dataset.model](inputs);
       output.replaceChildren();
-      if (typeof result === 'string') {
-        output.textContent = result;
-        return;
-      }
       const list = document.createElement('ul');
       result.forEach(([label, value, unit]) => {
         const item = document.createElement('li');

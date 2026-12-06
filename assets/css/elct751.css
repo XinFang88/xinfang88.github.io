@@ -114,6 +114,7 @@
 .elct-logistics dt { font-weight: 700; }
 .elct-logistics dd { margin: 0; }
 .elct-formula { padding: .6em .85em; border-left: 3px solid var(--course-garnet); background: var(--course-paper); }
+.elct .elct-example-source { margin: -.2em 0 .45em; color: var(--course-muted); font-size: .84rem; }
 .elct-lab { padding: 1rem; background: var(--course-paper); border: 1px solid var(--course-line); border-radius: 6px; }
 .elct-lab h2 { margin-top: 0; }
 .elct-lab output { display: block; min-height: 2em; margin-top: .9em; color: var(--course-success); }
