@@ -1,0 +1,172 @@
+- id: introduction
+  group: Network foundations
+  title: Power system overview
+  deck: c1
+  summary: Trace power from generators to customers and reduce a three-phase network to a one-line diagram.
+  concept: A one-line diagram identifies the buses, equipment, and connections needed for a study. The same diagram can support several studies, but the model changes with the question. A steady-state voltage study needs operating loads and controls; a fault study additionally needs source and branch impedances.
+  example: A 30 MW generator supplies a 28 MW load through a feeder. With no other injections or loads, the difference of 2 MW is feeder loss. A power-flow study would still need impedances, voltage controls, and reactive-power data to explain the bus voltages.
+  practice: With the same 30 MW generation and a second 1 MW load, the first load still consumes 28 MW. What loss is consistent with steady-state real-power balance?
+  solution: Total demand is 29 MW, so the loss is 1 MW. This is an accounting result; whether the implied loss is physically plausible depends on the network and the operating voltages.
+
+- id: fundamentals
+  group: Network foundations
+  title: Phasors and three-phase power
+  deck: c2
+  summary: Use phasors, complex power, and per-phase equivalents to analyze balanced networks.
+  concept: In sinusoidal steady state, an RMS phasor carries magnitude and phase. The current conjugate is essential when calculating complex power. Use phase voltage and phase current for per-phase complex power, then multiply by three for a balanced load.
+  formula: "S₃φ = 3 Vφ Iφ*; |S₃φ| = √3 |VLL| |IL|; power factor = P / |S|"
+  example: A balanced 4.16 kV load draws 100 A at 0.80 lagging power factor. Apparent power is 720.5 kVA, real power is 576.4 kW, and the load absorbs 432.3 kvar.
+  practice: At constant real power and line voltage, what happens to current when the power factor rises from 0.80 to 1.00?
+  solution: The line current falls from 100 A to 80 A, because the apparent power falls by the factor 0.80 while real power stays constant.
+
+- id: transformers
+  group: Network foundations
+  title: Transformers and per-unit models
+  deck: c3
+  summary: Refer impedances across windings and build a common base across voltage levels.
+  concept: For an ideal transformer, impedance referred to the high-voltage side is the low-side impedance multiplied by the squared turns ratio. In a per-unit network, choose a common three-phase power base and propagate line-to-line voltage bases through the transformer voltage ratios.
+  formula: "Zbase = VLL,base² / S₃φ,base; Ibase = S₃φ,base / (√3 VLL,base); Zpu = Z / Zbase"
+  example: On a 100 MVA, 13.8 kV base, the impedance base is 1.9044 Ω, the current base is 4.184 kA, and a 0.20 Ω reactance is 0.1050 p.u.
+  lab:
+    title: Per-unit conversion
+    prompt: Change the power base while holding the voltage base and physical reactance fixed. Which values are properties of the chosen base?
+    inputs:
+      - {name: mva, label: Power base (MVA), value: 100, min: 1, max: 1000}
+      - {name: kv, label: Voltage base (kV line-to-line), value: 13.8, min: 0.1, max: 1000}
+      - {name: x, label: Physical reactance (Ω), value: 0.2, min: 0.001, max: 1000}
+  practice: Keeping the physical reactance and voltage base fixed, what happens to the per-unit reactance if the power base doubles?
+  solution: The impedance base is halved, so the same physical reactance has twice the per-unit value.
+
+- id: symmetrical-faults
+  group: Faults and sequence networks
+  title: Symmetrical faults
+  deck: c4
+  summary: Estimate three-phase short-circuit current from the prefault voltage and Thevenin equivalent.
+  concept: A balanced three-phase fault can be studied with the positive-sequence network alone. At the fault point, replace the source network with its prefault open-circuit voltage and driving-point impedance. A real study also distinguishes the initial symmetrical RMS current from the offset waveform and later current.
+  formula: "I₁ = Vpre / (Z₁ + Zf) for a balanced three-phase fault"
+  example: At 1.00 p.u. prefault voltage and a 0.20 p.u. source reactance, a bolted fault produces 5.00 p.u. symmetrical current. On a 100 MVA, 13.8 kV base that equals 20.92 kA RMS.
+  lab:
+    title: Three-phase fault current
+    prompt: Vary the prefault voltage or source reactance. This model assumes no resistance, zero fault impedance, and RMS phasors.
+    inputs:
+      - {name: v, label: Prefault voltage (p.u.), value: 1.0, min: 0.5, max: 1.5}
+      - {name: x, label: Source reactance (p.u.), value: 0.2, min: 0.01, max: 2}
+      - {name: mva, label: Power base (MVA), value: 100, min: 1, max: 1000}
+      - {name: kv, label: Voltage base (kV), value: 13.8, min: 0.1, max: 1000}
+  practice: What fault current in per-unit results if the source reactance rises to 0.25 p.u. and prefault voltage remains 1 p.u.?
+  solution: The current is 1 / 0.25 = 4.00 p.u. Higher Thevenin impedance reduces the current.
+
+- id: sequence-networks
+  group: Faults and sequence networks
+  title: Symmetrical components
+  deck: c5
+  summary: Decompose an unbalanced three-phase set and identify the return path for zero-sequence current.
+  concept: "Any three-phase phasor set is the sum of a positive-sequence set, a negative-sequence set, and three equal zero-sequence phasors. Transformers and grounding affect the zero-sequence network: a delta can carry circulating current internally without conducting zero-sequence current through its line terminals."
+  formula: "I₀ = (Ia + Ib + Ic) / 3; I₁ = (Ia + a Ib + a² Ic) / 3; a = 1∠120°"
+  example: If Ia = 3∠0° p.u. while Ib and Ic are zero, then I₀, I₁, and I₂ are each 1∠0° p.u. Their three contributions add at phase A and cancel at B and C.
+  practice: A balanced positive-sequence set has Ia = 1∠0°, Ib = 1∠−120°, and Ic = 1∠120°. What are the negative- and zero-sequence currents?
+  solution: Both are zero. The three current phasors sum to zero, and the negative-sequence projection also vanishes.
+
+- id: unsymmetrical-faults
+  group: Faults and sequence networks
+  title: Unsymmetrical faults
+  deck: c6
+  summary: Connect sequence networks for ground and phase faults, and reconstruct phase currents.
+  concept: The fault’s boundary conditions determine the sequence-network connection. For a phase-A-to-ground fault, Ib and Ic vanish at the fault and I₀ = I₁ = I₂. The networks therefore connect in series, with three times the fault impedance. For a line-to-line fault with no path to ground, I₀ is zero.
+  formula: "Ia = 3 Vpre / (Z₁ + Z₂ + Z₀ + 3 Zf) for a phase-A-to-ground fault"
+  example: With Vpre = 1.00 p.u. and sequence reactances X₁ = 0.20, X₂ = 0.20, and X₀ = 0.50 p.u., a bolted A-to-ground fault gives a current magnitude of 3.333 p.u. Each sequence current has magnitude 1.111 p.u.
+  lab:
+    title: Single line-to-ground fault
+    prompt: Change the zero-sequence reactance and compare with the three-phase result. The model assumes only reactances, a common per-unit base, and 1.0 p.u. prefault voltage.
+    inputs:
+      - {name: x1, label: Positive-sequence reactance (p.u.), value: 0.2, min: 0.01, max: 2}
+      - {name: x2, label: Negative-sequence reactance (p.u.), value: 0.2, min: 0.01, max: 2}
+      - {name: x0, label: Zero-sequence reactance (p.u.), value: 0.5, min: 0.01, max: 5}
+      - {name: xf, label: Fault reactance (p.u.), value: 0, min: 0, max: 2}
+  practice: For a bolted fault with X₁ = X₂, when does the ground-fault current equal the bolted three-phase current?
+  solution: Equality requires 3 / (2X₁ + X₀) = 1 / X₁. Therefore X₀ = X₁.
+
+- id: stability
+  group: Stability, protection and distribution
+  title: Power system stability
+  deck: c7
+  summary: Explain rotor-angle response and interpret the swing equation and equal-area criterion.
+  concept: Rotor acceleration is driven by the difference between mechanical input and electrical output. In a classical single-machine model, a severe fault can reduce electrical power while mechanical input is nearly constant. The equal-area criterion compares energy gained during acceleration with energy that can be removed after clearing.
+  formula: "Pₑ = Pmax sin δ; (2H / ωs) d²δ/dt² = Pₘ − Pₑ in the undamped classical model"
+  example: With Pₘ = 0.80 p.u. and Pmax = 1.60 p.u., the stable equilibrium is δ = 30°. If a disturbance reduces Pmax to 0.40 p.u. at that angle, the electrical output initially falls to 0.20 p.u. and acceleration power is 0.60 p.u.
+  lab:
+    title: Rotor acceleration after a disturbance
+    prompt: Compare acceleration immediately after the disturbance with the original steady state. This is an initial-condition calculation, not a stability verdict.
+    inputs:
+      - {name: pm, label: Mechanical input (p.u.), value: 0.8, min: 0.01, max: 2}
+      - {name: before, label: Prefault transfer limit (p.u.), value: 1.6, min: 0.05, max: 4}
+      - {name: during, label: Fault-on transfer limit (p.u.), value: 0.4, min: 0, max: 4}
+      - {name: h, label: Inertia constant H (s), value: 4, min: 0.1, max: 20}
+  practice: With the same initial rotor angle, what happens to initial angular acceleration if inertia is doubled?
+  solution: Acceleration is halved. The disturbance produces the same power imbalance, but it acts on twice the inertia in the classical swing equation.
+
+- id: protection
+  group: Stability, protection and distribution
+  title: Power system protection
+  deck: c8
+  summary: Connect fault detection, instrument transformers, relay settings, and breaker operation.
+  concept: Protection should clear the faulted element selectively while preserving healthy equipment when possible. An overcurrent relay measures through a current transformer, applies pickup and timing logic, and sends a trip signal to a breaker. Coordination requires a credible range of fault and load currents rather than a single operating point.
+  example: For an ideal 600:5 current transformer, 960 A primary current yields 8 A at the relay. A 5 A pickup is exceeded by a factor of 1.6; actual operating time depends on the relay’s curve, and CT saturation may affect measurement.
+  practice: If the same relay measures 4 A secondary, what primary current does that represent? Is pickup exceeded?
+  solution: The ratio is 120:1, so the primary current is 480 A. The relay current is below the 5 A pickup.
+
+- id: distribution
+  group: Stability, protection and distribution
+  title: Distribution networks
+  deck: c9
+  summary: Interpret radial feeder layouts, voltage drop, and the role of distribution equipment.
+  concept: Distribution feeders often have significant resistance as well as reactance. For a short balanced radial section, receiving-end real and reactive power both affect voltage drop. This linearized approximation assumes voltage is close to nominal and omits losses and regulator actions.
+  formula: "ΔVLL ≈ (R P₃φ + X Q₃φ) / VLL, using per-phase series impedances"
+  example: A 12.47 kV feeder section with R = 0.35 Ω and X = 0.40 Ω supplies 2.00 MW and 0.80 Mvar. Approximate drop is 0.0818 kV, or 0.656% of nominal.
+  lab:
+    title: Radial feeder voltage drop
+    prompt: Change reactive load while holding real power constant. Negative reactive power represents net capacitive injection.
+    inputs:
+      - {name: kv, label: Nominal voltage (kV line-to-line), value: 12.47, min: 1, max: 100}
+      - {name: r, label: Per-phase resistance (Ω), value: 0.35, min: 0, max: 10}
+      - {name: x, label: Per-phase reactance (Ω), value: 0.4, min: 0, max: 10}
+      - {name: p, label: Real load (MW), value: 2, min: 0, max: 50}
+      - {name: q, label: Reactive load (Mvar), value: 0.8, min: -50, max: 50}
+  practice: At the baseline real load, how much reactive power at the receiving bus would give approximately zero drop in this simplified model?
+  solution: Set R P + X Q = 0, so Q = −1.75 Mvar. This result is a first-order model check, not a recommendation for compensation.
+
+- id: load-flow
+  group: ELCT 751 supplements
+  title: Load flow
+  summary: Relate bus power injections to voltage angles and magnitudes in a network study.
+  concept: An AC load-flow solution enforces complex power balance at each bus. A slack bus fixes reference angle and voltage magnitude; PV buses specify real injection and voltage magnitude; PQ buses specify real and reactive injection. The simplified line model here keeps both voltage magnitudes fixed to isolate angle sensitivity.
+  formula: "P₁₂ = (|V₁| |V₂| / X) sin(θ₁ − θ₂) for a lossless series branch"
+  example: With 1.0 p.u. voltage magnitudes, X = 0.25 p.u., and a sending-to-receiving angle difference of 10°, the real flow is 0.6946 p.u. The small-angle approximation gives 0.6981 p.u.
+  lab:
+    title: Two-bus branch flow
+    prompt: Compare the AC calculation and small-angle approximation. The model holds voltage magnitudes fixed and omits resistance and shunt admittance.
+    inputs:
+      - {name: v1, label: Sending voltage magnitude (p.u.), value: 1, min: 0.5, max: 1.5}
+      - {name: v2, label: Receiving voltage magnitude (p.u.), value: 1, min: 0.5, max: 1.5}
+      - {name: x, label: Line reactance (p.u.), value: 0.25, min: 0.01, max: 2}
+      - {name: angle, label: Sending minus receiving angle (degrees), value: 10, min: -85, max: 85}
+  practice: What happens to the signed real-power flow when the angle changes from 10° to −10° with all other values fixed?
+  solution: The flow reverses to −0.6946 p.u. The sine is odd, so the magnitude is unchanged.
+
+- id: state-estimation
+  group: ELCT 751 supplements
+  title: State estimation
+  summary: Estimate a system state from redundant noisy measurements and evaluate residuals.
+  concept: Unlike load flow, state estimation starts with measurements rather than assumed exact injections. Weighted least squares fits a model to the observations by penalizing residuals according to measurement uncertainty. A network model generalizes this scalar example to multiple states and measurement functions.
+  formula: "x̂ = (w₁ z₁ + w₂ z₂) / (w₁ + w₂), where wᵢ = 1 / σᵢ² for independent sensors"
+  example: Two sensors measure the same voltage as 1.02 and 0.98 p.u., with standard deviations of 0.01 and 0.02 p.u. Their weights have a 4:1 ratio, so the estimated voltage is 1.012 p.u.
+  lab:
+    title: Weighted voltage estimate
+    prompt: Increase the uncertainty of one sensor and compare how its influence and residual change. This example assumes independent errors and direct voltage measurements.
+    inputs:
+      - {name: z1, label: Sensor 1 voltage (p.u.), value: 1.02, min: 0.5, max: 1.5}
+      - {name: z2, label: Sensor 2 voltage (p.u.), value: 0.98, min: 0.5, max: 1.5}
+      - {name: s1, label: Sensor 1 standard deviation (p.u.), value: 0.01, min: 0.0001, max: 1}
+      - {name: s2, label: Sensor 2 standard deviation (p.u.), value: 0.02, min: 0.0001, max: 1}
+  practice: What estimate results if both sensors are equally precise and return 1.02 and 0.98 p.u.?
+  solution: The estimate is their arithmetic mean, 1.00 p.u. Their signed residuals are +0.02 and −0.02 p.u.

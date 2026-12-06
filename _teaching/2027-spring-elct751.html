@@ -1,0 +1,179 @@
+---
+title: "ELCT 751: Advanced Power System Analysis and Design"
+description: "Spring 2027 course workspace for ELCT 751 at the University of South Carolina."
+excerpt: "Course syllabus, lecture notes, worked examples, and interactive power-system models."
+collection: teaching
+type: "Graduate Course"
+venue: "Spring 2027, University of South Carolina"
+date: 2027-01-11
+permalink: /teaching/elct751/
+layout: default
+author_profile: false
+share: false
+comments: false
+---
+<link rel="stylesheet" href="{{ '/assets/css/elct751.css' | relative_url }}">
+<script src="{{ '/assets/js/elct751.js' | relative_url }}" defer></script>
+{% assign modules = site.data.elct751 %}
+<main class="elct" id="course-workspace">
+  <aside class="elct-side" aria-label="Course navigation">
+    <a class="elct-back" href="{{ '/teaching/' | relative_url }}">&larr; All courses</a>
+    <p class="elct-label">University of South Carolina</p>
+    <a class="elct-code" data-course-nav href="#overview">ELCT 751</a>
+    <div class="elct-progress" hidden>
+      <label for="elct-reading">Reading progress</label>
+      <span id="elct-reading-count">0 / {{ modules.size }}</span>
+      <progress id="elct-reading" value="0" max="{{ modules.size }}"></progress>
+    </div>
+    <nav class="elct-nav" aria-label="Course sections">
+      <a data-course-nav href="#overview">Course overview</a>
+      <a data-course-nav href="#syllabus">Syllabus</a>
+      {% assign previous_group = "" %}
+      {% for module in modules %}
+        {% if previous_group != module.group %}
+          <p class="elct-label">{{ module.group | escape }}</p>
+          {% assign previous_group = module.group %}
+        {% endif %}
+        <a data-course-nav href="#{{ module.id }}"><span aria-hidden="true" class="elct-index">{{ forloop.index | prepend: '0' | slice: -2, 2 }}</span><span>{{ module.title | escape }}</span><span class="elct-tick" data-tick="{{ module.id }}" hidden aria-label="Reviewed">&#10003;</span></a>
+      {% endfor %}
+    </nav>
+  </aside>
+  <div class="elct-content">
+    <section data-course-view id="overview" aria-labelledby="overview-title">
+      <header class="elct-heading">
+        <p class="elct-label">ELCT 751 / Spring 2027 / Graduate · 3 credits</p>
+        <h1 id="overview-title" tabindex="-1">Advanced Power System Analysis and Design</h1>
+        <p>Model power networks, calculate fault currents, and explain how a grid responds to disturbances. Use the companion exercises to connect physical assumptions with numerical results.</p>
+        <div class="elct-actions">
+          <a class="elct-primary" href="#{{ modules.first.id }}" id="elct-resume">Start with Module 01</a>
+          <a class="elct-secondary" href="#syllabus">Syllabus</a>
+          <a class="elct-secondary" href="https://blackboard.sc.edu/">USC Blackboard <span aria-hidden="true">&#8599;</span></a>
+        </div>
+      </header>
+      <div class="elct-summary">
+        <div><span class="elct-label">Instructor</span><a href="mailto:fangxin@sc.edu">Dr. Xin Fang</a></div>
+        <div><span class="elct-label">Prerequisite</span><span>ELCT 551</span></div>
+        <div><span class="elct-label">Lecture material</span><span>9 core modules · 2 supplements</span></div>
+      </div>
+      <section aria-labelledby="lectures-title">
+        <h2 id="lectures-title">Lecture modules</h2>
+        <form class="elct-filters" hidden>
+          <label>Search <input type="search" placeholder="Search title or topic"></label>
+          <label><span id="elct-topic-label">Topic</span><select name="topic" aria-labelledby="elct-topic-label"><option value="">All topics</option>{% assign groups = modules | map: "group" | uniq %}{% for group in groups %}<option>{{ group | escape }}</option>{% endfor %}</select></label>
+          <label><span id="elct-status-label">Reading</span><select name="reading" aria-labelledby="elct-status-label"><option value="">All modules</option><option value="unread">Not reviewed</option><option value="read">Reviewed</option></select></label>
+        </form>
+        <p class="elct-match" id="elct-match" role="status" hidden></p>
+        {% assign groups = modules | map: "group" | uniq %}
+        {% for group in groups %}
+          <div class="elct-module-group">
+            <h3>{{ group | escape }}</h3>
+            <ol class="elct-modules">
+              {% for module in modules %}
+                {% if module.group == group %}
+                  <li data-course-card="{{ module.id }}" data-topic="{{ module.group | escape }}" data-keywords="{{ module.concept | escape }}">
+                    <span class="elct-index">{{ forloop.index | prepend: '0' | slice: -2, 2 }}</span>
+                    <div><a href="#{{ module.id }}">{{ module.title | escape }}</a><p>{{ module.summary | escape }}</p></div>
+                    <span class="elct-tick" data-tick="{{ module.id }}" hidden aria-label="Reviewed">&#10003;</span>
+                  </li>
+                {% endif %}
+              {% endfor %}
+            </ol>
+          </div>
+        {% endfor %}
+      </section>
+    </section>
+
+    <section data-course-view id="syllabus" aria-labelledby="syllabus-title">
+      <header class="elct-heading">
+        <p class="elct-label">ELCT 751 / Spring 2027</p>
+        <h1 id="syllabus-title" tabindex="-1">Course syllabus</h1>
+        <p>Advanced Power System Analysis and Design · University of South Carolina</p>
+        <p>Preliminary syllabus. Section details and course policies will be confirmed in Blackboard.</p>
+        <button type="button" class="elct-secondary" id="elct-print" hidden>Print syllabus</button>
+      </header>
+      <dl class="elct-logistics">
+        <dt>Instructor</dt><dd>Dr. Xin Fang, Electrical Engineering · <a href="mailto:fangxin@sc.edu">fangxin@sc.edu</a></dd>
+        <dt>Catalog</dt><dd><a href="https://academicbulletins.sc.edu/graduate/course-descriptions/elct/#:~:text=ELCT%20751">Advanced Power Systems Analysis</a>, 3 graduate credits. Prerequisite: ELCT 551.</dd>
+        <dt>Class meetings</dt><dd>See the Spring 2027 section in <a href="https://my.sc.edu/">Self Service Carolina</a> for meeting days, time, and room.</dd>
+        <dt>Office hours</dt><dd>To be announced in Blackboard. For an appointment, email the instructor.</dd>
+        <dt>Coursework</dt><dd><a href="https://blackboard.sc.edu/">USC Blackboard</a> for course announcements, full lecture slides, submissions, and grades.</dd>
+      </dl>
+      <h2>Learning outcomes</h2>
+      <ul>
+        <li>Represent three-phase networks, transformers, and equipment impedances on a coherent per-unit base.</li>
+        <li>Form network equations for computer-based load-flow studies, and distinguish calculated states from measurements used for state estimation.</li>
+        <li>Calculate balanced and unbalanced fault currents using Thevenin and sequence-network models.</li>
+        <li>Analyze rotor-angle stability after a disturbance, and explain how clearing and protection coordination affect system response.</li>
+        <li>Interpret radial-feeder voltage drop and document modeling assumptions, units, and numerical checks.</li>
+      </ul>
+      <h2>Materials</h2>
+      <p>Course reference: <cite>Power System Analysis and Design</cite>, 7th edition, by J. Duncan Glover and coauthors (Cengage). See Blackboard for assigned reading and software instructions. <a href="https://www.powerworld.com/">PowerWorld Simulator</a> is a companion tool for network studies.</p>
+      <h2>Spring 2027 calendar</h2>
+      <dl class="elct-logistics">
+        <dt>January 11</dt><dd>University classes begin</dd>
+        <dt>January 18</dt><dd>Martin Luther King Jr. Service Day; no classes</dd>
+        <dt>March 7–14</dt><dd>Spring break; no classes</dd>
+        <dt>April 26</dt><dd>Last day of classes</dd>
+        <dt>April 27</dt><dd>Reading day</dd>
+        <dt>April 28–May 5</dt><dd>University final exam period; section exam time to be confirmed</dd>
+      </dl>
+      <p><a href="https://www.sc.edu/about/offices_and_divisions/registrar/academic_calendars/2026-27_calendar.php">University Registrar academic calendar</a>. See the <a href="#overview">module sequence</a> for topics; Blackboard will have the section’s lecture and assessment schedule.</p>
+      <h2>Assessment and course policies</h2>
+      <p>Grading weights and scale, exam dates, attendance, late work, and collaboration rules will be confirmed in the section syllabus on Blackboard. Follow the instructions posted with each assignment or exam.</p>
+      <ul>
+        <li><a href="https://sc.edu/policies/ppm/staf625.pdf">USC Honor Code</a>: follow the university’s academic integrity policy and the assignment’s rules on collaboration and permitted tools.</li>
+        <li><a href="https://www.sc.edu/about/offices_and_divisions/student_disability_resource_center/">Student Disability Resource Center</a>: contact SDRC to request accommodations and share approved notices with the instructor.</li>
+      </ul>
+    </section>
+
+    {% for module in modules %}
+      <article data-course-view id="{{ module.id }}" aria-labelledby="{{ module.id }}-title">
+        <header class="elct-heading">
+          <p class="elct-label">Module {{ forloop.index | prepend: '0' | slice: -2, 2 }} / {{ module.group | escape }}</p>
+          <h1 id="{{ module.id }}-title" tabindex="-1">{{ module.title | escape }}</h1>
+          <p>{{ module.summary | escape }}</p>
+          <div class="elct-actions">
+            {% if module.deck %}<a class="elct-secondary" href="https://blackboard.sc.edu/">Slides on Blackboard <span aria-hidden="true">&#8599;</span></a>{% endif %}
+            <button type="button" class="elct-secondary elct-review" data-review="{{ module.id }}" aria-pressed="false" hidden>Mark as reviewed</button>
+          </div>
+        </header>
+        <h2>Key ideas</h2>
+        <p>{{ module.concept | escape }}</p>
+        {% if module.id == 'introduction' %}
+          <figure class="elct-figure">
+            <img src="{{ '/assets/images/elct751-one-line.svg' | relative_url }}" width="760" height="225" alt="A synchronous generator connects through a step-up transformer, a transmission line, and a step-down transformer to a load. Vertical bars mark the line buses.">
+            <figcaption>One-line diagram of a generator supplying a load through a transmission corridor.</figcaption>
+          </figure>
+        {% endif %}
+        {% if module.formula %}<p class="elct-formula">{{ module.formula | escape }}</p>{% endif %}
+        <h2>Worked example</h2>
+        <p>{{ module.example | escape }}</p>
+        {% if module.lab %}
+          <section class="elct-lab" aria-labelledby="{{ module.id }}-lab">
+            <h2 id="{{ module.id }}-lab">{{ module.lab.title | escape }}</h2>
+            <p>{{ module.lab.prompt | escape }}</p>
+            <form data-model="{{ module.id }}" hidden>
+              <div class="elct-inputs">
+                {% for input in module.lab.inputs %}
+                  <label>{{ input.label | escape }}
+                    <input type="number" name="{{ input.name }}" value="{{ input.value }}" min="{{ input.min }}" max="{{ input.max }}" step="any" required>
+                  </label>
+                {% endfor %}
+              </div>
+              <div class="elct-actions"><button type="submit" class="elct-primary">Calculate</button><button type="reset" class="elct-secondary">Reset</button></div>
+              <output aria-live="polite"></output>
+            </form>
+            <noscript><p>The worked example gives the default result. Enable JavaScript to calculate with different inputs.</p></noscript>
+          </section>
+        {% endif %}
+        <h2>Check your understanding</h2>
+        <p>{{ module.practice | escape }}</p>
+        <details><summary>Show solution</summary><p>{{ module.solution | escape }}</p></details>
+        <nav class="elct-pager" aria-label="Adjacent modules">
+          {% unless forloop.first %}{% assign prev_index = forloop.index0 | minus: 1 %}<a href="#{{ modules[prev_index].id }}">&larr; {{ modules[prev_index].title | escape }}</a>{% else %}<a href="#overview">&larr; Course overview</a>{% endunless %}
+          {% unless forloop.last %}<a href="#{{ modules[forloop.index].id }}">{{ modules[forloop.index].title | escape }} &rarr;</a>{% else %}<a href="#syllabus">Syllabus &rarr;</a>{% endunless %}
+        </nav>
+      </article>
+    {% endfor %}
+  </div>
+</main>

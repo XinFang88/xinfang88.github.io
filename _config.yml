@@ -12,7 +12,7 @@ title                    : "Xin Fang | IDEAL Lab"
 title_separator          : "-"
 name                     : &name "Xin Fang"
 description              : &description "Power systems, grid dynamics, optimization, and intelligent decarbonization at the University of South Carolina."
-URL                      : "https://xinfang88.github.io" # the base hostname & protocol for your site e.g. "https://mmistakes.github.io"
+url                      : "https://xinfang88.github.io" # the base hostname & protocol for your site e.g. "https://mmistakes.github.io"
 baseurl                  : "" # the subpath of your site, e.g. "/blog"
 repository               : "XinFang88/xinfang88.github.io"
 

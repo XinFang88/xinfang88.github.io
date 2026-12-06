@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 225" width="760" height="225">
+  <rect width="760" height="225" fill="#f6f6f5"/>
+  <g fill="none" stroke="#73000a" stroke-width="3">
+    <path d="M87 94H155m49 0h55m0 0h239m0 0h55m49 0h70"/>
+    <circle cx="61" cy="94" r="26"/>
+    <path d="M46 94q7-16 15 0t15 0M259 63v62m239-62v62m174-31 20 0m-12-7 12 7-12 7"/>
+    <circle cx="171" cy="94" r="16"/>
+    <circle cx="188" cy="94" r="16"/>
+    <circle cx="569" cy="94" r="16"/>
+    <circle cx="586" cy="94" r="16"/>
+  </g>
+  <g fill="#222429" font-family="Arial, sans-serif" text-anchor="middle" font-size="17">
+    <text x="61" y="151">Generator</text>
+    <text x="180" y="151">Step-up</text>
+    <text x="180" y="174">transformer</text>
+    <text x="378" y="151">Transmission line</text>
+    <text x="578" y="151">Step-down</text>
+    <text x="578" y="174">transformer</text>
+    <text x="693" y="151">Load</text>
+    <text x="259" y="50">Bus 1</text>
+    <text x="498" y="50">Bus 2</text>
+  </g>
+</svg>
