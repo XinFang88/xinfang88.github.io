@@ -219,6 +219,287 @@ def estimated_voltage():
     return fig
 
 
+def study_models():
+    fig, ax = diagram()
+    for y, name, result, fill in [
+        (3.66, "Load flow", "Bus voltages and branch loading", PALE_BLUE),
+        (2.20, "Short circuit", "Fault current and voltage at buses", PALE_RED),
+        (0.74, "Stability", "Frequency or rotor angle vs. time", PAPER),
+    ]:
+        box(ax, 0.3, y, 2.8, 0.65, name, fill)
+        arrow(ax, (3.3, y + 0.325), (4.08, y + 0.325), MUTED)
+        ax.text(4.36, y + 0.325, result, va="center", fontsize=17)
+    return fig
+
+
+def hvdc_link():
+    fig, ax = diagram()
+    label(ax, 0.88, 2.40, "Sending AC\nsystem")
+    label(ax, 9.12, 2.40, "Receiving AC\nsystem")
+    box(ax, 2.0, 2.44, 1.8, 1.37, "AC to DC\nconverter", PALE_BLUE)
+    box(ax, 6.2, 2.44, 1.8, 1.37, "DC to AC\nconverter", PALE_BLUE)
+    for start, end in [(0.88, 1.96), (3.80, 6.08), (8.04, 9.12)]:
+        arrow(ax, (start, 3.13), (end, 3.13), GARNET)
+    label(ax, 5, 3.67, "DC line", color=GARNET)
+    label(ax, 5, 1.34, "Power transfers without a direct AC phase connection.")
+    return fig
+
+
+def rms_waveform():
+    fig, ax = plot("Time (cycles)", "Instantaneous voltage (V)")
+    t = np.linspace(0, 1, 400)
+    peak = 100 * np.sqrt(2)
+    ax.plot(t, peak * np.cos(2 * np.pi * t), color=GARNET, lw=3, label="Sinusoid")
+    ax.axhline(100, color=TEAL, ls="--", lw=2, label="RMS magnitude")
+    ax.set(xlim=(0, 1), ylim=(-160, 172), xticks=[0, .25, .5, .75, 1])
+    ax.annotate("Peak: 141.4 V", (0, peak), (0.12, 146), color=GARNET,
+                arrowprops={"arrowstyle": "->", "color": GARNET})
+    ax.legend(loc="lower left", fontsize=14)
+    return fig
+
+
+def three_phase_waveforms():
+    fig, ax = plot("Time (cycles)", "Instantaneous voltage (normalized)")
+    t = np.linspace(0, 1, 600)
+    for phase, shift, color, style in [
+        ("A", 0, GARNET, "-"), ("B", -120, TEAL, "--"), ("C", 120, BLUE, "-."),
+    ]:
+        ax.plot(t, np.cos(2 * np.pi * t + np.deg2rad(shift)),
+                label=phase, color=color, lw=2.7, ls=style)
+    ax.set(xlim=(0, 1), ylim=(-1.15, 1.39), xticks=[0, 1/3, 2/3, 1],
+           xticklabels=["0", "1/3", "2/3", "1"])
+    ax.legend(loc="upper center", ncols=3, fontsize=14)
+    return fig
+
+
+def transformer_bases():
+    fig, ax = diagram()
+    box(ax, 0.38, 2.46, 3.0, 1.30, "345 kV base\n595.125 ohms", PALE_RED)
+    box(ax, 6.62, 2.46, 3.0, 1.30, "34.5 kV base\n5.95125 ohms", PALE_BLUE)
+    arrow(ax, (3.57, 3.10), (6.43, 3.10), MUTED)
+    label(ax, 5, 3.61, "10:1", color=MUTED)
+    label(ax, 5, 1.53, "Common power base: 200 MVA", weight="bold")
+    label(ax, 5, 0.73, "Leakage reactance: 0.08 p.u. on either coherent base")
+    return fig
+
+
+def wye_voltage_difference():
+    fig, ax = phasor_axes((-0.93, 1.95), (-1.07, 1.29))
+    van, vbn = 1 + 0j, np.exp(-2j * np.pi / 3)
+    vab = van - vbn
+    arrow(ax, (0, 0), (van.real, van.imag), TEAL)
+    arrow(ax, (0, 0), (vbn.real, vbn.imag), BLUE)
+    arrow(ax, (0, 0), (vab.real, vab.imag), GARNET)
+    ax.plot([van.real, vab.real], [van.imag, vab.imag], "--", color=LINE, lw=1.6)
+    label(ax, 0.69, -0.17, r"$V_{AN}:\ 1\angle 0^\circ$", color=TEAL)
+    label(ax, -0.05, -0.94, r"$V_{BN}:\ 1\angle -120^\circ$", color=BLUE)
+    label(ax, 0.99, 1.05, r"$V_{AB}:\ \sqrt{3}\angle 30^\circ$", color=GARNET)
+    return fig
+
+
+def wire(ax, points, color=MUTED):
+    xs, ys = zip(*points)
+    ax.plot(xs, ys, color=color, lw=2.2, solid_capstyle="round", zorder=1)
+
+
+def fault_thevenin():
+    fig, ax = diagram()
+    wire(ax, [(1.4, 3.64), (8.6, 3.64), (8.6, 1.43), (1.4, 1.43), (1.4, 3.64)])
+    box(ax, 3.02, 3.20, 3.96, 0.88, "Generator path: j0.150 p.u.", PALE_RED)
+    box(ax, 3.02, 0.99, 3.96, 0.88, "Motor path: j0.505 p.u.", PALE_BLUE)
+    ax.scatter([1.4, 8.6], [2.53, 2.53], color=GARNET, s=65, zorder=4)
+    label(ax, 0.65, 2.53, "Ref.")
+    label(ax, 9.23, 2.53, "Fault\nbus")
+    label(ax, 5, 2.52, r"$Z_{th} = j0.11565$ p.u.", weight="bold")
+    return fig
+
+
+def zbus_response():
+    fig, ax = diagram()
+    box(ax, 0.37, 1.83, 2.54, 1.35, "Fault at bus k\nCurrent change", PALE_RED)
+    box(ax, 3.62, 1.83, 2.76, 1.35, "Column k of\nZbus", PAPER)
+    box(ax, 7.08, 1.83, 2.54, 1.35, "Voltage changes\nat all buses", PALE_BLUE)
+    arrow(ax, (2.91, 2.505), (3.57, 2.505), MUTED)
+    arrow(ax, (6.38, 2.505), (7.02, 2.505), MUTED)
+    label(ax, 5, 0.83, r"$\Delta V_i = Z_{ik}\Delta I_k,\qquad \Delta I_k=-I_f$")
+    return fig
+
+
+def sequence_patterns():
+    fig, axes = plt.subplots(1, 3, figsize=(8.8, 4.8), layout="constrained")
+    for ax, title, angles in zip(
+        axes, ("Positive", "Negative", "Zero"),
+        ((0, -120, 120), (0, 120, -120), (0, 0, 0)),
+    ):
+        ax.set(xlim=(-1.18, 1.38), ylim=(-1.19, 1.19), aspect="equal")
+        ax.set_axis_off()
+        ax.axhline(0, color=LINE, lw=1)
+        ax.axvline(0, color=LINE, lw=1)
+        ax.set_title(title, color=INK, fontweight="bold")
+        if title == "Zero":
+            arrow(ax, (0, 0), (1, 0), GARNET)
+            label(ax, 0.58, 0.25, "A, B, C")
+            continue
+        for phase, degrees, color in zip("ABC", angles, (GARNET, TEAL, BLUE)):
+            theta = np.deg2rad(degrees)
+            x, y = np.cos(theta), np.sin(theta)
+            arrow(ax, (0, 0), (x, y), color)
+            label(ax, 1.22 * x, 1.11 * y + (0.18 if degrees == 0 else 0), phase, color=color)
+    return fig
+
+
+def zero_sequence_return():
+    fig, ax = diagram()
+    label(ax, 2.55, 4.17, "Grounded wye", weight="bold")
+    label(ax, 7.48, 4.17, "Delta terminals", weight="bold")
+    wire(ax, [(0.65, 2.81), (4.52, 2.81)])
+    box(ax, 1.05, 2.43, 1.26, 0.76, r"$Z_Y$")
+    box(ax, 2.70, 2.43, 1.24, 0.76, r"$3Z_n$", PALE_BLUE)
+    wire(ax, [(4.52, 2.81), (4.52, 2.39)])
+    for y, half in [(2.39, 0.25), (2.23, 0.17), (2.07, 0.09)]:
+        wire(ax, [(4.52 - half, y), (4.52 + half, y)])
+    wire(ax, [(5.71, 2.81), (7.16, 2.81)])
+    wire(ax, [(7.79, 2.81), (9.25, 2.81)])
+    ax.scatter([7.16, 7.79], [2.81, 2.81], facecolor="white", edgecolor=GARNET, s=65, zorder=5)
+    label(ax, 2.55, 1.23, "Neutral provides a return")
+    label(ax, 7.48, 1.23, "Open to external zero sequence")
+    return fig
+
+
+def ground_fault_series():
+    fig, ax = diagram()
+    y = 2.61
+    wire(ax, [(0.45, y), (9.55, y)])
+    box(ax, 0.43, 2.10, 1.65, 1.02, "Prefault\n1.05 p.u.", PALE_RED)
+    for x, seq, value in [(2.33, 1, ".13893"), (4.72, 2, ".14562"), (7.11, 0, ".250")]:
+        box(ax, x, 2.1, 2.02, 1.02, rf"$Z_{seq}=j0{value}$", PALE_BLUE)
+    arrow(ax, (1.2, 3.76), (8.8, 3.76), GARNET)
+    label(ax, 5.0, 4.20, "Same current in each sequence", color=GARNET)
+    label(ax, 5.0, 1.16, "Bolted ground fault at bus 2; impedances in p.u.")
+    return fig
+
+
+def fault_sequence_connections():
+    fig, ax = diagram()
+    label(ax, 2.32, 4.42, "Line to line", weight="bold")
+    label(ax, 7.48, 4.42, "Double line to ground", weight="bold")
+    wire(ax, [(0.25, 2.66), (4.48, 2.66)])
+    box(ax, 0.67, 2.25, 1.37, 0.82, r"$Z_1$", PALE_RED)
+    box(ax, 2.60, 2.25, 1.37, 0.82, r"$Z_2$", PALE_BLUE)
+    label(ax, 2.30, 1.10, r"$Z_0$ not in the circuit")
+    wire(ax, [(5.04, 2.66), (7.28, 2.66)])
+    wire(ax, [(7.28, 2.66), (7.28, 3.47), (9.57, 3.47), (9.57, 1.84), (7.28, 1.84), (7.28, 2.66)])
+    wire(ax, [(9.57, 2.66), (9.94, 2.66)])
+    box(ax, 5.39, 2.25, 1.34, 0.82, r"$Z_1$", PALE_RED)
+    box(ax, 7.76, 3.06, 1.36, 0.82, r"$Z_2$", PALE_BLUE)
+    box(ax, 7.76, 1.43, 1.36, 0.82, r"$Z_0$", PAPER)
+    ax.scatter([7.28, 9.57], [2.66, 2.66], color=MUTED, s=32)
+    label(ax, 7.50, 0.75, "Negative and zero in parallel")
+    return fig
+
+
+def equal_area_criterion():
+    fig, ax = plot("Power angle (degrees)", "Power (p.u.)")
+    mechanical, pre_limit, post_limit = 0.8, 1.6, 1.2
+    start = np.arcsin(mechanical / pre_limit)
+    unstable = np.pi - np.arcsin(mechanical / post_limit)
+    critical = np.arccos(np.cos(unstable) + mechanical / post_limit * (unstable - start))
+    theta = np.linspace(0, np.pi, 400)
+    degrees = np.rad2deg
+    ax.plot(degrees(theta), pre_limit * np.sin(theta), color=MUTED, ls=":", lw=1.8, label="Prefault")
+    ax.plot(degrees(theta), post_limit * np.sin(theta), color=TEAL, lw=2.6, label="Postfault")
+    ax.axhline(mechanical, color=GARNET, lw=2, ls="--", label="Mechanical")
+    ax.hlines(0, degrees(start), degrees(critical), color=GARNET, linewidth=2.4)
+    accelerating = np.linspace(start, critical)
+    decelerating = np.linspace(critical, unstable)
+    ax.fill_between(degrees(accelerating), 0, mechanical, color=GARNET, alpha=.22)
+    ax.fill_between(degrees(decelerating), mechanical, post_limit * np.sin(decelerating), color=TEAL, alpha=.26)
+    ax.axvline(degrees(critical), color=MUTED, ls="--", lw=1.2)
+    label(ax, degrees(critical) + 4.5, .09, r"$\delta_c$", color=MUTED)
+    for x, y, name in [(47, .28, r"$A_1$"), (96, .96, r"$A_2$")]:
+        label(ax, x, y, name, weight="bold")
+    ax.set(xlim=(0, 180), ylim=(-.06, 1.84), xticks=[0, 30, 60, 90, 120, 150, 180])
+    ax.legend(loc="upper right", ncols=3, fontsize=11.5)
+    return fig
+
+
+def common_base_inertia():
+    fig, ax = diagram()
+    box(ax, 0.3, 3.12, 4.07, 1.0, "Machine 1\n2.0 s on 500 MVA", PALE_RED)
+    box(ax, 5.63, 3.12, 4.07, 1.0, "Machine 2\n2.5 s on 300 MVA", PALE_BLUE)
+    arrow(ax, (2.33, 2.98), (3.87, 1.75), GARNET)
+    arrow(ax, (7.67, 2.98), (6.13, 1.75), TEAL)
+    label(ax, 2.18, 2.34, "10 s term", color=GARNET)
+    label(ax, 7.82, 2.34, "7.5 s term", color=TEAL)
+    box(ax, 2.52, 0.63, 4.96, 1.0, "17.5 s on 100 MVA\nif the angles swing together")
+    return fig
+
+
+def relay_trip_chain():
+    fig, ax = diagram()
+    for x, title, action, fill in [
+        (0.18, "Instrument\ntransformer", "Scales the signal", PALE_BLUE),
+        (3.73, "Protective\nrelay", "Decides and trips", PAPER),
+        (7.28, "Circuit\nbreaker", "Interrupts current", PALE_RED),
+    ]:
+        box(ax, x, 2.28, 2.54, 1.44, title, fill)
+        label(ax, x + 1.27, 1.51, action)
+    arrow(ax, (2.75, 3), (3.64, 3), MUTED)
+    arrow(ax, (6.30, 3), (7.19, 3), GARNET)
+    return fig
+
+
+def directional_relays():
+    fig, ax = diagram()
+    wire(ax, [(1.02, 2.66), (8.98, 2.66)])
+    box(ax, 0.18, 2.10, 1.84, 1.12, "Source L", PALE_BLUE)
+    box(ax, 7.98, 2.10, 1.84, 1.12, "Source R", PALE_BLUE)
+    for x in (3.38, 6.62):
+        ax.scatter([x], [2.66], color=TEAL, s=75, zorder=5)
+        label(ax, x, 1.79, "Relay", color=TEAL)
+    ax.scatter([5], [2.66], color=GARNET, s=155, marker="x", linewidth=3, zorder=5)
+    label(ax, 5, 1.29, "Internal fault", color=GARNET, weight="bold")
+    arrow(ax, (3.21, 3.54), (4.60, 3.54), TEAL)
+    arrow(ax, (6.79, 3.54), (5.40, 3.54), TEAL)
+    label(ax, 3.90, 4.01, "Forward", color=TEAL)
+    label(ax, 6.10, 4.01, "Forward", color=TEAL)
+    return fig
+
+
+def feeder_topologies():
+    fig, ax = diagram()
+    label(ax, 1.05, 3.57, "Radial", weight="bold")
+    label(ax, 1.05, 1.57, "Loop", weight="bold")
+    wire(ax, [(2.20, 3.57), (8.38, 3.57)], GARNET)
+    wire(ax, [(2.20, 1.70), (5.43, 1.70)], GARNET)
+    wire(ax, [(6.12, 1.70), (8.38, 1.70), (8.38, .59), (2.20, .59), (2.20, 1.70)], TEAL)
+    ax.scatter([2.20, 4.1, 6.19, 8.38], [3.57] * 4, color=GARNET, s=45, zorder=3)
+    ax.scatter([5.43, 6.12], [1.70] * 2, facecolor="white", edgecolor=INK, s=45, zorder=3)
+    ax.scatter([2.20], [1.70], color=GARNET, s=50, zorder=3)
+    label(ax, 5.77, 2.33, "Normally open point")
+    label(ax, 2.33, 4.20, "Substation")
+    label(ax, 8.45, 4.20, "End load")
+    return fig
+
+
+def receiving_end_compensation():
+    fig, ax = diagram()
+    wire(ax, [(0.46, 3.07), (9.54, 3.07)], GARNET)
+    box(ax, .34, 2.59, 2.2, 0.96, "Substation", PALE_RED)
+    box(ax, 3.34, 2.59, 2.18, 0.96, r"$3 + j6\ \Omega$")
+    box(ax, 7.48, 2.59, 2.18, 0.96, "Load", PALE_BLUE)
+    ax.scatter([6.55], [3.07], color=TEAL, s=50, zorder=4)
+    wire(ax, [(6.55, 3.07), (6.55, 1.85)], TEAL)
+    wire(ax, [(6.26, 1.85), (6.84, 1.85)], TEAL)
+    wire(ax, [(6.26, 1.65), (6.84, 1.65)], TEAL)
+    wire(ax, [(6.55, 1.65), (6.55, 1.21)], TEAL)
+    for y, half in [(1.21, 0.24), (1.07, 0.16), (0.93, 0.08)]:
+        wire(ax, [(6.55 - half, y), (6.55 + half, y)], TEAL)
+    label(ax, 8.05, 1.76, "Shunt capacitor", color=TEAL)
+    label(ax, 4.88, 4.10, r"Feeder carries net $Q_{load}-Q_c$ to the receiving bus")
+    return fig
+
+
 def main():
     plt.rcParams.update({
         "font.size": 15, "axes.labelcolor": INK, "text.color": INK,
@@ -229,6 +510,11 @@ def main():
         pumped_storage, parallel_branch_current, transformer_ratio, fault_current,
         balanced_voltages, ground_fault_voltages, swing_angle, protection_timing,
         feeder_capacitor, two_bus_flow, estimated_voltage,
+        study_models, hvdc_link, rms_waveform, three_phase_waveforms,
+        transformer_bases, wye_voltage_difference, fault_thevenin, zbus_response,
+        sequence_patterns, zero_sequence_return, ground_fault_series, fault_sequence_connections,
+        equal_area_criterion, common_base_inertia, relay_trip_chain, directional_relays,
+        feeder_topologies, receiving_end_compensation,
     ):
         fig = make()
         fig.savefig(OUT / (make.__name__.replace("_", "-") + ".png"), dpi=150)

@@ -66,6 +66,9 @@ layout: default
       <p>{{ topic.text | strip | escape }}</p>
       {% if topic.equation %}<p class="elct-formula">{{ topic.equation | escape }}</p>{% endif %}
       {% if current.formula and page.submodule == lesson.formula_topic %}<p class="elct-formula">{{ current.formula | escape }}</p>{% endif %}
+      {% if topic.figure %}
+        {% include elct751-figure.html kind='concept' title=topic.title figure=topic.figure %}
+      {% endif %}
       {% if page.module_id == 'introduction' and page.submodule == 2 %}
         <figure class="elct-figure">
           <img src="{{ '/assets/images/elct751-one-line.svg' | relative_url }}" width="760" height="225" alt="A synchronous generator connects through a step-up transformer, a transmission line, and a step-down transformer to a load. Vertical bars mark the line buses.">

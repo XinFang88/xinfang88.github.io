@@ -26,6 +26,10 @@ introduction:
         bus names, voltage levels, and breaker status. An open breaker changes what is electrically
         connected even though the physical line remains in place.
     - title: Match the study to the question
+      figure:
+        file: study-models.png
+        alt: Load flow gives bus voltages and branch loading. A short-circuit study gives fault current and bus voltages. A stability study gives frequency or rotor angle over time.
+        caption: The lecture’s three computer studies answer different questions about the same network.
       text: >
         Ask what quantity must be predicted. Use load flow for steady-state bus voltages and line
         loadings; short-circuit analysis for the current immediately after a fault; and dynamic
@@ -34,6 +38,10 @@ introduction:
         differently. The course slides introduce PowerWorld and ANDES as examples of tools that
         implement power-system studies.
     - title: Dispatch, storage, and grid operation
+      figure:
+        file: hvdc-link.png
+        alt: Power passes from the sending AC system through an AC-to-DC converter, along a DC line, and through a DC-to-AC converter into the receiving system.
+        caption: In a point-to-point HVDC link, the converters transfer power without a direct AC connection between the two terminal buses.
       text: >
         Scheduling decides when equipment should run; real-time operation responds to actual demand
         and disturbances. Storage can be either a load or a source, depending on its operating
@@ -64,6 +72,10 @@ fundamentals:
     - Use Y and delta voltage-current relationships before calculating three-phase power.
   topics:
     - title: From waveforms to phasors
+      figure:
+        file: rms-waveform.png
+        alt: A cosine voltage over one cycle peaks at 141.4 V. A horizontal guide marks its RMS magnitude of 100 V.
+        caption: The sinusoid in Example 2.1 has a peak of about 141.4 V and an RMS magnitude of 100 V. The phasor uses the RMS magnitude.
       text: >
         Write a voltage as a cosine with a magnitude and phase angle at a single frequency. Divide
         its peak by the square root of two to obtain the RMS magnitude. Use rectangular form
@@ -81,6 +93,10 @@ fundamentals:
         is √(P² + Q²), not P + Q.
       equation: "S = VI* = P + jQ; power factor = P / |S| for a consuming load"
     - title: Balanced three-phase circuits
+      figure:
+        file: three-phase-waveforms.png
+        alt: Three equally sized voltage waves are separated by one-third of a cycle. Phase A reaches its positive peak at zero, phase B at one-third, and phase C at two-thirds.
+        caption: The balanced ABC set reaches its positive peaks in the order A, B, C. One-third of a cycle corresponds to 120 electrical degrees.
       text: >
         If the three phases have equal magnitudes and are 120° apart, solve one phase and
         reconstruct the rest by rotation. In Y, the line current is the winding current and
@@ -131,6 +147,10 @@ transformers:
         but neglects resistance and excitation.
       equation: "a = NH / NL; Z referred to the high side = a² ZL"
     - title: Choose coherent per-unit bases
+      figure:
+        file: transformer-bases.png
+        alt: On a common 200 MVA base, the 345 kV side uses 595.125 ohms and the 34.5 kV side uses 5.95125 ohms. The leakage reactance is 0.08 per unit on either side.
+        caption: Example 3.8 uses the rated voltage ratio to propagate the base. The impedance bases differ by 100, but the per-unit leakage reactance is unchanged.
       text: >
         Pick one three-phase power base for the study and one line-to-line voltage base in
         a starting voltage zone. Use the rated line-to-line ratio to propagate the base into
@@ -145,6 +165,10 @@ transformers:
         The old and new voltage bases in the conversion must refer to the same side.
       equation: "Zpu,new = Zpu,old (Sbase,new / Sbase,old)(Vbase,old / Vbase,new)²"
     - title: Connection and phase displacement
+      figure:
+        file: wye-voltage-difference.png
+        alt: The phase-A and phase-B voltage phasors have unit magnitude and angles of 0 and minus 120 degrees. Their difference has magnitude square root of three and angle plus 30 degrees.
+        caption: In a positive-sequence wye set, subtracting the B-to-neutral voltage from the A-to-neutral voltage gives the A-to-B line voltage. This 30° shift is not a transformer vector-group specification.
       text: >
         A winding ratio compares winding voltages, not necessarily line-to-line voltages.
         Account for the √3 conversion for a Y side. A delta-to-Y connection introduces a
@@ -187,6 +211,10 @@ symmetrical-faults:
         offset persist longer. Symmetrical RMS current alone is therefore not a complete
         description of the first current peak.
     - title: Use the network appropriate to the first few cycles
+      figure:
+        file: fault-thevenin.png
+        alt: From the fault bus, the generator reactance of j0.150 and motor path reactance of j0.505 per unit are in parallel to the reference, giving j0.11565 per unit.
+        caption: With the source voltages suppressed in Example 8.3, both paths share the same two endpoints. Reduce them in parallel before calculating fault current.
       text: >
         A balanced three-phase fault produces a positive-sequence current set. For the initial
         AC component, represent synchronous machines with subtransient reactance, including relevant
@@ -194,6 +222,10 @@ symmetrical-faults:
         the driving-point impedance with independent sources suppressed. A metal-to-metal fault
         is modeled as zero fault impedance.
     - title: How a study scales to many buses
+      figure:
+        file: zbus-response.png
+        alt: A current change at faulted bus k multiplies column k of the bus-impedance matrix, yielding the change in voltage at each bus.
+        caption: A fault that withdraws current at one bus changes voltages throughout the network. At the faulted bus itself, the relevant impedance is the diagonal entry.
       text: >
         A bus-impedance matrix relates injected current to bus voltage. With a consistent bus and
         reference definition, the diagonal at the selected bus gives its driving-point impedance.
@@ -240,6 +272,10 @@ sequence-networks:
     - Decide whether grounding and transformer connections allow zero-sequence current.
   topics:
     - title: Three patterns, one phase set
+      figure:
+        file: sequence-patterns.png
+        alt: In positive sequence B lags A by 120 degrees and C leads by 120. In negative sequence B and C swap. In zero sequence all three phasors point together.
+        caption: Compare phase order first. Equal amplitudes alone do not distinguish positive, negative, and zero sequence.
       text: >
         With positive phase order ABC, the phase-B phasor lags phase A by 120° and C leads A by
         120°. Negative sequence reverses that order. In zero sequence the three phasors are equal
@@ -261,6 +297,10 @@ sequence-networks:
         networks are unexcited until the fault connects them. Select the impedance and source
         assumptions for each sequence explicitly rather than copying the positive network.
     - title: Ground and the transformer matter
+      figure:
+        file: zero-sequence-return.png
+        alt: The grounded-wye zero-sequence path includes phase impedance and three times the neutral impedance in series. The delta model is open at its external zero-sequence terminals.
+        caption: In grounded wye, the neutral carries the sum of the three equal currents. Delta can support internal circulation but blocks external zero-sequence line current.
       text: >
         Three equal zero-sequence currents require a return for their sum. In a grounded
         wye, that return can be the neutral: a neutral impedance Zn contributes 3Zn in the
@@ -297,6 +337,10 @@ unsymmetrical-faults:
         connected and which fault currents must be zero. Sequence coupling happens at that
         connection even though the unfaulted parts of the networks are modeled separately.
     - title: Single line to ground
+      figure:
+        file: ground-fault-series.png
+        alt: The 1.05 per-unit prefault source drives the series positive-, negative-, and zero-sequence reactances of 0.13893, 0.14562, and 0.250 per unit.
+        caption: Example 10.3 connects all three sequence networks in series at bus 2. For this bolted fault, the additional fault impedance is zero.
       text: >
         For an A-to-ground fault, B and C do not inject current into the fault and the phase-A
         voltage there is Zf Ia. Transforming [Ia, 0, 0] gives three equal sequence currents.
@@ -304,6 +348,10 @@ unsymmetrical-faults:
         multiplied by three in that series connection because the current through the physical
         fault path is Ia, not Ia/3.
     - title: Compare phase-to-phase and double-ground faults
+      figure:
+        file: fault-sequence-connections.png
+        alt: In the bolted line-to-line case, positive and negative impedances are in series, with no zero-sequence path. In the bolted double-ground case, the positive impedance is in series with negative and zero impedances in parallel.
+        caption: These are the equivalent impedances seen by the positive-sequence source for the two bolted fault cases. The source itself is omitted from the drawing.
       text: >
         A B-to-C fault without ground has equal and opposite B and C currents and no A current
         into the fault. Their sum is zero, so the zero-sequence network is not involved.
@@ -367,6 +415,10 @@ stability:
         constant H is stored kinetic energy at rated speed divided by machine MVA rating.
         Use electrical radians and ωs = 2πf when integrating the per-unit model shown here.
     - title: From the power-angle curve to equal areas
+      figure:
+        file: equal-area-criterion.png
+        alt: A1 is shaded between mechanical input and zero electrical output from the initial angle to the clearing angle. A2 is shaded between the postfault power curve and mechanical input from clearing to the unstable equilibrium.
+        caption: Illustrative single-machine curves for the lecture’s equal-area method. At critical clearing the lost electrical output during the fault and the available postfault braking give equal areas A1 and A2.
       text: >
         For a classical machine connected to a strong grid through a lossless reactance,
         electrical power follows the sine curve below. Use separate prefault, fault-on, and
@@ -376,6 +428,10 @@ stability:
         case equates the accelerating area to the available decelerating area before the
         postfault unstable equilibrium. The criterion is not a general multimachine test.
     - title: When to simulate in time
+      figure:
+        file: common-base-inertia.png
+        alt: Machine 1 contributes a 10-second common-base inertia term and machine 2 contributes 7.5 seconds. Their sum is 17.5 seconds on a 100 MVA base when they swing together.
+        caption: Example 12.2 reduces two machines to one only under the common-angle assumption. Otherwise their separate rotor trajectories matter.
       text: >
         A more detailed study integrates angle, speed, and control states while solving the
         network equations as the fault is applied and cleared. Multiple machines may not
@@ -411,6 +467,10 @@ protection:
     - Select the principle behind overcurrent, directional, distance, and differential relaying.
   topics:
     - title: From measurement to interruption
+      figure:
+        file: relay-trip-chain.png
+        alt: An instrument transformer sends a scaled measurement to a protective relay. The relay sends a trip command to the circuit breaker, which interrupts primary current.
+        caption: The three protection components have distinct jobs. A relay issues the command; the breaker interrupts current.
       text: >
         Current transformers and voltage transformers provide scaled signals. A relay decides
         whether a trip is warranted and issues the command; a breaker interrupts the
@@ -425,6 +485,10 @@ protection:
         value. The upstream backup must allow enough time for the primary relay and
         breaker to clear, with allowance for equipment and measurement uncertainties.
     - title: Choose the signal that locates the fault
+      figure:
+        file: directional-relays.png
+        alt: Two sources feed one line. The left relay looks to the right and the right relay looks to the left, so a fault between them is forward at both ends.
+        caption: In the two-source lecture case, forward means into the protected line, not the same geographic direction at both terminals.
       text: >
         Simple overcurrent often works when the source is at one end of a radial feeder.
         With two sources, a directional element can use a voltage reference to distinguish
@@ -469,6 +533,10 @@ distribution:
     - Use the lecture's capacitor-placement rule only under its uniform-load assumption.
   topics:
     - title: Primary, secondary, and feeder topology
+      figure:
+        file: feeder-topologies.png
+        alt: A radial feeder has a single path from substation to end load. A loop returns to the substation but has a normally open point between feeder sections.
+        caption: A normally open loop offers an alternate restoration path after isolating a fault, while avoiding a closed loop in normal service.
       text: >
         A substation supplies primary feeders. Distribution transformers step primary
         voltage down to secondary mains or individual services. A radial feeder has one
@@ -477,6 +545,10 @@ distribution:
         Networked supply offers multiple paths but requires more elaborate protection and
         operation. The appropriate layout depends on load density and reliability needs.
     - title: Why voltage drops along a feeder
+      figure:
+        file: receiving-end-compensation.png
+        alt: A substation supplies a load through a feeder with 3 plus j6 ohms of per-phase series impedance. A shunt capacitor is connected at the load bus, reducing the net reactive demand seen by the feeder.
+        caption: Redrawn from the Chapter 15 feeder in Figure 15.22. Putting the bank at the receiving bus reduces the reactive flow through the feeder series impedance.
       text: >
         In a balanced short-line approximation, the receiving voltage is close to nominal
         and the real part of the series drop dominates the voltage-magnitude change. Both

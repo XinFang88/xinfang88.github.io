@@ -1,0 +1,5 @@
+{% assign figure_url = '/assets/images/elct751/' | append: include.figure.file | relative_url %}
+<figure class="elct-figure elct-course-figure elct-{{ include.kind }}-figure">
+  <img src="{{ figure_url }}" width="1320" height="720" loading="lazy" alt="{{ include.figure.alt | escape }}">
+  <figcaption>{{ include.figure.caption | escape }} <a href="{{ figure_url }}" aria-label="View full-size figure: {{ include.title | escape }}">View full-size figure</a></figcaption>
+</figure>

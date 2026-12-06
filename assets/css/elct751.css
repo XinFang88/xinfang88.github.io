@@ -151,9 +151,9 @@
 .elct-figure { margin: 1.2em 0; }
 .elct-figure img { display: block; width: min(100%, 38rem); height: auto; }
 .elct-figure figcaption { margin-top: .3em; color: var(--course-muted); font-size: .85rem; }
-.elct-example-figure { width: min(100%, 40rem); }
-.elct-example-figure img { width: 100%; border: 1px solid var(--course-line); }
-.elct-example-figure figcaption a { display: inline-block; }
+.elct-course-figure { width: min(100%, 40rem); }
+.elct-course-figure img { width: 100%; border: 1px solid var(--course-line); }
+.elct-course-figure figcaption a { display: inline-block; }
 
 @media (max-width: 850px) {
   .elct { grid-template-columns: minmax(0, 1fr); gap: 16px; padding: 16px 18px 40px; }

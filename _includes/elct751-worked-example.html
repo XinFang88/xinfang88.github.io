@@ -3,11 +3,7 @@
   {% if include.source %}<p class="elct-example-source">Lecture slides: {{ include.source | escape }}</p>{% endif %}
   <p>{{ include.setup | escape }}</p>
   {% if include.figure %}
-    {% assign figure_url = '/assets/images/elct751/' | append: include.figure.file | relative_url %}
-    <figure class="elct-figure elct-example-figure">
-      <img src="{{ figure_url }}" width="1320" height="720" loading="lazy" alt="{{ include.figure.alt | escape }}">
-      <figcaption>{{ include.figure.caption | escape }} <a href="{{ figure_url }}" aria-label="View full-size figure: {{ include.title | escape }}">View full-size figure</a></figcaption>
-    </figure>
+    {% include elct751-figure.html kind='example' title=include.title figure=include.figure %}
   {% endif %}
   <ol class="elct-steps">{% for step in include.steps %}<li>{{ step | escape }}</li>{% endfor %}</ol>
 </section>
