@@ -1,0 +1,232 @@
+# Each item is worth one point. For multiple choice, answer is the one-based choice number.
+# Numerical tolerances are absolute and expressed in the units in the prompt.
+introduction:
+  - prompt: "An operator needs bus voltages and line loading for a specified dispatch. Which study fits that question?"
+    choices:
+      - "A transient stability study of rotor angles"
+      - "A short-circuit study at each bus"
+      - "A steady-state AC load-flow study"
+    answer: 3
+    explanation: "Load flow uses the dispatch, demand, and voltage controls to find bus voltages and branch flows at an operating point."
+  - prompt: "On a one-line diagram, what does a bus represent?"
+    choices:
+      - "A node where equipment terminals share a voltage"
+      - "A branch whose impedance limits current"
+      - "A boundary across which voltage changes ratio"
+    answer: 1
+    explanation: "A bus is an electrical connection point. Lines and transformers are branches between buses."
+  - prompt: "A pumped-storage plant draws 60 MW for 3 hours. With a 75% round-trip efficiency, how much energy can it return to the grid?"
+    value: 135
+    tolerance: 0.1
+    unit: MWh
+    explanation: "The plant draws 60 × 3 = 180 MWh. Multiply by 0.75 to get the energy returned."
+
+fundamentals:
+  - prompt: "Which pair of quantities forms an RMS voltage phasor?"
+    choices:
+      - "Peak-to-peak magnitude and frequency"
+      - "RMS magnitude and phase angle"
+      - "Peak magnitude and elapsed time"
+    answer: 2
+    explanation: "A phasor keeps the RMS magnitude and angle relative to a reference. The common sinusoidal frequency is implicit."
+  - prompt: "A balanced three-phase load draws a total of 300 kW at a power factor of 0.80 lagging. What is its total apparent power?"
+    value: 375
+    tolerance: 0.5
+    unit: kVA
+    explanation: "Apparent power magnitude is real power divided by power factor: 300 / 0.80. The 300 kW already covers all three phases."
+  - prompt: "A shunt capacitor partially compensates an inductive load at fixed source voltage. What changes at the source?"
+    choices:
+      - "Real power falls while reactive power is unchanged."
+      - "Reactive power rises while real power is unchanged."
+      - "Reactive power falls while real power is unchanged."
+    answer: 3
+    explanation: "The capacitor supplies part of the load's reactive demand locally. The source still supplies the load's real power in the lossless model."
+
+transformers:
+  - prompt: "A per-phase reactance of 20 ohms is on a 100 kV line-to-line base with a 50 MVA three-phase base. What is the reactance in per unit?"
+    value: 0.10
+    tolerance: 0.001
+    unit: p.u.
+    explanation: "The impedance base is (100 kV)² / (50 MVA) = 200 ohms. Divide 20 ohms by that base."
+  - prompt: "An ideal transformer has a phase turns ratio N_high/N_low of 3. What impedance is seen on the high side for a 2-ohm low-side impedance?"
+    choices:
+      - "6 ohms"
+      - "18 ohms"
+      - "2/9 ohms"
+    answer: 2
+    explanation: "The voltage scales by 3 and the current by 1/3, so the high-side voltage-to-current ratio is 3² × 2 ohms."
+  - prompt: "How should you choose the other side's voltage base in a coherent per-unit model?"
+    choices:
+      - "Scale it by the transformer’s rated line-to-line voltage ratio."
+      - "Use the same line-to-line voltage base on both sides."
+      - "Scale it by the square of the rated line-to-line voltage ratio."
+    answer: 1
+    explanation: "Use the rated line-to-line voltage ratio for voltage bases and keep the same three-phase power base. The squared ratio applies to impedance referral, not voltage-base selection."
+
+symmetrical-faults:
+  - prompt: "Which network is sufficient for the symmetrical RMS current of a balanced three-phase fault?"
+    choices:
+      - "The negative-sequence network"
+      - "The zero-sequence network"
+      - "The positive-sequence network"
+    answer: 3
+    explanation: "The currents remain balanced in the normal phase order. Negative- and zero-sequence currents are zero."
+  - prompt: "The prefault Thevenin voltage is 1.02 p.u. and the equivalent reactance is 0.17 p.u. Ignore resistance. What is the initial symmetrical RMS current magnitude for a bolted three-phase fault?"
+    value: 6
+    tolerance: 0.02
+    unit: p.u.
+    explanation: "Divide the prefault voltage magnitude by the driving-point impedance magnitude: 1.02 / 0.17."
+  - prompt: "For an R–L equivalent with fixed L, what happens to the decaying DC offset if R decreases?"
+    choices:
+      - "It decays more slowly."
+      - "It decays more rapidly."
+      - "Its decay rate stays the same."
+    answer: 1
+    explanation: "The time constant is L/R. A lower R gives a larger time constant, so any offset present persists longer."
+
+sequence-networks:
+  - prompt: "Phase current angles are 30°, 150°, and −90° in A–B–C order, with equal magnitudes. Which sequence is present?"
+    choices:
+      - "Positive sequence only"
+      - "Negative sequence only"
+      - "Zero sequence only"
+    answer: 2
+    explanation: "Subtract a common 30° rotation to get 0°, +120°, and −120°. The set reverses the normal A–B–C phase order, so only negative sequence remains."
+  - prompt: "The phase currents are 6 A, 3 A, and 0 A, with the nonzero phasors both at 0°. What is the zero-sequence current magnitude?"
+    value: 3
+    tolerance: 0.02
+    unit: A
+    explanation: "Zero sequence is the phasor average. In this case the nonzero phasors are in phase, so the magnitude is (6 + 3 + 0) / 3."
+  - prompt: "How can a closed delta winding respond to zero-sequence excitation?"
+    choices:
+      - "Zero-sequence current can exit through the delta line terminals."
+      - "Zero-sequence current needs an external return to circulate in the delta."
+      - "Zero-sequence current can circulate inside the closed delta."
+    answer: 3
+    explanation: "Equal branch currents can circulate around a closed delta. Each line current is the difference of two branch currents, so that component cancels at the terminals."
+
+unsymmetrical-faults:
+  - prompt: "For a bolted phase-A-to-ground fault, let the prefault voltage be 1.00 p.u. and the sequence reactances be X1 = 0.20, X2 = 0.20, and X0 = 0.35 p.u. Ignore resistance. What is the magnitude of the phase-A fault current?"
+    value: 4
+    tolerance: 0.02
+    unit: p.u.
+    explanation: "The sequence networks are in series. Each sequence current has magnitude 1 / (0.20 + 0.20 + 0.35); phase A is the sum of the three equal phasors."
+  - prompt: "At a B–C fault with no ground path, what is the phase-current boundary condition at the fault?"
+    choices:
+      - "The phase B and C currents are equal and opposite."
+      - "The phase B and C currents are equal and in phase."
+      - "The phase B current is nonzero and phase C is open."
+    answer: 1
+    explanation: "Whatever current enters the fault from phase B must return through phase C. Phase A is not involved, so the phase currents sum to zero."
+  - prompt: "Which quantities are equal at a bolted B–C-to-ground fault?"
+    choices:
+      - "The positive- and negative-sequence current phasors"
+      - "The phase B and C voltages to ground at the fault"
+      - "The phase B and C current phasors into the fault"
+    answer: 2
+    explanation: "A bolted fault ties both phases directly to ground, so both fault-point voltages are zero. The phase currents need not be equal."
+
+stability:
+  - prompt: "Immediately after a fault, mechanical input exceeds electrical output in the classical swing equation. How does the rotor speed initially change?"
+    choices:
+      - "It rises because accelerating power is positive."
+      - "It falls because accelerating power is negative."
+      - "It stays fixed because mechanical input is constant."
+    answer: 1
+    explanation: "Mechanical input minus electrical output is positive, so the rotor accelerates. Rotor inertia limits the acceleration; it does not make it zero."
+  - prompt: "A rotor starts with zero speed deviation and gains 1.5 degrees of angle in the first fault-on cycle. With constant acceleration, what is the total angle increase after three cycles?"
+    value: 13.5
+    tolerance: 0.1
+    unit: degrees
+    explanation: "Angle change is proportional to the square of elapsed time when initial speed deviation is zero. Three times the duration gives 3² × 1.5 degrees."
+  - prompt: "In the equal-area criterion, which comparison indicates a first swing that cannot be arrested before the post-fault unstable equilibrium?"
+    choices:
+      - "The accelerating area is smaller than the available decelerating area."
+      - "The accelerating area equals the available decelerating area."
+      - "The accelerating area exceeds the available decelerating area."
+    answer: 3
+    explanation: "The post-fault curve must remove the kinetic energy gained during acceleration. Equality marks the critical boundary; an area deficit leaves the rotor with excess speed."
+
+protection:
+  - prompt: "The primary device clears in 0.28 s. For the same fault, the upstream backup relay would issue a trip at 0.52 s. How much coordination time separates these events?"
+    value: 0.24
+    tolerance: 0.005
+    unit: s
+    explanation: "Subtract the primary clearing time from the backup trip time: 0.52 − 0.28."
+  - prompt: "Which measurements does transformer differential protection primarily compare?"
+    choices:
+      - "Apparent impedances measured at the two terminals"
+      - "Terminal currents corrected for the transformer ratio and phase shift"
+      - "Minimum fault current and maximum load current at one terminal"
+    answer: 2
+    explanation: "Differential protection compares currents entering and leaving its zone on a common basis. Through-current should nearly cancel after compensation."
+  - prompt: "What is the current transformer's role in an overcurrent protection scheme?"
+    choices:
+      - "Supply a scaled representation of primary current to the relay."
+      - "Decide when a measured current exceeds the pickup threshold."
+      - "Interrupt primary current when the trip command arrives."
+    answer: 1
+    explanation: "The CT supplies the current measurement. The relay applies pickup and timing logic, and the breaker interrupts the current."
+
+distribution:
+  - prompt: "A short radial section carries 0.60 p.u. real power and 0.20 p.u. reactive power toward a load. R = 0.02 p.u., X = 0.04 p.u., and receiving voltage is near 1 p.u. Use the linearized model. What is the approximate voltage drop?"
+    value: 0.02
+    tolerance: 0.0005
+    unit: p.u.
+    explanation: "With voltage near 1 p.u., use RP + XQ = 0.02 × 0.60 + 0.04 × 0.20."
+  - prompt: "All reactive demand is at the end of a radial feeder. Where should a shunt capacitor go to reduce reactive current along the entire feeder?"
+    choices:
+      - "At the substation bus"
+      - "Two-thirds of the way down the feeder"
+      - "At the end with the load"
+    answer: 3
+    explanation: "A capacitor at the load supplies reactive power locally, reducing the current through all upstream sections. The two-thirds rule assumes a uniformly distributed reactive load."
+  - prompt: "A permanent fault has been isolated on a radial feeder. What is the purpose of a normally open tie to another feeder?"
+    choices:
+      - "Restore a healthy section from the adjacent feeder if capacity permits."
+      - "Keep the faulted section energized from both feeders during repairs."
+      - "Run the two feeders in parallel throughout normal operation."
+    answer: 1
+    explanation: "After isolation, operators can close a suitable tie to restore a healthy section, subject to the receiving feeder's limits and protection constraints."
+
+load-flow:
+  - prompt: "In an AC load flow, which two quantities are specified at a PV bus before its reactive-power limit is reached?"
+    choices:
+      - "Real-power injection and reactive-power injection"
+      - "Real-power injection and voltage magnitude"
+      - "Voltage magnitude and voltage angle"
+    answer: 2
+    explanation: "The bus specifies real injection and regulates voltage magnitude. The solution determines its reactive injection and voltage angle."
+  - prompt: "A lossless line has X = 0.50 p.u. and both voltage magnitudes are 1.00 p.u. Bus 1 leads bus 2 by 30 degrees. Using the AC sine relation, what is the signed real-power flow from bus 1 to bus 2?"
+    value: 1
+    tolerance: 0.01
+    unit: p.u.
+    explanation: "Use (V1 V2 / X) sin(θ1 − θ2). Here sin(30 degrees) is 0.5 and bus 1 leads, so the flow is positive."
+  - prompt: "What does the Newton–Raphson Jacobian connect in a load-flow iteration?"
+    choices:
+      - "Branch impedances to bus admittances"
+      - "Meter readings to their estimated variances"
+      - "Changes in voltage states to changes in calculated injections"
+    answer: 3
+    explanation: "The Jacobian linearizes the nonlinear power-injection equations. The solver uses it to compute voltage corrections from the current power mismatches."
+
+state-estimation:
+  - prompt: "Two independent meters report 1.02 and 0.97 p.u. for the same voltage. The first meter has one-quarter the error variance of the second. What is the weighted least-squares estimate?"
+    value: 1.01
+    tolerance: 0.001
+    unit: p.u.
+    explanation: "Inverse-variance weighting gives a weight ratio of 4:1. The estimate is (4 × 1.02 + 0.97) / 5."
+  - prompt: "What does a rank deficiency in the measurement Jacobian imply after fixing the voltage angle reference?"
+    choices:
+      - "The measurements cannot distinguish some changes in the state."
+      - "The measurements are redundant but still distinguish all states."
+      - "The measurements uniquely determine the state despite meter errors."
+    answer: 1
+    explanation: "Some nonzero state changes leave the linearized measurements unchanged. More independent information is needed for local observability."
+  - prompt: "In a bad-data check, why compare normalized residuals rather than raw residual magnitudes?"
+    choices:
+      - "To remove every measurement error before solving for the state"
+      - "To compare residuals on the scale of their expected uncertainty"
+      - "To give all meters identical weights in the state estimate"
+    answer: 2
+    explanation: "A residual that is large relative to its standard deviation is more unusual. Normalization makes that comparison meaningful across measurements."

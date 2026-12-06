@@ -1,0 +1,32 @@
+<section class="elct-lesson elct-quiz" aria-labelledby="{{ include.id }}--quiz">
+  <h2 id="{{ include.id }}--quiz" data-course-section tabindex="-1">Module quiz</h2>
+  <p>{{ include.questions.size }} questions &middot; Ungraded self-check</p>
+  <noscript><p>Enable JavaScript to take the quiz and see your score.</p></noscript>
+  <form data-elct-quiz hidden>
+    <p class="elct-quiz-score" data-quiz-score tabindex="-1" hidden></p>
+    {% for question in include.questions %}
+      {% capture item_id %}{{ include.id }}-quiz-{{ forloop.index }}{% endcapture %}
+      <fieldset class="elct-quiz-question elct-practice-choices" data-quiz-question
+        aria-describedby="{{ item_id }}-feedback" data-explanation="{{ question.explanation | escape }}">
+        <legend>{{ forloop.index }}. {{ question.prompt | escape }}</legend>
+        {% if question.choices %}
+          {% for choice in question.choices %}
+            <label class="elct-practice-choice">
+              <input type="radio" name="{{ item_id }}" value="{{ forloop.index }}" required{% if forloop.index == question.answer %} data-quiz-correct{% endif %}>
+              <span>{{ choice | escape }}</span>
+            </label>
+          {% endfor %}
+        {% else %}
+          <label class="elct-quiz-number">
+            Answer ({{ question.unit | escape }})
+            <input type="number" name="{{ item_id }}" step="any" autocomplete="off" required
+              data-quiz-value="{{ question.value }}" data-tolerance="{{ question.tolerance }}" data-unit="{{ question.unit | escape }}">
+          </label>
+        {% endif %}
+        <p class="elct-quiz-feedback" id="{{ item_id }}-feedback" data-quiz-feedback hidden></p>
+      </fieldset>
+    {% endfor %}
+    <button type="submit" class="elct-primary">Check answers</button>
+    <button type="button" class="elct-secondary" data-quiz-retry hidden>Try again</button>
+  </form>
+</section>

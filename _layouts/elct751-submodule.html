@@ -73,6 +73,24 @@ layout: default
       {% if topic.figure %}
         {% include elct751-figure.html kind='concept' title=topic.title figure=topic.figure %}
       {% endif %}
+      {% if topic.video_cases %}
+        <section class="elct-video-cases" aria-labelledby="equal-area-videos">
+          <h2 id="equal-area-videos">Equal-area example videos</h2>
+          <p>The two simulations use the same machine model but different fault clearing angles. Compare the shaded areas, rotor angle, and relative speed.</p>
+          {% for clip in topic.video_cases %}
+            {% assign clip_url = '/assets/videos/elct751/' | append: clip.file | relative_url %}
+            <figure class="elct-video-case">
+              <h3 id="video-title-{{ forloop.index }}">{{ clip.title | escape }}</h3>
+              <video controls playsinline preload="metadata" width="1400" height="840"
+                aria-labelledby="video-title-{{ forloop.index }}" aria-describedby="video-description-{{ forloop.index }}">
+                <source src="{{ clip_url }}" type="video/mp4">
+                <a href="{{ clip_url }}">{{ clip.title | escape }} (MP4)</a>
+              </video>
+              <figcaption id="video-description-{{ forloop.index }}">{{ clip.description | escape }}</figcaption>
+            </figure>
+          {% endfor %}
+        </section>
+      {% endif %}
       {% if page.module_id == 'introduction' and page.submodule == 2 %}
         <figure class="elct-figure">
           <img src="{{ '/assets/images/elct751-one-line.svg' | relative_url }}" width="760" height="225" alt="A synchronous generator connects through a step-up transformer, a transmission line, and a step-down transformer to a load. Vertical bars mark the line buses.">
@@ -109,6 +127,9 @@ layout: default
         {% endif %}
         {% if current.lab %}<a href="{{ course_path }}#{{ page.module_id }}--experiment">Experiment</a>{% endif %}
         <a href="{{ course_path }}#{{ page.module_id }}--practice">Module review</a>
+        {% if page.submodule == lesson.topics.size and site.data.elct751_quizzes[page.module_id] %}
+          <a class="elct-primary elct-quiz-link" href="{{ course_path }}#{{ page.module_id }}--quiz">Take the module quiz</a>
+        {% endif %}
       </nav>
     </div>
     <nav class="elct-page-turn" aria-label="Adjacent submodules">

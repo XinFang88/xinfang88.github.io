@@ -419,6 +419,13 @@ stability:
         file: equal-area-criterion.png
         alt: A1 is shaded between mechanical input and zero electrical output from the initial angle to the clearing angle. A2 is shaded between the postfault power curve and mechanical input from clearing to the unstable equilibrium.
         caption: Illustrative single-machine curves for the lecture’s equal-area method. At critical clearing the lost electrical output during the fault and the available postfault braking give equal areas A1 and A2.
+      video_cases:
+        - title: "Case 1: Stable first swing"
+          file: equal-area-stable.mp4
+          description: "The fault clears at 60°. After clearing, the rotor angle keeps rising while the rotor slows. The decelerating area is sufficient: relative speed returns to zero before the angle reaches the unstable equilibrium at 150°, and the rotor swings back."
+        - title: "Case 2: Loss of synchronism"
+          file: equal-area-unstable.mp4
+          description: "The fault clears at 100°. There is less decelerating area left, and the rotor reaches 150° with positive relative speed. Beyond that point the machine accelerates again and the angle continues to separate."
       text: >
         For a classical machine connected to a strong grid through a lossless reactance,
         electrical power follows the sine curve below. Use separate prefault, fault-on, and

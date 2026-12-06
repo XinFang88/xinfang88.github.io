@@ -6,6 +6,7 @@
   --course-paper: #f6f6f5;
   --course-tint: #f8edef;
   --course-success: #205541;
+  box-sizing: border-box;
   display: grid;
   grid-template-columns: minmax(225px, 275px) minmax(0, 1fr);
   align-items: start;
@@ -150,6 +151,20 @@
 .elct-practice-revisit { color: var(--course-garnet); }
 .elct .elct-practice-solution { padding: .75em .9em; background: var(--course-paper); }
 .elct-practice-solution .elct-steps { margin: .7em 0 .15em; }
+.elct-quiz { border-top: 1px solid var(--course-line); margin-top: 1.4em; }
+.elct .elct-quiz-question { min-width: 0; margin-bottom: 1.25em; }
+.elct-quiz-question legend { width: 100%; margin-bottom: .55em; font-size: 1rem; }
+.elct .elct-quiz-number { display: grid; gap: .2em; width: min(100%, 13rem); font-weight: 650; }
+.elct .elct-quiz-score, .elct .elct-quiz-feedback {
+  border-left: 3px solid var(--course-garnet);
+  background: var(--course-paper);
+  padding: .6em .85em;
+}
+.elct .elct-quiz-score { font-weight: 750; scroll-margin-top: 76px; }
+.elct .elct-quiz-feedback { margin: .6em 0 0; }
+.elct .elct-quiz-question:disabled .elct-practice-choice { cursor: default; }
+.elct .elct-quiz-question input:disabled { opacity: 1; }
+.elct .elct-lesson-nav .elct-quiz-link { padding: .4em .75em; }
 .elct-lab { margin-top: 1.4em; padding: 1rem; background: var(--course-paper); border: 1px solid var(--course-line); border-radius: 6px; }
 .elct-lab h2 { margin-top: 0; }
 .elct-lab output { display: block; min-height: 2em; margin-top: .9em; color: var(--course-success); }
@@ -171,6 +186,10 @@
 .elct-course-figure { width: min(100%, 40rem); }
 .elct-course-figure img { width: 100%; border: 1px solid var(--course-line); }
 .elct-course-figure figcaption a { display: inline-block; }
+.elct-video-cases h2 { scroll-margin-top: 75px; }
+.elct-video-case { display: block; margin: 1.2em 0; }
+.elct-video-case video { box-sizing: border-box; display: block; width: 100%; height: auto; aspect-ratio: 5 / 3; border: 1px solid var(--course-line); }
+.elct-video-case figcaption { margin-top: .45em; color: var(--course-muted); font-size: .9rem; }
 
 @media (max-width: 850px) {
   .elct { grid-template-columns: minmax(0, 1fr); gap: 16px; padding: 16px 18px 40px; }
