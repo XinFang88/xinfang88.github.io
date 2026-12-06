@@ -1,0 +1,120 @@
+- cases:
+    - id: early-power-systems
+      title: "From Pearl Street to higher-voltage AC"
+      paragraphs:
+        - "Edison's Pearl Street station began serving part of lower Manhattan in 1882. It was a central station, but its low-voltage DC lighting network served nearby customers. At the same power, lower voltage requires more current and produces more voltage drop and resistive loss over a given feeder."
+        - "William Stanley's 1885–86 transformer work and Great Barrington demonstration showed how AC could be distributed at a higher voltage and stepped down at the load. The engineering gain came from changing voltage, not from changing how much power the customer needed."
+      figure:
+        file: early-dc-and-ac.png
+        alt: "Pearl Street's local DC circuit feeds nearby lamps at low voltage. In the AC arrangement, a transformer raises voltage for the feeder and another lowers it at the customer."
+        caption: "Conceptual comparison inspired by the lecture. The AC arrangement separates the feeder voltage from the customer voltage; it is not a historical wiring drawing."
+      sources:
+        - {label: "Smithsonian: Pearl Street", url: "https://www.americanhistory.si.edu/lighting/scripts/s19c.htm"}
+        - {label: "Smithsonian: Stanley's transformer system", url: "https://repository.si.edu/server/api/core/bitstreams/e978b3b5-b4b9-4e4f-9fc5-7a37334a9189/content#page=69"}
+    - id: generation-growth
+      title: "How fast did U.S. electricity generation grow?"
+      paragraphs:
+        - "The lecture describes rapid growth before the 1973–74 oil embargo and slower growth afterward. In the EIA series shown here, net generation grows from 296 TWh in 1949 to 1,753 TWh in 1972, then to 4,309 TWh in 2024. Compounding the endpoints gives about 8.0% per year in 1949–1972 and 1.7% in 1972–2024. Those are different windows from the lecture's 1902–1972 estimate."
+        - "Read the vertical axis as annual energy, not instantaneous power or installed capacity. The embargo band is a historical marker, not evidence that the embargo by itself explains the long-run change. EIA reporting coverage also broadened in 1989."
+      figure:
+        file: us-net-generation-history.png
+        alt: "Annual U.S. net generation rises from 296 terawatt-hours in 1949 to 1,753 in 1972 and 4,309 in 2024. A narrow shaded band marks 1973–74."
+        caption: "U.S. Energy Information Administration, Monthly Energy Review, Table 7.2a. Annual utility-scale totals; values in million kWh were divided by 1,000 to obtain TWh."
+      sources:
+        - {label: "EIA Table 7.2a", url: "https://www.eia.gov/totalenergy/data/browser/?tbl=T07.02A"}
+        - {label: "Annual data used in the plot (CSV)", path: "/assets/data/elct751/us-generation-1949-2024.csv"}
+        - {label: "DOE: the 1973–74 embargo", url: "https://www.energy.gov/lm/timeline-events-1971-1980"}
+
+- cases:
+    - id: north-american-interconnections
+      title: "Read the interconnections as electrical systems"
+      paragraphs:
+        - "The lecture's transmission map shows many possible paths between generators and loads. In the contiguous United States, most of the network lies in the Eastern, Western, or ERCOT interconnection. A synchronous AC area shares a nominal frequency, but separate 60 Hz areas are not necessarily synchronized to one another."
+        - "A controlled DC tie can exchange power between separate AC systems without locking their phase angles together. Within an interconnection, parallel AC paths let areas share available generation and reserves, but line outages can redistribute flows well beyond the tripped branch."
+      figure:
+        file: grid-interconnections-concept.png
+        alt: "The Western, Eastern, and ERCOT interconnections are shown as separate synchronous AC areas. One controlled DC tie illustrates how Western and Eastern areas can exchange power without synchronizing."
+        caption: "Conceptual diagram, not a geographic map or a complete list of ties. An interconnection is a physical grid; an operator's service area is a different boundary."
+      sources:
+        - {label: "EIA: U.S. electricity interconnections", url: "https://www.eia.gov/energyexplained/electricity/delivery-to-consumers.php"}
+        - {label: "FERC geographic map, Figure 1", url: "https://www.ferc.gov/OPP/western-markets-explainer"}
+    - id: gotland-hvdc
+      title: "Gotland: convert to DC for the cable"
+      paragraphs:
+        - "In 1954, the first commercial HVDC link supplied Gotland from mainland Sweden. The original link transferred up to 20 MW at 100 kV over a 96 km submarine cable. The converters, rather than a direct AC connection, controlled the exchange between its two AC endpoints."
+        - "At 20 MW and 100 kV, P = VI gives about 200 A on the DC side, ignoring losses. To model the AC terminal buses in a load flow, specify the converter's power and control behavior; do not replace the DC link with a single AC reactance."
+      figure:
+        file: hvdc-link.png
+        alt: "Power passes from the sending AC system through an AC-to-DC converter, along a DC line, and through a DC-to-AC converter into the receiving system."
+        caption: "Generic point-to-point HVDC model. The middle branch carries DC, and station controls determine the exchange seen by the AC networks."
+      sources:
+        - {label: "Hitachi Energy: Gotland and early HVDC history", url: "https://www.hitachienergy.com/uk-ie/en/products-and-solutions/hvdc/hvdc-heritage"}
+
+- cases:
+    - id: northeast-blackout-2003
+      title: "August 14, 2003: from local outages to a regional cascade"
+      paragraphs:
+        - "On August 14, 2003, the FirstEnergy alarm system failed and several Ohio transmission lines later tripped after contacting trees. As transmission paths were lost, flows shifted to the surviving network. The U.S.–Canada task force found several contributing failures, including inadequate situational awareness and coordination; no single line trip explains the blackout."
+      events:
+        - {time: "Around 14:14 EDT", event: "FirstEnergy's alarm and logging system fails."}
+        - {time: "15:05 EDT", event: "The first of three Ohio 345 kV tree-contact line outages begins."}
+        - {time: "Around 16:06 EDT", event: "The Sammis–Star line trips as the stressed system loses another major path."}
+        - {time: "Around 16:10 EDT", event: "The cascade spreads across parts of the northeastern United States and Ontario."}
+      archival:
+        caption: "DMSP images published by NASA Earth Observatory, courtesy of Chris Elvidge and the U.S. Air Force. The darkening is uneven; these are night-light images, not measurements of load loss. NASA notes that the exact acquisition dates cannot be confirmed."
+        panels:
+          - file: northeast-blackout-before.jpg
+            width: 1199
+            height: 1013
+            label: "Reference view"
+            alt: "Nighttime satellite image of the Great Lakes and northeastern United States showing lighting in the Toronto, Detroit, Cleveland, and Long Island areas."
+          - file: northeast-blackout-after.jpg
+            width: 1200
+            height: 1014
+            label: "Outage view"
+            alt: "Comparable nighttime satellite view with reduced lighting near Toronto, Detroit, Cleveland, and Long Island; the Boston area remains visible."
+      sources:
+        - {label: "U.S.–Canada task force final report", url: "https://www.energy.gov/oe/august-2003-blackout"}
+        - {label: "NASA Earth Observatory imagery and notes", url: "https://science.nasa.gov/earth/earth-observatory/blackout-leaves-american-cities-in-the-dark-3719/"}
+    - id: outage-study-comparison
+      title: "What changes when a line opens?"
+      paragraphs:
+        - "In the illustrative two-path system below, identical parallel lines initially carry 50 MW each. If one line opens and the 100 MW transfer is held fixed, the surviving path would carry 100 MW, above its example limit of 70 MW. This is a contingency calculation, not a reproduction of the 2003 network."
+        - "Load flow checks the redistributed flow and bus voltages. Short-circuit analysis answers a different question: what current flows while a fault is still present? Dynamic simulation adds the time response after switching or clearing. PowerWorld and ANDES, introduced in the lecture, show how these study types use different models of the same network."
+      figure:
+        file: illustrative-outage-loading.png
+        alt: "Two parallel paths each carry 50 MW before an outage, under a 70 MW limit. With one path open, it carries zero and the remaining path would carry the full 100 MW."
+        caption: "Teaching case with a fixed 100 MW transfer and no losses. The overload is the result to flag, not an acceptable post-outage schedule."
+      sources:
+        - {label: "PowerWorld Simulator overview", url: "https://www.powerworld.com/products/simulator/overview"}
+        - {label: "ANDES documentation", url: "https://docs.andes.app/en/stable/about.html"}
+
+- cases:
+    - id: hoover-and-raccoon-mountain
+      title: "Hoover Dam and Raccoon Mountain: generation versus storage"
+      paragraphs:
+        - "Hoover's generators began operating in 1936. Conventional hydro draws energy from water releasing through a turbine. At TVA's Raccoon Mountain, the first pumped-storage unit entered commercial operation in 1978. Grid electricity pumps water uphill; the same stored water later comes downhill to generate."
+        - "The lecture's plant sketch distinguishes two directions of power at one grid bus. With injection defined as positive, pumping is a negative injection and generation is positive. In the module's illustrative experiment, pumping at 100 MW for two hours uses 200 MWh. At 80% round-trip efficiency, the cycle returns 160 MWh and loses 40 MWh. These are example values, not plant ratings."
+      figure:
+        file: pumped-storage-energy-balance.png
+        alt: "A 200 MWh pumping input is compared with a 200 MWh energy balance consisting of 160 MWh returned to the grid and 40 MWh of cycle losses."
+        caption: "Illustrative cycle with the same initial and final reservoir state. Compare the MW power rate with MWh energy across the full cycle."
+      sources:
+        - {label: "Hoover Dam chronology", url: "https://www.usbr.gov/lc/hooverdam/history/articles/chrono.html"}
+        - {label: "TVA: Raccoon Mountain history", url: "https://www.tva.com/About-TVA/Our-History/Built-for-the-People/The-Mountaintop-Marvel"}
+        - {label: "Try the pumped-storage experiment", path: "/teaching/elct751/#introduction--experiment"}
+    - id: changing-generation-mix
+      title: "What changes for the control room as the mix changes?"
+      paragraphs:
+        - "The lecture contrasts different generation technologies. The EIA series shows that natural gas was already used for power in 1949; its growing share in later decades is a change in scale. Coal, natural gas, nuclear, and wind and solar have followed different trajectories since reporting coverage broadened in 1989."
+        - "The MISO control-room example separates physical operation from industry structure: an operator coordinates the regional grid and wholesale market, while the transmission network itself is the equipment through which power flows. FERC Order No. 888 (1996) required comparable open-access transmission service for the public utilities it covers."
+        - "Wind and solar forecasts help operators schedule flexible supply and reserves. Do not read the annual energy curves as a dispatch schedule, or equate the potential output in a forecast with metered generation after curtailment."
+      figure:
+        file: us-generation-source-trends.png
+        alt: "From 1989 to 2024 gas rises strongly, coal peaks and falls, nuclear rises then is roughly flat, and combined wind and utility-scale solar increase from near zero."
+        caption: "Selected EIA generation sources, 1989–2024. Wind and utility-scale solar are combined; small-scale solar and unshown sources are not part of these lines."
+      sources:
+        - {label: "EIA Table 7.2a", url: "https://www.eia.gov/totalenergy/data/browser/?tbl=T07.02A"}
+        - {label: "MISO: operator and market roles", url: "https://www.misoenergy.org/meet-miso/about-miso"}
+        - {label: "FERC: open-access history", url: "https://www.ferc.gov/industries-data/electric/industry-activities/open-access-transmission-tariff-oatt-reform/history-oatt-reform"}
+        - {label: "ERCOT wind and solar dashboard", url: "https://www.ercot.com/gridmktinfo/dashboards/combinedwindandsolar"}
