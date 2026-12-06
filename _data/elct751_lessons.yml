@@ -415,6 +415,7 @@ stability:
         constant H is stored kinetic energy at rated speed divided by machine MVA rating.
         Use electrical radians and ωs = 2πf when integrating the per-unit model shown here.
     - title: From the power-angle curve to equal areas
+      equal_area_simulation: true
       figure:
         file: equal-area-criterion.png
         alt: A1 is shaded between mechanical input and zero electrical output from the initial angle to the clearing angle. A2 is shaded between the postfault power curve and mechanical input from clearing to the unstable equilibrium.

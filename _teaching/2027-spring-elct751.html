@@ -157,6 +157,7 @@ comments: false
               <li><a href="{{ course_path }}{{ module.id }}/{{ lesson.second_example.topic }}/#worked-example-2">{{ lesson.second_example.title | escape }}</a></li>
             {% endif %}
             {% for topic in lesson.topics %}
+              {% if topic.equal_area_simulation %}<li><a href="{{ course_path }}{{ module.id }}/{{ forloop.index }}/#equal-area-simulation">Interactive equal-area simulation</a></li>{% endif %}
               {% if topic.video_cases %}<li><a href="{{ course_path }}{{ module.id }}/{{ forloop.index }}/#equal-area-videos">Equal-area example videos</a></li>{% endif %}
             {% endfor %}
           </ul>

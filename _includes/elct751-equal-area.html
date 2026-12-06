@@ -1,0 +1,49 @@
+<section class="elct-ea" id="equal-area-simulation" aria-labelledby="equal-area-simulation-title">
+  <h2 id="equal-area-simulation-title">Interactive equal-area simulation</h2>
+  <p>This is the single-machine example shown in the videos. Earlier clearing leaves more area available to slow the rotor before it loses synchronism.</p>
+  <noscript><p>The simulation needs JavaScript. The videos below show the early and late clearing cases.</p></noscript>
+  <div data-elct-equal-area hidden>
+    <div class="elct-ea-controls">
+      <label class="elct-ea-label" for="elct-ea-time">Fault clearing time</label>
+      <div class="elct-ea-time">
+        <input id="elct-ea-time" data-ea-time type="range" min="50" max="360" step="0.01" value="186.3">
+        <label class="elct-ea-exact">
+          <span class="sr-only">Fault clearing time in milliseconds</span>
+          <input data-ea-exact type="number" min="50" max="360" step="0.01" value="186.3">
+          <span aria-hidden="true">ms</span>
+        </label>
+      </div>
+      <div class="elct-actions">
+        <button class="elct-secondary" type="button" data-ea-preset="186.3">Early clearing</button>
+        <button class="elct-secondary" type="button" data-ea-preset="284.6">Late clearing</button>
+      </div>
+    </div>
+    <p class="elct-ea-result" role="status" aria-atomic="true"><strong data-ea-status></strong> <span data-ea-outcome></span></p>
+    <h3>Rotor angle over time</h3>
+    <div class="elct-ea-chart" data-ea-trajectory></div>
+    <ul class="elct-ea-legend" aria-label="Rotor angle plot legend">
+      <li><span class="ea-key ea-fault" aria-hidden="true"></span> Fault on</li>
+      <li><span class="ea-key ea-recovery" aria-hidden="true"></span> After clearing</li>
+      <li><span class="ea-key ea-limit" aria-hidden="true"></span> Unstable equilibrium (150°)</li>
+    </ul>
+    <dl class="elct-ea-values">
+      <div><dt>Angle at clearing</dt><dd data-ea-value="angle"></dd></div>
+      <div><dt>Critical clearing time</dt><dd data-ea-value="critical"></dd></div>
+      <div><dt>Accelerating area (A₁)</dt><dd data-ea-value="acceleration"></dd></div>
+      <div><dt>Available decelerating area (A₂)</dt><dd data-ea-value="braking"></dd></div>
+    </dl>
+    <h3>Equal-area comparison</h3>
+    <div class="elct-ea-chart" data-ea-areas></div>
+    <ul class="elct-ea-legend" aria-label="Power-angle plot legend">
+      <li><span class="ea-key ea-acceleration" aria-hidden="true"></span> A₁: accelerating area</li>
+      <li><span class="ea-key ea-braking" aria-hidden="true"></span> A₂: available decelerating area</li>
+      <li><span class="ea-key ea-recovery" aria-hidden="true"></span> Restored electrical power</li>
+      <li><span class="ea-key ea-limit" aria-hidden="true"></span> Mechanical input</li>
+    </ul>
+    <details class="elct-ea-model">
+      <summary>Model assumptions</summary>
+      <p>The generator starts at 30° and synchronous speed (60 Hz), with inertia H = 5 s and mechanical input Pₘ = 0.8 p.u. Electrical power drops to zero during the fault and returns to 1.6 sin δ p.u. after clearing. There is no damping, so a stable rotor keeps oscillating. An unstable trace ends at 180° to keep the scale readable.</p>
+      <p><a href="https://archive.nptel.ac.in/content/storage2/courses/108104051/chapter_9/9_4a.html">Reference: equal-area criterion and critical clearing time</a></p>
+    </details>
+  </div>
+</section>
