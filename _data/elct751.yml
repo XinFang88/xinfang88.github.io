@@ -195,7 +195,7 @@
 - id: state-estimation
   group: ELCT 751 supplements
   title: State estimation
-  summary: Estimate a system state from redundant noisy measurements and evaluate residuals.
+  summary: Map meters to a network model, fit a state by weighted least squares, and check observability and residuals.
   concept: Unlike load flow, state estimation starts with measurements rather than assumed exact injections. Weighted least squares fits a model to the observations by penalizing residuals according to measurement uncertainty. A network model generalizes this scalar example to multiple states and measurement functions.
   formula: "x̂ = (w₁ z₁ + w₂ z₂) / (w₁ + w₂), where wᵢ = 1 / σᵢ² for independent sensors"
   example: Two sensors measure the same voltage as 1.02 and 0.98 p.u., with standard deviations of 0.01 and 0.02 p.u. Their weights have a 4:1 ratio, so the estimated voltage is 1.012 p.u.

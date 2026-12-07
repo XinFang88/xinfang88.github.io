@@ -1308,6 +1308,107 @@ def load_flow_branch_audit():
     return fig
 
 
+ESTIMATION_X12, ESTIMATION_X23, ESTIMATION_X13 = .25, .25, .50
+ESTIMATION_H = np.array([[-1 / ESTIMATION_X12, 0], [1 / ESTIMATION_X23, -1 / ESTIMATION_X23],
+                         [0, -1 / ESTIMATION_X13], [0, 1]])
+ESTIMATION_Z = np.array([.204, .196, .199, -.101])
+ESTIMATION_SIGMA = np.array([.010, .020, .020, .004])
+
+
+def fit_state_estimation(readings):
+    scaled = ESTIMATION_H / ESTIMATION_SIGMA[:, None]
+    state, *_ = np.linalg.lstsq(scaled, readings / ESTIMATION_SIGMA, rcond=None)
+    return state, readings - ESTIMATION_H @ state
+
+
+def state_estimation_measurement_network():
+    fig, ax = diagram()
+    for start, end, x, y, caption in [
+        ((2.55, 3.57), (7.45, 3.57), 5.00, 4.03, rf"$P_{{12}},\ X_{{12}}={ESTIMATION_X12:.2f}$"),
+        ((1.52, 3.19), (4.07, 1.49), 2.01, 1.73, rf"$P_{{13}},\ X_{{13}}={ESTIMATION_X13:.2f}$"),
+        ((8.48, 3.19), (5.93, 1.49), 7.98, 1.73, rf"$P_{{23}},\ X_{{23}}={ESTIMATION_X23:.2f}$"),
+    ]:
+        a, b = np.array(start), np.array(end)
+        wire(ax, [start, end], MUTED)
+        arrow(ax, a + .32 * (b - a), a + .68 * (b - a), BLUE)
+        label(ax, x, y, caption, color=BLUE, fontsize=15)
+    box(ax, .30, 3.19, 2.25, .76, "Bus 1\nAngle reference", PALE_BLUE, fontsize=13)
+    box(ax, 7.45, 3.19, 2.06, .76, "Bus 2", PALE_BLUE, fontsize=14)
+    box(ax, 4.07, .73, 1.86, .76, "Bus 3", PALE_BLUE, fontsize=14)
+    ax.vlines(5, .43, .71, color=TEAL, linestyles=":", lw=1.7)
+    label(ax, 5, .24, "Synchronized angle meter at bus 3", color=TEAL, fontsize=14, weight="semibold")
+    return fig
+
+
+def state_estimation_wls_contours():
+    center, _ = fit_state_estimation(ESTIMATION_Z)
+    fig, ax = plot("Bus 2 angle (mrad)", "Bus 3 angle (mrad)")
+    mrad = 1000 * center
+    x = np.linspace(mrad[0] - 15, mrad[0] + 15, 200)
+    y = np.linspace(mrad[1] - 16, mrad[1] + 16, 200)
+    xx, yy = np.meshgrid(x, y)
+    delta = (np.stack([xx, yy], axis=-1) - mrad) / 1000
+    scaled = ESTIMATION_H / ESTIMATION_SIGMA[:, None]
+    rise = np.sum((delta @ scaled.T)**2, axis=-1)
+    contours = ax.contour(xx, yy, rise, levels=[1, 4, 9, 16], colors=BLUE, linewidths=1.6)
+    ax.clabel(contours, fmt="%d", fontsize=11, inline=True)
+    ax.scatter(*mrad, color=GARNET, s=74, zorder=4, label="Weighted least-squares estimate")
+    ax.legend(loc="upper right", fontsize=12)
+    ax.set(xlim=(x[0], x[-1]), ylim=(y[0], y[-1]))
+    return fig
+
+
+def state_estimation_observability():
+    fig, axes = plt.subplots(1, 2, figsize=(8.8, 4.8), layout="constrained", sharey=True)
+    theta2 = ESTIMATION_Z[0] / ESTIMATION_H[0, 0] * 1000
+    difference = ESTIMATION_Z[1] * ESTIMATION_X23 * 1000
+    domain = np.array([-78, -24])
+    for ax, title in zip(axes, ["Duplicate 1–2 readings: rank 1", "Add 2–3 flow: rank 2"]):
+        ax.axvline(theta2, color=BLUE, lw=2.5, label="1–2 flow constraint")
+        ax.set(title=title, xlabel="Bus 2 angle (mrad)", xlim=domain, ylim=(-130, -70),
+               xticks=[-70, -50, -30], yticks=[-130, -110, -90, -70])
+        ax.title.set_fontsize(13)
+        ax.spines[["top", "right"]].set_visible(False)
+        ax.grid(color=LINE, linewidth=.85)
+        ax.set_axisbelow(True)
+    axes[0].set_ylabel("Bus 3 angle (mrad)")
+    axes[0].legend(loc="lower right", fontsize=9.5)
+    axes[0].annotate("Any bus 3 angle", (theta2, -93), (-75, -80), color=BLUE, fontsize=11,
+                     arrowprops={"arrowstyle": "-", "color": BLUE, "lw": 1})
+    axes[1].plot(domain, domain - difference, color=TEAL, ls="--", lw=2.5, label="2–3 flow constraint")
+    axes[1].scatter(theta2, theta2 - difference, color=GARNET, s=63, zorder=4)
+    axes[1].annotate("One intersection", (theta2, theta2 - difference), (-49, -115), color=GARNET, fontsize=11,
+                     arrowprops={"arrowstyle": "-", "color": GARNET, "lw": 1})
+    axes[1].legend(loc="lower right", fontsize=9.5)
+    return fig
+
+
+def state_estimation_normalized_residuals():
+    fig, ax = plot("", "Signed normalized residual")
+    suspect = ESTIMATION_Z.copy()
+    suspect[2] = .270
+    q, _ = np.linalg.qr(ESTIMATION_H / ESTIMATION_SIGMA[:, None])
+    # Q Qᵀ projects out the fitted component in scaled measurement space.
+    residual_sd = ESTIMATION_SIGMA * np.sqrt(1 - np.sum(q**2, axis=1))
+    i = np.arange(len(suspect))
+    for data, offset, color, name in [
+        (ESTIMATION_Z, -.18, TEAL, "Original readings"),
+        (suspect, .18, GARNET, "Changed 1–3 reading"),
+    ]:
+        _, residuals = fit_state_estimation(data)
+        bars = ax.bar(i + offset, residuals / residual_sd, width=.31, color=color, label=name)
+        if offset > 0:
+            ax.bar_label(bars, fmt="%+.2f", padding=3, fontsize=12, color=GARNET)
+    ax.axhline(0, color=MUTED, lw=1.05)
+    ax.axhline(3, color=BLUE, ls="--", lw=1.55, label="Screen: ±3")
+    ax.axhline(-3, color=BLUE, ls="--", lw=1.55)
+    ax.set(xlim=(-.55, 3.55), ylim=(-3.4, 4.42), xticks=i,
+           xticklabels=["1–2 flow", "2–3 flow", "1–3 flow", "Bus 3 angle"])
+    ax.xaxis.grid(False)
+    ax.legend(loc="upper center", fontsize=11, ncols=3)
+    return fig
+
+
 def voltage_transfer_current():
     fig, ax = plot("Line-to-line voltage (kV)", "Line current (A)")
     voltage = np.linspace(13.8, 138, 241)
@@ -1790,6 +1891,8 @@ def main():
         feeder_tie_restoration, feeder_customer_interruptions,
         load_flow_three_bus, load_flow_bus_specifications, load_flow_newton_voltage,
         load_flow_newton_mismatch, load_flow_branch_audit,
+        state_estimation_measurement_network, state_estimation_wls_contours,
+        state_estimation_observability, state_estimation_normalized_residuals,
     )
     by_name = {make.__name__.replace("_", "-"): make for make in figures}
     parser = ArgumentParser(description=__doc__)

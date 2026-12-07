@@ -723,9 +723,10 @@ state-estimation:
       caption: Supplemental plot. The bars show one standard deviation on either side of each reading. The dashed line is the inverse-variance estimate.
   formula_topic: 2
   objectives:
-    - Distinguish measured data, estimated states, and predicted measurements.
-    - Fit two voltage measurements using inverse-variance weights.
-    - Explain why network observability and residual checks are both necessary.
+    - Use a measurement diagram to predict readings and calculate signed residuals.
+    - Fit noisy measurements with inverse-variance weights in scalar and network examples.
+    - Distinguish independent measurement directions from redundant measurements.
+    - Compare normalized residuals and decide what to investigate before accepting a fitted state.
   topics:
     - title: Start from measured quantities
       text: >
@@ -753,10 +754,11 @@ state-estimation:
     - title: Inspect residuals before accepting the state
       text: >
         Compare predicted readings with actual ones. Residuals can reveal inconsistency,
-        but their size also depends on the meter uncertainties and redundancy. Check
-        normalized residuals and investigate suspect measurements or topology before
-        discarding a reading. A small residual by itself does not prove both the model
-        and data are correct: an unobservable state or common bias can be missed.
+        but their size also depends on meter uncertainties and on how strongly each
+        reading influences the fit. Normalize using residual uncertainty after the fit,
+        not just the meter's uncertainty. Investigate suspect measurements or topology
+        before excluding a reading. A small residual alone does not prove that the
+        model and data are correct.
   steps:
     - "Standard deviations of 0.01 and 0.02 p.u. give inverse-variance weights of 10,000 and 2,500, equivalent to a 4:1 ratio."
     - "The weighted voltage is (4 × 1.02 + 0.98) / 5 = 1.012 p.u., closer to the more precise meter."

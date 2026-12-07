@@ -792,3 +792,79 @@ load-flow:
         file: load-flow-branch-audit.png
         alt: "The full AC model sends 0.42163 per unit of real power into line 1 to 3 and delivers 0.40417. The lossless angle shortcut gives 0.34385 per unit, and has no separate line loss."
         caption: "Compare magnitudes entering and leaving line 1–3. The AC difference is resistive loss; the shortcut uses the AC angle but drops resistance and voltage-magnitude effects."
+
+state-estimation:
+  - title: "Map each measurement to a prediction"
+    steps:
+      - label: "Keep meter readings separate from state variables"
+        text: "The state describes the buses. A meter can read a voltage, an angle, or a power flow, and the estimator uses h(x) to predict that reading. Changing one bus angle can change several predicted readings at once."
+      - label: "Fix an angle reference and label flow direction"
+        text: "Use the same reference for the measured and modeled angles. In the simplified example below, a positive Pij is flow from bus i to bus j. The branch arrow sets that sign convention; it does not force the flow to be positive."
+    example:
+      title: "Predict four readings on a three-bus network"
+      source: "ELCT 751 state-estimation supplement; three-bus teaching case"
+      setup: "Hold voltage magnitudes at 1 p.u., neglect resistance, and use small-angle flow Pij ≈ (θi − θj)/Xij with angles in radians. Take X12 = X23 = 0.25 and X13 = 0.50 p.u. Fix θ1 = 0 and estimate x = [θ2, θ3]. This angle-only model does not estimate voltage magnitudes."
+      steps:
+        - "Use the measurement order [P12, P23, P13, angle at bus 3]. Their predictions are [−4θ2, 4(θ2 − θ3), −2θ3, θ3], so the rows of H are [−4, 0], [4, −4], [0, −2], and [0, 1]. The last reading is a synchronized angle measurement aligned to the reference."
+        - "For a trial state [−0.040, −0.090] rad, predict [0.160, 0.200, 0.180, −0.090]. The first three values are power in p.u.; the last is an angle in radians."
+        - "The meters report z = [0.204, 0.196, 0.199, −0.101]. Subtract the predictions to get r = [+0.044, −0.004, +0.019, −0.011]. A positive flow residual means the meter reads higher than the model predicts in the stated direction. These residuals are not direct corrections to the angles."
+      figure:
+        file: state-estimation-measurement-network.png
+        alt: "A three-bus triangle has flow measurements oriented from 1 to 2, from 2 to 3, and from 1 to 3. An angle meter measures bus 3 relative to reference bus 1."
+        caption: "The blue arrows set flow directions. The bus 3 angle is measured on the same reference used by the model."
+  - title: "Use uncertainty to put different readings on a common scale"
+    equation: "J(x) = Σ [(zi − (Hx)i) / σi]²; R = diag(σi²) for independent errors"
+    steps:
+      - label: "Divide each residual by its meter standard deviation"
+        text: "In the fit, power residuals use power standard deviations and angle residuals use angle standard deviations. This gives a dimensionless objective rather than a sum of incompatible raw errors. This use of meter uncertainty is distinct from the postfit residual uncertainty used in 11.4."
+      - label: "Solve the scaled linear problem"
+        text: "Divide row i of H and entry i of z by σi. Fit the resulting system by least squares. The normal equations show how the weights enter the fit; solving the scaled system directly by QR or SVD avoids explicitly inverting a matrix. A full AC model would generally require iteration."
+    example:
+      title: "Fit both bus angles by weighted least squares"
+      source: "ELCT 751 state-estimation supplement; three-bus teaching case"
+      setup: "Use the four readings from 11.1. In the same order, take independent standard deviations σ = [0.010, 0.020, 0.020, 0.004] in each reading's units."
+      steps:
+        - "After scaling by σ, the normal-equation matrix HᵀR⁻¹H has rows [200000, −40000] and [−40000, 112500]. The right-hand side HᵀR⁻¹z is [−6200, −9267.5]."
+        - "The minimum occurs at θ̂2 ≈ −0.05111 rad and θ̂3 ≈ −0.10055 rad. The fitted readings are [0.20444, 0.19776, 0.20110, −0.10055]."
+        - "Evaluate J = Σ(ri/σi)² at this point to get about 0.0334. No individual residual is exactly zero; the weighted fit balances all four readings. The ellipses show how the objective increases when either angle moves away from the estimate."
+      figure:
+        file: state-estimation-wls-contours.png
+        alt: "Elliptical contours of the weighted least-squares objective surround the estimate at bus 2 angle minus 51.11 milliradians and bus 3 angle minus 100.55 milliradians."
+        caption: "Each contour is a fixed increase in J above its minimum. The axes are in milliradians: 1 mrad equals 0.001 rad."
+  - title: "Distinguish more readings from more information"
+    steps:
+      - label: "Look at which states each row can see"
+        text: "Two meters may have independent errors but identical measurement sensitivity. They can reduce uncertainty in the same state direction without adding a new one. In this linear case, the two columns of H must be independent to estimate both angles."
+      - label: "Test what happens when a measurement is lost"
+        text: "Full column rank makes the linear fit unique. A redundant reading can be removed without losing observability, but a critical reading cannot. Check rank on the remaining rows, not just the measurement count."
+    example:
+      title: "Restore observability by changing meter placement"
+      source: "ELCT 751 state-estimation supplement; three-bus teaching case"
+      setup: "Suppose only two independent meters on line 1–2 are available and both read 0.204 p.u. Compare keeping just those two with adding the line 2–3 reading of 0.196 p.u. from 11.1."
+      steps:
+        - "The duplicate flow readings both have the row [−4, 0]. They give θ2 = −0.051 rad but cannot distinguish any two values of θ3. The rank is 1 even though there are two measurements."
+        - "Add the row [4, −4] from P23. It has sensitivity to θ3 and raises the rank to 2. For these readings, 4(θ2 − θ3) = 0.196 gives θ3 = −0.100 rad. The two distinct measurement constraints now intersect at one point."
+        - "In this three-reading layout P23 is critical: removing it makes θ3 unobservable again. The line 1–3 flow or the direct bus 3 angle from 11.1 adds another way to constrain θ3. In the four-reading setup, the loss of any single reading preserves rank 2."
+      figure:
+        file: state-estimation-observability.png
+        alt: "The left plot shows two coincident measurement constraints fixing bus 2 angle but leaving bus 3 angle free. The right plot adds a diagonal constraint from line 2 to 3, giving a single intersection."
+        caption: "These lines show exact agreement with the stated readings. Independent measurement directions determine the rank; the added line 2–3 meter supplies the missing direction."
+  - title: "Check overall fit, then examine individual channels"
+    steps:
+      - label: "Account for the effect of the fit"
+        text: "With independent errors and a full-rank linear model, the postfit residual covariance is Ω = R − H(HᵀR⁻¹H)⁻¹Hᵀ. For channel i, compare ri with √Ωii. The fit absorbs some measurement error, so √Ωii need not equal σi. A critical reading can have zero residual variance, in which case this normalization is undefined."
+      - label: "Treat a large residual as a lead"
+        text: "The weighted objective can flag an overall inconsistency without naming its source. Compare signed normalized residuals to investigate channels. Multiple errors, a wrong line status, or a shared bias can confound the diagnosis. Check the meter and model before excluding data."
+    example:
+      title: "Investigate a suspect line-flow reading after refitting"
+      source: "ELCT 751 state-estimation supplement; three-bus teaching case"
+      setup: "Replace the 1–3 flow reading of 0.199 with 0.270 p.u. Keep the other three readings and all standard deviations unchanged. Fit both angles again before calculating residuals."
+      steps:
+        - "The new fit is [−0.05179, −0.10395] rad. Its weighted objective is 10.68. Under the linear, independent Gaussian error model with known variances and no gross error, J has 4 − 2 = 2 chi-square degrees of freedom. The upper 5% cutoff is 5.99, so this case warrants a closer look."
+        - "The model now predicts P13 ≈ 0.20789 p.u., leaving a residual of +0.06211. The residual standard deviation √Ω33 for this third channel is approximately 0.01902 p.u., so its normalized residual is +3.27."
+        - "The four normalized residuals are approximately [−0.85, −0.85, +3.27, +1.16]. The 1–3 channel is the first one to investigate, not proof of a fault in that meter. The fit also shifts the predictions for other channels."
+        - "If a separate check confirms the 1–3 reading is invalid, verify that the remaining rows still have rank 2 before refitting. The remaining readings give [−0.05113, −0.10066] rad, close to the original estimate."
+      figure:
+        file: state-estimation-normalized-residuals.png
+        alt: "A grouped bar plot compares signed normalized residuals before and after changing the line 1 to 3 reading. Only the 1 to 3 channel exceeds the illustrative magnitude three screen after the change."
+        caption: "The bars are signed and dimensionless. The dashed ±3 lines are a screening guide, not the 5% global chi-square cutoff."
