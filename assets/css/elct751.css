@@ -8,7 +8,7 @@
   --course-success: #205541;
   box-sizing: border-box;
   display: grid;
-  grid-template-columns: minmax(245px, 295px) minmax(0, 1fr);
+  grid-template-columns: clamp(305px, 32%, 340px) minmax(0, 1fr);
   align-items: start;
   gap: clamp(24px, 4%, 68px);
   width: min(100%, 1400px);
