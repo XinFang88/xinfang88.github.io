@@ -79,7 +79,7 @@
   group: Faults and sequence networks
   title: Symmetrical components
   deck: c5
-  summary: Decompose an unbalanced three-phase set and identify the return path for zero-sequence current.
+  summary: Read the phasor patterns, transform and reconstruct an unbalanced set, and trace each sequence through the line, load, and transformer.
   concept: "Any three-phase phasor set is the sum of a positive-sequence set, a negative-sequence set, and three equal zero-sequence phasors. Transformers and grounding affect the zero-sequence network: a delta can carry circulating current internally without conducting zero-sequence current through its line terminals."
   formula: "I₀ = (Ia + Ib + Ic) / 3; I₁ = (Ia + a Ib + a² Ic) / 3; a = 1∠120°"
   example_source: "Chapter 9, Examples 9.1 and 9.2"

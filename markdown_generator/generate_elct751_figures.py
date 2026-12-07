@@ -689,6 +689,137 @@ def zero_sequence_return():
     return fig
 
 
+def reverse_phase_order():
+    fig, ax = phasor_axes((-1.28, 1.63), (-1.26, 1.24))
+    for phase, angle, color, xy in [
+        ("A", 0, GARNET, (1.13, .19)),
+        ("B", 120, TEAL, (-.71, 1.01)),
+        ("C", -120, BLUE, (-.72, -1.03)),
+    ]:
+        v = np.exp(1j * np.deg2rad(angle))
+        arrow(ax, (0, 0), (v.real, v.imag), color)
+        label(ax, *xy, f"{phase}: {angle:+d}°" if angle else "A: 0°", color=color)
+    label(ax, .97, .87, "Magnitude: 10 A", color=MUTED)
+    label(ax, .87, -.84, "Peak order: A, C, B", color=INK)
+    return fig
+
+
+def open_phase_cancellation():
+    fig, ax = phasor_axes((-2.2, 7.95), (-1.08, 7.08))
+    tip = np.array([.5, np.sqrt(3) / 2]) * (10 / 3)
+    offset = np.array([-.68, .39])
+    arrow(ax, (0, 0), tip, BLUE)
+    arrow(ax, tip, 2 * tip, TEAL)
+    arrow(ax, 2 * tip + offset, offset, GARNET)
+    for origin in (np.zeros(2), 2 * tip):
+        link = np.array([origin, origin + offset])
+        ax.plot(*link.T, color=MUTED, ls=":", lw=1.4)
+    ax.scatter([0, tip[0], 2 * tip[0]], [0, tip[1], 2 * tip[1]], s=26, color=INK, zorder=5)
+    label(ax, 3.08, 1.28, r"$I_0$: 3.333 A", color=BLUE)
+    label(ax, 4.78, 3.87, r"$a I_2$: 3.333 A", color=TEAL)
+    label(ax, -1.10, 3.97, "$a^2 I_1$:\n6.667 A", color=GARNET)
+    label(ax, 3.35, 6.55, "Sum returns to the origin", weight="semibold")
+    label(ax, 3.57, -.70, "Return arrow offset for clarity", color=MUTED, fontsize=13)
+    return fig
+
+
+def unbalanced_line_sequence_circuits():
+    fig, ax = diagram()
+    for key, name, y, result, color in [
+        ("0", "Zero", 4.29, "Open loop\n$I_0 = 0$", GARNET),
+        ("1", "Positive", 2.70, "Closed loop", TEAL),
+        ("2", "Negative", 1.11, "Closed loop", BLUE),
+    ]:
+        left, right, bottom = 2.75, 7.95, y - .89
+        wire(ax, [(left, y), (right, y)])
+        wire(ax, [(right, bottom), (left, bottom), (left, y)])
+        if key == "0":
+            wire(ax, [(right, y), (right, y - .25)])
+            wire(ax, [(right, y - .66), (right, bottom)])
+            ax.scatter([right, right], [y - .25, y - .66], s=37, facecolor="white", edgecolor=color, zorder=5)
+        else:
+            wire(ax, [(right, y), (right, bottom)])
+        ac_source(ax, left, y - .45, .20)
+        box(ax, 3.36, y - .29, 1.43, .58, r"$Z_{\mathrm{line}," + key + "}$", PALE_BLUE)
+        box(ax, 5.55, y - .29, 1.47, .58, r"$Z_\Delta/3$", PAPER)
+        label(ax, 1.25, y - .23, name, color=color, weight="semibold")
+        label(ax, 1.25, y - .59, f"$V_{key}$", color=color)
+        label(ax, 9.02, y - .47, result, color=color)
+    return fig
+
+
+def unbalanced_line_current_phasors():
+    fig, ax = phasor_axes((-1.49, 1.68), (-1.10, 1.22))
+    a = np.exp(2j * np.pi / 3)
+    vb, vc = 260 / a, 295 * np.exp(1j * np.deg2rad(115))
+    z = np.exp(1j * np.deg2rad(85)) + 10 * np.exp(1j * np.deg2rad(40))
+    i1 = (277 + a * vb + a**2 * vc) / (3 * z)
+    i2 = (277 + a**2 * vb + a * vc) / (3 * z)
+    for phase, current, color, xy in [
+        ("A", i1 + i2, GARNET, (1.01, -.83)),
+        ("B", a**2 * i1 + a * i2, TEAL, (-.97, -.54)),
+        ("C", a * i1 + a**2 * i2, BLUE, (.76, 1.00)),
+    ]:
+        vector = current / 27
+        arrow(ax, (0, 0), (vector.real, vector.imag), color)
+        label(ax, *xy, f"{phase}: {abs(current):.2f} A\n{np.rad2deg(np.angle(current)):+.2f}°", color=color)
+    label(ax, 1.01, .18, "Vector sum: 0 A", color=MUTED)
+    return fig
+
+
+def wye_delta_load_sequence_circuits():
+    fig, ax = diagram()
+    for title, x, color in [("Positive and negative", .54, BLUE), ("Zero sequence", 5.44, GARNET)]:
+        left_branch, right_branch, top, bottom = x + 1.05, x + 3.45, 3.37, 1.00
+        label(ax, x + 2.12, 4.42, title, color=color, weight="semibold")
+        for y in (top, bottom):
+            wire(ax, [(x, y), (right_branch, y)])
+            ax.scatter([x], [y], s=43, facecolor="white", edgecolor=INK, zorder=5)
+        wire(ax, [(left_branch, top), (left_branch, bottom)])
+        if x < 1:
+            wire(ax, [(right_branch, top), (right_branch, bottom)])
+            box(ax, left_branch - .75, 1.83, 1.50, .70, r"$3 + j4\ \Omega$", PALE_BLUE)
+            box(ax, right_branch - .74, 1.83, 1.48, .70, r"$-j10\ \Omega$", PAPER)
+            label(ax, x + 2.17, .39, "Wye and delta in parallel", color=MUTED)
+        else:
+            wire(ax, [(right_branch, top), (right_branch, 2.42)])
+            wire(ax, [(right_branch, 1.81), (right_branch, bottom)])
+            ax.scatter([right_branch, right_branch], [2.42, 1.81], s=45,
+                       facecolor="white", edgecolor=GARNET, zorder=5)
+            box(ax, left_branch - .75, 2.26, 1.50, .64, r"$3 + j4\ \Omega$", PALE_BLUE)
+            box(ax, left_branch - .75, 1.37, 1.50, .64, r"$3 Z_n = j6\ \Omega$", PALE_RED, fontsize=12)
+            label(ax, x + 2.85, 2.09, "Open", color=GARNET)
+            label(ax, x + 2.17, .39, "Grounded wye only", color=MUTED)
+    return fig
+
+
+def delta_wye_transformer_sequences():
+    fig, ax = diagram()
+    label(ax, 2.54, 4.53, "480 V delta", weight="semibold")
+    label(ax, 8.29, 4.53, "208 V grounded wye", weight="semibold")
+    for name, y, turn, color in [
+        ("Positive", 3.62, "−30°", TEAL),
+        ("Negative", 2.40, "+30°", BLUE),
+    ]:
+        label(ax, 1.11, y, name, color=color, weight="semibold")
+        wire(ax, [(2.29, y), (8.0, y)])
+        ax.scatter([2.29, 8.0], [y, y], s=45, facecolor="white", edgecolor=color, zorder=5)
+        box(ax, 3.17, y - .34, 1.51, .68, r"$j0.10$ p.u.", PAPER)
+        box(ax, 5.26, y - .34, 1.76, .68, turn + " shift", PALE_BLUE)
+        arrow(ax, (8.27, y), (9.48, y), color)
+    y = 1.14
+    label(ax, 1.11, y, "Zero", color=GARNET, weight="semibold")
+    wire(ax, [(2.29, y), (3.50, y)], GARNET)
+    wire(ax, [(8.0, y), (5.80, y), (5.80, .45)])
+    ax.scatter([2.29, 3.50, 8.0], [y, y, y], s=45, facecolor="white", edgecolor=GARNET, zorder=5)
+    for dy, dx in [(0, .23), (.13, .16), (.26, .085)]:
+        wire(ax, [(5.80 - dx, .45 - dy), (5.80 + dx, .45 - dy)])
+    box(ax, 6.16, y - .32, 1.49, .64, r"$jX_{0,T}$", PALE_RED)
+    label(ax, 3.08, .57, "Delta side open", color=GARNET)
+    label(ax, 8.15, .57, "Local return only", color=MUTED)
+    return fig
+
+
 def ground_fault_series():
     fig, ax = diagram()
     y = 2.61
@@ -1103,6 +1234,8 @@ def main():
         transformer_zone_current, transformer_connection_phasors, transformer_leakage_tradeoff,
         rl_fault_circuit, generator_fault_decay, generator_motor_fault_circuit,
         zbus_fault_voltages, breaker_fault_current_screen,
+        reverse_phase_order, open_phase_cancellation, unbalanced_line_sequence_circuits,
+        unbalanced_line_current_phasors, wye_delta_load_sequence_circuits, delta_wye_transformer_sequences,
     )
     by_name = {make.__name__.replace("_", "-"): make for make in figures}
     parser = ArgumentParser(description=__doc__)

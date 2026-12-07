@@ -301,6 +301,7 @@ sequence-networks:
   objectives:
     - Identify positive, negative, and zero sequence from three phase phasors.
     - Compute and reconstruct sequence components using one phase order convention.
+    - Solve the separate sequence circuits of a balanced network and check total complex power.
     - Decide whether grounding and transformer connections allow zero-sequence current.
   topics:
     - title: Three patterns, one phase set
@@ -320,14 +321,14 @@ sequence-networks:
         the two rotations; zero sequence needs no rotations. To reconstruct, apply the original
         sequence's B and C rotations to each component and sum. The identity 1 + a + a² = 0
         is a useful check.
-      equation: "I₂ = (Ia + a² Ib + a Ic) / 3; Ia = I₀ + I₁ + I₂"
+      equation: "I₀ = (Ia + Ib + Ic)/3; I₁ = (Ia + a Ib + a² Ic)/3; I₂ = (Ia + a² Ib + a Ic)/3"
     - title: Build three separate network models
       text: >
         Positive and negative sequence see the same impedance in a balanced passive element whose
         phases are modeled symmetrically, but need not see the same machine impedance. The
-        positive-sequence model ordinarily contains the prefault source; the negative and zero
-        networks are unexcited until the fault connects them. Select the impedance and source
-        assumptions for each sequence explicitly rather than copying the positive network.
+        positive-sequence model contains the source for a balanced ABC prefault system.
+        An unbalanced source can excite other sequences even without a fault. Select the
+        source, impedance, and return path separately for each sequence.
     - title: Ground and the transformer matter
       figure:
         file: zero-sequence-return.png
@@ -344,15 +345,23 @@ sequence-networks:
     - "In the positive-sequence calculation, the +120° rotation cancels phase B's −120° angle, and +240° brings phase C back to 0°. The average is 277∠0° V."
     - "The negative-sequence rotations instead produce three phasors 120° apart, so V₂ = 0. Reconstruct the input with just V₁ and its phase rotations."
   takeaway: Verify phase names, angle convention, and the zero-sequence return path before connecting sequence networks for a fault.
+  reference:
+    title: MIT OpenCourseWare — Introduction to symmetrical components
+    url: https://ocw.mit.edu/courses/6-061-introduction-to-electric-power-systems-spring-2011/resources/mit6_061s11_ch4/
   second_example:
     topic: 4
     title: Grounded Y load with a delta capacitor bank
     source: "Chapter 9, Example 9.4"
     setup: The lecture connects a 3 + j4 Ω per-phase Y load, grounded through j2 Ω at the neutral, in parallel with a delta capacitor bank of −j30 Ω per branch.
+    figure:
+      file: wye-delta-load-sequence-circuits.png
+      alt: Positive and negative sequence each see the wye load of 3 plus j4 ohms in parallel with minus j10 ohms. In zero sequence the capacitor branch is open; the wye branch has 3 plus j4 ohms in series with j6 ohms.
+      caption: "Example 9.4: use the same parallel circuit for positive and negative sequence. Use the zero-sequence circuit only when tracing a complete return path."
     steps:
       - "For positive and negative sequence, the neutral carries no current. Convert the bank to its Y equivalent of −j10 Ω per phase and put it in parallel with 3 + j4 Ω."
       - The parallel impedance is 6.667 + j3.333 Ω, or 7.454∠26.57° Ω, for both of those sequences.
       - "The delta has no external zero-sequence current. Include 3 × j2 Ω in the grounded Y path, for Z₀ = 3 + j10 Ω."
+      - "If the wye neutral were opened, the zero-sequence input would also be open. Neither that change nor replacing j2 Ω with a solid ground changes Z₁ or Z₂ in this balanced model."
 
 unsymmetrical-faults:
   first_example: {topic: 2, title: "Calculate a bolted phase-A-to-ground fault"}

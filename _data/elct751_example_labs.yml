@@ -34,6 +34,7 @@ symmetrical-faults:
     - {name: motor, label: "Motor path reactance (p.u.)", value: 0.505, min: 0.05, max: 2, step: 0.005}
 
 sequence-networks:
+  topic: 2
   assumption: "Phase B stays open, and phase A is the 0° reference. The neutral return current is the phasor sum of the line currents."
   inputs:
     - {name: a, label: "Phase A current magnitude (A)", value: 10, min: 0, max: 30, step: 0.1}
