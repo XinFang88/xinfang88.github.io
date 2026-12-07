@@ -705,3 +705,90 @@ distribution:
         file: feeder-customer-interruptions.png
         alt: Without a transfer, 600 customers remain interrupted for 90 minutes. With a transfer, the count falls from 600 to 200 after 15 minutes and reaches zero at 90 minutes. The area under each line represents customer-minutes.
         caption: "Areas under the curves are 54,000 customer-minutes without transfer and 24,000 with transfer. The starting count is the same, so this example improves SAIDI without changing SAIFI."
+
+load-flow:
+  - title: "Convert a one-line diagram into a bus-admittance matrix"
+    steps:
+      - label: "Start with a common base"
+        text: "Use a common per-unit power base and the appropriate voltage bases at the buses. This three-bus model has one series impedance per line and no shunts or transformer taps."
+      - label: "Add currents leaving the bus into its incident lines"
+        text: "For an untapped series branch from i to j, the line current from i is (Vi − Vj)/zij. Collect the coefficients of each voltage to form one row of Ybus. Its off-diagonal terms are the negatives of branch admittances, not the negatives of branch impedances."
+      - label: "Check the finished matrix"
+        text: "This network has no shunts or taps, so Ybus is symmetric and its rows sum to zero. Equal complex voltages on all buses produce zero line current. A shunt would add to the diagonal and break the zero-row-sum check."
+    example:
+      title: "Build Ybus for the three-bus network"
+      source: "ELCT 751 load-flow supplement; three-bus teaching case"
+      setup: "Connect buses 1–2, 1–3, and 2–3 with series impedances 0.02 + j0.06, 0.08 + j0.24, and 0.06 + j0.18 p.u., respectively. Ignore shunt charging."
+      steps:
+        - "Invert the series impedances, giving y12 = 5 − j15, y13 = 1.25 − j3.75, and y23 ≈ 1.66667 − j5 p.u."
+        - "At bus 1, use I1 = y12(V1 − V2) + y13(V1 − V3). Row 1 is [6.25 − j18.75, −5 + j15, −1.25 + j3.75]."
+        - "Row 2 is [−5 + j15, 6.66667 − j20, −1.66667 + j5]. Row 3 is [−1.25 + j3.75, −1.66667 + j5, 2.91667 − j8.75]. Values are rounded."
+        - "Check that all three rows sum to zero before rounding. For any proposed voltage vector, calculate I = Ybus V and then use the complex conjugate of current in Si = Vi Ii*."
+      figure:
+        file: load-flow-three-bus.png
+        alt: "Three buses form a triangle. Line 1 to 2 has impedance 0.02 plus j0.06, line 1 to 3 has 0.08 plus j0.24, and line 2 to 3 has 0.06 plus j0.18 per unit."
+        caption: "The same three series branches are used in all four worked examples. The first example stamps them into Ybus."
+  - title: "Count one mismatch equation for each unknown"
+    steps:
+      - label: "Distinguish generation from net injection"
+        text: "A bus can contain both generation and demand. Use generation minus demand for the specified net power. When a generator's reactive limit applies, subtract the local reactive demand from that limit before using it as the bus's net Q target."
+      - label: "Match states with power balances"
+        text: "Use one real-power mismatch for every non-slack bus and one reactive-power mismatch for every PQ bus. A PV bus's Q is calculated from the voltages, not set to zero."
+    example:
+      title: "Choose the unknowns for slack, PV, and PQ buses"
+      source: "ELCT 751 load-flow supplement; three-bus teaching case"
+      setup: "On the network from 10.1, set bus 1 to 1.04∠0° p.u. Bus 2 regulates at 1.02 p.u., generates 0.60 p.u. real power, and serves local demand of 0.20 + j0.30 p.u. Bus 3 has a load of 0.90 + j0.35 p.u. and no generation."
+      steps:
+        - "At bus 1, fix voltage magnitude and reference angle. The solved voltages will determine its net active and reactive power."
+        - "At PV bus 2, the net target is P2 = 0.60 − 0.20 = +0.40 p.u. Solve for θ2, keeping |V2| = 1.02. After solving, recover generator Q as QG2 = Q2 + 0.30."
+        - "At PQ bus 3, specify P3 = −0.90 and Q3 = −0.35 p.u. Solve for θ3 and |V3|. The complete Newton system has unknowns [θ2, θ3, |V3|] and equations for [P2, P3, Q3]."
+        - "For example, if the solved QG2 exceeds an upper limit of 0.10 p.u., a limit-enforcing solve sets QG2 = 0.10, gives Q2 = −0.20, and solves for |V2| instead of holding it at 1.02."
+      figure:
+        file: load-flow-bus-specifications.png
+        alt: "Slack bus 1 specifies voltage magnitude and angle. PV bus 2 specifies net real power and voltage magnitude. PQ bus 3 specifies real and reactive power. The other quantities are calculated."
+        caption: "Fix the voltage reference once. Each additional angle or voltage magnitude in the state vector requires a corresponding power-balance equation."
+  - title: "Solve for a correction, then recalculate the residual"
+    equation: "J(x) Δx = Sspec − Scalc for the selected P and Q equations; xnext = x + Δx"
+    steps:
+      - label: "Form the mismatch in the equation order"
+        text: "Calculate S = V ⊙ conj(Ybus V), meaning elementwise multiplication by the conjugate of bus current. Use specified minus calculated power in [ΔP2, ΔP3, ΔQ3]. The Jacobian differentiates calculated power with respect to [θ2, θ3, |V3|]. Angles in the solve are in radians."
+      - label: "Rebuild the Jacobian at the new point"
+        text: "Solve the linear system for Δx. Do not invert the matrix or reuse its first value in the full Newton method. Recompute both power injections and mismatches after each update."
+      - label: "Track the voltage as well as the residual"
+        text: "With angles starting at zero and |V3| starting at 1.00 p.u., the first update takes |V3| to 0.96059. Subsequent updates bring it near 0.95511. A voltage that looks steady to five decimals is not a stopping rule; use the residual tolerance."
+        figure:
+          file: load-flow-newton-voltage.png
+          alt: "The bus 3 voltage magnitude starts at 1.00000 per unit, falls to 0.96059 after one Newton update, and approaches 0.95511 by the fourth update."
+          caption: "The largest voltage change is in the first update. The mismatch plot in the worked example shows why smaller corrections are still needed."
+    example:
+      title: "Work the first Newton–Raphson update and test convergence"
+      source: "ELCT 751 load-flow supplement; three-bus teaching case"
+      setup: "Use the bus types from 10.2 with reactive limits not enforced on the first solve. Start θ2 = θ3 = 0 and |V3| = 1.00 p.u.; keep the specified magnitudes of buses 1 and 2. Use a maximum absolute mismatch tolerance of 10⁻⁸ p.u."
+      steps:
+        - "From the starting voltages calculate [P2, P3, Q3] ≈ [−0.06800, −0.08333, −0.25000] p.u. Subtract from the targets to obtain the mismatch [0.46800, −0.81667, −0.10000] p.u."
+        - "The starting Jacobian, with angles in radians, has rows [21.012, −5.100, −1.700], [−5.100, 9.000, 2.83333], and [1.700, −3.000, 8.500]. Solving for the first correction gives Δθ2 ≈ +0.00008277 rad, Δθ3 ≈ −0.07828643 rad, and Δ|V3| ≈ −0.03941176 p.u."
+        - "Update all three states, then rebuild the mismatch and Jacobian. The maximum mismatch goes from 0.81667 to 0.04184, 0.0002897, and 1.56 × 10⁻⁸ p.u. At update 3 it is still above tolerance. Update 4 reduces it below 10⁻⁸."
+        - "The solved voltages are approximately 1.04∠0°, 1.02∠−0.04213°, and 0.95511∠−4.72829° p.u. Bus 2 has net Q2 ≈ −0.08751, so QG2 ≈ +0.21249 p.u. A 0.10 p.u. generator limit would require a new solve, even though this mismatch converged."
+      figure:
+        file: load-flow-newton-mismatch.png
+        alt: "On a logarithmic scale the maximum power mismatch falls from about 0.82 per unit to 0.04184, 0.00029, and 1.56 times 10 to the minus 8. It first crosses below the 10 to the minus 8 tolerance at update 4."
+        caption: "Iteration 0 is the initial guess. The last residual is at numerical roundoff and shown at a plotting floor of 10⁻¹⁵ p.u."
+  - title: "Recover branch flows from the solved voltages"
+    steps:
+      - label: "Use a direction at each line terminal"
+        text: "With no line shunts, compute current from terminal i as Iij = (Vi − Vj)/zij and power entering the line at i as Sij = Vi Iij*. At the other terminal reverse the current. A negative Pji means power leaves the line for bus j."
+      - label: "Compare models only after stating what changed"
+        text: "The simplified two-bus example keeps voltage magnitudes fixed, neglects resistance, then linearizes sine for small angles. The shortcut Pij ≈ (θi − θj)/Xij also assumes magnitudes near 1 p.u. It cannot recover reactive flow or line losses and is not a replacement for a network solution."
+    example:
+      title: "Audit an AC branch flow against a lossless estimate"
+      source: "ELCT 751 load-flow supplement; three-bus teaching case"
+      setup: "Use the solved, unconstrained voltages from 10.3. Check the 1–3 line, with impedance 0.08 + j0.24 p.u. and no shunts. Use the unrounded solution for the numerical results."
+      steps:
+        - "The current I13 = (V1 − V3)/(0.08 + j0.24) ≈ 0.40542 − j0.23213 p.u. The sending-end power S13 ≈ 0.42163 + j0.24141 p.u.; S31 ≈ −0.40417 − j0.18903 p.u."
+        - "The line takes in 0.42163 p.u. real power at bus 1 and delivers 0.40417 p.u. at bus 3. The difference, 0.01746 p.u., agrees with R|I13|². For a sending-end MVA check use |S13| ≈ 0.48586 p.u., not just P13."
+        - "Using the AC solution's angle difference of 0.082524 rad in the unity-voltage lossless shortcut gives 0.082524/0.24 ≈ 0.34385 p.u. This checks the approximation at the same angle; it is not a separate DC solution for the three-bus network."
+        - "Check the whole network as well: the slack supplies P1 ≈ 0.53734 p.u. Adding P2 = 0.40 and P3 = −0.90 gives 0.03734 p.u., the sum of the three line real-power losses."
+      figure:
+        file: load-flow-branch-audit.png
+        alt: "The full AC model sends 0.42163 per unit of real power into line 1 to 3 and delivers 0.40417. The lossless angle shortcut gives 0.34385 per unit, and has no separate line loss."
+        caption: "Compare magnitudes entering and leaving line 1–3. The AC difference is resistive loss; the shortcut uses the AC angle but drops resistance and voltage-magnitude effects."

@@ -166,7 +166,7 @@ comments: false
           {% if lesson.reference %}<p class="elct-example-source">Reference: <a href="{{ lesson.reference.url | escape }}">{{ lesson.reference.title | escape }}</a></p>{% endif %}
         </section>
         <section class="elct-lesson" aria-labelledby="{{ module.id }}--example">
-          <h2 id="{{ module.id }}--example" data-course-section tabindex="-1">{% if module.deck %}Lecture examples{% else %}Supplemental example{% endif %}</h2>
+          <h2 id="{{ module.id }}--example" data-course-section tabindex="-1">{% if module.deck %}Lecture examples{% elsif walkthroughs.size > 1 %}Supplemental examples{% else %}Supplemental example{% endif %}</h2>
           <ul class="elct-example-links">
             {% for topic in lesson.topics %}
               {% assign walkthrough = walkthroughs[forloop.index0] %}

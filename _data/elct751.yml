@@ -177,7 +177,7 @@
 - id: load-flow
   group: ELCT 751 supplements
   title: Load flow
-  summary: Relate bus power injections to voltage angles and magnitudes in a network study.
+  summary: Build a three-bus AC model, solve its power mismatches, and check branch flow and losses.
   concept: An AC load-flow solution enforces complex power balance at each bus. A slack bus fixes reference angle and voltage magnitude; PV buses specify real injection and voltage magnitude; PQ buses specify real and reactive injection. The simplified line model here keeps both voltage magnitudes fixed to isolate angle sensitivity.
   formula: "P₁₂ = (|V₁| |V₂| / X) sin(θ₁ − θ₂) for a lossless series branch"
   example: With 1.0 p.u. voltage magnitudes, X = 0.25 p.u., and a sending-to-receiving angle difference of 10°, the real flow is 0.6946 p.u. The small-angle approximation gives 0.6981 p.u.

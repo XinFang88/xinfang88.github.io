@@ -1190,6 +1190,124 @@ def feeder_customer_interruptions():
     return fig
 
 
+LOAD_FLOW_BRANCHES = {(0, 1): .02 + .06j, (0, 2): .08 + .24j, (1, 2): .06 + .18j}
+
+
+def load_flow_three_bus():
+    fig, ax = diagram()
+    for a, b in [
+        ((2.35, 3.52), (7.65, 3.52)),
+        ((1.54, 3.14), (4.20, 1.30)),
+        ((8.46, 3.14), (5.80, 1.30)),
+    ]:
+        wire(ax, [a, b], BLUE)
+    for x, y, text in [(.73, 3.14, "Bus 1"), (7.65, 3.14, "Bus 2"), (4.19, .53, "Bus 3")]:
+        box(ax, x, y, 1.62, .77, text, PALE_BLUE)
+    for (i, j), (x, y) in zip(LOAD_FLOW_BRANCHES, [(5, 4.10), (2.10, 1.67), (7.91, 1.67)]):
+        z = LOAD_FLOW_BRANCHES[i, j]
+        text = rf"$z_{{{i + 1}{j + 1}}} = {z.real:.2f}+j{z.imag:.2f}$"
+        label(ax, x, y, text, color=INK, fontsize=14)
+    label(ax, 5, .14, "Series impedances in per unit; no shunts", color=MUTED, fontsize=12)
+    return fig
+
+
+def load_flow_bus_specifications():
+    fig, ax = diagram()
+    label(ax, 3.92, 4.43, "Specified", color=BLUE, weight="bold")
+    label(ax, 7.78, 4.43, "Calculated", color=TEAL, weight="bold")
+    for y, bus, specified, calculated in [
+        (3.54, "1  Slack", r"$|V_1| = 1.04,\ \theta_1 = 0^\circ$", r"$P_1,\ Q_1$"),
+        (2.54, "2  PV", r"$P_2 = +0.40,\ |V_2| = 1.02$", r"$\theta_2,\ Q_2$"),
+        (1.54, "3  PQ", r"$P_3 = -0.90,\ Q_3 = -0.35$", r"$\theta_3,\ |V_3|$"),
+    ]:
+        box(ax, .20, y - .33, 1.92, .66, bus, PALE_BLUE, fontsize=14)
+        label(ax, 3.92, y, specified, color=BLUE)
+        label(ax, 7.78, y, calculated, color=TEAL)
+        ax.hlines(y - .48, .20, 9.80, color=LINE, lw=1)
+    label(ax, 5, .54, "Power and voltage magnitudes are in per unit", color=MUTED, fontsize=13)
+    return fig
+
+
+def load_flow_newton():
+    ybus = np.zeros((3, 3), dtype=complex)
+    for (i, j), z in LOAD_FLOW_BRANCHES.items():
+        y = 1 / z
+        ybus[i, i] += y
+        ybus[j, j] += y
+        ybus[i, j] -= y
+        ybus[j, i] -= y
+    target = np.array([.4, -.9, -.35])
+    x = np.array([0., 0., 1.])
+    states, residuals = [], []
+    for _ in range(9):
+        angle = np.r_[0, x[:2]]
+        voltage = np.array([1.04, 1.02, x[2]]) * np.exp(1j * angle)
+        current = ybus @ voltage
+        power = voltage * current.conjugate()
+        mismatch = target - np.r_[power.real[1:], power.imag[2]]
+        norm = np.linalg.norm(mismatch, ord=np.inf)
+        states.append(x.copy())
+        residuals.append(norm)
+        if norm < 1e-8:
+            return voltage, np.array(states), np.array(residuals)
+
+        # Differentiate V * conj(Ybus V) through the two angles and |V3|.
+        dv = np.zeros((3, 3), dtype=complex)
+        dv[1, 0], dv[2, 1], dv[2, 2] = 1j * voltage[1], 1j * voltage[2], np.exp(1j * angle[2])
+        dpower = dv * current.conjugate()[:, None] + voltage[:, None] * (ybus @ dv).conjugate()
+        jacobian = np.vstack((dpower.real[1:], dpower.imag[2]))
+        x += np.linalg.solve(jacobian, mismatch)
+    raise ValueError("The ELCT 751 three-bus case did not converge")
+
+
+def load_flow_newton_voltage():
+    _, states, _ = load_flow_newton()
+    fig, ax = plot("Newton updates completed", "Bus 3 voltage magnitude (p.u.)")
+    updates = np.arange(len(states))
+    vals = states[:, 2]
+    ax.plot(updates, vals, "o-", color=TEAL, lw=2.8, markersize=6)
+    ax.axhline(vals[-1], color=MUTED, ls=":", lw=1.5, label="Converged voltage")
+    for step, offset in [(0, (12, -5)), (1, (5, 16)), (4, (-7, 17))]:
+        ax.annotate(f"{vals[step]:.5f}", (step, vals[step]), offset, textcoords="offset points",
+                    ha="right" if step == 4 else "left", color=TEAL, fontsize=13)
+    ax.set(xlim=(-.10, 4.13), ylim=(.949, 1.006), xticks=updates)
+    ax.legend(loc="upper right", fontsize=12)
+    return fig
+
+
+def load_flow_newton_mismatch():
+    _, _, residuals = load_flow_newton()
+    fig, ax = plot("Newton updates completed", "Maximum absolute mismatch (p.u.)")
+    updates = np.arange(len(residuals))
+    ax.semilogy(updates, np.maximum(residuals, 1e-15), "o-", color=BLUE, lw=2.8, markersize=6,
+                label="Maximum of |ΔP₂|, |ΔP₃|, |ΔQ₃|")
+    ax.axhline(1e-8, color=GARNET, ls="--", lw=1.7, label="Tolerance")
+    ax.annotate("Still above tolerance", (3, residuals[3]), (1.58, 5e-10), color=GARNET, fontsize=13,
+                arrowprops={"arrowstyle": "-", "color": GARNET, "lw": 1.1})
+    ax.annotate("Converged", (4, max(residuals[-1], 1e-15)), (3.12, 1e-13), color=BLUE, fontsize=13,
+                arrowprops={"arrowstyle": "-", "color": BLUE, "lw": 1.1})
+    ax.set(xlim=(-.10, 4.15), ylim=(3e-16, 5), xticks=updates,
+           yticks=[1e0, 1e-3, 1e-6, 1e-8, 1e-12, 1e-15])
+    ax.legend(loc="upper right", fontsize=12)
+    return fig
+
+
+def load_flow_branch_audit():
+    voltage, _, _ = load_flow_newton()
+    z = LOAD_FLOW_BRANCHES[0, 2]
+    current = (voltage[0] - voltage[2]) / z
+    values = [(voltage[0] * current.conjugate()).real, (voltage[2] * current.conjugate()).real,
+              np.angle(voltage[0] / voltage[2]) / z.imag]
+    fig, ax = plot("Real power (p.u.)", "")
+    names = ["AC sent at bus 1", "AC delivered at bus 3", "Lossless angle shortcut"]
+    bars = ax.barh(names, values, color=[GARNET, TEAL, BLUE], height=.46)
+    ax.bar_label(bars, fmt="%.5f", padding=4, fontsize=13)
+    ax.set(xlim=(0, .50))
+    ax.invert_yaxis()
+    ax.yaxis.grid(False)
+    return fig
+
+
 def voltage_transfer_current():
     fig, ax = plot("Line-to-line voltage (kV)", "Line current (A)")
     voltage = np.linspace(13.8, 138, 241)
@@ -1670,6 +1788,8 @@ def main():
         overlapping_protection_zones, bus_differential_restraint,
         residential_feeder_service, feeder_voltage_profile, uniform_feeder_reactive_flow,
         feeder_tie_restoration, feeder_customer_interruptions,
+        load_flow_three_bus, load_flow_bus_specifications, load_flow_newton_voltage,
+        load_flow_newton_mismatch, load_flow_branch_audit,
     )
     by_name = {make.__name__.replace("_", "-"): make for make in figures}
     parser = ArgumentParser(description=__doc__)

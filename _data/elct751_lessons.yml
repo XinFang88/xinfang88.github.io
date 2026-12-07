@@ -667,9 +667,10 @@ load-flow:
       caption: Supplemental plot of the two-bus model. The point marks the 10° case used in the example.
   formula_topic: 4
   objectives:
-    - Build a bus-admittance model from branch impedances and known connections.
-    - Identify the specified and unknown variables at slack, PV, and PQ buses.
-    - Explain how an AC solution uses mismatches and distinguish it from the simplified branch exercise.
+    - Build a bus-admittance matrix from branch impedances and check its signs and row sums.
+    - Select the unknowns and mismatch equations for slack, PV, and PQ buses.
+    - Compute a Newton–Raphson update and use a mismatch tolerance to judge convergence.
+    - Recover branch flows and losses from the solved voltages, then compare with a lossless estimate.
   topics:
     - title: Build the network equations
       text: >
@@ -691,7 +692,7 @@ load-flow:
     - title: Iterate on the power mismatch
       text: >
         Start from a voltage guess. Calculate injections and form real-power mismatches
-        at non-slack buses and reactive-power mismatches at PQ buses. Newton's method
+        at non-slack buses and reactive-power mismatches at PQ buses. Newton–Raphson
         uses a Jacobian of the calculated injections to determine a voltage correction
         that reduces these mismatches. Iterate to a specified tolerance, then inspect
         bus limits, generator reactive power, and branch loading. Convergence is not
