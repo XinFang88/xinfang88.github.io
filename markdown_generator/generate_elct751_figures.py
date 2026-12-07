@@ -1084,6 +1084,112 @@ def receiving_end_compensation():
     return fig
 
 
+def residential_feeder_service():
+    fig, ax = diagram()
+    for x, width, name, fill in [
+        (.14, 2.55, "Substation\n138 / 13.8 kV", PALE_BLUE),
+        (3.25, 2.65, "Primary feeder\n13.8 kV line-to-line", PAPER),
+        (6.45, 3.40, "Service transformer\n7.97 kV phase to neutral", PALE_BLUE),
+    ]:
+        box(ax, x, 3.64, width, 1.00, name, fill, fontsize=13)
+    arrow(ax, (2.73, 4.14), (3.18, 4.14), BLUE)
+    arrow(ax, (5.95, 4.14), (6.38, 4.14), BLUE)
+    label(ax, 5.00, 3.03, "Service transformer secondary", color=INK, weight="bold")
+    upper, neutral, lower, x = 2.36, 1.44, .52, 3.26
+    for y, name, color in [
+        (upper, "Line 1 (+120 V)", GARNET),
+        (neutral, "Neutral (center tap)", MUTED),
+        (lower, "Line 2 (−120 V)", BLUE),
+    ]:
+        wire(ax, [(x, y), (6.30, y)], color)
+        ax.scatter([6.30], [y], color=color, s=49, zorder=3)
+        ax.text(6.56, y, name, va="center", color=color, fontsize=14)
+    t = np.linspace(0, 1, 141)
+    ax.plot(x - .20 * np.abs(np.sin(6 * np.pi * t)), lower + (upper - lower) * t, color=INK, lw=2.1)
+    ax.scatter([x], [neutral], color=INK, s=33, zorder=3)
+    arrow(ax, (1.33, lower), (1.33, upper), TEAL, "<->", lw=1.7)
+    label(ax, .74, neutral, "240 V", color=TEAL, fontsize=14, weight="bold")
+    return fig
+
+
+def feeder_voltage_profile():
+    fig, ax = plot("Distance from substation (% of feeder length)", "Line-to-line voltage (kV)")
+    for q, color, style, name, offset in [
+        (.50, GARNET, "--", "No bank on feeder", .005),
+        (.20, TEAL, "-", "0.30 Mvar at load", .022),
+    ]:
+        end = 13.8 - (3 * 1 + 6 * q) / 13.8
+        ax.plot([0, 100], [13.8, end], color=color, ls=style, lw=2.6, label=name)
+        ax.scatter([100], [end], color=color, s=51, zorder=4)
+        ax.text(101.7, end + offset, f"{end:.3f} kV", va="center", color=color, fontsize=12)
+    ax.set(xlim=(0, 122), ylim=(13.30, 13.86), xticks=[0, 20, 40, 60, 80, 100])
+    ax.legend(loc="upper right", fontsize=12)
+    return fig
+
+
+def uniform_feeder_reactive_flow():
+    fig, ax = plot("Distance from substation (km)", "Reactive flow toward feeder end (Mvar)")
+    ax.axhline(0, color=MUTED, lw=1.35, zorder=1)
+    ax.plot([0, 15], [1.2, 0], color=GARNET, ls="--", lw=2.1, label="Without capacitor", zorder=3)
+    ax.plot([0, 10], [.4, -.4], color=TEAL, lw=2.7, label="With 0.80 Mvar bank", zorder=2)
+    ax.plot([10, 15], [.4, 0], color=TEAL, lw=2.7, zorder=2)
+    ax.fill_between([5, 10], [0, -.4], 0, color="#e2f3ef")
+    ax.vlines(10, -.4, .4, lw=1.5, ls=":", color=TEAL)
+    ax.scatter([10, 10], [-.4, .4], color=TEAL, s=45, zorder=4)
+    ax.annotate("Bank at 10 km", (10, .4), (10.62, .72), color=BLUE, fontsize=13,
+                arrowprops={"arrowstyle": "-", "color": BLUE, "lw": 1.2})
+    ax.annotate("Flow toward substation", (7.5, -.12), (2.10, -.40), color=TEAL, fontsize=12,
+                arrowprops={"arrowstyle": "-", "color": TEAL, "lw": 1.0})
+    ax.set(xlim=(0, 15.3), ylim=(-.52, 1.31), xticks=[0, 2.5, 5, 7.5, 10, 12.5, 15])
+    ax.legend(loc="upper right", fontsize=12)
+    return fig
+
+
+def feeder_tie_restoration():
+    fig, ax = diagram()
+    left, right = 1.63, 8.45
+    first, second, tie = 2.36, 4.76, 7.70
+    for y, normal, title in [(3.53, True, "Normal: Source A supplies both sections"),
+                             (1.08, False, "After isolation: Source B restores the healthy section")]:
+        label(ax, 5.0, y + .96, title, weight="bold", fontsize=14)
+        x, color = left, BLUE
+        for switch, closed, next_color in [(first, normal, GARNET if not normal else BLUE),
+                                            (second, normal, TEAL if not normal else BLUE),
+                                            (tie, not normal, TEAL)]:
+            a, b = switch - .17, switch + .17
+            wire(ax, [(x, y), (a, y)], color)
+            wire(ax, [(a, y), (b, y if closed else y + .24)], color)
+            ax.scatter([a, b], [y, y], facecolors="white", edgecolors=MUTED, s=29, lw=1.4, zorder=4)
+            x, color = b, next_color
+        wire(ax, [(x, y), (right, y)], color)
+        box(ax, .08, y - .32, 1.55, .64, "Source A", PALE_BLUE, fontsize=13)
+        box(ax, right, y - .32, 1.46, .64, "Source B", PAPER, fontsize=13)
+        label(ax, 3.55, y - .48, "Section 1" if normal else "Faulted / isolated",
+              color=BLUE if normal else GARNET, fontsize=13)
+        label(ax, 6.11, y - .48, "Section 2" if normal else "Healthy / restored",
+              color=BLUE if normal else TEAL, fontsize=13)
+        label(ax, tie, y - .48, "Tie open" if normal else "Tie closed", color=MUTED, fontsize=12)
+        if normal:
+            arrow(ax, (2.02, y + .39), (6.63, y + .39), BLUE)
+        else:
+            ax.scatter([3.55], [y], marker="x", color=GARNET, s=128, lw=2.6, zorder=5)
+            arrow(ax, (8.17, y + .39), (5.09, y + .39), TEAL)
+    return fig
+
+
+def feeder_customer_interruptions():
+    fig, ax = plot("Time since interruption (minutes)", "Customers interrupted")
+    ax.fill_between([15, 90], 200, 600, color=PALE_BLUE)
+    ax.step([0, 15, 90, 98], [600, 200, 0, 0], where="post", color=TEAL, lw=2.8, label="Healthy section transferred")
+    ax.step([0, 90, 98], [600, 0, 0], where="post", color=GARNET, ls="--", lw=2.3, label="No transfer")
+    label(ax, 54, 405, "30,000 customer-minutes\nof interruption avoided", color=BLUE, fontsize=13)
+    ax.annotate("400 restored", (15, 218), (18.0, 105), color=TEAL, fontsize=12,
+                arrowprops={"arrowstyle": "-", "color": TEAL, "lw": 1.0})
+    ax.set(xlim=(0, 98), ylim=(-10, 740), xticks=[0, 15, 30, 45, 60, 75, 90], yticks=[0, 200, 400, 600])
+    ax.legend(loc="upper right", ncols=2, fontsize=11)
+    return fig
+
+
 def voltage_transfer_current():
     fig, ax = plot("Line-to-line voltage (kV)", "Line current (A)")
     voltage = np.linspace(13.8, 138, 241)
@@ -1562,6 +1668,8 @@ def main():
         prefault_power_angle, line_opening_equal_area, modified_euler_rotor_angle,
         ct_pickup_scaling, radial_protection_one_line, radial_time_current_coordination,
         overlapping_protection_zones, bus_differential_restraint,
+        residential_feeder_service, feeder_voltage_profile, uniform_feeder_reactive_flow,
+        feeder_tie_restoration, feeder_customer_interruptions,
     )
     by_name = {make.__name__.replace("_", "-"): make for make in figures}
     parser = ArgumentParser(description=__doc__)

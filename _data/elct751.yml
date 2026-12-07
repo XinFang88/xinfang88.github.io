@@ -160,7 +160,7 @@
   group: Stability, protection and distribution
   title: Distribution networks
   deck: c9
-  summary: Interpret radial feeder layouts, voltage drop, and the role of distribution equipment.
+  summary: Trace primary and secondary feeders, calculate voltage drop, and compare capacitor placement and outage restoration.
   concept: Distribution feeders often have significant resistance as well as reactance. For a short balanced radial section, receiving-end real and reactive power both affect voltage drop. This linearized approximation assumes voltage is close to nominal and omits losses and regulator actions.
   formula: "ΔVLL ≈ (R P₃φ + X Q₃φ) / VLL, using per-phase series impedances"
   example_source: "Chapter 15, Shunt Capacitors in Distribution Systems"

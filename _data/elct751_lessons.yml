@@ -592,9 +592,10 @@ distribution:
       caption: For uniformly distributed reactive demand Q, the lecture’s two-thirds rule places a bank rated 2Q/3 two-thirds of the way down the feeder.
   formula_topic: 2
   objectives:
-    - Distinguish primary feeders from secondary networks and customer service.
-    - Compare radial, loop, and network layouts and explain feeder voltage drop.
-    - Use the lecture's capacitor-placement rule only under its uniform-load assumption.
+    - Trace voltage from the substation through a primary feeder and a service transformer.
+    - Separate real and reactive contributions to voltage drop and explain why bank location matters.
+    - Apply the two-thirds capacitor rule under uniform-load assumptions and interpret reverse reactive flow.
+    - Use customer counts and durations to assess feeder restoration.
   topics:
     - title: Primary, secondary, and feeder topology
       figure:
@@ -607,7 +608,9 @@ distribution:
         supply path in normal operation. A loop may be operated with a normally open
         point so healthy sections can be restored from the other side after an isolation.
         Networked supply offers multiple paths but requires more elaborate protection and
-        operation. The appropriate layout depends on load density and reliability needs.
+        operation. The lecture distinguishes individual service transformers, shared secondary
+        mains, secondary grids, and spot networks. Customer density and reliability needs
+        help determine which arrangement fits.
     - title: Why voltage drops along a feeder
       figure:
         file: receiving-end-compensation.png
@@ -631,15 +634,19 @@ distribution:
       text: >
         SAIFI divides the total number of sustained customer interruptions by the number
         of customers served. SAIDI divides total customer interruption time by the same
-        customer count. An automation scheme that restores healthy sections quickly can
-        improve interruption duration without eliminating the initiating fault. Voltage
-        regulators, capacitor controls, and switching should be studied together because
-        one device can change the conditions another senses.
+        customer count. CAIDI instead divides customer interruption time by the number of
+        sustained customer interruptions. Restoration automation can shorten an outage
+        without eliminating the initiating fault. Volt-var optimization coordinates regulators,
+        load tap changers, and capacitor banks because a change in one device affects the
+        voltages other devices measure.
   steps:
     - Label the feeder length L and let Q be its total uniformly distributed reactive demand.
     - Assign a bank rating of 2Q/3 and place it 2L/3 from the substation, not from the feeder end.
     - Treat the result as a candidate. Check whether the actual demand is close to uniform and whether all bus voltages remain acceptable after the bank is added.
   takeaway: Apply the capacitor rule only to the assumed load pattern; compare voltage and reliability outcomes using the feeder topology that actually operates.
+  reference:
+    title: U.S. Energy Information Administration — distribution reliability metrics
+    url: https://www.eia.gov/tools/faqs/faq.php?id=1194&t=11
   second_example:
     topic: 2
     title: Compare local and substation reactive compensation

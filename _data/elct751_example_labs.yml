@@ -67,6 +67,7 @@ protection:
     - {name: reach, label: "Illustrative relay reach (%)", value: 80, min: 20, max: 100, step: 1}
 
 distribution:
+  topic: 2
   assumption: "Short-line approximation on the lecture's 13.8 kV feeder with 3 + j6 Ω per-phase impedance. The capacitor is at the receiving bus."
   inputs:
     - {name: p, label: "Load real power (MW)", value: 1, min: 0.1, max: 2, step: 0.05}

@@ -623,15 +623,33 @@ distribution:
   - title: "Trace the primary feeder into the secondary system"
     steps:
       - label: "Find the distribution transformer"
-        text: "The primary feeder is upstream of the distribution transformer; the service and secondary mains are downstream. A spot network can use more than one primary feeder for a concentrated load."
+        text: "A substation transformer lowers voltage for the primary feeder. A distribution transformer farther down the feeder lowers it again for secondary mains and services. A spot network instead uses multiple primary feeders and network transformers to serve a common secondary bus for a concentrated load."
       - label: "Separate normal from restoration topology"
         text: "Mark the normally open point on a loop. A feeder can operate radially on a daily basis and use its tie only after a faulted section has been isolated."
+    example:
+      title: "Trace the voltage to a 120/240 V residential service"
+      source: "Chapter 15, Introduction to Distribution and Secondary Distribution; Fig. 15.22 substation voltage"
+      setup: "Start at the lecture's 138/13.8 kV substation. Assume a grounded-wye 13.8 kV primary feeder and an ideal single-phase service transformer connected from one feeder phase to neutral. Its center-tapped secondary supplies nominal 120/240 V."
+      steps:
+        - "The substation output is 13.8 kV line-to-line. The service transformer is across one phase and neutral, so its primary winding sees 13.8/√3 ≈ 7.97 kV."
+        - "The full secondary winding has 240 V across it, giving a primary-to-full-secondary ideal turns ratio of 7,967/240 ≈ 33.2:1. The center tap divides the secondary into two 120 V halves."
+        - "Relative to the center tap, the two line voltages have opposite polarity. A line-to-neutral load sees 120 V; a load across the two lines sees 240 V. A 208Y/120 V three-phase service has 120° phase separation instead: two lines give √3 × 120 ≈ 208 V, not 240 V."
+      figure:
+        file: residential-feeder-service.png
+        alt: A 138 to 13.8 kV substation feeds a primary line. A phase-to-neutral service transformer takes about 7.97 kV and supplies a center-tapped secondary, with 120 V from either line to neutral and 240 V between the lines.
+        caption: "The primary feeder rating is line-to-line, but this single-phase transformer uses one phase and neutral. The secondary neutral is the midpoint of its 240 V winding."
   - title: "Calculate the two contributions to feeder voltage drop"
     steps:
       - label: "Use the receiving-end power"
-        text: "In the short-line approximation, real power contributes through R and reactive power through X. Use total three-phase powers and line-to-line receiving voltage with per-phase series impedance."
+        text: "Use ΔVLL ≈ (RP + XQ)/VLL with total three-phase powers and per-phase series impedance. Take voltage near nominal and current flowing toward the load as positive. With MW, Mvar, Ω, and kV the result is in kV."
       - label: "Change the upstream Q, not the load P"
         text: "A receiving-end capacitor changes the net Q carried by the feeder. The resistive R·P term still remains, even with complete reactive compensation."
+      - label: "Read the voltage profile along the feeder"
+        text: "For the worked example below, assume uniform series impedance along the feeder, a fixed 13.8 kV sending voltage, and all the load at the far end. The approximate drop accumulates linearly with distance. A receiving-end bank lifts the far-end voltage from about 13.365 kV to 13.496 kV. A bank at the substation does not change the downstream drop when the sending voltage is held fixed."
+        figure:
+          file: feeder-voltage-profile.png
+          alt: Two profiles start at 13.8 kV. Without compensation the line falls to 13.365 kV at the far end. With 0.30 Mvar at the load it falls to 13.496 kV.
+          caption: "Approximate profile for the single-load feeder in the worked example. The curves share the same sending voltage; only the reactive flow on the feeder changes."
     example:
       title: "Estimate the voltage benefit of a receiving-end bank"
       source: "Chapter 15, Fig. 15.22 (Example 15.3 circuit); illustrative demand and bank size"
@@ -650,9 +668,40 @@ distribution:
         text: "For a point load, the feeder carries reactive power all the way to that load. For a uniform load, the remaining reactive demand decreases along the feeder."
       - label: "Check whether the two-thirds case applies"
         text: "Use the lecture's two-thirds rating and location only for the uniform case. Verify the candidate against actual load, light-load voltage, and switching conditions."
+    example:
+      title: "Plot reactive flow around a two-thirds capacitor bank"
+      source: "Chapter 15, Shunt Capacitors in Distribution Systems; illustrative uniform feeder"
+      setup: "Take a 15 km radial feeder with a uniformly distributed total demand of 1.20 Mvar. Assume fixed voltage, constant resistance per kilometer, and a capacitor supplying its stated Mvar. Let x be distance in kilometers from the substation. Positive Q means flow toward the far end."
+      steps:
+        - "Without a bank the remaining reactive demand is Q(x) = 1.20 − 0.08x Mvar. The two-thirds rule places a 0.80 Mvar bank at x = 10 km."
+        - "Upstream of the bank subtract 0.80 Mvar from the original flow, giving Q(x) = 0.40 − 0.08x Mvar. It crosses zero at x = 5 km and reaches −0.40 Mvar just before the bank. The negative sign means reactive power flows back toward the substation over that part of the feeder."
+        - "Just beyond the bank, the flow is +0.40 Mvar and then falls to zero at the feeder end. The 0.80 Mvar step between the two sides equals the bank's injection: part flows upstream and part downstream."
+        - "At fixed voltage the reactive-current contribution to resistive loss is proportional to the integral of Q(x)². The area under Q² is 7.20 Mvar²·km without the bank and 0.80 Mvar²·km with it. This is one-ninth of the reactive contribution, not one-ninth of total feeder loss; real-power current still contributes."
+      figure:
+        file: uniform-feeder-reactive-flow.png
+        alt: Without a bank, reactive flow decreases from 1.20 Mvar to zero. With the bank, flow starts at 0.40 Mvar, crosses zero at 5 km, and jumps from minus 0.40 to plus 0.40 Mvar at the bank at 10 km.
+        caption: "The bank serves loads on both sides, but the flows with and without it coincide downstream of the bank. Negative flow shows direction; it does not by itself imply that local voltage rises."
   - title: "Separate interruption frequency from duration"
     steps:
       - label: "Count affected customers"
         text: "SAIFI counts sustained customer interruptions per customer served. Repeated interruptions to one customer count as separate interruptions."
       - label: "Weight each event by duration"
-        text: "SAIDI uses customer-minutes interrupted per customer served. Reconfiguring the feeder can shorten a sustained outage without changing the number of customers counted as interrupted."
+        text: "SAIDI uses customer-minutes interrupted per customer served. CAIDI uses customer-minutes per sustained customer interruption, so it equals SAIDI/SAIFI when both indices use the same interruption set and SAIFI is nonzero."
+      - label: "Compare the path before and after isolation"
+        text: "In the example below, a downstream healthy section can be restored from an alternate feeder once the faulted section is isolated. The restored section still needs acceptable voltage, spare feeder capacity, and compatible protection. The diagram is a study model, not a switching procedure."
+        figure:
+          file: feeder-tie-restoration.png
+          alt: In normal operation Source A feeds both sections and the tie to Source B is open. After a fault, the faulted section is isolated on both sides. Source B supplies the healthy section through the tie.
+          caption: "A normally open tie can provide a second supply path. Isolation prevents that path from energizing the faulted section."
+    example:
+      title: "Calculate the reliability benefit of restoring a healthy section"
+      source: "Chapter 15, Distribution Reliability and Distribution Automation; illustrative outage"
+      setup: "A system serves 1,000 customers. One fault interrupts 600 customers: 200 in the faulted section and 400 in a healthy downstream section. Without feeder transfer all 600 wait 90 minutes. With transfer, the 400 are restored in 15 minutes; the other 200 still wait 90 minutes. All interruptions are sustained in this example."
+      steps:
+        - "Both cases count 600 sustained customer interruptions. Dividing by all 1,000 customers served gives SAIFI = 0.60 interruptions per customer for the event."
+        - "Without transfer, 600 × 90 = 54,000 customer-minutes, so the event contributes 54 minutes per customer to SAIDI. With transfer, 400 × 15 + 200 × 90 = 24,000 customer-minutes. The SAIDI contribution falls to 24 minutes per customer."
+        - "For these interruptions alone, CAIDI falls from 90 to 40 minutes per interruption. The improvement comes from restoring the healthy section sooner, not from preventing the initial interruption."
+      figure:
+        file: feeder-customer-interruptions.png
+        alt: Without a transfer, 600 customers remain interrupted for 90 minutes. With a transfer, the count falls from 600 to 200 after 15 minutes and reaches zero at 90 minutes. The area under each line represents customer-minutes.
+        caption: "Areas under the curves are 54,000 customer-minutes without transfer and 24,000 with transfer. The starting count is the same, so this example improves SAIDI without changing SAIFI."
