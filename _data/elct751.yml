@@ -122,7 +122,7 @@
   group: Stability, protection and distribution
   title: Power system stability
   deck: c7
-  summary: Explain rotor-angle response and interpret the swing equation and equal-area criterion.
+  summary: Build the power-angle curve, follow the fault-on swing, and compare restored and switched networks using equal areas and time-domain integration.
   concept: Rotor acceleration is driven by the difference between mechanical input and electrical output. In a classical single-machine model, a severe fault can reduce electrical power while mechanical input is nearly constant. The equal-area criterion compares energy gained during acceleration with energy that can be removed after clearing.
   formula: "Pₑ = Pmax sin δ; (2H / ωs) d²δ/dt² = Pₘ − Pₑ in the undamped classical model"
   example_source: "Chapter 12, Example 12.1"

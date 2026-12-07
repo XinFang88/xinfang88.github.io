@@ -456,8 +456,22 @@ stability:
       - label: "Start at equilibrium"
         text: "A load flow supplies the prefault operating point. Specify the disturbance and the clearing action before deciding which dynamic response to simulate."
       - label: "Choose the state to watch"
-        text: "Rotor-angle stability asks whether machines stay in synchronism. A voltage or frequency trace answers a different question, so one acceptable trace does not verify all forms of stability."
+        text: "For a rotor-angle study compare machine angles against a common reference, or examine their separation. A voltage or frequency trace answers a different question. The classical generator below is useful for a short first swing, but it does not model governor, exciter, converter, or dynamic load responses."
+    example:
+      title: "Build the prefault power-angle curve"
+      source: "Chapter 12, Example 12.3"
+      setup: "A classical generator feeds a 1∠0° p.u. infinite bus at 1.0 p.u. real power and 0.95 lagging power factor. Use the lecture's X′d = 0.30, transformer reactance 0.10, and two paths of 0.20 and (0.10 + 0.20) p.u."
+      steps:
+        - "The parallel lines give 0.20 ∥ 0.30 = 0.12 p.u. Adding machine and transformer reactances gives Xeq = 0.520 p.u."
+        - "The current into the infinite bus is 1.05263∠−18.19° p.u. Compute E′ = 1∠0° + j0.520 I ≈ 1.1709 + j0.5200 = 1.2812∠23.95° p.u."
+        - "The lossless transfer curve is Pe = (|E′|V/Xeq) sin δ ≈ 2.4638 sin δ. At Pm = 1.0 p.u. it crosses the curve near 23.95° and 156.05°."
+        - "A small increase in angle near 23.95° raises Pe above Pm and creates a restoring torque. Near 156.05°, the slope has the opposite sign and the same perturbation accelerates the rotor further. A restoring first swing is not the same as settling; this model has no damping."
+      figure:
+        file: prefault-power-angle.png
+        alt: The sine power-angle curve peaks at 2.4638 per unit and intersects the 1.0 per-unit mechanical input at 23.95 degrees on the rising branch and 156.05 degrees on the falling branch.
+        caption: "Example 12.3: the sign of the curve's slope distinguishes the restoring operating point from the upper unstable equilibrium."
   - title: "Integrate acceleration to obtain the rotor angle"
+    equation: "dδ/dt = Δω; d(Δω)/dt ≈ (ωs/2H)(Pm − Pe) when rotor speed is close to synchronous"
     steps:
       - label: "Determine the sign of accelerating power"
         text: "In the lecture's terminal fault, electrical power falls nearly instantaneously and mechanical input stays fixed. The surplus initially increases rotor speed."
@@ -468,9 +482,17 @@ stability:
       - label: "Assign a curve to each network condition"
         text: "Replace the generator by an internal voltage behind reactance and connect it to a fixed-voltage bus. The pre-fault operating point satisfies Pₘ = Pₑ; the fault and the clearing action can each change the electrical-power curve."
       - label: "Compare two integrals over angle"
-        text: "A₁ measures the kinetic energy gained up to clearing. A₂ measures the energy the postfault network can remove before the unstable equilibrium. If A₁ is smaller, the rotor turns before that equilibrium; equality marks the limit."
+        text: "A₁ is the integral of Pm − Pe,fault from the initial angle to clearing. Integrate Pe,post − Pm from clearing to the upper unstable equilibrium to get the available A₂. Use radians for the areas. If A₁ is smaller, the rotor turns before that equilibrium; equality marks the ideal first-swing boundary, not a settling point."
+      - label: "Work Example 12.6 after opening a line"
+        text: "A bus-3 fault leaves a fault-on Thévenin voltage of 0.3333 p.u. and reactance of 0.4667 p.u. so Pe,fault = 0.9152 sin δ. Opening both ends of the faulted path leaves Xeq = 0.60 p.u. and Pe,post = 2.1353 sin δ. Use the original network's 23.95° initial angle, but the postfault curve's 152.07° upper equilibrium."
+      - label: "Balance the areas on those two distinct curves"
+        text: "With Pm = 1.0, set (δc − δ₀) + 0.9152(cos δc − cos δ₀) equal to 2.1353(cos δc − cos δu) − (δu − δc). This gives δc ≈ 113.5°, with each area about 0.362 p.u.·rad. The fault-on accelerating power now depends on angle, so the constant-acceleration time formula does not apply."
+        figure:
+          file: line-opening-equal-area.png
+          alt: Three sine curves show the prefault, fault-on, and postfault networks. Area A1 lies between mechanical power and the fault-on curve up to 113.5 degrees. Area A2 lies above mechanical power under the postfault curve up to 152.07 degrees.
+          caption: "Example 12.6: opening a line changes the postfault curve, while the fault itself still permits some transfer. The areas are for this case only."
       - label: "Keep the cases separate"
-        text: "The critical-clearing calculation below uses the Chapter 12 machine. The interactive example and videos use a different inertia and power curve, so they have a different critical clearing time."
+        text: "Examples 12.4–12.5 below instead assume zero power transfer during the fault and restoration of the original curve. The separate simulator and videos use other parameters. Compare clearing values only within the same model."
     figure:
       file: classical-machine-model.png
       alt: "An internal generator voltage at rotor angle delta connects to a fixed-voltage bus through a transfer reactance X. Increasing X lowers the maximum electrical power."
@@ -494,6 +516,19 @@ stability:
         text: "At each time step, use the current topology and machine states to compute electrical power. Then integrate each machine's angle and speed using its resulting power imbalance."
       - label: "Check event timing and convergence"
         text: "Start from the same prefault point, switch networks at the actual fault and clearing instants, and compare with a smaller step. Do not collapse machines to a common inertia unless their angles move together."
+    example:
+      title: "Integrate two clearing cases with modified Euler"
+      source: "Chapter 12, Example 12.7"
+      setup: "Use the switched network from Example 12.6: H = 3 s, f = 60 Hz, Pm = 1.0 p.u., and power-curve coefficients 2.4638 prefault, 0.9152 fault-on, and 2.1353 postfault. Start at δ = 23.95° with no speed deviation. Clear at 112° in case 1 and 120° in case 2."
+      steps:
+        - "Use state x = (δ, Δω), with δ in electrical radians and Δω in rad/s. On each network take f(x) = (Δω, ωs(Pm − Pe)/[2H(1 + Δω/ωs)]). Start a 0.01 s step by predicting x* = x + h f(x), then correct with xnext = x + h[f(x) + f(x*)]/2."
+        - "At fault inception, δ ≈ 0.41794 rad and Pe ≈ 0.3715 p.u. The starting acceleration is 39.49 rad/s². The predictor leaves the angle unchanged and gives Δω* ≈ 0.39492 rad/s. The corrector advances the angle to 0.41991 rad and gives Δω ≈ 0.39472 rad/s."
+        - "Integrate to the clearing angle, splitting the step at that event, and continue with the postfault curve without resetting the states. Clearing at 112° occurs near 0.340 s; the angle turns back at about 142°, below the 152.07° upper equilibrium. At 120° clearing occurs near 0.361 s; the rotor passes the upper equilibrium and loses synchronism."
+        - "Halving the step to 0.005 s preserves both outcomes in this example. This brackets the critical time at about 0.34–0.36 s for the switched network, not the temporary-fault case in 7.3. For multiple machines, recompute electrical output from the network at each stage and compare their rotor-angle separations."
+      figure:
+        file: modified-euler-rotor-angle.png
+        alt: Two unwrapped rotor-angle time traces follow the same fault-on response. The 112-degree clearing case turns near 142 degrees; the 120-degree case crosses the 152.07-degree equilibrium and continues rising, exceeding 500 degrees.
+        caption: "Example 12.7, recomputed with the lecture's modified Euler method and a 0.01 s step split at clearing. The plot reports first-swing behavior, not damping or long-term recovery."
 
 protection:
   - title: "Follow the signal from the primary circuit to the breaker"

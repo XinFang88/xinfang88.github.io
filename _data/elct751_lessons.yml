@@ -437,13 +437,14 @@ stability:
     title: Calculate the power angle during a fault
     figure:
       file: swing-angle.png
-      alt: The power angle increases from 10 degrees at zero cycles to 16.75 degrees at three cycles along an upward-curving line.
-      caption: With constant accelerating power and zero initial speed deviation, the power-angle change grows with time squared. The plot stops at clearing.
+      alt: The electrical angle rises from 10 to 16.75 degrees in three cycles. Over the same time the electrical speed deviation rises along a straight line from 0 to 4.71 radians per second.
+      caption: "Example 12.1: constant accelerating power makes the electrical speed deviation grow linearly and the angle increase quadratically. Both traces stop at clearing."
   formula_topic: 3
   objectives:
     - Distinguish rotor-angle, frequency, and voltage stability questions.
     - Use the swing equation to estimate the initial response of a synchronous machine.
-    - Explain what the equal-area criterion and a time-domain simulation each tell you.
+    - Apply the equal-area criterion with the curve for the actual clearing action.
+    - Integrate angle and speed and use step-size checks to assess a first-swing result.
   topics:
     - title: Identify the quantity that must recover
       text: >
@@ -493,10 +494,15 @@ stability:
         response. State the fault, clearing action, dynamic models, and integration time step.
         A fault-on angle alone cannot tell you whether the postfault trajectory is stable.
   steps:
+    - "The unit has 32 poles. Its synchronous electrical speed is 2π × 60 ≈ 377.0 rad/s, while its synchronous shaft speed is 377.0 / 16 ≈ 23.56 rad/s (225 rpm). Use the electrical value with electrical angle δ."
     - "Three cycles at 60 Hz last 3 / 60 = 0.05 s. The terminal fault leaves a constant accelerating power of 1.0 − 0 = 1.0 p.u. in this example."
     - "With H = 2 s and ωs = 2π × 60 rad/s, the angular acceleration is ωs × 1.0 / (2H) ≈ 94.25 rad/s²."
     - "The initial speed deviation is zero, so the change is ½ × 94.25 × 0.05² ≈ 0.1178 rad, or 6.75°. Add the initial 10° to get 16.75°."
+    - "The electrical speed deviation at clearing is 94.25 × 0.05 ≈ 4.71 rad/s, equivalent to +0.75 Hz for this rotor. This is not a system frequency estimate. Continue the postfault calculation from both the angle and the speed; neither state jumps at clearing."
   takeaway: Use the swing equation for the fault-on trajectory, then analyze the postfault system before making a stability claim.
+  reference:
+    title: PowerWorld Simulator — transient stability integration
+    url: https://www.powerworld.com/WebHelp/Content/MainDocumentation_HTML/Transient_Stability_Integration.htm
   second_example:
     topic: 4
     title: Put two machine inertias on a common base

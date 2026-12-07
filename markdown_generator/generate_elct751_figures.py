@@ -265,15 +265,26 @@ def ground_fault_voltages():
 
 
 def swing_angle():
-    fig, ax = plot("Fault-on duration (cycles at 60 Hz)", "Power angle (degrees)")
+    fig, axes = plt.subplots(1, 2, figsize=(8.8, 4.8), layout="constrained")
     cycles = np.linspace(0, 3)
     alpha = 2 * np.pi * 60 * 1.0 / (2 * 2.0)
     angle = 10 + np.rad2deg(0.5 * alpha * (cycles / 60) ** 2)
-    ax.plot(cycles, angle, color=GARNET, lw=3)
-    ax.scatter([0, 3], [10, angle[-1]], color=GARNET, zorder=4)
-    ax.set(xlim=(-0.05, 3.18), ylim=(9.2, 18.25), xticks=[0, 1, 2, 3])
-    ax.annotate(r"Clearing: $16.75^\circ$", xy=(3, angle[-1]), xytext=(1.68, 17.65),
-                arrowprops={"arrowstyle": "->", "color": GARNET}, color=GARNET)
+    speed = alpha * cycles / 60
+    for ax, values, color, title, ylabel, limits, note in [
+        (axes[0], angle, GARNET, "Electrical angle", "Angle (degrees)", (9.2, 18.5), "16.75°"),
+        (axes[1], speed, BLUE, "Electrical speed deviation", "Speed (rad/s)", (-.4, 5.7), "4.71 rad/s"),
+    ]:
+        ax.grid(color=LINE, linewidth=.85)
+        ax.set_axisbelow(True)
+        for spine in ("top", "right"):
+            ax.spines[spine].set_visible(False)
+        ax.plot(cycles, values, color=color, lw=2.8)
+        ax.scatter([3], [values[-1]], color=color, zorder=4)
+        ax.set(title=title, xlabel="Elapsed cycles at 60 Hz", ylabel=ylabel,
+               xlim=(-.05, 3.2), ylim=limits, xticks=[0, 1, 2, 3])
+        ax.tick_params(labelsize=12)
+        ax.annotate(note, (3, values[-1]), (1.40, limits[1] - .10 * np.ptp(limits)),
+                    color=color, fontsize=13, arrowprops={"arrowstyle": "->", "color": color})
     return fig
 
 
@@ -1142,6 +1153,112 @@ def classical_machine_model():
     return fig
 
 
+LECTURE_PRE, LECTURE_FAULT, LECTURE_POST = 2.4638, .9152, 2.1353
+
+
+def prefault_power_angle():
+    fig, ax = plot("Electrical angle (degrees)", "Power (p.u.)")
+    d = np.linspace(0, 180, 361)
+    d0 = np.rad2deg(np.arcsin(1 / LECTURE_PRE))
+    ax.plot(d, LECTURE_PRE * np.sin(np.deg2rad(d)), color=BLUE, label="Electrical output", lw=2.8)
+    ax.axhline(1, color=GARNET, ls="--", lw=1.6, label="Mechanical input")
+    for angle, text, x, y, color in [
+        (d0, "Restoring: 23.95°", 38, .42, TEAL),
+        (180 - d0, "Unstable: 156.05°", 99, .39, GARNET),
+    ]:
+        ax.scatter([angle], [1], color=color, s=45, zorder=5)
+        ax.annotate(text, (angle, 1), (x, y), color=color, fontsize=13,
+                    arrowprops={"arrowstyle": "->", "color": color})
+    ax.set(xlim=(0, 180), ylim=(0, 2.95), xticks=[0, 30, 60, 90, 120, 150, 180])
+    ax.legend(loc="upper center", ncols=2, fontsize=12)
+    return fig
+
+
+def line_opening_equal_area():
+    fig, ax = plot("Electrical angle (degrees)", "Power (p.u.)")
+    d0 = np.arcsin(1 / LECTURE_PRE)
+    du = np.pi - np.arcsin(1 / LECTURE_POST)
+    dc = np.arccos((du - d0 + LECTURE_POST * np.cos(du) - LECTURE_FAULT * np.cos(d0)) /
+                   (LECTURE_POST - LECTURE_FAULT))
+    d = np.linspace(0, np.pi, 401)
+    for maximum, title, color, style in [
+        (LECTURE_PRE, "Prefault", BLUE, "--"),
+        (LECTURE_FAULT, "Fault-on", GARNET, "-."),
+        (LECTURE_POST, "Postfault", TEAL, "-"),
+    ]:
+        ax.plot(np.rad2deg(d), maximum * np.sin(d), lw=2.5, color=color, ls=style, label=title)
+    x = np.linspace(d0, dc)
+    ax.fill_between(np.rad2deg(x), LECTURE_FAULT * np.sin(x), 1, color=GARNET, alpha=.20)
+    x = np.linspace(dc, du)
+    ax.fill_between(np.rad2deg(x), 1, LECTURE_POST * np.sin(x), color=TEAL, alpha=.25)
+    ax.axhline(1, color=MUTED, ls=":", lw=1.7, label="Mechanical")
+    ax.vlines(np.rad2deg([dc, du]), 0, [LECTURE_POST * np.sin(dc), 1], ls=":", color=MUTED, lw=1.4)
+    label(ax, 41, .76, r"$A_1$", color=GARNET, weight="semibold")
+    label(ax, 127, 1.31, r"$A_2$", color=TEAL, weight="semibold")
+    label(ax, 98, .19, "113.5° critical", color=INK, fontsize=12)
+    label(ax, 137, .19, "152.07° upper", color=INK, fontsize=12)
+    ax.set(xlim=(0, 180), ylim=(0, 2.95), xticks=[0, 30, 60, 90, 120, 150, 180])
+    ax.legend(loc="upper center", ncols=4, fontsize=11)
+    return fig
+
+
+def switched_rotor_trace(clearing_deg, dt):
+    omega = 2 * np.pi * 60
+    target = np.deg2rad(clearing_deg)
+
+    def derivative(state, maximum):
+        angle, speed = state
+        return np.array([speed, omega * (1 - maximum * np.sin(angle)) / (6 * (1 + speed / omega))])
+
+    def step(state, h, maximum):
+        first = derivative(state, maximum)
+        last = derivative(state + h * first, maximum)
+        return state + h * (first + last) / 2
+
+    state = np.array([np.arcsin(1 / LECTURE_PRE), 0.])
+    times, states, cleared = [0.], [state], None
+    for end in np.arange(dt, .85 + dt / 2, dt):
+        start = times[-1]
+        maximum = LECTURE_FAULT if cleared is None else LECTURE_POST
+        next_state = step(state, end - start, maximum)
+        if cleared is None and next_state[0] >= target:
+            # Land on the clearing angle before integrating the rest of the step.
+            lo, hi = 0., end - start
+            for _ in range(30):
+                h = (lo + hi) / 2
+                if step(state, h, maximum)[0] < target:
+                    lo = h
+                else:
+                    hi = h
+            state = step(state, hi, maximum)
+            cleared = start + hi
+            times.append(cleared)
+            states.append(state)
+            next_state = step(state, end - cleared, LECTURE_POST)
+        state = next_state
+        times.append(end)
+        states.append(state)
+    return np.array(times), np.array(states), cleared
+
+
+def modified_euler_rotor_angle():
+    fig, ax = plot("Time after fault inception (s)", "Unwrapped electrical angle (degrees)")
+    for clearing, name, color in [(112, "Clear at 112°", TEAL), (120, "Clear at 120°", GARNET)]:
+        t, states, clear_time = switched_rotor_trace(clearing, .01)
+        angle = np.rad2deg(states[:, 0])
+        ax.plot(t, angle, color=color, lw=2.8, label=name)
+        ax.scatter([clear_time], [clearing], color=color, s=33, zorder=5)
+        if clearing == 112:
+            i = np.argmax(angle)
+            ax.annotate("First turn: about 142°", (t[i], angle[i]), (.44, 285), color=color,
+                        fontsize=13, arrowprops={"arrowstyle": "->", "color": color})
+    upper = 180 - np.rad2deg(np.arcsin(1 / LECTURE_POST))
+    ax.axhline(upper, ls=":", lw=1.6, color=MUTED, label="Upper equilibrium: 152.07°")
+    ax.set(xlim=(0, .85), ylim=(0, 555), xticks=np.arange(0, .9, .1))
+    ax.legend(loc="upper left", fontsize=12)
+    return fig
+
+
 def lecture_critical_clearing():
     fig, ax = plot("Rotor angle (degrees)", "Power (p.u.)")
     pm, limit = 1, 2.4638
@@ -1319,6 +1436,7 @@ def main():
         reverse_phase_order, open_phase_cancellation, unbalanced_line_sequence_circuits,
         unbalanced_line_current_phasors, wye_delta_load_sequence_circuits, delta_wye_transformer_sequences,
         bus2_fault_sequence_paths, ground_fault_resistance_sweep, ground_fault_remote_voltages,
+        prefault_power_angle, line_opening_equal_area, modified_euler_rotor_angle,
     )
     by_name = {make.__name__.replace("_", "-"): make for make in figures}
     parser = ArgumentParser(description=__doc__)

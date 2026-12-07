@@ -51,6 +51,7 @@ unsymmetrical-faults:
     - {name: x0, label: "Zero-sequence reactance (p.u.)", value: 0.25, min: 0.02, max: 1, step: 0.00001}
 
 stability:
+  topic: 3
   assumption: "Chapter 12 generator: 60 Hz, mechanical input of 1.0 p.u. and restored electrical power of 2.4638 sin δ. The temporary fault reduces electrical power to zero."
   inputs:
     - {name: clearing, label: "Fault clearing time (ms)", value: 50, min: 0, max: 290, step: 0.1}
