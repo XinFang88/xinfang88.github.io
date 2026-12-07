@@ -5,14 +5,28 @@
   const sidebarToggle = root.querySelector('[data-sidebar-toggle]');
   if (sidebarToggle) {
     const sidebarKey = 'elct751-sidebar-collapsed';
+    const sidebar = sidebarToggle.closest('.elct-side');
+    const column = sidebarToggle.closest('.elct-sidebar-column');
+    const desktop = window.matchMedia('(min-width: 851px)');
     let collapsed = false;
+    let frame;
     try { collapsed = localStorage.getItem(sidebarKey) === 'true'; } catch (_) { /* In-memory fallback. */ }
+    function fitSidebar() {
+      if (!column || !desktop.matches || collapsed || frame) return;
+      frame = requestAnimationFrame(() => {
+        frame = undefined;
+        if (!desktop.matches || collapsed) return;
+        const room = column.getBoundingClientRect().bottom - sidebar.getBoundingClientRect().bottom;
+        sidebar.style.setProperty('--elct-sidebar-room', `${Math.max(0, Math.min(innerHeight, Math.floor(room)))}px`);
+      });
+    }
     function updateSidebar() {
       root.toggleAttribute('data-sidebar-collapsed', collapsed);
       const label = collapsed ? 'Show sidebar' : 'Hide sidebar';
       sidebarToggle.setAttribute('aria-expanded', String(!collapsed));
       sidebarToggle.setAttribute('aria-label', label);
       sidebarToggle.title = label;
+      fitSidebar();
     }
     updateSidebar();
     sidebarToggle.hidden = false;
@@ -21,6 +35,11 @@
       updateSidebar();
       try { localStorage.setItem(sidebarKey, String(collapsed)); } catch (_) { /* In-memory fallback. */ }
     });
+    if (column) {
+      window.addEventListener('scroll', fitSidebar, { passive: true });
+      window.addEventListener('resize', fitSidebar);
+      if ('ResizeObserver' in window) new ResizeObserver(fitSidebar).observe(column);
+    }
   }
 
   const views = [...root.querySelectorAll('[data-course-view]')];

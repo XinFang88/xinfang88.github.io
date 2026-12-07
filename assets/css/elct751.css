@@ -35,6 +35,7 @@
 .elct li + li { margin-top: .35em; }
 .elct-label { font-size: .72rem; line-height: 1.4; font-weight: 700; text-transform: uppercase; color: var(--course-muted); }
 .elct-back { display: block; margin-bottom: 22px; font-size: 1.05rem; }
+.elct-sidebar-column { display: contents; }
 .elct-side {
   position: sticky;
   top: 65px;
@@ -323,9 +324,28 @@
 .elct-ea-model { margin-top: 1em; }
 
 @media screen and (min-width: 851px) {
-  .elct { --elct-sidebar-toggle-width: 8rem; }
+  .elct {
+    --elct-sidebar-toggle-width: 8rem;
+    --elct-sidebar-toggle-height: 42px;
+    --elct-sidebar-toggle-gap: .6rem;
+  }
+  .elct-sidebar-column { display: block; align-self: stretch; min-width: 0; overflow: clip; }
+  .elct:not([data-sidebar-collapsed]) .elct-sidebar-column { min-height: calc(100vh - 82px); }
   .elct-side { display: flex; flex-direction: column; overflow: visible; }
   .elct-sidebar-body { min-height: 0; overflow: auto; padding-inline-start: 3px; }
+  /* Only the short control row participates in the sticky height when the toggle is available. */
+  .elct-side:has(> .elct-sidebar-toggle:not([hidden])) { padding-bottom: 0; border-right: 0; }
+  .elct-side:has(> .elct-sidebar-toggle:not([hidden])) .elct-sidebar-body {
+    box-sizing: border-box;
+    position: absolute;
+    inset-block-start: 100%;
+    inset-inline: 2px 0;
+    max-height: min(var(--elct-sidebar-room, 100vh),
+      calc(100vh - 88px - var(--elct-sidebar-toggle-height) - var(--elct-sidebar-toggle-gap)));
+    padding-inline-end: 16px;
+    padding-bottom: 14px;
+    border-right: 1px solid var(--course-line);
+  }
   .elct-sidebar-toggle {
     box-sizing: border-box;
     display: inline-flex;
@@ -335,8 +355,8 @@
     align-self: flex-start;
     flex: none;
     width: var(--elct-sidebar-toggle-width);
-    height: 42px;
-    margin: 0 0 .6rem;
+    height: var(--elct-sidebar-toggle-height);
+    margin: 0 0 var(--elct-sidebar-toggle-gap);
     padding: 0 .4rem;
     border: 1px solid var(--course-line);
     border-radius: 5px;
@@ -350,6 +370,7 @@
     cursor: pointer;
   }
   .elct-sidebar-toggle:hover { background: var(--course-tint); }
+  .elct-sidebar-toggle:focus-visible { outline-offset: -3px; }
   .elct-sidebar-toggle i { transition: none; }
   .elct-sidebar-toggle[aria-expanded="true"] .elct-sidebar-show,
   .elct-sidebar-toggle[aria-expanded="false"] .elct-sidebar-hide { display: none; }
