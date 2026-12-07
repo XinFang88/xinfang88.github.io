@@ -1409,6 +1409,30 @@ def state_estimation_normalized_residuals():
     return fig
 
 
+def starter_one_line_breaker():
+    fig, ax = diagram((0, 10), (.55, 4.8))
+    y = 2.62
+    ac_source(ax, .85, y, .31)
+    wire(ax, [(1.16, y), (1.98, y)], BLUE)
+    for x in (2.28, 2.62):
+        ax.add_patch(Circle((x, y), .30, fill=False, edgecolor=BLUE, linewidth=2.2))
+    wire(ax, [(2.92, y), (4.45, y)], BLUE)
+    wire(ax, [(4.45, y), (5.10, y + .48)], GARNET)
+    wire(ax, [(5.20, y), (8.75, y)], MUTED)
+    ax.scatter([4.45, 5.20], [y, y], facecolors="white", edgecolors=GARNET,
+               s=38, linewidths=1.6, zorder=4)
+    for x, color in [(3.54, BLUE), (7.58, MUTED)]:
+        ax.vlines(x, y - .46, y + .46, color=color, lw=4)
+    box(ax, 8.75, y - .31, .90, .62, "Load", PALE_RED, fontsize=13)
+    label(ax, .85, 3.47, "Source", color=BLUE)
+    label(ax, 2.45, 1.86, "Transformer", color=BLUE)
+    label(ax, 3.54, 3.49, "Bus A", color=BLUE, weight="bold")
+    label(ax, 4.83, 1.82, "Open breaker", color=GARNET, weight="bold")
+    label(ax, 6.39, 3.49, "Transmission\nline", color=MUTED)
+    label(ax, 7.58, 1.82, "Bus B", color=MUTED, weight="bold")
+    return fig
+
+
 def voltage_transfer_current():
     fig, ax = plot("Line-to-line voltage (kV)", "Line current (A)")
     voltage = np.linspace(13.8, 138, 241)
@@ -1893,6 +1917,7 @@ def main():
         load_flow_newton_mismatch, load_flow_branch_audit,
         state_estimation_measurement_network, state_estimation_wls_contours,
         state_estimation_observability, state_estimation_normalized_residuals,
+        starter_one_line_breaker,
     )
     by_name = {make.__name__.replace("_", "-"): make for make in figures}
     parser = ArgumentParser(description=__doc__)

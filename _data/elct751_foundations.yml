@@ -1,0 +1,200 @@
+# One entry per submodule. A follow_up precedes the second full example on
+# pages that teach two different skills.
+introduction:
+  - question: "How does electricity get from a power plant to a customer, and why does its voltage change along the way?"
+    terms:
+      - {term: "Voltage (V)", meaning: "The difference in electric potential between two points. It is the energy transferred per unit of charge."}
+      - {term: "Current (A)", meaning: "The rate at which electric charge flows. For the same delivered power, a higher voltage can carry it with less current."}
+      - {term: "Power (W)", meaning: "The rate of energy transfer, measured in watts. In a DC circuit it equals voltage times current."}
+      - {term: "Transformer", meaning: "Equipment that changes AC voltage. A step-up raises voltage for transmission; a step-down lowers it for distribution or use."}
+      - {term: "Transmission and distribution", meaning: "Transmission carries bulk power over long distances. Distribution takes power from substations to local customers."}
+      - {term: "AC, DC, and HVDC", meaning: "Alternating current (AC) changes direction periodically. Direct current (DC) flows in one direction in normal steady operation. High-voltage direct current (HVDC) links use converters to connect DC lines to AC grids."}
+    starter:
+      title: "Follow one trip through an AC–DC–AC link"
+      setup: "A mainland AC grid supplies an island AC grid over a DC cable. Each grid has its own AC equipment."
+      question: "What must happen at each end of the cable?"
+      steps:
+        - "At the mainland end, a converter changes the incoming AC electrical power to DC so the cable can carry it."
+        - "At the island end, a second converter changes the DC back to AC. The island can receive power without the two AC waveforms having to stay in step."
+    follow_up:
+      title: "Double voltage without doubling delivered power"
+      setup: "For this simple comparison, use a DC circuit delivering 1,000 W and hold the resistance of the connecting wires fixed."
+      question: "How does the current change if the receiving voltage rises from 100 V to 200 V?"
+      steps:
+        - "In this DC case P = VI. At 100 V the current is 1,000/100 = 10 A. At 200 V it is 1,000/200 = 5 A."
+        - "The wire heats at a rate proportional to I². Half the current gives one-quarter the wire loss. The delivered power is the same; the next example compares voltage levels on a three-phase AC line."
+  - question: "Does a line drawn on a diagram still deliver power when its breaker is open?"
+    terms:
+      - {term: "One-line diagram", meaning: "A map of electrical connections. One stroke can represent a three-phase connection, even though the actual equipment has multiple conductors."}
+      - {term: "Bus", meaning: "A connection point shared by equipment, often drawn as a heavy bar. In a network model everything attached to an ideal bus shares its voltage."}
+      - {term: "Branch", meaning: "A connection between buses, such as a transmission line, transformer, or switch."}
+      - {term: "Breaker", meaning: "A device that can interrupt current. A closed breaker completes the connection; an open breaker breaks it."}
+      - {term: "Load", meaning: "Equipment that consumes electrical power, such as a motor, a building, or a group of customers."}
+    starter:
+      title: "Trace the only supply path"
+      setup: "One source feeds a customer through a transformer, a breaker, and a line. There is no second source or alternate route."
+      figure:
+        file: starter-one-line-breaker.png
+        alt: "From left to right, a source feeds a transformer and Bus A. An open breaker separates Bus A from the line, Bus B, and the load."
+        caption: "A heavy bar marks each bus. The gap and tilted blade show that the breaker is open. The line is still present."
+      question: "Can the source feed the load in the condition shown?"
+      steps:
+        - "Trace from the source through the transformer to Bus A. The open breaker is the first gap in the path."
+        - "Bus B and the load are disconnected from this source. Closing the breaker would complete the path drawn here; it would not add a new line or change the bus labels."
+  - question: "Which kind of grid study answers the question you actually have?"
+    terms:
+      - {term: "Operating point", meaning: "A snapshot of the system with a particular pattern of generation, demand, voltages, and line flows."}
+      - {term: "Load flow", meaning: "A calculation of steady bus voltages and line flows for a specified network, generation, and demand."}
+      - {term: "Fault", meaning: "An unintended electrical connection, such as a conductor touching ground or two conductors touching each other."}
+      - {term: "Short-circuit study", meaning: "A calculation of the current and voltages during a fault, used in part to assess protective equipment."}
+      - {term: "Stability study", meaning: "A study of whether the system can recover after a disturbance, often by tracing frequency, voltage, or machine angle over time."}
+    starter:
+      title: "Ask three questions about the same line"
+      setup: "A utility wants to check a feeder that supplies a new building. A feeder is a circuit that distributes power to customers."
+      question: "Which study fits normal evening loading, a short circuit on the feeder, and the frequency recovery after that fault clears?"
+      steps:
+        - "For normal evening voltage and loading, choose load flow. You want a snapshot with the new demand included."
+        - "For the large current during the fault, choose a short-circuit study."
+        - "For how frequency changes and recovers after the fault is cleared, choose a stability study. That question needs behavior over time, not just a snapshot."
+  - question: "Why is a storage plant a load at one time and a generator at another?"
+    terms:
+      - {term: "Power (MW)", meaning: "The rate of energy transfer. One megawatt is one million watts."}
+      - {term: "Energy (MWh)", meaning: "Accumulated power over time. One megawatt sustained for one hour transfers one megawatt-hour."}
+      - {term: "Net injection", meaning: "Power sent into the grid minus power taken from it at a connection point. Export is positive in this module."}
+      - {term: "Dispatch", meaning: "The choice of how much power generators or storage supply or take at a particular time."}
+      - {term: "Round-trip efficiency", meaning: "Electrical energy returned divided by electrical energy used to charge storage. Losses make the ratio less than one."}
+    starter:
+      title: "Charge first, then return part of the energy"
+      setup: "A small storage plant draws 10 MW for two hours. Its round-trip efficiency is 80%."
+      question: "What is its injection while charging, and how much electricity can it return later?"
+      steps:
+        - "It takes power from the grid, so its injection is −10 MW. It uses 10 MW × 2 h = 20 MWh of electrical energy."
+        - "The plant can return 0.80 × 20 = 16 MWh. Its injection becomes positive during discharge. The 16 MWh alone does not say how many MW it will deliver at any instant."
+
+fundamentals:
+  - question: "How can one magnitude and one angle describe a voltage that changes over time?"
+    terms:
+      - {term: "Sinusoid", meaning: "A repeating sine- or cosine-shaped waveform. Frequency in hertz (Hz) counts cycles per second."}
+      - {term: "Peak and RMS", meaning: "Peak is the largest magnitude reached. RMS is the equivalent DC magnitude for heating a resistor. For a sinusoid, RMS is peak divided by √2."}
+      - {term: "Phase angle (θ)", meaning: "Where the waveform is in its cycle relative to a chosen reference. A full cycle is 360°."}
+      - {term: "Angular frequency (ω)", meaning: "How fast the phase advances. At frequency f cycles per second, ω = 2πf radians per second."}
+      - {term: "Phasor", meaning: "A compact description of a sinusoid at a specified frequency. In V = |V|∠θ, the length |V| is the RMS value and θ is the phase angle."}
+      - {term: "Imaginary unit (j)", meaning: "j² = −1. In a phasor, the j component is the coordinate on the vertical axis; multiplying by j rotates the phasor 90° counterclockwise."}
+    starter:
+      title: "Turn a voltage wave into a phasor"
+      setup: "A cosine voltage has a peak of 14.14 V and is at its positive peak at the reference time t = 0."
+      question: "What RMS magnitude and angle go into its phasor?"
+      steps:
+        - "Divide the peak by √2, approximately 1.414. The effective voltage is about 10.00 V RMS."
+        - "The unshifted cosine peaks at t = 0, matching the stated reference. Use 0°, so the phasor is 10∠0° V RMS."
+  - question: "How can the same device have a positive absorbed power and a negative delivered power?"
+    terms:
+      - {term: "Resistance and reactance", meaning: "Resistance dissipates energy; reactance describes how coils or capacitors store and return energy in AC. Both are measured in ohms (Ω)."}
+      - {term: "Impedance (Z)", meaning: "The AC ratio of voltage phasor to current phasor. Its real part is resistance and its imaginary part is reactance."}
+      - {term: "Real power (P)", meaning: "The average rate of energy transfer, in watts (W). A resistor turns this energy into heat."}
+      - {term: "Reactive, complex, and apparent power", meaning: "Reactive power Q, in var, describes alternating energy exchange. Complex power S = P + jQ combines the two parts. Its magnitude |S| is apparent power, measured in volt-amperes (VA)."}
+      - {term: "Conjugate (I*)", meaning: "The same complex number with the sign of its imaginary part reversed. For example, the conjugate of 3 + j4 is 3 − j4."}
+      - {term: "Absorbed versus delivered", meaning: "With current entering the positive voltage terminal, VI* gives absorbed power. With the current arrow leaving that terminal, it gives delivered power."}
+    starter:
+      title: "Work out power in one resistor"
+      setup: "A 10 V RMS source is connected across a 5 Ω resistor. The current arrow enters the resistor's positive voltage terminal."
+      question: "Find the resistor current and its absorbed real and reactive power."
+      steps:
+        - "Use Ohm's law, I = V/R = 10/5 = 2 A RMS. In a resistor the voltage and current are in phase."
+        - "Multiply 10 V by 2 A to get 20 W absorbed. Since the resistor does not store and return energy, Q = 0 var."
+    follow_up:
+      title: "Reverse the reference arrow, not the power flow"
+      setup: "The same resistor physically absorbs 20 W. This time report power using a current arrow drawn out of its positive terminal."
+      question: "What is delivered real power under that convention?"
+      steps:
+        - "Reversing the reference arrow negates the current phasor, so VI* also changes sign."
+        - "Delivered P is −20 W, meaning the device absorbs 20 W. The resistor did not start generating; only the convention changed."
+  - question: "When does a winding see the line-to-line voltage, and when does it see a smaller voltage?"
+    terms:
+      - {term: "Balanced three-phase set", meaning: "Three AC quantities of equal magnitude separated by 120°. You can analyze one phase and recover the others by rotation when the circuit is balanced."}
+      - {term: "Line-to-line and line-to-neutral", meaning: "Line-to-line voltage is measured between two phase wires. Line-to-neutral voltage is measured from one phase wire to the neutral reference."}
+      - {term: "Winding or phase voltage", meaning: "The voltage across one winding or branch. Which two terminals that means depends on the connection."}
+      - {term: "Wye (Y)", meaning: "The three branches meet at a common neutral point. Each branch is connected from one line to neutral."}
+      - {term: "Delta (Δ)", meaning: "The branches form a triangle. Each branch is connected between two lines."}
+    starter:
+      title: "Compare the same supply in wye and delta"
+      setup: "A balanced supply is rated 208 V RMS line-to-line. Ignore any voltage drop in the supply wires."
+      question: "What voltage would one branch see in wye? What would it see in delta?"
+      steps:
+        - "In wye, the branch goes from line to neutral. For a balanced supply this is 208/√3 ≈ 120 V across one branch."
+        - "In delta, the branch goes directly between two lines, so it sees the full 208 V. Use that voltage in Ohm's law for the delta branch, not 120 V."
+  - question: "How can a capacitor reduce supply current without reducing the load's real power?"
+    terms:
+      - {term: "Power factor", meaning: "For a consuming load, real power divided by apparent power, P/|S|. Unity means the ratio is 1."}
+      - {term: "Lagging / leading", meaning: "Current reaches its peak later or earlier than voltage. With the absorbed-power convention, an inductive lagging load has positive Q and a capacitive load has negative Q."}
+      - {term: "Shunt capacitor", meaning: "A capacitor connected in parallel across a load or bus. It can supply part of the load's reactive demand locally."}
+      - {term: "Bank and branch", meaning: "The bank is the whole group of capacitors. A branch is one connection within it. In a balanced three-branch bank the total kvar is three times the kvar per branch."}
+    starter:
+      title: "Supply some reactive demand at the load"
+      setup: "A load needs 40 kW and 40 kvar. A capacitor at that load supplies 10 kvar."
+      question: "How much P and Q must the source now supply?"
+      steps:
+        - "The capacitor supplies reactive power, not the load's real power. The source still supplies 40 kW."
+        - "The source reactive power falls to 40 − 10 = 30 kvar. With 40 kW and 30 kvar the apparent power is √(40² + 30²) = 50 kVA. Less apparent power means less supply current at the same voltage."
+    follow_up:
+      title: "Add powers before finding the combined power factor"
+      setup: "Load A absorbs 30 kW and 20 kvar. Load B absorbs 10 kW but supplies 5 kvar."
+      question: "What real and reactive power does the source supply to both loads?"
+      steps:
+        - "Add real powers: 30 + 10 = 40 kW. Add signed reactive powers: 20 + (−5) = 15 kvar."
+        - "Use the combined P and Q to find apparent power or power factor. Averaging the individual power factors would miss the partial cancellation of Q."
+
+transformers:
+  - question: "Why does the same load look like a different impedance from the other side of a transformer?"
+    terms:
+      - {term: "Winding and turns ratio", meaning: "A winding is a coil. The turns ratio Nhigh/Nlow compares the number of loops on the high- and low-voltage windings."}
+      - {term: "Ideal transformer", meaning: "A model with no internal loss and no leakage. Voltage changes by the turns ratio and current magnitude changes by the inverse ratio."}
+      - {term: "Referred impedance", meaning: "The impedance that reproduces the same terminal behavior when viewed from the other side. It does not physically change the load."}
+      - {term: "Leakage reactance", meaning: "A series impedance term that represents flux that does not link both windings. It produces a voltage drop when current flows."}
+      - {term: "Polarity dot", meaning: "A terminal mark that shows how the two winding voltage references line up. Use the arrows and dots together when deciding signs."}
+    starter:
+      title: "Look at a 6 Ω load from the high side"
+      setup: "An ideal 240/120 V transformer supplies a 6 Ω resistor at 120 V RMS."
+      question: "What current flows on each side, and what resistance does the high side appear to see?"
+      steps:
+        - "The low-side current is 120/6 = 20 A. The voltage ratio is 2, so the high-side current is 20/2 = 10 A."
+        - "Looking into the high side gives 240/10 = 24 Ω. That is 2² × 6 Ω. The physical resistor is still 6 Ω."
+  - question: "How do we put volts and amperes on a scale that works across different voltage levels?"
+    terms:
+      - {term: "Base value", meaning: "The reference used to express a quantity as a fraction. Voltage and current each have their own base and units."}
+      - {term: "Per unit (p.u.)", meaning: "Actual value divided by its matching base. It has no units. A value of 0.90 p.u. is 90% of the base, not 0.90 V."}
+      - {term: "Voltage zone", meaning: "Part of the network with one chosen voltage base. Carry the base into the next zone using the transformer's rated voltage ratio."}
+      - {term: "Power and impedance bases", meaning: "Choose a common apparent-power base. For a single phase, Vbase²/Sbase gives the impedance base in ohms when using volts and volt-amperes."}
+    starter:
+      title: "Convert measured volts and amperes to per unit"
+      setup: "Use a single-phase base of 240 V and 2.4 kVA. The measured values are 216 V and 8 A."
+      question: "What current base does that imply, and what are the two measured values in per unit?"
+      steps:
+        - "Convert power units first: 2.4 kVA = 2,400 VA. Divide by 240 V to get a 10 A single-phase current base."
+        - "Voltage is 216/240 = 0.90 p.u.; current is 8/10 = 0.80 p.u. Both ratios are unitless. To get an actual value back, multiply it by its own base."
+  - question: "If the base changes, what changes in the model and what stays the same in the equipment?"
+    terms:
+      - {term: "Nameplate rating", meaning: "The voltage and power ratings printed on equipment. A manufacturer's per-unit impedance is usually stated on the device's own ratings."}
+      - {term: "Study base", meaning: "The common reference chosen for the system calculation. It does not have to match every nameplate."}
+      - {term: "Change of base", meaning: "Express the same physical impedance on a different reference. Convert both bases on the same side of a transformer."}
+      - {term: "Physical value", meaning: "The impedance in ohms, or the current in amperes, at the specified location. A new numerical base alone does not change it."}
+    starter:
+      title: "Give the same impedance two per-unit values"
+      setup: "One series element measures 2 Ω. Its single-phase voltage base stays at 200 V, but the study power base changes from 10 to 20 kVA."
+      question: "What is the impedance on each base, and did the physical element change?"
+      steps:
+        - "On the 10 kVA base, Zbase = 200²/10,000 = 4 Ω. Divide 2 Ω by 4 Ω to get 0.50 p.u."
+        - "On the 20 kVA base, Zbase = 200²/20,000 = 2 Ω. Now 2/2 = 1.00 p.u. Multiplying either result by its own base gives the same 2 Ω."
+  - question: "Why must we check how the windings are connected before comparing terminal voltages?"
+    terms:
+      - {term: "Winding voltage", meaning: "Voltage across one coil. In wye it is line to neutral; in delta it is between two lines."}
+      - {term: "Terminal voltage", meaning: "Voltage between the specified external terminals, often two lines. Name the two points before comparing it with a winding rating."}
+      - {term: "Phase displacement", meaning: "The angular difference between corresponding voltage phasors on the two sides. The sign depends on the connections and terminal labeling."}
+      - {term: "Equivalent neutral", meaning: "A reference point used in a calculation. A delta winding has no physical neutral even if its wye-equivalent model has one."}
+    starter:
+      title: "Connect three 120 V windings"
+      setup: "Three identical windings each have 120 V RMS across them, with balanced phase angles. Compare connecting them in wye and in delta."
+      question: "What line-to-line voltage magnitude would you measure in each connection?"
+      steps:
+        - "With wye the 120 V rating is from line to neutral. Between two lines the magnitude is √3 × 120 ≈ 208 V."
+        - "With delta each winding lies directly between two lines. The line-to-line magnitude is 120 V. These magnitudes do not tell you the phase shift; that requires the terminal connections and polarity marks."

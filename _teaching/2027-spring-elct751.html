@@ -112,6 +112,7 @@ comments: false
     {% for module in modules %}
       {% assign lesson = site.data.elct751_lessons[module.id] %}
       {% assign walkthroughs = site.data.elct751_walkthroughs[module.id] %}
+      {% assign foundations = site.data.elct751_foundations[module.id] %}
       {% assign quiz = site.data.elct751_quizzes[module.id] %}
       {% assign module_number = forloop.index %}
       <article data-course-view id="{{ module.id }}" aria-labelledby="{{ module.id }}-title">
@@ -120,6 +121,9 @@ comments: false
           <h1 id="{{ module.id }}-title" tabindex="-1">{{ module.title | escape }}</h1>
           <p>{{ module.summary | escape }}</p>
           <div class="elct-actions">
+            {% if foundations %}
+              <a class="elct-primary" href="{{ course_path }}{{ module.id }}/1/">Start lesson {{ module_number }}.1</a>
+            {% endif %}
             {% if module.blackboard_url %}
               <a class="elct-secondary" href="{{ module.blackboard_url | escape }}">Open lecture slides in Blackboard <span aria-hidden="true">&#8599;</span></a>
             {% elsif module.deck %}

@@ -1,6 +1,7 @@
 <section class="elct-worked-example elct-lesson" aria-labelledby="{{ include.anchor }}">
   <h2 id="{{ include.anchor }}">Worked example: {{ include.title | escape }}</h2>
   {% if include.source %}<p class="elct-example-source">{{ include.source_label | default: 'Lecture slides' | escape }}: {{ include.source | escape }}</p>{% endif %}
+  {% if include.starter_anchor %}<p class="elct-practice-review"><a href="#{{ include.starter_anchor }}">Review the starter example</a></p>{% endif %}
   <p>{{ include.setup | escape }}</p>
   {% capture solution %}
     {% if include.figure %}

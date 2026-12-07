@@ -7,6 +7,9 @@ layout: default
 {% assign lesson = site.data.elct751_lessons[page.module_id] %}
 {% assign topic_index = page.submodule | minus: 1 %}
 {% assign topic = lesson.topics[topic_index] %}
+{% assign foundation = site.data.elct751_foundations[page.module_id][topic_index] %}
+{% assign starter_anchor = nil %}
+{% if foundation %}{% assign starter_anchor = 'starter-example' %}{% endif %}
 {% assign walkthroughs = site.data.elct751_walkthroughs[page.module_id] %}
 {% assign walkthrough = walkthroughs[topic_index] %}
 {% assign example_lab = site.data.elct751_example_labs[page.module_id] %}
@@ -78,6 +81,19 @@ layout: default
       {% if exercise %}<a class="elct-secondary elct-practice-jump" href="#practice">Practice problem</a>{% endif %}
     </header>
     <div class="elct-lesson elct-topic-body">
+      {% if foundation %}
+        <p class="elct-learning-question"><strong>Learning question:</strong> {{ foundation.question | escape }}</p>
+        <section class="elct-key-terms" aria-labelledby="key-terms">
+          <h2 id="key-terms">Key terms</h2>
+          <dl>
+            {% for entry in foundation.terms %}
+              <dt>{{ entry.term | escape }}</dt>
+              <dd>{{ entry.meaning | escape }}</dd>
+            {% endfor %}
+          </dl>
+        </section>
+        {% include elct751-starter-example.html example=foundation.starter anchor='starter-example' %}
+      {% endif %}
       <p>{{ topic.text | strip | escape }}</p>
       {% if topic.equation %}<p class="elct-formula">{{ topic.equation | escape }}</p>{% endif %}
       {% if current.formula and page.submodule == lesson.formula_topic %}<p class="elct-formula">{{ current.formula | escape }}</p>{% endif %}
@@ -99,16 +115,20 @@ layout: default
         {% include elct751-figure.html kind='concept' title=topic.title figure=topic.figure %}
       {% endif %}
       {% if first_example.topic == page.submodule %}
-        {% include elct751-worked-example.html anchor='worked-example-1' title=first_example.title source=current.example_source setup=current.example steps=lesson.steps figure=first_example.figure %}
+        {% include elct751-worked-example.html anchor='worked-example-1' title=first_example.title source=current.example_source setup=current.example steps=lesson.steps figure=first_example.figure starter_anchor=starter_anchor %}
       {% endif %}
       {% if second_example.topic == page.submodule %}
-        {% include elct751-worked-example.html anchor='worked-example-2' title=second_example.title source=second_example.source setup=second_example.setup steps=second_example.steps figure=second_example.figure %}
+        {% include elct751-worked-example.html anchor='worked-example-2' title=second_example.title source=second_example.source setup=second_example.setup steps=second_example.steps figure=second_example.figure starter_anchor=starter_anchor %}
       {% endif %}
       {% if walkthrough.example %}
+        {% if foundation.follow_up %}
+          {% include elct751-starter-example.html example=foundation.follow_up anchor='starter-extension' %}
+          {% assign starter_anchor = 'starter-extension' %}
+        {% endif %}
         {% assign worked = walkthrough.example %}
         {% assign worked_source_label = 'Source' %}
         {% if current.deck %}{% assign worked_source_label = 'Lecture slides' %}{% endif %}
-        {% include elct751-worked-example.html anchor='lecture-example' title=worked.title source=worked.source source_label=worked_source_label setup=worked.setup steps=worked.steps figure=worked.figure lab=example_lab module_id=page.module_id %}
+        {% include elct751-worked-example.html anchor='lecture-example' title=worked.title source=worked.source source_label=worked_source_label setup=worked.setup steps=worked.steps figure=worked.figure lab=example_lab module_id=page.module_id starter_anchor=starter_anchor %}
       {% endif %}
       {% if topic.equal_area_simulation %}{% include elct751-equal-area.html %}{% endif %}
       {% if topic.video_cases %}
@@ -134,6 +154,7 @@ layout: default
           <h2 id="practice">Practice problem</h2>
           <h3>{{ exercise.title | escape }}</h3>
           <p>{{ exercise.prompt | strip | escape }}</p>
+          {% if foundation %}<p class="elct-practice-review"><a href="#starter-example">Review the starter example</a></p>{% endif %}
           {% if exercise.check %}{% include elct751-practice-check.html check=exercise.check %}{% endif %}
           <details id="practice-solution" class="elct-practice-solution">
             <summary>Show step-by-step solution</summary>

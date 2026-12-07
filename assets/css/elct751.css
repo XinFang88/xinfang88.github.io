@@ -155,6 +155,24 @@
 .elct-calculation-steps { margin-top: .8em; }
 .elct-example-reference { margin: .85em 0 1.15em; }
 .elct-walkthrough h2 { scroll-margin-top: 75px; }
+.elct :is(#key-terms, #starter-example, #starter-extension) { scroll-margin-top: 75px; }
+.elct-key-terms dl {
+  display: grid;
+  grid-template-columns: minmax(7.5rem, .38fr) minmax(0, 1fr);
+  gap: .55rem 1rem;
+  margin: .75rem 0 1.15rem;
+}
+.elct-key-terms dt { font-weight: 700; }
+.elct-key-terms dd { margin: 0; }
+.elct-starter { margin: 1.35em 0; padding: .8em 0 .95em; border-block: 1px solid var(--course-line); }
+.elct-starter h2 { margin: 0 0 .7em; }
+.elct-starter summary { color: var(--course-garnet); font-weight: 650; cursor: pointer; }
+.elct-starter .elct-steps { margin: .65em 0 .15em; }
+.elct .elct-practice-review { font-size: .88rem; }
+@media (max-width: 560px) {
+  .elct-key-terms dl { display: block; }
+  .elct-key-terms dd { margin-bottom: .65rem; }
+}
 .elct-walkthrough .elct-steps > li { margin-bottom: .65em; }
 .elct .elct-history-case { margin-top: 1.4em; padding-top: .9em; border-top: 1px solid var(--course-line); scroll-margin-top: 75px; }
 .elct .elct-history-case h3 { margin: 0 0 .7em; }

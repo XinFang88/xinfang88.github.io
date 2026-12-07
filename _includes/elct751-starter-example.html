@@ -1,0 +1,14 @@
+<section class="elct-starter" aria-labelledby="{{ include.anchor }}">
+  <h2 id="{{ include.anchor }}">Starter example: {{ include.example.title | escape }}</h2>
+  <p>{{ include.example.setup | escape }}</p>
+  {% if include.example.figure %}
+    {% include elct751-figure.html kind='starter' title=include.example.title figure=include.example.figure %}
+  {% endif %}
+  <p><strong>Question:</strong> {{ include.example.question | escape }}</p>
+  <details>
+    <summary>Show the short solution</summary>
+    <ol class="elct-steps">
+      {% for step in include.example.steps %}<li>{{ step | escape }}</li>{% endfor %}
+    </ol>
+  </details>
+</section>
