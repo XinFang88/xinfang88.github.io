@@ -369,6 +369,131 @@ def transformer_bases():
     return fig
 
 
+def transformer_polarity():
+    fig, ax = diagram()
+    bottom, top = 1.45, 3.55
+    for x, turns, facing, color in [(4.15, 5, 1, GARNET), (5.85, 3, -1, BLUE)]:
+        pitch = (top - bottom) / turns
+        theta = np.linspace(0, np.pi, 41)
+        for index in range(turns):
+            y = bottom + (index + .5) * pitch
+            ax.plot(x + facing * .42 * np.sin(theta), y - pitch / 2 * np.cos(theta),
+                    color=color, lw=2.5)
+    for x in (4.93, 5.07):
+        ax.plot([x, x], [bottom - .06, top + .06], color=MUTED, lw=2)
+    for end, winding, dot, voltage, turns, color in [
+        (1.75, 4.15, 3.90, "E_H", "N_H", GARNET),
+        (8.25, 5.85, 6.10, "E_L", "N_L", BLUE),
+    ]:
+        for y, sign in [(top, "+"), (bottom, "−")]:
+            ax.plot([end, winding], [y, y], lw=2, color=color)
+            ax.scatter([end], [y], s=54, facecolor="white", edgecolor=color, linewidth=1.6, zorder=4)
+            label(ax, end, y + .31, sign, color=color, weight="bold")
+        ax.scatter([dot], [top + .23], s=85, color=color, zorder=4)
+        label(ax, end, 2.5, f"${voltage}$", color=color)
+        label(ax, winding, .98, f"${turns}$ turns", color=color)
+    arrow(ax, (2.33, 4.21), (3.79, 4.21), GARNET)
+    arrow(ax, (6.21, 4.21), (7.67, 4.21), BLUE)
+    label(ax, 3.06, 4.59, r"$I_H$ enters dot", color=GARNET)
+    label(ax, 6.94, 4.59, r"$I_L$ leaves dot", color=BLUE)
+    label(ax, 5, .40, "Common magnetic core", color=MUTED)
+    return fig
+
+
+def transformer_practical_model():
+    fig, ax = diagram()
+    top, bottom = 3.28, .95
+    for left, right in [(1.05, 4.46), (5.59, 6.06), (7.21, 8.68)]:
+        ax.plot([left, right], [top, top], color=MUTED, lw=2)
+    ax.plot([1.05, 8.68, 8.68], [bottom, bottom, 1.71], color=MUTED, lw=2)
+    ax.plot([8.68, 8.68], [2.54, top], color=MUTED, lw=2)
+    for x, symbol in [(2.03, r"$R_c$"), (3.34, r"$jX_m$")]:
+        ax.plot([x, x], [top, 2.54], color=MUTED, lw=2)
+        ax.plot([x, x], [1.71, bottom], color=MUTED, lw=2)
+        box(ax, x - .5, 1.71, 1.0, .83, symbol, PALE_BLUE)
+        ax.scatter([x, x], [top, bottom], s=33, color=MUTED, zorder=4)
+    box(ax, 4.46, 2.93, 1.13, .70, r"$R_{\mathrm{eq}}$", PALE_RED)
+    box(ax, 6.06, 2.93, 1.15, .70, r"$jX_{\mathrm{eq}}$", PALE_RED)
+    box(ax, 7.69, 1.71, 1.98, .83, "Referred load")
+    ax.scatter([1.05, 1.05], [top, bottom], s=65, facecolor="white", edgecolor=MUTED, zorder=4)
+    label(ax, .65, 2.19, "Input", color=MUTED)
+    label(ax, 2.69, 4.05, "Shunt excitation", color=BLUE, weight="semibold")
+    label(ax, 5.83, 4.05, "Series impedance", color=GARNET, weight="semibold")
+    label(ax, 5, .37, "All elements referred to the high side", color=MUTED)
+    return fig
+
+
+def transformer_per_unit_sides():
+    fig, ax = diagram()
+    for x, name, numerator, denominator, fill in [
+        (.54, "120 V side", "0.0525", "0.72", PALE_BLUE),
+        (6.48, "480 V side", "0.840", "11.52", PALE_RED),
+    ]:
+        box(ax, x, 1.62, 2.98, 2.32,
+            name + "\n" + rf"$\frac{{{numerator}\ \Omega}}{{{denominator}\ \Omega}}$",
+            fill, fontsize=17)
+    arrow(ax, (3.78, 2.76), (6.22, 2.76), MUTED)
+    label(ax, 5.0, 3.20, "Both scale by 16", color=MUTED, fontsize=13)
+    label(ax, 5.0, 4.48, "Common base: 20 kVA", weight="semibold")
+    label(ax, 5.0, .77, r"Both sides: $0.0729\angle 78.13^\circ$ p.u.", weight="semibold")
+    return fig
+
+
+def transformer_zone_current():
+    fig, ax = plot("", "Actual RMS current (A)")
+    voltages = np.array([240., 480., 120.])
+    total_z = .9 / .48 + 1j * (.1 + 2 / 7.68 + .1 * 30 / 20 * (460 / 480)**2 + .2 / .48)
+    current_pu = abs((220 / 240) / total_z)
+    currents = current_pu * 30_000 / voltages
+    bars = ax.bar(np.arange(3), currents, color=[BLUE, TEAL, GARNET], width=.57)
+    ax.bar_label(bars, labels=[f"{value:.1f} A" for value in currents], padding=4)
+    ax.set(xticks=np.arange(3), xticklabels=[f"Zone {n}\n{v:.0f} V base" for n, v in enumerate(voltages, 1)],
+           ylim=(0, 143), yticks=[0, 25, 50, 75, 100, 125])
+    label(ax, .58, 134, f"All three zones: {current_pu:.4f} p.u.", weight="semibold")
+    ax.xaxis.grid(False)
+    return fig
+
+
+def transformer_connection_phasors():
+    fig, ax = phasor_axes((-.10, 1.42), (-.66, .39))
+    wye = 1 + .1j * (1000 / 1200) * np.exp(-1j * np.arccos(.9))
+    delta = wye * np.exp(-1j * np.pi / 6)
+    arrow(ax, (0, 0), (1, 0), MUTED, linestyle="--")
+    arrow(ax, (0, 0), (wye.real, wye.imag), BLUE)
+    arrow(ax, (0, 0), (delta.real, delta.imag), GARNET)
+    theta = np.linspace(np.angle(delta), np.angle(wye))
+    ax.plot(.40 * np.cos(theta), .40 * np.sin(theta), color=TEAL, lw=1.6)
+    label(ax, .52, -.125, r"$30^\circ$", color=TEAL)
+    label(ax, .83, .255, "Low-side wye\n" + r"$1.039\angle 4.14^\circ$ p.u.", color=BLUE)
+    label(ax, .94, -.554, "Low-side delta equivalent\n" + r"$1.039\angle -25.86^\circ$ p.u.", color=GARNET)
+    label(ax, .98, -.080, r"HV reference: $1\angle 0^\circ$", color=MUTED, fontsize=12)
+    return fig
+
+
+def transformer_leakage_tradeoff():
+    fig, axes = plt.subplots(1, 2, figsize=(8.8, 4.8), layout="constrained")
+    x = np.linspace(.04, .16, 161)
+    voltage = abs(1 - 1j * x * (.8 - .6j))
+    rated_voltage = abs(1 - .08j * (.8 - .6j))
+    for ax, y, value, color, title, y_label, y_limits, annotation in [
+        (axes[0], voltage, rated_voltage, BLUE, "Rated current", "Receiving voltage (p.u.)", (.895, .991), (.095, .972)),
+        (axes[1], 1 / x, 12.5, GARNET, "Bolted fault", "Fault current (p.u.)", (4.8, 27.2), (.096, 20.3)),
+    ]:
+        ax.grid(color=LINE, linewidth=.85)
+        ax.set_axisbelow(True)
+        for spine in ("top", "right"):
+            ax.spines[spine].set_visible(False)
+        ax.plot(x, y, color=color, lw=2.7)
+        ax.axvline(.08, color=MUTED, lw=1.3, ls="--")
+        ax.scatter([.08], [value], s=38, color=color, zorder=5)
+        ax.annotate(f"{value:.3g} p.u.", (.08, value), annotation, color=color,
+                    arrowprops={"arrowstyle": "->", "color": color}, fontsize=12)
+        ax.set(title=title, xlabel="Leakage X (p.u.)", ylabel=y_label, ylim=y_limits,
+               xticks=[.04, .08, .12, .16])
+        ax.tick_params(labelsize=12)
+    return fig
+
+
 def wye_voltage_difference():
     fig, ax = phasor_axes((-0.93, 1.95), (-1.07, 1.29))
     van, vbn = 1 + 0j, np.exp(-2j * np.pi / 3)
@@ -862,6 +987,8 @@ def main():
         grid_interconnections_concept, illustrative_outage_loading, pumped_storage_energy_balance,
         rms_phasor_projection, delivered_power_quadrant, balanced_power_sum,
         delta_line_equivalent, correction_power_triangles,
+        transformer_polarity, transformer_practical_model, transformer_per_unit_sides,
+        transformer_zone_current, transformer_connection_phasors, transformer_leakage_tradeoff,
     )
     by_name = {make.__name__.replace("_", "-"): make for make in figures}
     parser = ArgumentParser(description=__doc__)

@@ -136,14 +136,25 @@ fundamentals:
       - "Multiply voltage by I*. The result is about 1,000 W + j2,653 var. The power factor is about 0.353 lagging."
 
 transformers:
-  first_example: {topic: 2, title: "Calculate transformer voltage drop in per unit"}
+  first_example:
+    topic: 2
+    title: "Calculate transformer voltage drop in per unit"
+    figure:
+      file: transformer-leakage-tradeoff.png
+      alt: As leakage reactance increases, rated-current receiving voltage falls and the ideal-source bolted fault current also falls. At 0.08 per unit the two results are 0.954 per unit voltage and 12.5 per unit current.
+      caption: "Example 3.8: the two panels describe different operating conditions. A smaller reactance improves loaded voltage in this case but also allows a larger fault current."
   formula_topic: 2
   objectives:
     - Refer an impedance from one side of an ideal transformer to the other.
     - Build a common per-unit model and convert impedances to a new base.
-    - Calculate a balanced voltage drop and explain when a winding phase shift matters.
+    - Compare loaded-voltage drop with the fault-current limit of a transformer-only model.
+    - Convert winding and terminal voltages and carry the phase shift across a mixed connection.
   topics:
     - title: Ideal ratio and leakage reactance
+      figure:
+        file: transformer-polarity.png
+        alt: A two-winding transformer has matching dots at the upper terminals. The high-side current points into its dot, while the low-side current points out of its dot. Both voltages are measured from dotted to undotted terminal.
+        caption: "Voltage and current references used in the lecture's ideal model. Coil turns are schematic. With these arrows, the two winding ampere-turns oppose each other."
       text: >
         For an ideal transformer let a be high-side turns divided by low-side turns.
         Voltage scales by a and current magnitude scales in inverse proportion for the same
@@ -179,12 +190,14 @@ transformers:
         A winding ratio compares winding voltages, not necessarily line-to-line voltages.
         Account for the √3 conversion for a Y side. A delta-to-Y connection introduces a
         30° displacement in the usual configurations, with the sign set by how the windings
-        are connected. It can be omitted for the isolated magnitude calculation below, but
-        must be accounted for when comparing terminal phasors across the transformer.
+        are connected. A phase shift can be omitted in an isolated magnitude calculation,
+        but it must be accounted for when comparing terminal phasors across the transformer.
   steps:
     - "Use the transformer rating as the base. On the 34.5 kV side, Zbase = 34.5² / 200 = 5.95125 Ω; multiplying by 0.08 gives 0.4761 Ω."
     - "Write the rated lagging current as 0.8 − j0.6 p.u. The series drop is j0.08(0.8 − j0.6) = 0.048 + j0.064 p.u."
     - "Subtract that complex drop from 1∠0° p.u. The receiving voltage is 0.952 − j0.064 p.u., whose magnitude is about 0.954 p.u."
+    - "On the 34.5 kV side, the loaded line-to-line magnitude is about 32.92 kV. The series drop has magnitude 0.08 p.u.; that is not the same as the 1.000 − 0.954 = 0.046 p.u. decrease in terminal voltage magnitude."
+    - "Now replace the load with a balanced bolted fault and keep the source ideal. The receiving voltage is zero and the current magnitude is 1/0.08 = 12.5 p.u., or about 41.84 kA on the 34.5 kV side. Source and other series impedances are neglected in this example."
   takeaway: Draw voltage zones and write each zone's base before putting impedances from different equipment on one diagram.
   second_example:
     topic: 1
@@ -199,6 +212,7 @@ transformers:
       - The turns ratio is 4, so the high-side voltage is 4 × 118 = 472 V.
       - The load current magnitude is 15,000 / 118 ≈ 127.12 A. It lags voltage by 36.87°, so the load impedance is about 0.9283∠36.87° Ω.
       - Multiply the impedance by 4² to obtain 14.85∠36.87° Ω as seen from the high side. The impedance angle does not change.
+      - "Divide the load current by four to get 31.78∠−36.87° A entering the high side. With the 472∠0° V reference, the ideal transformer draws the same complex power it delivers: 15 kVA at 0.8 lagging, or 12 kW and 9 kvar."
 
 symmetrical-faults:
   first_example: {topic: 2, title: "Find the subtransient current at a faulted bus"}

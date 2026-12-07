@@ -15,6 +15,7 @@ fundamentals:
     - {name: compensation, label: "Reactive demand offset (%)", value: 100, min: 0, max: 100, step: 1}
 
 transformers:
+  topic: 3
   assumption: "Single-phase series circuit. T1 is 30 kVA, 240/480 V; T2 is 20 kVA, 460/115 V. Each has 0.10 p.u. leakage on its own rating."
   inputs:
     - {name: kva, label: "Common power base (kVA)", value: 30, min: 10, max: 60, step: 1}

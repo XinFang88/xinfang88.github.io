@@ -40,7 +40,7 @@
   group: Network foundations
   title: Transformers and per-unit models
   deck: c3
-  summary: Refer impedances across windings and build a common base across voltage levels.
+  summary: Follow transformer polarity and leakage from a two-winding circuit to a multi-zone per-unit model, then compare wye and delta connections.
   concept: For an ideal transformer, impedance referred to the high-voltage side is the low-side impedance multiplied by the squared turns ratio. In a per-unit network, choose a common three-phase power base and propagate line-to-line voltage bases through the transformer voltage ratios.
   formula: "Zbase = VLL,base² / S₃φ,base; Ibase = S₃φ,base / (√3 VLL,base); Zpu = Z / Zbase"
   example_source: "Chapter 3, Example 3.8"

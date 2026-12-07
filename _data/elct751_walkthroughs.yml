@@ -137,22 +137,44 @@ fundamentals:
 transformers:
   - title: "Refer impedance before adding series elements"
     steps:
+      - label: "Follow the polarity dots"
+        text: "Measure each winding voltage from its dotted to its undotted terminal. The common core flux gives the same volts per turn on both sides. With high-side current entering the dot and low-side current leaving it, the ampere-turns oppose: NH IH = NL IL in the ideal model. Drawing both currents into their dots instead gives opposite current signs."
       - label: "Choose a side"
-        text: "Move all impedances in the circuit to the same winding before adding them. Going from the low-voltage to the high-voltage side multiplies by a²; referring the other way divides by a²."
+        text: "Move all impedances to one winding before adding them. Looking in from the high side, voltage is multiplied by a and current is divided by a, so V/I is multiplied by a². Going the other way divides the impedance by a²."
       - label: "Name the nonideal elements"
-        text: "Keep the series leakage drop for loaded-voltage and fault studies. Keep the excitation branch only when core loss or magnetizing current is material to the question."
+        text: "In the equivalent circuit, winding resistance and leakage reactance are in series. A shunt branch models core loss and magnetizing current. The lecture's loaded-voltage and fault examples keep only the series leakage because they neglect exciting current and winding resistance."
+        figure:
+          file: transformer-practical-model.png
+          alt: In an approximate circuit referred to one side, an excitation branch with core-loss resistance and magnetizing reactance is shunted across the input. Winding resistance and leakage reactance are in series toward the referred load.
+          caption: "Approximate single-phase equivalent with the load referred to the high side. The ideal ratio is no longer drawn; the real equipment still couples the two voltage levels."
   - title: "Define one base per voltage zone"
     steps:
       - label: "Pick the reference zone"
         text: "Fix a common power base and choose voltage in one zone. Propagate the voltage through transformer ratios, even when a propagated base differs from a particular nameplate rating."
-      - label: "Convert on the correct side"
-        text: "Compute Zbase = Vbase² / Sbase for each zone. Convert an impedance in ohms with that zone's base; convert a nameplate per-unit value from its own rating before combining it with the others."
+      - label: "Distinguish single-phase and three-phase bases"
+        text: "For one phase, use Sbase for that phase and its winding voltage. For a balanced three-phase wye equivalent, dividing line-to-line voltage by √3 and total power by three gives the same Zbase = VLL,base²/S₃φ,base. Use Ibase = S₃φ,base/(√3 VLL,base) for line current."
+      - label: "Work Example 3.3 on the 120 V side"
+        text: "The single-phase 20 kVA, 480/120 V transformer has a low-side leakage impedance of 0.0525∠78.13° Ω. Use its ratings as bases. The low-side impedance base is 120²/20,000 = 0.72 Ω; division gives 0.0729∠78.13° p.u."
+      - label: "Repeat on the 480 V side"
+        text: "Referring the impedance to the high side multiplies it by 4², giving 0.840∠78.13° Ω. The high-side base is 480²/20,000 = 11.52 Ω, also 16 times as large. Dividing gives the same 0.0729∠78.13° p.u. The per-unit values match because the bases follow the turns ratio."
+        figure:
+          file: transformer-per-unit-sides.png
+          alt: The 120 V side shows 0.0525 ohms divided by 0.72 ohms. The 480 V side shows 0.840 ohms divided by 11.52 ohms. Both ratios are 0.0729 per unit.
+          caption: "Example 3.3: with a common 20 kVA base, both the physical impedance magnitude and its base scale by 16. Their ratio and the impedance angle stay unchanged."
+      - label: "Use the same method on the lecture's balanced 480 V circuit"
+        text: "In Example 3.5, the 10 kVA three-phase base and 480 V line-to-line base give 23.04 Ω and 12.03 A bases. Replace each 30∠40° Ω delta branch with 10∠40° Ω in wye. Normalize the 1∠85° Ω line and 10∠40° Ω equivalent load to 0.04340∠85° and 0.4340∠40° p.u. Then 1∠−30° p.u. divided by their sum gives 2.147∠−73.78° p.u., or 25.83∠−73.78° A. That is the line current obtained in ohms in Module 2."
   - title: "Build one series circuit across three voltage zones"
     steps:
       - label: "Propagate the voltage bases first"
         text: "The lecture's three-zone circuit uses a common single-phase power base. T2's high-side voltage base is 480 V in that circuit, although its nameplate says 460 V."
       - label: "Change both bases where they differ"
-        text: "Do not just scale by kVA when the voltage base also changes. Solve for the same per-unit series current, then use the local current base to recover amperes."
+        text: "Do not just scale by kVA when the voltage base also changes. Solve for one per-unit series current, then use each zone's current base to recover amperes."
+      - label: "Read the local line current"
+        text: "At 0.4394 p.u., the bases of 125, 62.5, and 250 A give about 54.9, 27.5, and 109.8 A. A lower voltage base on the same single-phase kVA base gives a higher current base."
+        figure:
+          file: transformer-zone-current.png
+          alt: Three bars compare the same 0.4394 per-unit series current in local amperes. Zone 1 is 54.9 A, Zone 2 is 27.5 A, and Zone 3 is 109.8 A.
+          caption: "Example 3.4: the per-unit series current is the same in all three zones, but the current bases and actual RMS currents differ."
     example:
       title: "Solve the three-zone per-unit circuit"
       source: "Chapter 3, Example 3.4"
@@ -161,7 +183,7 @@ transformers:
         - "Use the turns ratios to get bases of 240, 480, and 120 V. These give impedance bases of 1.92, 7.68, and 0.48 Ω, respectively."
         - "T1 remains j0.10 p.u. Convert the line to j0.2604 p.u. and T2 to j0.10 × (30/20)(460/480)² = j0.1378 p.u."
         - "The load becomes 1.875 + j0.4167 p.u. Add the series impedances and divide the 0.9167∠0° p.u. source by about 1.875 + j0.915 p.u. to get 0.4394∠−26.0° p.u."
-        - "Zone 3 has a 30,000 / 120 = 250 A base. The load current is about 110∠−26.0° A. The per-unit current is common to all three zones; the current in amperes is not."
+        - "Zone 3 has a 30,000 / 120 = 250 A base. The load current is about 110∠−26.0° A (109.8 A before rounding to the nearest ampere). The per-unit current is common to all three zones; the current in amperes is not."
       figure:
         file: three-zone-conversion.png
         alt: "Three voltage zones have bases of 240, 480, and 120 V but share a 30 kVA base. T1 steps up and T2 steps down."
@@ -169,9 +191,22 @@ transformers:
   - title: "Check winding connection before comparing phasors"
     steps:
       - label: "Convert winding voltage to line voltage"
-        text: "Use the wye or delta relationship separately on each side before comparing line-to-line magnitudes."
+        text: "A wye winding sees line-to-neutral voltage; its corresponding line-to-line magnitude is √3 times the winding voltage. A delta winding sees line-to-line voltage directly. The neutral of a balanced delta-side wye equivalent is a mathematical reference, not a terminal."
       - label: "Carry the angular displacement when it matters"
-        text: "Check polarity and connection labels before comparing terminal currents. The magnitude-only per-unit equivalent does not, by itself, specify a transformer vector group."
+        text: "For the positive-sequence connection drawn in the lecture, the high side leads the corresponding low side by 30°. Do not apply that sign to every mixed-connection transformer: use the actual polarity and terminal markings. The wye phase-to-line 30° conversion above is a different comparison."
+    example:
+      title: "Compare wye and delta connections at the low-voltage bus"
+      source: "Chapter 3, Example 3.7"
+      setup: "Three 400 MVA single-phase units rated 13.8/199.2 kV per winding form a bank with a wye high side. Each has 0.10 p.u. leakage reactance; neglect winding resistance and excitation. The balanced high-side load takes 1000 MVA at 0.90 lagging with VAN = 199.2∠0° kV. Compare the low-side voltage for wye and delta connections."
+      steps:
+        - "Choose 1200 MVA and about 345 kV line-to-line as the high-side bases. On those bases the high-side voltage is 1∠0° p.u. and the current is (1000/1200)∠−25.84° p.u."
+        - "With low-side wye and the lecture's zero-displacement Y–Y labeling, add the series drop because the low side supplies the high-side load: Van = 1 + j0.10(0.8333∠−25.84°) ≈ 1.0363 + j0.0750 = 1.039∠4.14° p.u. The low-side line-to-neutral base is 13.8 kV, giving about 14.34∠4.14° kV."
+        - "With low-side delta, rotate the referred high-side voltage and current by −30° before adding the drop, as specified by this connection. The result is 1.039∠−25.86° p.u. in the low-side line-to-neutral equivalent. The low-side line-to-line base is 13.8 kV, so the equivalent line-to-neutral base is 13.8/√3 ≈ 7.97 kV; Van ≈ 8.28∠−25.86° kV."
+        - "Report the actual delta terminals line-to-line. In positive sequence, Vab = √3 Van rotated by +30°, giving about 14.34∠4.14° kV. The 8.28 kV result refers to a fictitious neutral, not a physical delta connection point."
+      figure:
+        file: transformer-connection-phasors.png
+        alt: With the high-side A-to-neutral voltage as angular reference, the low-side per-unit phasor is 1.039 at plus 4.14 degrees for wye-wye and at minus 25.86 degrees for this wye-delta connection.
+        caption: "Example 3.7: both phasors have the same per-unit magnitude. Their actual kV values differ because their low-side line-to-neutral bases differ."
 
 symmetrical-faults:
   - title: "Separate the offset from the symmetrical current"
