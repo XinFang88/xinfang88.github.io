@@ -10,6 +10,9 @@ layout: default
 {% assign walkthroughs = site.data.elct751_walkthroughs[page.module_id] %}
 {% assign walkthrough = walkthroughs[topic_index] %}
 {% assign example_lab = site.data.elct751_example_labs[page.module_id] %}
+{% if example_lab.topic and example_lab.topic != page.submodule %}
+  {% assign example_lab = nil %}
+{% endif %}
 {% assign module_practice = site.data.elct751_practice[page.module_id] %}
 {% assign exercise = module_practice[topic_index] %}
 {% assign first_example = lesson.first_example %}

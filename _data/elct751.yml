@@ -21,7 +21,7 @@
   group: Network foundations
   title: Phasors and three-phase power
   deck: c2
-  summary: Use phasors, complex power, and per-phase equivalents to analyze balanced networks.
+  summary: Follow a sinusoid from its RMS phasor to complex power, solve a balanced delta load, and size a shunt capacitor.
   concept: In sinusoidal steady state, an RMS phasor carries magnitude and phase. The current conjugate is essential when calculating complex power. Use phase voltage and phase current for per-phase complex power, then multiply by three for a balanced load.
   formula: "S₃φ = 3 Vφ Iφ*; |S₃φ| = √3 |VLL| |IL|; power factor = P / |S|"
   example_source: "Chapter 2, Example 2.3"

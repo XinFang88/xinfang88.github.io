@@ -44,24 +44,75 @@ fundamentals:
     steps:
       - label: "Establish a common reference"
         text: "Use cosine at one frequency and an agreed zero of phase. A sine reference must be converted before it is combined with cosine phasors."
+      - label: "Separate the sinusoid's peak from its effective value"
+        text: "At a fixed resistance, the equivalent DC voltage produces the same average heating as the sinusoid. The mean of cos² over a cycle is 1/2, so the effective (RMS) voltage is peak divided by √2. This factor applies to a sinusoid, not to every waveform."
       - label: "Choose the form for the operation"
-        text: "Convert peak to RMS. Keep polar magnitude and angle for multiplication or division; use real and imaginary components to add branch currents."
+        text: "Keep polar magnitude and angle for multiplication or division; use real and imaginary components to add branch currents. The real and imaginary parts are coordinates, not two separate voltages."
+    example:
+      title: "Convert the lecture waveform to an RMS phasor"
+      source: "Chapter 2, Example 2.1 and Phasors (3–4)"
+      setup: "Start with the 141.4 V peak cosine used for the parallel R–L circuit. Then shift the common time reference so its cosine phase is +30°. Compare both RMS phasors."
+      steps:
+        - "For v(t) = 141.4 cos(ωt) V, divide the peak by √2. On the original reference, V ≈ 100∠0° V RMS."
+        - "On the shifted reference, v(t) = 141.4 cos(ωt + 30°) V. The magnitude remains 100 V RMS, but the phasor is now 100∠30° V."
+        - "Project onto the real and imaginary axes: V = 100 cos(30°) + j100 sin(30°) = 86.6 + j50.0 V. Check the magnitude with √(86.6² + 50.0²) ≈ 100 V."
+        - "Reconstruct the shifted waveform by multiplying the magnitude by √2, not by taking the real coordinate. A reference change rotates all voltage and current phasors together; it does not change their relative angles."
+      figure:
+        file: rms-phasor-projection.png
+        alt: A 100 V RMS phasor reaches 30 degrees above the real axis. Its projection on the real axis is 86.6 V and its imaginary coordinate is 50.0 V.
+        caption: "The phasor length is the RMS magnitude. The two projections are the rectangular coordinates of the same phasor."
   - title: "Go from instantaneous power to complex power"
     steps:
       - label: "Separate average and alternating exchange"
-        text: "The resistor in the parallel R–L example absorbs nonnegative instantaneous power. The inductor alternately stores and returns energy, so its average power is zero even though its current is nonzero."
+        text: "With the example's cosine voltage as the reference, multiplying v(t) by each branch current gives pR(t) = 1.00[1 + cos(2ωt)] kW and pL(t) = 2.65 sin(2ωt) kW. The resistor averages 1 kW; the inductor alternately stores and returns energy and averages zero. An ideal capacitor's current leads by 90°, reversing the sign of the sine term for equal reactive magnitudes."
       - label: "Apply the load convention"
-        text: "Use current into the positive voltage terminal in S = VI*. The inductor then has positive Q. Do not remove its contribution when calculating total current or apparent power."
+        text: "With current entering the positive voltage terminal, S = VI* reports absorbed power. An ideal resistor absorbs P only; an inductor has Q > 0, and a capacitor has Q < 0. Zero average power in a reactive branch does not mean zero current."
     figure:
       file: rl-branch-power.png
       alt: "Over one voltage cycle the resistor's instantaneous power stays nonnegative. The inductor's power oscillates above and below zero with zero average."
       caption: "Calculated from the 100 V RMS, 10 Ω resistor, and 3.77 Ω inductor in Example 2.1. The dashed line is the resistor's 1 kW average."
+    example:
+      title: "Read real and reactive power at a source"
+      source: "Chapter 2, Example 2.2"
+      setup: "A device has terminal voltage V = 100∠130° V RMS and current I = 10∠10° A RMS leaving its positive terminal. Decide which kind of power it delivers and which it absorbs."
+      steps:
+        - "Because the current arrow leaves the positive terminal, VI* reports complex power delivered by the device. Conjugating I changes its angle from +10° to −10°."
+        - "Multiply the magnitudes and subtract the original current angle: Sdelivered = 1000∠120° VA = −500 W + j866 var (rounded)."
+        - "Negative delivered P means the device absorbs 500 W. Positive delivered Q means it supplies about 866 var. A device can absorb real power and supply reactive power at the same time."
+        - "Reverse the current reference to the load convention and both signs reverse: absorbed P = +500 W and absorbed Q ≈ −866 var. The physical directions have not changed."
+      figure:
+        file: delivered-power-quadrant.png
+        alt: On the delivered-power plane the vector ends at negative 500 watts and positive 866 var, so it lies in the upper-left quadrant.
+        caption: "The axes show power delivered, because the reference current leaves the positive voltage terminal."
   - title: "Reduce the balanced circuit to one phase"
     steps:
-      - label: "Identify the winding and line quantities"
-        text: "A wye winding sees line-to-neutral voltage; a delta winding sees line-to-line voltage. For a balanced delta load, convert each impedance to its wye equivalent by dividing by three."
+      - label: "Subtract phase voltages to get line voltage"
+        text: "On an ABC reference with VaN = |Vφ|∠0° and VbN = |Vφ|∠−120°, Vab = VaN − VbN = √3 |Vφ|∠30°. The 30° lead is for this positive sequence and this choice of ordered terminals."
+        figure:
+          file: wye-voltage-difference.png
+          alt: The A-to-neutral phasor points right and B-to-neutral points down and left. Adding the negative of B-to-neutral to A-to-neutral produces the longer A-to-B vector, 30 degrees above A-to-neutral.
+          caption: "Phasor subtraction for a positive-sequence set. The line-to-line voltage is √3 times the line-to-neutral magnitude."
+      - label: "Identify the winding and line currents"
+        text: "For a balanced wye load, line current equals winding current and the three line currents sum to zero, so no current flows in an ideal neutral. For a balanced delta load, line current is a difference of two branch currents. With IAB defined from A to B and ICA from C to A, IA = IAB − ICA; its magnitude is √3 times the branch current with a 30° lag for ABC sequence."
       - label: "Solve one phase, then check total power"
-        text: "Obtain the line current from the equivalent phase circuit. Use either 3Vphase Iphase* or the magnitude relation |S| = √3 VLL IL with the appropriate power factor."
+        text: "Replace each balanced delta impedance by a wye branch of one-third its impedance; the line currents and total terminal power are unchanged. Use the voltage and current of the same winding in S₃φ = 3Vφ Iφ*. For example, a balanced wye load at 120 V RMS per phase and 10 A with 0.8 lagging power factor absorbs 0.96 kW per phase. The phase powers each ripple at twice the supply frequency, but their ripples cancel. The total is a steady 2.88 kW."
+    figure:
+      file: balanced-power-sum.png
+      alt: Three instantaneous phase-power curves oscillate around 0.96 kW and are offset from one another. A flat line at 2.88 kW is their sum.
+      caption: "The balanced phase powers sum to a constant for sinusoidal voltages and currents with the same phase displacement in all three phases."
+    example:
+      title: "Solve a delta load through a series line"
+      source: "Chapter 2, Example 2.4"
+      setup: "An ABC source has Eab = 480∠0° V RMS. Each line has impedance 1∠85° Ω, and each delta branch is 30∠40° Ω. Find the line currents, the original delta currents, and the load terminal voltages."
+      steps:
+        - "Convert the source reference to line-to-neutral: Ean = (480/√3)∠−30° ≈ 277.1∠−30° V. Each equivalent load branch is ZY = ZΔ/3 = 10∠40° Ω."
+        - "Add Zline and ZY in rectangular form: (0.087 + j0.996) + (7.660 + j6.428) ≈ 7.748 + j7.424 Ω, or 10.73∠43.78° Ω. Then IA = Ean/(Zline + ZY) ≈ 25.83∠−73.78° A. Rotate by −120° and +120° to obtain IB ≈ 25.83∠166.22° A and IC ≈ 25.83∠46.22° A."
+        - "Recover the original delta current: IAB = (IA/√3) rotated by +30° ≈ 14.91∠−43.78° A. Then IBC ≈ 14.91∠−163.78° A and ICA ≈ 14.91∠76.22° A."
+        - "Multiply the delta branch current by ZΔ: VAB ≈ 447.3∠−3.78° V, VBC ≈ 447.3∠−123.78° V, and VCA ≈ 447.3∠116.22° V. The load's line voltage is not 480 V because the series line drops voltage."
+      figure:
+        file: delta-line-equivalent.png
+        alt: A 277.1 volt line-to-neutral source drives a series line impedance of 1 ohm and an equivalent wye load of 10 ohms. The same current flows in both series elements, but it is not the branch current of the original delta.
+        caption: "Example 2.4, phase A after replacing the balanced delta by a wye equivalent. Recover the original delta branch quantities only after solving the equivalent."
   - title: "Size compensation from the source reactive demand"
     steps:
       - label: "Add load powers, not power factors"
@@ -71,11 +122,12 @@ fundamentals:
     example:
       title: "Correct the combined three-phase motor load"
       source: "Chapter 2, Example 2.5"
-      setup: "At 4.16 kV line-to-line, the combined motors use 535 kW and 234.6 kvar. Find the source current before and after adding a delta bank for unity power factor."
+      setup: "A balanced 4.16 kV line-to-line source supplies an induction motor drawing 400 kW at 0.8 lagging power factor and a synchronous motor drawing 150 kVA at 0.9 leading. Neglect feeder impedance. Find the source current and size a delta bank for unity power factor."
       steps:
+        - "For the induction motor, |S| = 400/0.8 = 500 kVA, so Q = +300 kvar. For the synchronous motor, P = 150 × 0.9 = 135 kW and Q ≈ −65.4 kvar because it is leading. Together they draw 535 kW and 234.6 kvar; do not add their kVA ratings or average their power factors."
         - "Combine P and Q: |S| = √(535² + 234.6²) ≈ 584.2 kVA. The initial power factor is 535 / 584.2 ≈ 0.916 lagging."
         - "The initial line current is 584.2 kVA / (√3 × 4.16 kV) ≈ 81.1 A."
-        - "The bank supplies 234.6 kvar. Each delta branch needs a capacitive reactance magnitude of 3(4.16 kV)² / (0.2346 Mvar) ≈ 221 Ω."
+        - "The bank supplies 234.6 kvar, or 78.2 kvar per branch. Each branch sees the full 4.16 kV, so its capacitive reactance magnitude is (4160 V)² / 78,200 var ≈ 221.3 Ω. The branch impedance is −j221.3 Ω."
         - "At unity power factor the source supplies 535 kVA, so line current falls to about 74.3 A. The motors still use 535 kW."
       figure:
         file: motor-bank-power-triangle.png

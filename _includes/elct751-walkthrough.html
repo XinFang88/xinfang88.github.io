@@ -3,7 +3,10 @@
   {% if include.guide.equation %}<p class="elct-formula">{{ include.guide.equation | escape }}</p>{% endif %}
   <ol class="elct-steps">
     {% for step in include.guide.steps %}
-      <li><strong>{{ step.label | escape }}.</strong> {{ step.text | escape }}</li>
+      <li>
+        <strong>{{ step.label | escape }}.</strong> {{ step.text | escape }}
+        {% if step.figure %}{% include elct751-figure.html kind='walkthrough' title=step.label figure=step.figure %}{% endif %}
+      </li>
     {% endfor %}
   </ol>
   {% if include.guide.figure %}

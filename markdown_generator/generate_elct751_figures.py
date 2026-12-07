@@ -274,6 +274,90 @@ def three_phase_waveforms():
     return fig
 
 
+def rms_phasor_projection():
+    fig, ax = phasor_axes((-24, 121), (-24, 72))
+    real, imag = 100 * np.cos(np.pi / 6), 100 * np.sin(np.pi / 6)
+    ax.plot([0, real, real], [imag, imag, 0], "--", color=MUTED, lw=1.5)
+    arrow(ax, (0, 0), (real, imag))
+    theta = np.linspace(0, np.pi / 6)
+    ax.plot(24 * np.cos(theta), 24 * np.sin(theta), color=TEAL, lw=1.8)
+    label(ax, 36, 8, r"$30^\circ$", color=TEAL)
+    label(ax, 51, 62, "100 V RMS", color=GARNET, weight="semibold")
+    label(ax, real, -7, "86.6 V")
+    ax.text(-3.5, imag, "50.0 V", ha="right", va="center")
+    label(ax, 114, 5.5, "Real")
+    label(ax, 0, 68, "Imaginary")
+    return fig
+
+
+def delivered_power_quadrant():
+    fig, ax = plot("Real power delivered (W)", "Reactive power delivered (var)")
+    p, q = 1000 * np.cos(2 * np.pi / 3), 1000 * np.sin(2 * np.pi / 3)
+    ax.axhline(0, color=MUTED, lw=1.4)
+    ax.axvline(0, color=MUTED, lw=1.4)
+    ax.plot([p, p, 0], [0, q, q], "--", color=BLUE, lw=1.5)
+    arrow(ax, (0, 0), (p, q))
+    ax.text(p - 33, q + 55, "−500 W, +866 var", color=GARNET, weight="semibold")
+    ax.text(40, 560, "Positive Q is supplied", color=BLUE)
+    ax.text(-600, -148, "Negative P is absorbed", color=BLUE)
+    ax.set(xlim=(-840, 610), ylim=(-245, 1050), xticks=[-750, -500, -250, 0, 250, 500],
+           yticks=[0, 250, 500, 750, 1000])
+    return fig
+
+
+def balanced_power_sum():
+    fig, ax = plot("Time (voltage cycles)", "Instantaneous power (kW)")
+    time = np.linspace(0, 1, 601)
+    v, i, pf = 120, 10, .8
+    phi = np.arccos(pf)
+    phases = [
+        v * i / 1000 * (pf + np.cos(4 * np.pi * time + 2 * angle - phi))
+        for angle in (0, -2 * np.pi / 3, 2 * np.pi / 3)
+    ]
+    for phase, power, color, style in zip("ABC", phases, [BLUE, TEAL, GARNET], ["-", "--", "-."]):
+        ax.plot(time, power, color=color, lw=2.2, ls=style, label=f"Phase {phase}")
+    ax.plot(time, np.sum(phases, axis=0), color=INK, lw=2.8, label="Total: 2.88 kW")
+    ax.axhline(0, color=MUTED, lw=1.2)
+    ax.set(xlim=(0, 1), ylim=(-.45, 3.83), xticks=[0, .25, .5, .75, 1],
+           yticks=[0, 1, 2, 3])
+    ax.legend(loc="upper center", ncols=2, fontsize=13)
+    return fig
+
+
+def delta_line_equivalent():
+    fig, ax = diagram()
+    left, right = 1.45, 8.52
+    ax.plot([left, left, right, right], [1.32, .77, .77, 1.32], color=MUTED, lw=2)
+    ax.plot([left, left, 4.01], [2.73, 3.43, 3.43], color=MUTED, lw=2)
+    ax.plot([6.27, right, right], [3.43, 3.43, 2.73], color=MUTED, lw=2)
+    box(ax, .20, 1.32, 2.50, 1.41, "Phase-A source\n" + r"$277.1\angle -30^\circ$ V", PALE_RED)
+    box(ax, 4.01, 3.07, 2.26, .72, r"$Z_{\mathrm{line}} = 1\angle 85^\circ\ \Omega$", PAPER)
+    box(ax, 7.17, 1.32, 2.70, 1.41, "Equivalent wye\n" + r"$Z_Y = 10\angle 40^\circ\ \Omega$", PALE_BLUE)
+    arrow(ax, (1.8, 3.43), (3.64, 3.43), GARNET)
+    label(ax, 2.68, 3.88, r"Line current $I_A$", color=GARNET)
+    ax.scatter([right], [3.43], s=55, color=BLUE, zorder=5)
+    label(ax, right, 3.88, "Load terminal A", color=BLUE)
+    label(ax, 5, .39, "Neutral reference (balanced circuit)", color=MUTED)
+    return fig
+
+
+def correction_power_triangles():
+    fig, ax = plot("Real power (kW)", "Reactive power (kvar)")
+    p = 100
+    before, after = (p * np.tan(np.arccos(pf)) for pf in (.8, .95))
+    arrow(ax, (0, 0), (p, before), GARNET)
+    arrow(ax, (0, 0), (p, after), TEAL)
+    ax.vlines(p, 0, after, color=TEAL, lw=1.6, ls=":")
+    ax.vlines(p, after, before, color=BLUE, lw=1.8, ls="--")
+    ax.text(28, 58, "Before: 125 kVA", color=GARNET)
+    ax.text(35, 4.5, "After: 105.26 kVA", color=TEAL)
+    ax.text(p + 3.5, before, "75 kvar", color=GARNET, va="center")
+    ax.text(p + 3.5, after, "32.87 kvar", color=TEAL, va="center")
+    ax.set(xlim=(0, 127), ylim=(0, 88), xticks=[0, 25, 50, 75, 100],
+           yticks=[0, 25, 50, 75])
+    return fig
+
+
 def transformer_bases():
     fig, ax = diagram()
     box(ax, 0.38, 2.46, 3.0, 1.30, "345 kV base\n595.125 ohms", PALE_RED)
@@ -776,6 +860,8 @@ def main():
         lecture_critical_clearing, distance_relay_locus, feeder_drop_components,
         early_dc_and_ac, us_net_generation_history, us_generation_source_trends,
         grid_interconnections_concept, illustrative_outage_loading, pumped_storage_energy_balance,
+        rms_phasor_projection, delivered_power_quadrant, balanced_power_sum,
+        delta_line_equivalent, correction_power_triangles,
     )
     by_name = {make.__name__.replace("_", "-"): make for make in figures}
     parser = ArgumentParser(description=__doc__)

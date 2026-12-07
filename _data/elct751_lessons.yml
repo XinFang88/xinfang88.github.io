@@ -61,12 +61,19 @@ introduction:
       - "Model the AC terminals as converter interfaces. A single AC line impedance between the two buses would incorrectly impose a direct AC phase relationship across the link."
 
 fundamentals:
-  first_example: {topic: 4, title: "Correct a lagging power factor"}
+  first_example:
+    topic: 4
+    title: "Correct a lagging power factor"
+    figure:
+      file: correction-power-triangles.png
+      alt: Both arrows extend to 100 kW. After compensation the source reactive component falls from 75 to 32.87 kvar and the apparent power falls from 125 to 105.26 kVA.
+      caption: "Example 2.3: the load still needs 75 kvar. The shunt capacitor supplies 42.13 kvar, leaving the source to supply 32.87 kvar."
   formula_topic: 3
   objectives:
     - Convert a sinusoid to an RMS phasor and preserve its phase reference.
     - Compute complex power and distinguish real power, reactive power, and apparent power.
     - Use Y and delta voltage-current relationships before calculating three-phase power.
+    - Size a shunt capacitor for a target power factor and distinguish a bank rating from a branch rating.
   topics:
     - title: From waveforms to phasors
       figure:
@@ -100,7 +107,8 @@ fundamentals:
         the line-to-line magnitude is √3 times the phase-to-neutral magnitude. In delta, the
         winding sees the line-to-line voltage and line-current magnitude is √3 times the winding
         current. The angle also shifts when taking a difference of phasors; use the actual phasor
-        subtraction when phase angle matters.
+        subtraction when phase angle matters. Unless otherwise stated, three-phase system
+        voltage ratings here are line-to-line RMS values.
     - title: Why shunt compensation reduces current
       text: >
         A capacitor at the load supplies part of the reactive demand locally. With load real
@@ -111,6 +119,7 @@ fundamentals:
     - "Find the initial load angle: cos⁻¹(0.80) ≈ 36.87°. Then Qload = 100 tan(36.87°) = 75 kvar."
     - "At the desired source power factor, cos⁻¹(0.95) ≈ 18.19°, so Qsource ≈ 100 tan(18.19°) = 32.87 kvar."
     - "Subtract source Q from load Q. The capacitor must supply about 42.13 kvar; equivalently its absorbed Q is −42.13 kvar."
+    - "Compare source apparent power: 100/0.80 = 125 kVA before and 100/0.95 ≈ 105.26 kVA after. At fixed voltage, source current falls to 105.26/125 ≈ 84.2% of its original value."
   takeaway: Use RMS quantities and a consistent power sign convention; do not omit the conjugate in complex-power calculations.
   second_example:
     topic: 2
