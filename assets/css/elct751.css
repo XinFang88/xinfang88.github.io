@@ -60,6 +60,14 @@
 .elct-index { color: var(--course-garnet); font-size: .83rem; font-weight: 750; font-variant-numeric: tabular-nums; }
 .elct-tick { color: var(--course-success); font-weight: 700; margin-left: auto; }
 .elct-content { min-width: 0; }
+.elct:is([data-elct-submodule="load-flow"], [data-elct-submodule="state-estimation"]) .elct-content {
+  --course-detail-size: 1.075rem;
+  font-size: 1.25rem;
+}
+.elct:is([data-elct-submodule="load-flow"], [data-elct-submodule="state-estimation"])
+  :is(.elct-example-legend, .elct-practice-choices legend, .elct-practice-feedback:not(:empty)) {
+  font-size: var(--course-detail-size);
+}
 .elct-heading { border-top: 4px solid var(--course-garnet); padding: 24px 0; border-bottom: 1px solid var(--course-line); }
 .elct-heading .elct-label { margin-bottom: 8px; color: var(--course-garnet); }
 .elct-heading > p:not(.elct-label) { max-width: 68ch; color: var(--course-muted); }

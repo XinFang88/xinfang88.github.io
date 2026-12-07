@@ -608,3 +608,136 @@ distribution:
       steps:
         - "Both cases count 40 interruptions across 100 customers served, so SAIFI remains 40/100 = 0.40 interruptions per customer."
         - "The longer case gives 40 × 20 = 800 customer-minutes and SAIDI of 8 minutes per customer. The shorter case gives 400 customer-minutes and SAIDI of 4 minutes per customer. Faster restoration changes duration without preventing the initial interruption."
+
+load-flow:
+  - question: "How does the voltage difference across one line tell us how much current enters it?"
+    terms:
+      - {term: "Bus and branch", meaning: "A bus is a connection point where devices share a voltage. A branch connects two buses, for example through a line or transformer."}
+      - {term: "Impedance and admittance", meaning: "Impedance Z describes how a branch opposes AC current. Admittance y is its reciprocal, 1/Z, and turns a voltage difference into a current."}
+      - {term: "Current injection", meaning: "Current from a bus into the network. With this sign convention, a negative injection means the network delivers current to that bus."}
+      - {term: "Bus-admittance matrix (Ybus)", meaning: "A table of coefficients that turns bus voltages into current injections. A row belongs to the bus whose current you are calculating; a column belongs to the voltage you multiply."}
+      - {term: "Per unit (p.u.)", meaning: "A value divided by its chosen base. For example, 0.95 p.u. voltage means 95% of the base voltage."}
+    starter:
+      title: "Build the current equations for one resistor"
+      setup: "Start with a DC circuit so you can use ordinary numbers. Two buses at 12 V and 10 V are joined by one 2 Ω resistor, with no other path for line current."
+      question: "How much current enters the branch from each bus, and what are the coefficients of the two voltages?"
+      steps:
+        - "The admittance is 1/2 = 0.50 S (siemens). Looking from bus 1, I₁ = 0.50(V₁ − V₂) = 0.50 × (12 − 10) = +1 A."
+        - "Looking from bus 2 reverses the voltage difference: I₂ = 0.50(V₂ − V₁) = −1 A. One ampere leaves the line for bus 2."
+        - "Expand the parentheses. In the column order [V₁, V₂], the two rows are [+0.50, −0.50] and [−0.50, +0.50] S. If both voltages were equal, the two terms in each row would cancel. The AC example uses the same pattern with complex admittances and more branches."
+  - question: "Which quantities are specified at each bus, and which ones must the load-flow calculation find?"
+    terms:
+      - {term: "Voltage magnitude and angle", meaning: "Magnitude is the size of the AC voltage. Angle tells how far its waveform leads or lags the chosen reference."}
+      - {term: "Net real and reactive power (P and Q)", meaning: "P is power transferred on average; Q describes energy exchanged back and forth in AC. For each, subtract local demand from generation to get the net injection."}
+      - {term: "Slack (reference) bus", meaning: "Fix its voltage magnitude and use its angle as the zero reference. Calculate the P and Q it must supply or absorb once the voltages are known."}
+      - {term: "PV bus", meaning: "Specify net P and voltage magnitude. Find the voltage angle and the net Q needed to hold that magnitude."}
+      - {term: "PQ bus", meaning: "Specify net P and Q. Find both voltage magnitude and angle. A load-only bus is a common example."}
+      - {term: "Reactive power limit", meaning: "A generator can supply or absorb only so much Q. At a binding limit, specify Q and solve for voltage magnitude instead of assuming the generator can hold its voltage target."}
+    starter:
+      title: "Sort the knowns and unknowns at three buses"
+      setup: "Bus 1 fixes its voltage at 1.00 p.u. and zero angle. At bus 2, a generator holds 1.01 p.u. voltage and supplies 0.70 p.u. real power; local demand uses 0.25 p.u. real power. Bus 3 has no generator and uses 0.60 p.u. real power and 0.20 p.u. reactive power. Assume bus 2 can hold its target."
+      question: "What is specified at each bus, and what does the solver still need to find?"
+      steps:
+        - "Bus 1 is slack: voltage magnitude and angle are given, so its P and Q are unknown."
+        - "Bus 2 is PV: net P = 0.70 − 0.25 = +0.45 p.u. and voltage magnitude is 1.01 p.u. Its angle and net Q are not given."
+        - "Bus 3 is PQ: net P = −0.60 p.u. and net Q = −0.20 p.u. because the bus consumes both. Its voltage magnitude and angle are unknown. The solver adjusts the two unknown angles and the bus 3 magnitude until the three specified power equations match."
+  - question: "How can the slope at a guess tell us where to try next?"
+    terms:
+      - {term: "State", meaning: "The quantities the solve adjusts, such as unknown voltage angles and magnitudes."}
+      - {term: "Power mismatch", meaning: "Specified power minus the power calculated from the current voltage guess. The sign tells whether the calculated value is too low or too high."}
+      - {term: "Slope and Jacobian", meaning: "Slope tells how much an output changes for a small change in an input. The Jacobian is a table of these slopes, one row per power equation and one column per unknown."}
+      - {term: "Newton–Raphson correction", meaning: "Use the slopes at the current guess to estimate a change in the unknowns. Add that change to the guess and recalculate the mismatch."}
+      - {term: "Convergence tolerance", meaning: "The allowed size of the largest absolute mismatch. Meeting it solves the selected equations to the requested accuracy; equipment limits still need a separate check."}
+    starter:
+      title: "Take the Newton step with just one unknown"
+      setup: "For a simplified lossless line, let calculated power be P(θ) = 2 sin θ p.u., where θ is the voltage angle difference in radians. The target is 0.40 p.u. Start at θ = 0 rad. The slope at any guess is 2 cos θ p.u. per radian."
+      question: "What is the first updated angle, and how much mismatch is left?"
+      steps:
+        - "At zero, the calculated power is 0 and the slope is 2. The mismatch is 0.40 − 0 = +0.40 p.u."
+        - "Divide the mismatch by the slope: Δθ = 0.40/2 = +0.20 rad. Add it to the guess to get 0.20 rad."
+        - "Recalculate in radians: 2 sin(0.20) ≈ 0.3973 p.u. The remaining mismatch is about +0.0027 p.u., not zero. A tolerance of 0.001 p.u. would require another step. The full example replaces the single slope with a table and solves for three corrections together."
+  - question: "When is the angle shortcut useful, and what can only the full AC line model tell you?"
+    terms:
+      - {term: "Angle difference", meaning: "Sending-bus angle minus receiving-bus angle. The small-angle shortcut uses this difference in radians."}
+      - {term: "Small-angle approximation", meaning: "Near zero, sin θ is close to θ in radians. Use this to turn the lossless power formula into a straight-line estimate."}
+      - {term: "Terminal power", meaning: "Power measured at one end of a branch. In the full example, positive real power enters the branch from that bus and negative real power leaves it for that bus."}
+      - {term: "Real-power loss", meaning: "Real power entering the line minus real power delivered. It becomes heat in the resistance and is zero in an ideal lossless line."}
+      - {term: "Apparent power |S|", meaning: "The magnitude that combines P and Q, calculated as √(P² + Q²). Use it, not P alone, when comparing with an MVA limit."}
+    starter:
+      title: "Replace sine with a small angle"
+      setup: "A two-bus lossless line has both voltage magnitudes at 1 p.u. and reactance 0.50 p.u., giving P = 2 sin θ p.u. The sending-minus-receiving angle is 0.30 rad."
+      question: "How close is the shortcut P ≈ 2θ at this angle?"
+      steps:
+        - "In radians, 2 sin(0.30) ≈ 0.5910 p.u. The straight-line estimate is 2 × 0.30 = 0.6000 p.u."
+        - "The shortcut is about 0.0090 p.u. high. This difference comes from replacing sine with a straight line, not from a line loss: the model is lossless in both calculations."
+    follow_up:
+      title: "Find what a line loses between its two ends"
+      setup: "A line takes in 100 W at bus 1 and delivers 95 W to bus 2. Write each terminal power as positive into the line."
+      question: "What are the two signed readings and the real-power loss?"
+      steps:
+        - "Bus 1 sends power into the line, so P₁₂ = +100 W. Power leaves the line for bus 2, so P₂₁ = −95 W."
+        - "Add the signed readings: +100 + (−95) = +5 W. The line dissipates 5 W. This is the same as subtracting 95 W delivered from 100 W sent."
+
+state-estimation:
+  - question: "How can we compare what a meter reports with what a trial state predicts?"
+    terms:
+      - {term: "Bus state", meaning: "The unknown quantities that describe the grid operating point, often bus voltage magnitudes and angles. This module keeps magnitudes fixed in its network examples and estimates only angles."}
+      - {term: "Measurement z", meaning: "The actual meter reading, such as voltage, angle, or power flow. A reading can contain error."}
+      - {term: "Measurement model h(x)", meaning: "A rule that predicts what the meter would read if the trial state x were correct."}
+      - {term: "Residual r", meaning: "The reading minus its prediction, r = z − h(x), expressed in the meter's units. A residual is not by itself a correction to the state."}
+      - {term: "Angle reference", meaning: "The shared zero used to compare voltage angles. A flow reading also needs a stated positive direction, such as from bus 1 to bus 2."}
+    starter:
+      title: "Compare one voltmeter reading with a guess"
+      setup: "One meter directly measures a bus voltage magnitude and reads 1.03 p.u. Your trial state has a magnitude of 1.00 p.u."
+      question: "What does the trial state predict, and is the meter reading above or below it?"
+      steps:
+        - "For a direct voltage measurement, the prediction is the trial magnitude itself: h(x) = 1.00 p.u. The actual reading is z = 1.03 p.u."
+        - "Subtract predicted from measured: r = 1.03 − 1.00 = +0.03 p.u. Positive means the meter reads higher. A line-flow meter in the full example works the same way, but its prediction is calculated from the two bus angles."
+  - question: "When two readings disagree, how do we give the more precise one more influence?"
+    terms:
+      - {term: "Meter standard deviation (σ)", meaning: "In the measurement model, the typical spread of meter error, in the same units as the reading. Smaller σ means more precise readings, not a guarantee against bias."}
+      - {term: "Variance and weight", meaning: "Variance is σ². For independent meter errors, weighted least squares uses weight 1/σ²: halving σ gives four times the weight."}
+      - {term: "Weighted least squares (WLS)", meaning: "Choose the state that makes the sum of weighted squared residuals as small as possible. For two independent direct readings of the same quantity, the result is their weighted average."}
+      - {term: "Fit objective J", meaning: "Divide each residual by its meter's σ, square, and add. These unit-free terms let us compare readings in different units. This is not the postfit normalization used to screen individual channels in 11.4."}
+    starter:
+      title: "Combine two voltage readings by hand"
+      setup: "Two independent meters measure the same voltage. Meter A reads 1.02 p.u. with standard deviation 0.010 p.u. Meter B reads 0.97 p.u. with standard deviation 0.020 p.u."
+      question: "Which meter gets more weight, and what voltage best fits the two readings under WLS?"
+      steps:
+        - "A's standard deviation is half B's, so its inverse-variance weight is four times as large. Use relative weights 4 and 1."
+        - "Compute the weighted average: (4 × 1.02 + 1 × 0.97)/(4 + 1) = 1.01 p.u. It lies between the two readings and closer to A. If the meters had equal uncertainty, the estimate would be the ordinary average, 0.995 p.u."
+    follow_up:
+      title: "Put a power error and an angle error on the same scale"
+      setup: "At a trial state, a power-flow reading has residual +0.030 p.u. and meter standard deviation 0.015 p.u. An angle reading has residual −0.006 rad and meter standard deviation 0.012 rad. Assume independent meter errors."
+      question: "How much does each reading contribute to the weighted least-squares objective?"
+      steps:
+        - "The flow mismatch is +0.030/0.015 = +2 meter standard deviations. Its squared contribution is 4."
+        - "The angle mismatch is −0.006/0.012 = −0.5 meter standard deviations. Its squared contribution is 0.25. Together the readings contribute 4.25, with no units. The network example chooses angles to minimize a sum of terms like these."
+  - question: "Why can two meters fail to identify two unknowns?"
+    terms:
+      - {term: "Observability", meaning: "Whether the available measurements give enough independent information to determine all the unknowns. Count what a reading can distinguish, not just how many meters there are."}
+      - {term: "Measurement sensitivity", meaning: "How a predicted reading changes when a state variable changes. In a linear model, a row of H lists the coefficients for one reading."}
+      - {term: "Rank", meaning: "The number of independent state directions the measurements can constrain. Repeating the very same sensitivity row does not increase rank."}
+      - {term: "Redundant and critical measurements", meaning: "A redundant reading can be removed by itself without losing observability. A critical reading cannot: remove it and at least one state can no longer be determined."}
+    starter:
+      title: "Add a reading that sees the missing angle"
+      setup: "Two bus angles, θ₂ and θ₃, are unknown. Two meters both read θ₂ = −30 mrad relative to the same reference. Now add a reading of the difference θ₂ − θ₃ = +20 mrad. One mrad is 0.001 rad."
+      question: "What can you find before and after adding the difference measurement?"
+      steps:
+        - "Both original meters see θ₂ only. They agree on −30 mrad, but any θ₃ gives the same two predictions. The layout has rank 1."
+        - "The difference gives −30 − θ₃ = +20, so θ₃ = −50 mrad. Check that −30 − (−50) = +20 mrad. There are now two independent constraints and rank 2."
+        - "The difference measurement is critical in this layout. Removing either one of the two θ₂ meters still leaves both angles observable; removing the difference measurement does not."
+  - question: "Is the largest raw meter mismatch always the first one to investigate?"
+    terms:
+      - {term: "Postfit residual", meaning: "The meter reading minus the prediction after fitting the state to the data."}
+      - {term: "Residual standard deviation", meaning: "The expected spread of a residual after the fit. The estimator has already adjusted the predictions to the readings, so this generally differs from the meter's own error spread."}
+      - {term: "Normalized residual", meaning: "The signed postfit residual divided by its own residual standard deviation. It has no units. Compare absolute sizes when screening channels."}
+      - {term: "Global fit test", meaning: "Check the combined weighted mismatch to ask whether the readings as a group fit the model. A normalized-residual screen asks which individual reading deserves a closer look."}
+    starter:
+      title: "Spot the smaller but more surprising mismatch"
+      setup: "After fitting a grid model, flow meter A has residual +0.018 p.u. with residual standard deviation 0.018 p.u. Flow meter B has residual −0.012 p.u. with residual standard deviation 0.003 p.u."
+      question: "Which reading has the larger raw mismatch, and which stands out after normalization?"
+      steps:
+        - "A has the larger raw magnitude: 0.018 versus 0.012 p.u. On its own postfit scale, A is +0.018/0.018 = +1."
+        - "On its postfit scale, B is −0.012/0.003 = −4. Its mismatch is four times its expected spread, even though it is smaller in p.u."
+        - "Investigate B first under this screen. The negative sign means its reading is below its fitted prediction, not that the meter is necessarily faulty."
