@@ -916,18 +916,137 @@ def relay_trip_chain():
 
 def directional_relays():
     fig, ax = diagram()
-    wire(ax, [(1.02, 2.66), (8.98, 2.66)])
-    box(ax, 0.18, 2.10, 1.84, 1.12, "Source L", PALE_BLUE)
-    box(ax, 7.98, 2.10, 1.84, 1.12, "Source R", PALE_BLUE)
-    for x in (3.38, 6.62):
-        ax.scatter([x], [2.66], color=TEAL, s=75, zorder=5)
-        label(ax, x, 1.79, "Relay", color=TEAL)
-    ax.scatter([5], [2.66], color=GARNET, s=155, marker="x", linewidth=3, zorder=5)
-    label(ax, 5, 1.29, "Internal fault", color=GARNET, weight="bold")
-    arrow(ax, (3.21, 3.54), (4.60, 3.54), TEAL)
-    arrow(ax, (6.79, 3.54), (5.40, 3.54), TEAL)
-    label(ax, 3.90, 4.01, "Forward", color=TEAL)
-    label(ax, 6.10, 4.01, "Forward", color=TEAL)
+    for y, fault, title in [(3.58, 4.87, "Fault inside the line"),
+                            (1.08, 7.96, "Fault beyond the right relay")]:
+        wire(ax, [(1.05, y), (8.95, y)])
+        wire(ax, [(2.68, y), (7.02, y)], BLUE)
+        box(ax, 0.10, y - .30, 1.74, .60, "Source L", PALE_BLUE, fontsize=14)
+        box(ax, 8.32, y - .30, 1.58, .60, "Source R", PALE_BLUE, fontsize=14)
+        for x in (2.68, 7.02):
+            ax.scatter([x], [y], color=BLUE, s=58, zorder=5)
+            label(ax, x, y - .37, "Relay", color=BLUE, fontsize=13)
+        ax.scatter([fault], [y], color=GARNET, s=128, marker="x", linewidth=3, zorder=5)
+        label(ax, 4.88, y - .54, title, color=GARNET, weight="bold", fontsize=14)
+        arrow(ax, (2.11, y + .46), (3.80, y + .46), TEAL)
+        label(ax, 2.99, y + .78, "Forward", color=TEAL, fontsize=13)
+        if fault < 7:
+            arrow(ax, (7.57, y + .46), (5.89, y + .46), TEAL)
+            label(ax, 6.73, y + .78, "Forward", color=TEAL, fontsize=13)
+        else:
+            arrow(ax, (5.91, y + .46), (7.60, y + .46), GARNET)
+            label(ax, 6.76, y + .78, "Reverse", color=GARNET, fontsize=13)
+    label(ax, 4.94, 2.29, "External case shows the left-source contribution through the line", color=MUTED, fontsize=12)
+    return fig
+
+
+def ct_pickup_scaling():
+    fig, ax = diagram()
+    start, end = 1.53, 9.28
+    wire(ax, [(start, 2.58), (end, 2.58)])
+    label(ax, 5, 4.16, "Primary current (A)", color=BLUE, weight="bold")
+    label(ax, 5, 1.02, "Secondary current at the relay (A)", color=BLUE, weight="bold")
+    for primary, state, color in [(360, "Load", BLUE), (600, "Pickup", TEAL), (1800, "Fault", GARNET)]:
+        x = start + primary / 1900 * (end - start)
+        ax.plot([x, x], [2.28, 2.88], color=color, lw=2)
+        ax.scatter([x], [2.58], color=color, s=73, zorder=4)
+        label(ax, x, 3.53, state, color=color, fontsize=14, weight="bold")
+        label(ax, x, 3.15, f"{primary:,}", color=color)
+        label(ax, x, 2.00, f"{primary / 120:.1f}", color=color)
+    label(ax, 5, .48, "Ideal 600:5 CT (120:1)", color=MUTED, fontsize=13)
+    return fig
+
+
+def radial_protection_one_line():
+    fig, ax = diagram()
+    y = 2.74
+    wire(ax, [(1, y), (9.26, y)])
+    box(ax, .20, y - .36, 1.63, .72, "Source", PALE_BLUE, fontsize=14)
+    for x, title, color, fill in [
+        (3.30, "Upstream backup", BLUE, PALE_BLUE),
+        (6.48, "Downstream primary", TEAL, PAPER),
+    ]:
+        box(ax, x - .29, y - .29, .58, .58, "CB", fill, fontsize=12)
+        label(ax, x, 1.82, title, color=color, weight="bold", fontsize=14)
+    ax.scatter([9.02], [y], color=GARNET, s=152, marker="x", linewidth=3, zorder=4)
+    label(ax, 9.02, 1.82, "Fault", color=GARNET, weight="bold", fontsize=14)
+    arrow(ax, (2.18, 3.55), (8.67, 3.55), GARNET)
+    label(ax, 5.39, 3.93, "Same fault current through both devices", color=GARNET)
+    label(ax, 5, .68, "Primary clears first; upstream breaker is backup", color=MUTED, fontsize=13)
+    return fig
+
+
+def normal_inverse_time(current, pickup, multiplier):
+    return .14 * multiplier / np.expm1(.02 * np.log(current / pickup))
+
+
+def radial_time_current_coordination():
+    fig, ax = plot("Primary fault current (kA)", "Elapsed time (s)")
+    current = np.linspace(1200, 4160, 320)
+    primary = normal_inverse_time(current, 400, .10)
+    clearing = primary + .080
+    backup = normal_inverse_time(current, 600, .16)
+    ax.fill_between(current / 1000, clearing, backup, color=PALE_BLUE)
+    for values, color, ls, title in [
+        (primary, TEAL, "--", "Primary relay"),
+        (clearing, TEAL, "-", "Primary clearing"),
+        (backup, GARNET, "-", "Backup relay"),
+    ]:
+        ax.plot(current / 1000, values, color=color, ls=ls, lw=2.5, label=title)
+    for amps, offset in [(2400, .09), (4000, -.10)]:
+        lower = normal_inverse_time(amps, 400, .10) + .080
+        upper = normal_inverse_time(amps, 600, .16)
+        x = amps / 1000
+        arrow(ax, (x, lower), (x, upper), BLUE, "<->", mutation_scale=11, lw=1.7)
+        ax.text(x + offset, (lower + upper) / 2, f"{upper - lower:.3f} s",
+                color=BLUE, ha="left" if offset > 0 else "right", va="center", fontsize=13,
+                bbox={"facecolor": "white", "edgecolor": "none", "pad": 2})
+    ax.set(xlim=(1.2, 4.18), ylim=(.24, 1.73), xticks=[1.2, 1.6, 2.0, 2.4, 2.8, 3.2, 3.6, 4.0])
+    ax.legend(loc="upper right", fontsize=12)
+    return fig
+
+
+def overlapping_protection_zones():
+    fig, ax = diagram()
+    y = 2.5
+    for x, right, bottom, top, color, fill, title, tx, ty in [
+        (.46, 6.58, 2.03, 3.88, BLUE, PALE_BLUE, "Bus zone", 2.22, 3.52),
+        (3.42, 9.54, 1.12, 2.98, TEAL, "#e2f3ef", "Line zone", 7.96, 1.52),
+    ]:
+        ax.fill_between([x, right], bottom, top, facecolor=fill, alpha=.65, zorder=0)
+        ax.plot([x, right, right, x, x], [bottom, bottom, top, top, bottom], "--",
+                color=color, lw=1.75, zorder=1)
+        label(ax, tx, ty, title, color=color, weight="bold")
+    wire(ax, [(1.06, y), (9.06, y)])
+    wire(ax, [(1.17, y - .36), (1.17, y + .36)], BLUE)
+    label(ax, 1.61, 2.82, "Bus", color=BLUE, fontsize=13)
+    label(ax, 8.60, 2.82, "Line", color=TEAL, fontsize=13)
+    for x, color, name, fill in [(3.42, TEAL, "Line-zone CT", "none"), (6.58, BLUE, "Bus-zone CT", "#f5f9fa")]:
+        ax.add_patch(Circle((x, y), .171, facecolor="white", edgecolor=color, lw=2.3, zorder=4))
+        label(ax, x, 3.21, name, color=color, fontsize=12,
+              bbox={"facecolor": fill, "edgecolor": "none", "pad": 1.8})
+    box(ax, 4.71, y - .29, .58, .58, "CB", PAPER, fontsize=12)
+    arrow(ax, (3.42, 1.58), (6.58, 1.58), GARNET, "<->", lw=1.8)
+    label(ax, 5, 1.83, "Overlap", color=GARNET, fontsize=13)
+    label(ax, 5, .65, "Each zone is bounded by its own CT", color=MUTED, fontsize=13)
+    return fig
+
+
+def bus_differential_restraint():
+    fig, ax = plot("Restraint current (A)", "Differential operating current (A)")
+    x = np.linspace(0, 20, 300)
+    threshold = np.maximum(.5, .30 * x)
+    ax.fill_between(x, threshold, 11.8, color=PALE_RED, label="Trip region")
+    ax.plot(x, threshold, color=GARNET, lw=2.3, label="Classroom threshold")
+    for px, py, text, xy, color in [
+        (10, 10, "Internal fault", (11.1, 10.2), GARNET),
+        (16, 2, "External, CT error", (9.0, 2.0), TEAL),
+        (18, 0, "External, ideal CTs", (11.1, .55), BLUE),
+    ]:
+        ax.scatter([px], [py], color=color, s=65, zorder=5, clip_on=False)
+        ax.annotate(text, (px, py), xy, color=color, fontsize=13,
+                    arrowprops={"arrowstyle": "-", "color": color, "lw": 1.05})
+    ax.set(xlim=(0, 20), ylim=(0, 11.8), xticks=[0, 4, 8, 12, 16, 20], yticks=np.arange(0, 12, 2))
+    ax.legend(loc="upper left", fontsize=12)
     return fig
 
 
@@ -1284,16 +1403,20 @@ def lecture_critical_clearing():
 
 def distance_relay_locus():
     fig, ax = plot("Resistance R (Ω)", "Reactance X (Ω)")
-    ax.plot([0, 4], [0, 20], color=BLUE, lw=2.6)
-    ax.scatter([2.4, 3.2, 4], [12, 16, 20], color=[GARNET, TEAL, BLUE], s=75, zorder=3)
-    for point, text, xy, color in [
-        ((2.4, 12), "Fault: 60%", (.67, 11.5), GARNET),
-        ((3.2, 16), "Reach: 80%", (3.52, 14.5), TEAL),
-        ((4, 20), "Remote bus", (2.66, 22.3), BLUE),
-    ]:
-        ax.annotate(text, xy=point, xytext=xy, color=color,
-                    arrowprops={"arrowstyle": "-", "color": color, "lw": 1.1})
-    ax.set(xlim=(0, 5), ylim=(0, 24), xticks=[0, 1, 2, 3, 4, 5])
+    z_line = 4 + 20j
+    for reach, title, color, style in [(.80, "Zone 1: 80%", TEAL, "-"), (1.20, "Zone 2: 120%", BLUE, "--")]:
+        center = reach * z_line / 2
+        ax.add_patch(Circle((center.real, center.imag), abs(center), facecolor="none",
+                            edgecolor=color, linewidth=2.4, linestyle=style, label=title))
+    ax.plot([0, 4.8], [0, 24], color=MUTED, ls=":", lw=2, label="Line locus")
+    for fraction, title, xy in [(.6, "60% fault", (-4.7, 10.8)), (.95, "95% fault", (-5.4, 19.7))]:
+        z = fraction * z_line
+        ax.scatter([z.real], [z.imag], color=GARNET, s=60, zorder=4)
+        ax.annotate(title, (z.real, z.imag), xy, color=GARNET, fontsize=13,
+                    arrowprops={"arrowstyle": "-", "color": GARNET, "lw": 1.1})
+    ax.set(xlim=(-12, 24), ylim=(-1.2, 25), xticks=[-10, 0, 10, 20])
+    ax.set_aspect("equal", adjustable="box")
+    ax.legend(loc="lower right", fontsize=12)
     return fig
 
 
@@ -1437,6 +1560,8 @@ def main():
         unbalanced_line_current_phasors, wye_delta_load_sequence_circuits, delta_wye_transformer_sequences,
         bus2_fault_sequence_paths, ground_fault_resistance_sweep, ground_fault_remote_voltages,
         prefault_power_angle, line_opening_equal_area, modified_euler_rotor_angle,
+        ct_pickup_scaling, radial_protection_one_line, radial_time_current_coordination,
+        overlapping_protection_zones, bus_differential_restraint,
     )
     by_name = {make.__name__.replace("_", "-"): make for make in figures}
     parser = ArgumentParser(description=__doc__)

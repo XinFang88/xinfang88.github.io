@@ -143,7 +143,7 @@
   group: Stability, protection and distribution
   title: Power system protection
   deck: c8
-  summary: Connect fault detection, instrument transformers, relay settings, and breaker operation.
+  summary: Follow the trip chain, read time-current curves, and identify faults with directional, distance, and differential relays.
   concept: Protection should clear the faulted element selectively while preserving healthy equipment when possible. An overcurrent relay measures through a current transformer, applies pickup and timing logic, and sends a trip signal to a breaker. Coordination requires a credible range of fault and load currents rather than a single operating point.
   example_source: "Chapter 11, Radial System Protection"
   example: For a fault downstream of two breakers on a radial feeder, the nearest breaker is the primary device. Set the upstream backup to wait until the primary breaker has had time to clear. The lecture gives a typical margin of 0.2 to 0.5 seconds between primary clearing and backup relay operation.

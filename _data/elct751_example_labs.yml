@@ -58,6 +58,7 @@ stability:
     - {name: inertia, label: "Inertia constant H (s)", value: 3, min: 3, max: 6, step: 0.1}
 
 protection:
+  topic: 3
   assumption: "Ideal bolted fault on the line impedance locus, without fault resistance or infeed. Reach is an illustrative value, not a field setting."
   inputs:
     - {name: r, label: "Total line resistance (Ω)", value: 4, min: 0.5, max: 12, step: 0.1}

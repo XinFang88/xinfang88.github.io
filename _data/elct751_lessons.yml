@@ -522,9 +522,10 @@ protection:
       alt: A timing diagram marks primary clearing at 0.20 seconds and backup operation at 0.55 seconds, a 0.35 second margin.
       caption: The experiment’s illustrative times show how the coordination margin is measured from primary clearing to backup relay operation.
   objectives:
-    - Distinguish an instrument transformer, a relay, and a circuit breaker.
-    - Explain primary and backup protection on a radial feeder.
-    - Select the principle behind overcurrent, directional, distance, and differential relaying.
+    - Convert CT quantities to a common side and distinguish pickup, trip, and interruption.
+    - Read inverse-time curves and measure the margin from primary clearing to backup relay operation.
+    - Use direction and apparent impedance to distinguish faults when magnitude alone is ambiguous.
+    - Locate overlapping CT boundaries and distinguish internal differential current from measurement error.
   topics:
     - title: From measurement to interruption
       figure:
@@ -547,8 +548,8 @@ protection:
     - title: Choose the signal that locates the fault
       figure:
         file: directional-relays.png
-        alt: Two sources feed one line. The left relay looks to the right and the right relay looks to the left, so a fault between them is forward at both ends.
-        caption: In the two-source lecture case, forward means into the protected line, not the same geographic direction at both terminals.
+        alt: For a fault between the two relays, currents enter the line at both ends. For a fault beyond the right relay, the left-source contribution enters on the left but leaves on the right.
+        caption: "The arrows show fault-current contributions, not fixed forward directions. Forward means into the protected line at either terminal."
       text: >
         Simple overcurrent often works when the source is at one end of a radial feeder.
         With two sources, a directional element can use a voltage reference to distinguish
@@ -568,6 +569,9 @@ protection:
     - Set the primary device to clear first. Measure coordination margin from primary clearing time, not simply from the instant the primary relay asserts.
     - If the primary clears, the upstream device should not trip. If it fails, the upstream breaker clears a larger section as backup.
   takeaway: The goal is selective interruption. A relay seeing fault current does not necessarily mean its breaker should open first.
+  reference:
+    title: ABB REF601 manual — normal inverse time-current curve
+    url: https://library.e.abb.com/public/b22ec718635f225cc1257b130056cc6a/REF601_IEC_UM_1MDU07204-YN_ENc.pdf#page=32
   second_example:
     topic: 3
     title: Select the faulted line with two sources

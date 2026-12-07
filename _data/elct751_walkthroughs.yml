@@ -534,39 +534,90 @@ protection:
   - title: "Follow the signal from the primary circuit to the breaker"
     steps:
       - label: "Convert to the relay side"
-        text: "The current transformer supplies a secondary current proportional to primary current. The voltage transformer supplies a scaled voltage. Refer values to the same side before checking pickup."
+        text: "The current transformer (CT) supplies a secondary current proportional to primary current. A voltage transformer (VT) supplies a scaled voltage. For example, scaling 13.8 kV to the lecture's nominal 115 V secondary requires an ideal VT ratio of 120:1 when both values are line-to-line."
       - label: "Keep decision and interruption separate"
-        text: "The relay decides and issues a trip. The breaker interrupts the primary current. The total clearing time includes more than the relay's operating time."
+        text: "The current input is a measurement circuit. A separate trip circuit energizes the breaker trip coil when the relay output asserts. The breaker interrupts the primary current, so total clearing time includes the breaker interval after the relay decision."
+    example:
+      title: "Refer a CT measurement to the relay pickup"
+      source: "Chapter 11, Instrument Transformers and Overcurrent Relays; illustrative values"
+      setup: "Use a 600:5 CT and a relay with 5.0 A secondary pickup. Compare 360 A load with a 1,800 A fault. Assume ideal scaling, RMS currents, and a 0.20 Ω total resistive secondary burden."
+      steps:
+        - "The CT ratio is 600/5 = 120:1, so 360 A primary gives 3.0 A at the relay. This is below pickup."
+        - "The 1,800 A fault gives 15.0 A secondary. That is 3.0 times pickup. It starts the overcurrent element, but any intentional delay and the breaker clearing time still apply."
+        - "At 5.0 A, the burden is I²R = 5.0 VA. The ideal 15.0 A fault current would require I × R = 3.0 V across it. This check does not prove the CT can reproduce the fault waveform: saturation can make the measured current smaller or distorted."
+      figure:
+        file: ct-pickup-scaling.png
+        alt: Two aligned scales for the 600 to 5 CT show the 360 A load at 3 A secondary, below the 600 A primary or 5 A secondary pickup. The 1,800 A fault maps to 15 A.
+        caption: "The same three currents on primary and secondary bases. Pickup arms the element; it is not the moment the breaker interrupts current."
   - title: "Coordinate the primary and backup devices"
     steps:
       - label: "Choose the primary by location"
-        text: "On the radial feeder, the downstream breaker should clear its own fault first. The upstream relay can also see the same fault current."
+        text: "For this single-source case with no intermediate load modeled, both relays see the same primary fault current, but the downstream device should clear first. The upstream breaker interrupts a larger section and is backup if the downstream scheme fails to clear."
+        figure:
+          file: radial-protection-one-line.png
+          alt: A single source feeds the upstream backup breaker, the downstream primary breaker, and then the fault in that order. Both relays see the same current in this simplified feeder.
+          caption: "The primary device is nearest the fault on its source side. Distinguish its relay operating time from its total clearing time."
       - label: "Compare times across the fault-current range"
-        text: "Give the downstream relay and breaker time to clear. Allow a coordination margin before the upstream backup operates, and check both heavy load and the weakest fault."
+        text: "Pickup determines whether the element starts; the time multiplier scales the inverse-time curve once above pickup. Subtract primary total clearing time, including its breaker interval, from backup relay operation. Repeat across the fault-current range and check that load does not cause pickup and that the weakest fault can still be detected."
+    example:
+      title: "Read a time-current coordination curve"
+      source: "Chapter 11, Radial System Protection; illustrative normal-inverse curves"
+      setup: "Put both pickups on the primary-current base: 400 A downstream and 600 A upstream. Use time multipliers 0.10 and 0.16, respectively. For this example add 0.080 s from downstream relay operation through breaker interruption. Compare against a 0.20 s classroom target."
+      steps:
+        - "For a constant current I above pickup Ip, use t = 0.14 × TMS / [(I/Ip)^0.02 − 1]. At 2.4 kA the pickup multiples are 6 downstream and 4 upstream."
+        - "The downstream relay operates in 0.384 s and clears in 0.464 s including the breaker. The upstream relay would operate at 0.797 s if the fault persisted. The margin is 0.797 − 0.464 = 0.333 s."
+        - "At 4.0 kA the primary clears in 0.377 s and backup operation would be at 0.579 s. Only 0.202 s remains, barely above the target in the ideal calculation. The difference between the two relay curves alone would overstate the available margin by 0.080 s."
+        - "Passing these two points is not a settings recommendation. Check the full current range, equipment limits, breaker timing, and the effect of CT error and changes in available fault current."
+      figure:
+        file: radial-time-current-coordination.png
+        alt: Three inverse-time curves show primary relay operation, primary clearing with breaker time, and backup relay operation. The gap between clearing and backup drops from 0.333 s at 2.4 kA to 0.202 s at 4.0 kA.
+        caption: "Read the vertical gap between primary clearing and backup relay operation at the same primary fault current. The dashed line excludes the breaker time."
   - title: "Use a directional or distance quantity when current alone is ambiguous"
     steps:
       - label: "Define forward at each terminal"
-        text: "For a line with sources at both ends, forward means into the protected line. A directional relay uses a reference quantity to distinguish an in-zone direction from a reverse fault."
+        text: "For a line with sources at both ends, forward means into the protected line. A directional relay relates the measured current to a polarizing reference, often voltage. Direction alone does not give distance: an external fault beyond the far bus can still be forward at the near terminal."
       - label: "Interpret apparent impedance as reach"
-        text: "A distance relay uses a voltage-to-current ratio to locate faults on an impedance plane. Compare against the characteristic, not just the magnitude of current."
+        text: "Place apparent impedance on the R–X plane and compare with the operating characteristic. A near reach can operate without intentional delay; a farther reach is delayed for selectivity. The relay uses quantities suited to the fault loop, such as Vab/(Ia − Ib) for a phase AB loop, rather than any arbitrary voltage-current pair."
     example:
       title: "Locate a fault on the line impedance locus"
       source: "Chapter 11, Line Protection with Impedance Relays; illustrative values"
       setup: "In the lecture's ideal line-locus model, take a line with Z = 4 + j20 Ω. A forward bolted fault gives apparent impedance 2.4 + j12 Ω. Neglect fault resistance and infeed."
       steps:
         - "The apparent impedance is 0.60 times the total line impedance in both its R and X parts. The fault is 60% of the line length from the measuring relay."
-        - "An illustrative reach of 0.8Z is 3.2 + j16 Ω. Along the ideal line locus, the apparent point lies inside that reach."
-        - "Off the locus, check the relay characteristic. Fault resistance or a different current distribution can change the apparent impedance."
+        - "The illustrative Zone 1 reach is 0.8Z = 3.2 + j16 Ω. The 60% fault lies inside it. The farther Zone 2 reach is 1.2Z = 4.8 + j24 Ω. For the ideal mho circles drawn below, each diameter runs from the origin to its reach point."
+        - "A bolted fault at 95% gives 3.8 + j19 Ω. It is outside Zone 1 but inside Zone 2 on the line locus, so this terminal uses the delayed zone in this simplified example."
+        - "Off the locus, check the full characteristic. Fault resistance or different infeed can change the apparent impedance. The calculator compares fractions along the locus only."
       figure:
         file: distance-relay-locus.png
-        alt: "On an R–X diagram, the measured 60% fault, the 80% example reach, and the remote bus lie in order along one straight line from the origin."
-        caption: "The ideal bolted-fault case puts apparent impedance on the line locus. The 80% reach is illustrative, not a field setting."
+        alt: "Two ideal mho circles have reaches of 80 and 120 percent along the line impedance locus. The 60 percent fault lies inside both circles; the 95 percent fault lies inside only the longer reach."
+        caption: "Along the bolted-fault locus, the 60% fault is inside Zone 1 and the 95% fault is only inside Zone 2. The two reaches illustrate the lecture's near and delayed zones."
   - title: "Check the boundary of each protection zone"
     steps:
       - label: "Locate instrument transformers and breakers"
-        text: "Current transformers mark measurement boundaries. Overlap adjacent zones so that equipment near a boundary is not left unprotected."
+        text: "Each zone uses a CT on the far side of the shared breaker, viewed from that zone's protected equipment. The breaker then falls inside both measurement boundaries. A fault in that overlap can require opening breakers for both zones, not just the shared breaker."
+        figure:
+          file: overlapping-protection-zones.png
+          alt: From left to right, a bus, a line-zone CT, a shared breaker, a bus-zone CT, and a line. The bus and line measurement zones overlap around the shared breaker between these CTs.
+          caption: "Each zone extends across the shared breaker to its own CT. Only the common boundary is shown; each zone also has boundaries at its other terminals."
       - label: "Test the current balance"
-        text: "A differential relay compares currents into the zone after matching CT ratio and transformer phase shift. Through-current should cancel for an external fault; an internal fault produces a nonzero differential current."
+        text: "Assign inward currents a positive reference at every boundary. Through-current should cancel after ratio and, where applicable, phase compensation. CT saturation during an external fault can create false differential current. A transformer can also draw differential current during inrush without an internal fault; inrush supervision is separate from ratio correction."
+      - label: "Distinguish the feeder devices"
+        text: "In the lecture's fuse-saving sequence, a fast recloser operation can interrupt a temporary fault before a fuse melts. A later delayed operation gives the fuse time to isolate a permanent lateral fault. A sectionalizer instead counts upstream interruptions and opens while the upstream device has already interrupted current."
+      - label: "Separate communication from relay processing"
+        text: "Pilot schemes exchange data or signals between remote terminals. A line differential scheme can use those data to compare currents across the protected line. A numerical relay processes sampled inputs locally, can implement several protection elements, and can record measurements and trip events."
+    example:
+      title: "Distinguish an internal bus fault from CT error"
+      source: "Chapter 11, Fig. 11.35 (Bus Protection with Differential Relays); illustrative values"
+      setup: "Use three compensated CT secondary currents, all on one base and in phase or opposite phase for simplicity. Positive means into the bus. For this classroom characteristic, Iop = |I₁ + I₂ + I₃|, Irest = |I₁| + |I₂| + |I₃|, and the relay trips when Iop > max(0.5 A, 0.30 Irest)."
+      steps:
+        - "For through-current during an external fault the readings are +5, +4, and −9 A. They sum to 0 A with 18 A restraint. The currents balance, so there is no trip."
+        - "If one CT under-reports the outgoing current as −7 A, the relay sees 2.0 A differential and 16 A restraint. The threshold is 4.8 A, so this external fault is still restrained."
+        - "For an internal fault with all three circuits feeding the bus, take +5, +4, and +1 A. The relay sees 10 A differential and 10 A restraint. This exceeds the 3.0 A threshold; the bus scheme commands all connected breakers to open."
+        - "Use phasor addition for Iop when inputs are not in or out of phase. Actual relay restraint definitions, slopes, and saturation logic vary; the graph illustrates this one classroom rule."
+      figure:
+        file: bus-differential-restraint.png
+        alt: Three cases on a differential plot. The external fault gives zero operating current. CT error raises it to 2 A but leaves it below the trip boundary. The 10 A internal fault lies above the boundary.
+        caption: "The shaded trip region lies above the larger of the minimum pickup and the slope threshold. The internal case trips; both external cases are restrained."
 
 distribution:
   - title: "Trace the primary feeder into the secondary system"
