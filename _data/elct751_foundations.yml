@@ -398,3 +398,213 @@ unsymmetrical-faults:
       steps:
         - "Multiply the transfer entry by the fault current: (j0.10)(−j2.00) = 0.20 p.u. This is the amount to subtract from the prefault voltage."
         - "The remote positive-sequence voltage is 1.00 − 0.20 = 0.80 p.u. For an unsymmetrical fault, apply the same method to the other sequence models before reconstructing the phase voltages."
+
+stability:
+  - question: "When does a small change in a generator's angle pull it back toward its starting point?"
+    terms:
+      - {term: "Synchronism", meaning: "Machines stay in step when their rotor angles do not keep separating from one another. They can briefly speed up or slow down relative to the grid and still stay in step."}
+      - {term: "Rotor angle (δ)", meaning: "In this model, the electrical angle of a generator's internal voltage relative to the grid reference. It tracks the rotor's position relative to that reference, not its speed."}
+      - {term: "Infinite bus", meaning: "An ideal grid reference whose voltage and frequency do not change in response to this one machine."}
+      - {term: "Power-angle curve", meaning: "A plot of electrical power output Pe against rotor angle. In the simple lossless model its shape follows sin δ."}
+      - {term: "Equilibrium", meaning: "An operating point with mechanical power in equal to electrical power out, and zero speed deviation. A small disturbance reveals whether the point has a restoring tendency."}
+    starter:
+      title: "Compare two points that deliver the same power"
+      setup: "In a toy model, the electrical output is Pe = 1.0 sin δ and the mechanical input stays at 0.50 per unit. At both 30° and 150°, the sine is 0.50. The curve rises up to 90° and falls after 90°."
+      question: "If the rotor angle increases a little from each point, where does it start to slow relative to the grid?"
+      steps:
+        - "Near 30°, a slightly larger angle increases electrical output above mechanical input. The rotor begins to slow, opposing the change in angle."
+        - "Near 150°, a larger angle decreases electrical output. The mechanical surplus speeds up the rotor instead, pushing the angle farther away. Both points balance power, but only the first has a restoring tendency."
+  - question: "How does a drop in electrical output change rotor speed and angle during a short fault?"
+    terms:
+      - {term: "Mechanical power Pm", meaning: "Power supplied to the rotating generator, for example by a turbine."}
+      - {term: "Electrical power Pe", meaning: "Power delivered from the generator to the network. A fault can change it much faster than the turbine changes its input."}
+      - {term: "Accelerating power", meaning: "The difference Pm − Pe. A positive difference speeds up the rotor; a negative difference slows it down."}
+      - {term: "Speed deviation (Δω)", meaning: "Rotor speed minus synchronous speed, using electrical radians per second in this lesson. Angle changes by accumulating this speed difference over time."}
+      - {term: "Inertia constant H", meaning: "Stored kinetic energy at rated speed divided by the machine's MVA rating. A larger H gives less acceleration for the same power imbalance on that rating."}
+    starter:
+      title: "Find the speed and angle changes during a short fault"
+      setup: "For a toy generator the fault leaves 0.80 per unit mechanical input and 0.50 per unit electrical output. Suppose that difference causes a constant acceleration of 6 electrical rad/s² for 0.20 s. The rotor starts at synchronous speed."
+      question: "Is the rotor speeding up or slowing down? How far does its angle move relative to the grid?"
+      steps:
+        - "The accelerating power is +0.30 per unit, so it speeds up. In 0.20 s the speed deviation grows from 0 to 6 × 0.20 = 1.20 rad/s."
+        - "The average speed deviation is (0 + 1.20)/2 = 0.60 rad/s because the acceleration is constant. Multiply by 0.20 s to get an angle increase of 0.12 rad. Speed and angle are different quantities."
+  - question: "How can the rotor keep moving forward after the fault clears, even though it starts to slow?"
+    terms:
+      - {term: "Fault-on and postfault", meaning: "Fault-on is the interval while the short is present. Postfault is the network after clearing; it may have a different power-angle curve."}
+      - {term: "Clearing time and clearing angle", meaning: "The time the fault stays on and the rotor angle reached when it is removed. They are linked by the fault-on speed and angle response."}
+      - {term: "Accelerating area A₁", meaning: "Area between Pm and the fault-on electrical power over the traversed angle. In this model it measures how much energy the rotor gains, up to a common scaling factor."}
+      - {term: "Available braking area A₂", meaning: "Area where postfault electrical power exceeds mechanical power, up to the upper unstable equilibrium. It measures how much energy the network can remove on that first swing."}
+      - {term: "Upper unstable equilibrium", meaning: "The point on the falling side of the postfault curve where output again equals input. Just beyond it, the power imbalance speeds the rotor up again."}
+      - {term: "Critical clearing", meaning: "The ideal first-swing boundary where the gained and available braking areas are equal. It depends on the machine and on which network remains after clearing."}
+    starter:
+      title: "Compare two areas without doing an integral"
+      setup: "Replace the two shaded curves by rectangles in a teaching model. The fault adds a 0.80 per-unit surplus across 0.10 rad of angle. From clearing to the upper unstable point the postfault network offers a 0.40 per-unit braking margin across 0.25 rad."
+      question: "Is there enough braking area to stop the first swing in this toy case?"
+      steps:
+        - "The rotor gains an area of 0.80 × 0.10 = 0.08 p.u.·rad. The available braking area is 0.40 × 0.25 = 0.10 p.u.·rad."
+        - "The available area is larger. The rotor can keep moving forward while slowing, but it turns before the boundary when it has used 0.08 p.u.·rad of braking. This is a first-swing check, not a guarantee of long-term settling."
+  - question: "How do we combine machines that move together, and how do we step their motion forward in time?"
+    terms:
+      - {term: "Machine base and system base", meaning: "A machine's H is usually quoted on its own MVA rating. A system base is the common MVA reference used to compare or add the machines' contributions."}
+      - {term: "Coherent machines", meaning: "Machines whose angles move together closely enough for the study to treat them as one group. If their angles separate, keep separate states."}
+      - {term: "State", meaning: "Quantities that describe the motion at an instant. Here the state includes the angle and speed deviation."}
+      - {term: "Time step", meaning: "One short interval of a numerical simulation. When the fault clears within a step, split the interval at clearing so each part uses the right network."}
+      - {term: "Modified Euler", meaning: "A two-stage update: use the starting slope to predict the end, then average starting and predicted-end slopes to correct the step."}
+    starter:
+      title: "Add stored energy before dividing by a common base"
+      setup: "Two machines swing together. One is rated 25 MVA with H = 4 s. The other is rated 75 MVA with H = 2 s. Use a 100 MVA system base."
+      question: "What inertia constant represents the two machines together on that base?"
+      steps:
+        - "Multiply each machine's H by its own rating to recover its stored energy: 4 × 25 = 100 MW·s and 2 × 75 = 150 MW·s."
+        - "Add the energies and divide by the common base: (100 + 150)/100 = 2.50 s. Averaging the two H values directly would give 3 s and miss their different ratings."
+    follow_up:
+      title: "Try one predictor and corrector step by hand"
+      setup: "Start at δ = 0.20 rad and zero speed deviation. Keep acceleration fixed at 8 electrical rad/s² for one 0.25 s step."
+      question: "Why does the corrected angle change even though the starting speed deviation is zero?"
+      steps:
+        - "Predict the end using the starting slopes. The predicted angle is still 0.20 rad, but the predicted speed deviation is 8 × 0.25 = 2 rad/s."
+        - "For the angle correction, average its starting and predicted-end slopes: (0 + 2)/2 = 1 rad/s. Over 0.25 s the corrected angle increases by 0.25 rad to 0.45 rad."
+
+protection:
+  - question: "What does a relay measure, and what actually interrupts the current?"
+    terms:
+      - {term: "Current transformer (CT)", meaning: "A sensor that produces a smaller secondary current proportional to the current in the primary circuit. A 200:5 CT ideally supplies 5 A secondary at 200 A primary."}
+      - {term: "Voltage transformer (VT)", meaning: "A sensor that provides a scaled voltage for metering or protection."}
+      - {term: "Pickup", meaning: "The threshold at which a relay element starts to respond. Crossing this threshold is not the same as opening the breaker."}
+      - {term: "Relay and breaker", meaning: "The relay makes a decision and can send a trip command. The circuit breaker physically interrupts the primary current."}
+      - {term: "CT secondary burden", meaning: "The impedance of the wires and devices connected to the CT secondary. A real CT may not reproduce current accurately if it saturates."}
+    starter:
+      title: "Compare a scaled current with a relay threshold"
+      setup: "Take an ideal 200:5 CT and a relay with a 2.5 A secondary pickup. Compare primary currents of 80 A and 120 A, all RMS."
+      question: "Which current starts the relay element?"
+      steps:
+        - "The CT ratio is 200/5 = 40:1. The relay sees 80/40 = 2 A in the first case and 120/40 = 3 A in the second."
+        - "Only 3 A exceeds 2.5 A. The element picks up in that case, but any relay delay and the breaker's interruption time still come afterward."
+  - question: "How much time is there between the primary breaker clearing a fault and the backup relay operating?"
+    terms:
+      - {term: "Primary and backup protection", meaning: "Primary protection is intended to clear the fault first. Backup acts later if the primary equipment does not clear it."}
+      - {term: "Relay operating time", meaning: "Time from fault inception to the relay issuing its trip command in this comparison."}
+      - {term: "Total clearing time", meaning: "Time from fault inception until the breaker has interrupted current. It includes relay operation plus the breaker interval."}
+      - {term: "Coordination margin", meaning: "Backup relay operating time minus primary total clearing time at the same fault current. It is not simply the gap between two relay times."}
+      - {term: "Inverse-time curve", meaning: "A curve on which larger currents above pickup cause faster relay operation. Read each time at the fault current of interest."}
+    starter:
+      title: "Put the three events on one time line"
+      setup: "From fault inception the primary relay operates at 0.12 s. Its breaker takes another 0.06 s to interrupt current. The backup relay would operate at 0.43 s if the fault persisted."
+      question: "When does the primary clear, and how much later would the backup relay operate?"
+      steps:
+        - "Add the primary relay and breaker intervals: 0.12 + 0.06 = 0.18 s to clear."
+        - "The margin is 0.43 − 0.18 = 0.25 s. Subtracting only the relay's 0.12 s would overstate the margin by the 0.06 s breaker interval."
+    follow_up:
+      title: "Read a coordination gap at two fault currents"
+      setup: "From a toy time-current plot, at 1 kA the primary clears at 0.22 s and the backup relay operates at 0.58 s. At 2 kA those times are 0.14 s and 0.37 s."
+      question: "At which fault current is the time margin smaller?"
+      steps:
+        - "Compare times at the same horizontal coordinate in the plot. At 1 kA the vertical gap is 0.58 − 0.22 = 0.36 s."
+        - "At 2 kA the gap is 0.37 − 0.14 = 0.23 s, which is smaller. Checking one point on a coordination plot does not tell you the margin at other currents."
+  - question: "Why can a relay need both the direction of a fault and a measure of how far away it is?"
+    terms:
+      - {term: "Directional element", meaning: "Relay logic that decides whether a fault is forward or reverse with respect to its terminal. For a protected line, forward typically points into the line at each end."}
+      - {term: "Apparent impedance", meaning: "The impedance inferred from selected voltage and current measurements. It can represent distance on a uniform line under the model's assumptions."}
+      - {term: "Reach", meaning: "How far along the line impedance a distance element is intended to respond. A percentage is measured from the relay's own terminal."}
+      - {term: "R–X plane", meaning: "A plot with resistance R and reactance X as separate axes, both in ohms. The relay compares the apparent impedance point with its operating region."}
+    starter:
+      title: "Face into the same line from opposite ends"
+      setup: "A line runs from a left bus to a right bus. Both ends can supply current. Start with a fault inside the line."
+      question: "Which direction does each terminal see? What would the right relay see if current from the left passed through to a fault beyond the right bus?"
+      figure:
+        file: directional-relays.png
+        alt: "For a fault between the two relays, currents enter the line at both ends. For a fault beyond the right relay, the left-source contribution enters on the left but leaves on the right."
+        caption: "The arrows show fault-current contributions. Each relay's forward reference points into the protected line."
+      steps:
+        - "For an internal fault both currents point into the line: rightward at the left terminal and leftward at the right terminal. Both are forward locally."
+        - "When the left-source current passes out of the line at the right bus, it points rightward there. That is reverse for the right relay, even though the same current is forward at the left."
+    follow_up:
+      title: "Compare one measured point with the reach"
+      setup: "In a simple forward, bolted-fault model, a uniform line has impedance j10 Ω, the relay sees j5 Ω, and its illustrative reach is j8 Ω. All three points lie on the same impedance line from the origin."
+      question: "What fraction of the line does the measured point represent, and is it inside this reach?"
+      steps:
+        - "On the line locus, compare the reactances: 5/10 = 0.50 of the line from the relay."
+        - "The reach is 8/10 = 0.80, so the measured point is inside it in this model. For a point off the locus, compare both R and X with the full operating region."
+  - question: "How can currents crossing a protection boundary tell us whether a fault is inside?"
+    terms:
+      - {term: "Protection zone", meaning: "The piece of equipment monitored between selected CT locations. Neighboring zones can overlap so no section between them is missed."}
+      - {term: "Differential current", meaning: "The magnitude of the signed phasor sum of currents into a zone, after bringing the readings to a common basis."}
+      - {term: "Through-current", meaning: "Current that enters and leaves a zone without feeding an internal fault. With ideal readings and consistent directions, the entering and leaving currents cancel."}
+      - {term: "Restraint", meaning: "A quantity based on the boundary currents that makes false operation less likely when large through-currents and measurement errors occur."}
+    starter:
+      title: "Add currents with one sign convention"
+      setup: "Draw both reference arrows pointing into a two-terminal zone. Use ideal CT readings on a common basis, with the two current phasors opposite on those inward references. Compare 6 A in and 6 A out with 6 A in and 2 A out."
+      question: "What signed sum does the relay see in each case?"
+      steps:
+        - "Current out is negative on the inward reference. The first sum is +6 − 6 = 0 A, as expected for through-current."
+        - "The second sum is +6 − 2 = +4 A. With ideal readings, the difference can be feeding a path inside the zone. In practice, check for CT error before treating a nonzero sum as proof of an internal fault."
+
+distribution:
+  - question: "Where does primary distribution end and customer service begin?"
+    terms:
+      - {term: "Substation", meaning: "A site that connects and controls parts of the power system. A distribution substation lowers voltage to feed local circuits."}
+      - {term: "Primary feeder", meaning: "The circuit that carries power from the distribution substation to distribution transformers."}
+      - {term: "Service transformer", meaning: "The transformer that lowers primary feeder voltage to the voltage used by customers. The wiring after it is the secondary side."}
+      - {term: "Line-to-line and line-to-neutral", meaning: "Voltage measured between two phase wires, or between one phase wire and neutral. Identify the two terminals before using a transformer ratio."}
+      - {term: "Radial feeder and normally open tie", meaning: "A radial feeder has one active supply path. A normally open tie can offer an alternate path for healthy sections once a fault is isolated."}
+    starter:
+      title: "Follow one transformer from the feeder to the customer"
+      setup: "A small, ideal service transformer connects between one primary feeder phase and neutral. It sees 7,200 V across its primary winding and has a primary-to-secondary turns ratio of 60:1. Use a simple single-winding secondary."
+      question: "What voltage appears across the secondary, and which side is part of the primary feeder?"
+      steps:
+        - "The output is 7,200/60 = 120 V. Use the voltage actually across the winding, not the feeder's line-to-line rating."
+        - "The feeder is on the higher-voltage input side. The 120 V wiring to the customer is secondary service. The next case adds a center tap to serve two voltage levels."
+  - question: "Why does a capacitor at the load change the feeder's voltage drop, while a bank at the substation may not?"
+    terms:
+      - {term: "Sending and receiving ends", meaning: "The source end and the load end of the feeder section being studied. A capacitor can reduce the current in a section only if it changes power flowing through that section."}
+      - {term: "Voltage drop", meaning: "Sending voltage magnitude minus receiving voltage magnitude. The short-line approximation here includes both resistance with real power and reactance with reactive power."}
+      - {term: "Reactive demand Q", meaning: "Part of the AC power exchange associated with electric and magnetic fields. Inductive loads usually draw positive Q in this lesson."}
+      - {term: "Shunt compensation", meaning: "A capacitor connected across a bus can supply part of the reactive demand locally. It does not reduce the real power used by a fixed load."}
+    starter:
+      title: "Track reactive power on one line"
+      setup: "A feeder supplies one load that needs 0.60 Mvar. A capacitor can supply 0.20 Mvar either at the load or at the substation, with substation voltage held fixed."
+      question: "How much reactive power flows along the feeder in each case?"
+      steps:
+        - "At the load, the capacitor supplies some demand without using the feeder. Only 0.60 − 0.20 = 0.40 Mvar needs to flow along the feeder."
+        - "At the substation, the capacitor is not at the other end of the line. The full 0.60 Mvar still flows along the feeder to the load, even though less reactive power comes from farther upstream."
+    follow_up:
+      title: "Calculate the two terms in a short feeder drop"
+      setup: "Use a balanced 10 kV line-to-line section, with R = 1 Ω and X = 2 Ω per phase, carrying total load of 1.0 MW and 0.50 Mvar. A capacitor at the receiving end then supplies 0.25 Mvar. Use the same nominal voltage for both estimates."
+      question: "What is the approximate line-to-line voltage drop before and after compensation?"
+      steps:
+        - "In ΔV ≈ (RP + XQ)/V, the real term is 1 × 1.0/10 = 0.10 kV. The initial reactive term is 2 × 0.50/10 = 0.10 kV. Total drop is 0.20 kV."
+        - "The capacitor leaves 0.25 Mvar flowing along the line, making the reactive term 0.05 kV. Total drop is now 0.15 kV. The real term stays 0.10 kV."
+  - question: "Where should a capacitor go when the load is spread along a feeder instead of concentrated at the end?"
+    terms:
+      - {term: "Uniformly distributed load", meaning: "The same amount of demand per unit length. With no bank, the reactive power still to be supplied decreases steadily along the feeder."}
+      - {term: "Two-thirds rule", meaning: "For the ideal uniform-load case, try a bank supplying two-thirds of total reactive demand, placed two-thirds of the feeder length from the substation."}
+      - {term: "Flow direction", meaning: "Here positive reactive flow points toward the feeder end. A negative result means flow toward the substation on that segment."}
+      - {term: "Candidate placement", meaning: "A starting choice for analysis, not a universal setting. Nonuniform demand, light-load voltage, and operation of nearby devices can change the preferred choice."}
+    starter:
+      title: "Find a candidate size and location"
+      setup: "A 6 km feeder has 450 kvar of demand spread uniformly over its length."
+      question: "What bank size and location does the two-thirds rule suggest? Would the same rule apply if all demand were at the end?"
+      steps:
+        - "Use two-thirds of the demand for size: 450 × 2/3 = 300 kvar. Use two-thirds of the length for location: 6 × 2/3 = 4 km from the substation."
+        - "If all the load were at the end, the uniform-load assumption would fail. A bank at the load would reduce reactive flow on the entire upstream line in that one-load case."
+    follow_up:
+      title: "Read the reactive flow on both sides of the bank"
+      setup: "Use that same 6 km feeder and 300 kvar bank at 4 km. The final two kilometers account for 150 kvar of demand, and there is no other bank."
+      question: "What is the signed reactive flow just before and just after the bank, measured toward the feeder end?"
+      steps:
+        - "Just after the bank, the line still needs to carry +150 kvar to the loads farther down the feeder."
+        - "Subtract the bank's 300 kvar injection to find the flow just before it: 150 − 300 = −150 kvar. The minus sign says the bank also sends reactive power back toward loads on its upstream side."
+  - question: "Can a feeder be restored faster without changing the number of customers interrupted?"
+    terms:
+      - {term: "Sustained interruption", meaning: "An outage counted under the reporting method, as distinct from a momentary event. The examples here identify which interruptions count."}
+      - {term: "SAIFI", meaning: "Average number of sustained interruptions per customer served. Divide the total number of customer interruptions by all customers served."}
+      - {term: "SAIDI", meaning: "Average sustained interruption time per customer served. Divide total customer-minutes interrupted by all customers served."}
+      - {term: "CAIDI", meaning: "Average duration per sustained customer interruption. Divide customer-minutes interrupted by the number of interruptions, not by all customers served."}
+      - {term: "Isolation and restoration", meaning: "First separate the faulted section from the energized grid. Then supply healthy sections when there is a suitable path and enough capacity."}
+    starter:
+      title: "Keep the interruption count but halve the duration"
+      setup: "A small utility serves 100 customers. One fault interrupts 40 of them once. Compare restoration after 20 minutes and after 10 minutes. Both count as sustained in this example."
+      question: "Which index changes: SAIFI, SAIDI, or both?"
+      steps:
+        - "Both cases count 40 interruptions across 100 customers served, so SAIFI remains 40/100 = 0.40 interruptions per customer."
+        - "The longer case gives 40 × 20 = 800 customer-minutes and SAIDI of 8 minutes per customer. The shorter case gives 400 customer-minutes and SAIDI of 4 minutes per customer. Faster restoration changes duration without preventing the initial interruption."

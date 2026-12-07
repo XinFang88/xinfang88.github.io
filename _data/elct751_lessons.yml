@@ -542,10 +542,6 @@ protection:
         value. The upstream backup must allow enough time for the primary relay and
         breaker to clear, with allowance for equipment and measurement uncertainties.
     - title: Choose the signal that locates the fault
-      figure:
-        file: directional-relays.png
-        alt: For a fault between the two relays, currents enter the line at both ends. For a fault beyond the right relay, the left-source contribution enters on the left but leaves on the right.
-        caption: "The arrows show fault-current contributions, not fixed forward directions. Forward means into the protected line at either terminal."
       text: >
         Simple overcurrent often works when the source is at one end of a radial feeder.
         With two sources, a directional element can use a voltage reference to distinguish
