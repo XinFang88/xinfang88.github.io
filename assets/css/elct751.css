@@ -247,7 +247,7 @@
 .elct-figure { margin: 1.2em 0; }
 .elct-figure img { display: block; width: min(100%, 38rem); height: auto; }
 .elct .elct-figure figcaption { margin-top: .3em; color: var(--course-muted); font-size: var(--course-detail-size); }
-.elct-course-figure { width: min(100%, 44rem); }
+.elct-course-figure { width: min(100%, 48rem); }
 .elct-figure-picture { display: block; width: 100%; }
 .elct-course-figure img { width: 100%; border: 1px solid var(--course-line); }
 .elct-course-figure figcaption a { display: inline-flex; align-items: center; min-height: 44px; }

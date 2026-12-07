@@ -9,13 +9,13 @@
     <circle cx="569" cy="94" r="16"/>
     <circle cx="586" cy="94" r="16"/>
   </g>
-  <g fill="#222429" font-family="Arial, sans-serif" text-anchor="middle" font-size="21">
+  <g fill="#222429" font-family="Arial, sans-serif" text-anchor="middle" font-size="24">
     <text x="61" y="151">Generator</text>
     <text x="180" y="151">Step-up</text>
-    <text x="180" y="177">transformer</text>
+    <text x="180" y="180">transformer</text>
     <text x="378" y="151">Transmission line</text>
     <text x="578" y="151">Step-down</text>
-    <text x="578" y="177">transformer</text>
+    <text x="578" y="180">transformer</text>
     <text x="693" y="151">Load</text>
     <text x="259" y="50">Bus 1</text>
     <text x="498" y="50">Bus 2</text>

@@ -1935,6 +1935,8 @@ def main():
         destination = OUT / "mobile"
         manifest = OUT.parents[2] / "_data" / "elct751_mobile_figures.json"
         sizes = json.loads(manifest.read_text()) if args.figures and manifest.exists() else {}
+    else:
+        from elct751_desktop_figures import render_desktop
     destination.mkdir(parents=True, exist_ok=True)
     for name in args.figures or by_name:
         make = by_name[name]
@@ -1945,7 +1947,7 @@ def main():
             except ValueError as error:
                 raise ValueError(f"{name}: {error}") from error
         else:
-            fig.savefig(destination / (name + ".png"), dpi=150)
+            render_desktop(fig, destination / (name + ".png"))
         plt.close(fig)
     if args.mobile:
         manifest.write_text(json.dumps(sizes, indent=2, sort_keys=True) + "\n", encoding="utf-8")
