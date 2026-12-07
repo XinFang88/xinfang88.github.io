@@ -99,7 +99,7 @@
   group: Faults and sequence networks
   title: Unsymmetrical faults
   deck: c6
-  summary: Connect sequence networks for ground and phase faults, and reconstruct phase currents.
+  summary: Use one two-bus network to compare fault types, ground return, and voltages at the faulted and remote buses.
   concept: The fault’s boundary conditions determine the sequence-network connection. For a phase-A-to-ground fault, Ib and Ic vanish at the fault and I₀ = I₁ = I₂. The networks therefore connect in series, with three times the fault impedance. For a line-to-line fault with no path to ground, I₀ is zero.
   formula: "Ia = 3 Vpre / (Z₁ + Z₂ + Z₀ + 3 Zf) for a phase-A-to-ground fault"
   example_source: "Chapter 10, Example 10.3"

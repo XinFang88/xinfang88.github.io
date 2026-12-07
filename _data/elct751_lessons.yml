@@ -368,8 +368,9 @@ unsymmetrical-faults:
   formula_topic: 2
   objectives:
     - Translate fault conditions in phase variables into connections between sequence networks.
-    - Calculate a bolted single-line-to-ground fault and reconstruct phase current.
-    - Explain how grounding can change both the fault current and unfaulted phase voltages.
+    - Compare single-line-to-ground, line-to-line, and double-line-to-ground phase currents.
+    - Explain how fault impedance and grounding change fault current and phase voltages.
+    - Use the appropriate sequence bus-impedance columns to find voltages away from the fault.
   topics:
     - title: Start at the fault terminals
       text: >
@@ -411,7 +412,11 @@ unsymmetrical-faults:
     - "The lecture's bus 2 case gives X₁ + X₂ + X₀ = 0.13893 + 0.14562 + 0.250 = 0.53455 p.u. The fault is bolted, so Zf = 0."
     - "Use the source in the positive-sequence network: 1.05 / j0.53455 ≈ −j1.9643 p.u. in each sequence."
     - "Add the three sequence currents for phase A to obtain −j5.8928 p.u. On the local base, the magnitude is about 24.65 kA. The B and C fault currents cancel on reconstruction."
+    - "This is the initial symmetrical RMS component on the stated base. It is not a peak, a DC-offset waveform, or an interrupting-duty rating."
   takeaway: Different fault connections require different sequence-network combinations. Reconstruct the phase quantities to check your result.
+  reference:
+    title: PowerWorld Simulator — fault-analysis tutorial
+    url: https://www.powerworld.com/files/I13FaultAnalysis.pdf
   second_example:
     topic: 4
     title: Recover the unfaulted phase voltages

@@ -1032,19 +1032,101 @@ def open_phase_sequence():
     return fig
 
 
+UNSYMMETRICAL_BASE_KA = 100 / (np.sqrt(3) * 13.8)
+BUS2_X1, BUS2_X2, BUS2_X0 = .13893, .14562, .25
+
+
+def bus2_fault_sequence_paths():
+    fig, ax = diagram()
+    for y, name, motor, line, result, color in [
+        (4.19, "Positive", r"$j0.20$", r"$j0.455$", r"$j0.13893$", TEAL),
+        (2.61, "Negative", r"$j0.21$", r"$j0.475$", r"$j0.14562$", BLUE),
+        (1.03, "Zero", r"$j(0.10 + 3\times0.05)$", None, r"$j0.250$", GARNET),
+    ]:
+        left, right = 2.35, 7.55
+        top, bottom = y + .35, y - .35
+        wire(ax, [(left, bottom), (left, top), (right, top), (right, bottom)])
+        label(ax, 1.09, y, name, color=color, weight="semibold")
+        if line:
+            wire(ax, [(left, bottom), (right, bottom)])
+            box(ax, 3.22, bottom - .24, 3.52, .48, "Via line: " + line, PAPER, fontsize=13)
+        else:
+            wire(ax, [(left, bottom), (3.78, bottom)])
+            wire(ax, [(6.15, bottom), (right, bottom)])
+            ax.scatter([3.78, 6.15], [bottom, bottom], facecolor="white", edgecolor=color, s=39, zorder=5)
+            label(ax, 4.97, bottom, "Delta blocks", color=color, fontsize=13)
+        box(ax, 3.22, top - .24, 3.52, .48, "Motor: " + motor, PALE_BLUE, fontsize=13)
+        ax.scatter([left, right], [y, y], s=43, color=MUTED, zorder=4)
+        if y > 4:
+            label(ax, left, y + .56, "Bus 2", fontsize=11)
+            label(ax, right, y + .56, "Ref.", fontsize=11)
+        label(ax, 8.75, y, result, color=color)
+    label(ax, 5, .19, "Driving-point paths and equivalents (p.u.)", color=MUTED, fontsize=13)
+    return fig
+
+
+def ground_fault_resistance_sweep():
+    fig, ax = plot("Phase-to-ground fault resistance (p.u.)", "Phase-A RMS current (kA)")
+    resistance = np.linspace(0, .40, 401)
+    xsum = BUS2_X0 + BUS2_X1 + BUS2_X2
+    current = 3 * 1.05 * UNSYMMETRICAL_BASE_KA / np.hypot(3 * resistance, xsum)
+    ax.plot(resistance, current, color=GARNET, lw=2.8)
+    for x, tx, ty, name in [(0, .033, 27.0, "Bolted"), (.10, .157, 23.6, "With resistance")]:
+        y = np.interp(x, resistance, current)
+        ax.scatter([x], [y], s=45, color=BLUE, zorder=4)
+        ax.annotate(f"{name}: {y:.2f} kA", (x, y), (tx, ty), color=BLUE,
+                    arrowprops={"arrowstyle": "->", "color": BLUE}, fontsize=13)
+    ax.set(xlim=(-.009, .41), ylim=(8, 28.7), xticks=[0, .10, .20, .30, .40])
+    return fig
+
+
 def compare_fault_phases():
-    fig, ax = plot("Phase", "Initial symmetrical current (kA)")
-    base = 100 / (np.sqrt(3) * 13.8)
-    a_ground = 3 * 1.05 / (.13893 + .14562 + .25) * base
-    bc = np.sqrt(3) * 1.05 / (.13893 + .14562) * base
-    x = np.arange(3)
-    ag_bar = ax.bar(x - .18, [a_ground, 0, 0], color=GARNET, width=.34, label="A to ground")
-    bc_bar = ax.bar(x + .18, [0, bc, bc], color=TEAL, width=.34, label="B to C")
-    ax.bar_label(ag_bar, labels=[f"{a_ground:.2f}", "", ""], padding=4)
-    ax.bar_label(bc_bar, labels=["", f"{bc:.2f}", f"{bc:.2f}"], padding=4)
-    ax.set(xticks=x, xticklabels=["A", "B", "C"], ylim=(0, 36))
+    fig, ax = plot("", "Initial symmetrical RMS current (kA)")
+    ag = 3 * 1.05 / (BUS2_X1 + BUS2_X2 + BUS2_X0)
+    bc = np.sqrt(3) * 1.05 / (BUS2_X1 + BUS2_X2)
+    i1 = 1.05 / (1j * (BUS2_X1 + BUS2_X2 * BUS2_X0 / (BUS2_X2 + BUS2_X0)))
+    i2 = -i1 * BUS2_X0 / (BUS2_X2 + BUS2_X0)
+    i0 = -i1 - i2
+    a = np.exp(2j * np.pi / 3)
+    bc_ground = abs(i0 + a**2 * i1 + a * i2)
+    x = np.arange(4)
+    for offset, per_unit, color, title in [
+        (-.27, [ag, 0, 0, ag], GARNET, "A to ground"),
+        (0, [0, bc, bc, 0], TEAL, "B to C"),
+        (.27, [0, bc_ground, bc_ground, abs(3 * i0)], BLUE, "B and C to ground"),
+    ]:
+        values = np.array(per_unit) * UNSYMMETRICAL_BASE_KA
+        bars = ax.bar(x + offset, values, width=.24, color=color, label=title)
+        ax.bar_label(bars, labels=[f"{v:.2f}" if v else "" for v in values], fontsize=11, padding=3)
+    ax.set(xticks=x, xticklabels=["Phase A", "Phase B", "Phase C", "Ground return"], ylim=(0, 36))
     ax.xaxis.grid(False)
-    ax.legend(loc="upper center", ncols=2, fontsize=13)
+    ax.legend(loc="upper center", ncols=3, fontsize=11)
+    return fig
+
+
+def ground_fault_remote_voltages():
+    fig, ax = plot("", "Line-to-ground voltage (p.u.)")
+    a = np.exp(2j * np.pi / 3)
+    i = -1j * 1.05 / (.05 + .11565 + .12781)
+    x = np.arange(3)
+    for offset, impedances, color, title in [
+        (-.18, [.05, .11565, .12781], GARNET, "Bus 1: faulted"),
+        (.18, [0, .04580, .05212], BLUE, "Bus 2: remote"),
+    ]:
+        v0, v1, v2 = np.array([0, 1.05, 0]) - 1j * np.array(impedances) * i
+        values = np.abs([v0 + v1 + v2, v0 + a**2 * v1 + a * v2, v0 + a * v1 + a**2 * v2])
+        bars = ax.bar(x + offset, values, width=.33, color=color, label=title)
+        for bar, value in zip(bars, values):
+            inside = value > .9
+            ax.text(bar.get_x() + bar.get_width() / 2,
+                    value - .041 if inside else value + .027,
+                    f"{value:.3f}" if value > 1e-6 else "0",
+                    ha="center", va="top" if inside else "bottom", color="white" if inside else INK)
+    ax.axhline(1.05, color=MUTED, lw=1.4, ls="--", label="Prefault: 1.05 p.u.")
+    ax.set(xticks=x, xticklabels=["Phase A", "Phase B", "Phase C"],
+           ylim=(0, 1.39), yticks=[0, .25, .50, .75, 1, 1.25])
+    ax.xaxis.grid(False)
+    ax.legend(loc="upper center", ncols=3, fontsize=11)
     return fig
 
 
@@ -1236,6 +1318,7 @@ def main():
         zbus_fault_voltages, breaker_fault_current_screen,
         reverse_phase_order, open_phase_cancellation, unbalanced_line_sequence_circuits,
         unbalanced_line_current_phasors, wye_delta_load_sequence_circuits, delta_wye_transformer_sequences,
+        bus2_fault_sequence_paths, ground_fault_resistance_sweep, ground_fault_remote_voltages,
     )
     by_name = {make.__name__.replace("_", "-"): make for make in figures}
     parser = ArgumentParser(description=__doc__)

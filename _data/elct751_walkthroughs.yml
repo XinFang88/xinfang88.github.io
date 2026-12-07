@@ -378,37 +378,77 @@ unsymmetrical-faults:
       - label: "Sketch the actual connection"
         text: "Mark the phases that are shorted, whether they touch ground, and where the fault impedance sits. An unfaulted phase has no current into the fault, but its voltage need not be zero."
       - label: "Then connect sequence networks"
-        text: "Translate those voltage and current constraints to sequence variables. The connection follows from the fault boundary conditions, not from the physical layout of the generator and lines."
+        text: "Translate those voltage and current constraints to sequence variables. The connection follows from the fault boundary conditions, not from the physical layout of the generator and lines. For this chapter's balanced prefault case, only the positive-sequence equivalent has an independent voltage source."
+    example:
+      title: "Reduce the three networks as seen from bus 2"
+      source: "Chapter 10, Examples 10.1 and 10.2"
+      setup: "Return to the generator–line–motor case from Module 4. Use a common 100 MVA base, with 13.8 kV at the machine buses and 138 kV on the line. Use the lecture's 1.05∠0° p.u. prefault voltage; neglect prefault load current and the transformer phase shifts for this reduction."
+      steps:
+        - "The line reactance for positive and negative sequence is 20 Ω, or 0.105 p.u.; adding both 0.10 p.u. transformers makes the interbus path j0.305 p.u. In positive sequence, the bus-2 motor path is j0.20 in parallel with the path j(0.305 + 0.15) to the generator. This gives Z₁ ≈ j0.13893 p.u. with a 1.05∠0° p.u. Thévenin voltage."
+        - "The negative-sequence machine reactances are j0.21 at bus 2 and j0.17 at bus 1. The parallel reduction is j0.21 ∥ j(0.305 + 0.17), giving Z₂ ≈ j0.14562 p.u. There is no independent negative-sequence source."
+        - "The transformer delta terminal at bus 2 blocks the zero-sequence path into the line. The motor contributes its own j0.10 plus three times the neutral reactance j0.05, so Z₀ = j0.250 p.u. The line's zero-sequence reactance is therefore not part of Z₀ as seen from bus 2."
+        - "For the balanced bolted reference case in Example 10.2, use only Z₁: I₁ ≈ −j7.558 p.u. The phase currents have equal magnitude, about 31.62 kA, at −90°, 150°, and 30°. The sum is zero, unlike a single-phase ground fault."
+      figure:
+        file: bus2-fault-sequence-paths.png
+        alt: The positive- and negative-sequence motor and generator paths connect in parallel at bus 2. The line side is blocked by a delta winding in zero sequence, leaving the motor and three times its neutral impedance.
+        caption: "Example 10.1: paths used to find the bus-2 driving-point impedances with independent sources suppressed. For a fault solve, restore the 1.05 p.u. Thévenin voltage in the positive sequence only."
   - title: "Add the three impedances for a ground fault"
     steps:
       - label: "Use the phase-A current constraint"
         text: "When Ib = Ic = 0 at the fault, all three sequence currents are one-third of Ia. That equality gives a series connection driven by the positive-sequence prefault voltage."
       - label: "Account for a nonzero fault impedance"
         text: "The drop is Zf × Ia. Because Ia = 3I₀, its contribution to the series sequence circuit is 3Zf. For a bolted fault that term is zero."
+    example:
+      title: "Add fault resistance to the bus-2 ground fault"
+      source: "Chapter 10, Example 10.3 with an added fault-resistance comparison"
+      setup: "Keep the same three purely reactive sequence impedances and 1.05∠0° p.u. source. After solving the bolted case, compare with a 0.10 p.u. resistance from phase A to ground. This resistance is an illustrative variation, not an arc model."
+      steps:
+        - "The sequence loop sees 3Rf + j(X₁ + X₂ + X₀) = 0.30 + j0.53455 p.u. Divide the prefault voltage by this sum to get one sequence current, then multiply by three to recover phase A."
+        - "The result is Ia ≈ 2.515 − j4.481 p.u., or 21.50 kA at −60.70° on the 4.184 kA current base. Its magnitude is lower than the bolted case's 24.65 kA, and its angle is no longer −90°."
+        - "Check the fault boundary: Va = Rf Ia ≈ 0.252 − j0.448 p.u. It does not collapse to zero because the fault path has a voltage drop. Phases B and C still supply no current directly into the fault."
+      figure:
+        file: ground-fault-resistance-sweep.png
+        alt: The phase-A RMS current drops from 24.65 kiloamperes for a bolted fault to 21.50 kiloamperes at a fault resistance of 0.10 per unit and decreases further as the resistance increases.
+        caption: "Bus 2 from Example 10.3 with fixed sequence impedances and variable fault resistance. The curve is a sensitivity calculation, not a current waveform."
   - title: "Change the connection when the ground path is removed"
     steps:
       - label: "For B–C, eliminate zero sequence"
-        text: "The phase currents sum to zero, so I₀ = 0. The positive and negative sequence networks meet at equal fault-terminal voltages, with currents equal and opposite."
+        text: "The phase currents sum to zero, so I₀ = 0. For a bolted fault the sequence voltages meet at the same value, with equal and opposite currents. A single interphase Zf instead adds once to the source loop, so I₁ = Vpre/(Z₁ + Z₂ + Zf)."
       - label: "For B–C–ground, keep the return path"
-        text: "With a bolted double-line-to-ground fault, the negative- and zero-sequence networks form a parallel load for the positive-sequence model. Do not reuse the series connection from the single-line-to-ground case."
+        text: "With B and C shorted together and bolted to ground, Vb = Vc = 0 and Ia = 0 into the fault. The sequence voltages at the connection are equal. The source sees Z₁ in series with Z₂ ∥ Z₀. If the joined phases share one nonzero ground impedance Zf, replace Z₀ by Z₀ + 3Zf in that parallel branch; this assumes a common path and is not the single-ground series formula."
     example:
       title: "Find the B–C fault current at the same bus"
-      source: "Chapter 10, Example 10.4"
-      setup: "At bus 2, use 1.05∠0° p.u. prefault voltage and positive- and negative-sequence reactances of 0.13893 and 0.14562 p.u. Compare with the phase-A-to-ground case in Example 10.3."
+      source: "Chapter 10, Examples 10.4 and 10.5"
+      setup: "At bus 2, use 1.05∠0° p.u. prefault voltage and sequence reactances X₁ = 0.13893, X₂ = 0.14562, and X₀ = 0.250 p.u. Find B–C fault current, then see what changes when the joined phases are also grounded."
       steps:
         - "For a bolted B–C fault, I₀ = 0 and I₁ = −I₂ = 1.05 / j(0.13893 + 0.14562) ≈ 3.690∠−90° p.u."
         - "Reconstruct phase B: Ib = (a² − a)I₁ = −j√3 I₁ ≈ 6.391∠180° p.u. Phase C is equal and opposite; phase A is zero."
         - "With a 4.184 kA current base, each faulted phase carries about 26.74 kA. For the phase-A-to-ground case, the current is about 24.65 kA in A, with a nonzero ground return."
+        - "For bolted B–C–ground, reduce X₂ ∥ X₀ to 0.09202 p.u. in series with X₁. Then I₁ ≈ −j4.5464 p.u. Divide the return current −I₁ between the two parallel branches: I₂ ≈ +j2.8730 and I₀ ≈ +j1.6735 p.u."
+        - "Transform to phase currents: Ia = 0, Ib ≈ 28.86∠158.66° kA and Ic ≈ 28.86∠21.34° kA. Sum the phasors, not their magnitudes: Ib + Ic = 3I₀, or about 21.00 kA toward ground. The same phases are involved as in B–C, but the B and C currents are no longer opposite."
       figure:
         file: compare-fault-phases.png
-        alt: "The A-to-ground case carries about 24.65 kA in phase A only. The B-to-C case carries about 26.74 kA in each of phases B and C and zero in phase A."
-        caption: "Examples 10.3 and 10.4 use the same bus. Bars show magnitudes; the B and C phasors in the phase-to-phase fault are opposite."
+        alt: "The A-to-ground fault has 24.65 kiloamperes in phase A and the ground return. The B-to-C fault has 26.74 kiloamperes in B and C and zero in the ground return. With B and C grounded, each carries 28.86 kiloamperes, with a 21.00 kiloampere ground return."
+        caption: "Examples 10.3–10.5 use the same bus and base. Each bar is an initial symmetrical RMS magnitude. The ground return comes from phasor addition, not from adding the phase magnitudes."
   - title: "Reassemble the phase voltages and check the fault"
     steps:
       - label: "Work in sequence at other buses"
-        text: "Subtract each sequence drop, using that sequence's transfer impedance and fault current. Then transform all three sequence voltages back to phase voltages."
+        text: "For a fault at bus n, use the three driving-point entries Znn,s to solve the fault connection. At bus k, use each sequence's own transfer entry: Vk,s = Vk,s,prefault − Zkn,s If,s, with current defined into the fault. Account for transformer phase shifts if crossing to another angular reference, then transform back to phases."
       - label: "Verify the limiting conditions"
-        text: "For a bolted phase-A-to-ground fault, Va at the fault must be zero. For a bolted B–C fault, Vb and Vc at the fault must be equal. Use these as calculation checks."
+        text: "A bolted phase-A-to-ground fault requires Va = 0 only at the fault bus, not every bus. For a bolted B–C fault, Vb = Vc at the fault; for bolted B–C–ground, Vb = Vc = 0 there. A PowerWorld comparison should use the same fault type, location, impedance, and sequence data before checking its current and voltage results."
+    example:
+      title: "Use three Zbus columns to find the remote voltage"
+      source: "Chapter 10, Example 10.7"
+      setup: "Return to the same two 13.8 kV buses with 1.05∠0° p.u. prefault voltage and zero prefault load current. Compare separate bolted A-to-ground faults at buses 1 and 2, then find both buses' voltages for the bus-1 fault only."
+      steps:
+        - "In the lecture's model, form and invert one bus-admittance matrix per sequence. The resulting impedance matrices are j times the following real rows: zero [0.05000, 0] and [0, 0.25000]; positive [0.11565, 0.04580] and [0.04580, 0.13893]; negative [0.12781, 0.05212] and [0.05212, 0.14562]. The delta terminals make the zero-sequence off-diagonal entry zero for these buses."
+        - "Fault bus 1: divide 1.05 by j(0.05000 + 0.11565 + 0.12781) to get −j3.578 p.u. in each sequence. Phase A carries −j10.734 p.u. (44.91 kA). Fault bus 2 instead: using the other diagonal entries gives −j5.893 p.u. in A (24.65 kA), matching Example 10.3."
+        - "For the bus-1 fault, use column 1 of each sequence matrix. At bus 1 the sequence voltages (V₀, V₁, V₂) are approximately (−0.1789, 0.6362, −0.4573). Reconstruct Va = 0, Vb ≈ 0.9843∠−105.82° and Vc ≈ 0.9843∠105.82° p.u."
+        - "Still with the fault at bus 1, use the transfer entries for row 2, column 1. At bus 2 the sequence voltages are approximately (0, 0.8861, −0.1865), so Va ≈ 0.6996∠0°, Vb ≈ 0.9926∠−110.64°, and Vc ≈ 0.9926∠110.64° p.u. Bus 2 has a voltage sag even though its zero-sequence voltage is zero in this model."
+      figure:
+        file: ground-fault-remote-voltages.png
+        alt: For a phase-A ground fault at bus 1, phase A falls to zero at bus 1 but remains near 0.700 per unit at bus 2. The B and C phases remain close to 0.984 per unit at bus 1 and 0.993 at bus 2.
+        caption: "Example 10.7: read both bus voltage sets for the same fault at bus 1. The dashed line is the 1.05 p.u. prefault magnitude."
 
 stability:
   - title: "Specify the disturbance and what must recover"
