@@ -198,3 +198,203 @@ transformers:
       steps:
         - "With wye the 120 V rating is from line to neutral. Between two lines the magnitude is √3 × 120 ≈ 208 V."
         - "With delta each winding lies directly between two lines. The line-to-line magnitude is 120 V. These magnitudes do not tell you the phase shift; that requires the terminal connections and polarity marks."
+
+symmetrical-faults:
+  - question: "Why can a fault-current waveform start off-center even though its AC part swings equally in both directions?"
+    terms:
+      - {term: "Short circuit", meaning: "An unintended low-impedance connection. It can let much more current flow than the normal load draws."}
+      - {term: "Symmetrical (balanced) fault", meaning: "A fault that affects all three phases in the same way. That describes the fault connection, not whether each current waveform has an offset."}
+      - {term: "Instantaneous current", meaning: "The signed current at one moment. Peak is the largest magnitude reached; RMS describes effective magnitude over a window."}
+      - {term: "Symmetrical AC component", meaning: "The oscillating part of the fault current, centered on zero. Its RMS value is not a peak or a single reading from the curve."}
+      - {term: "DC offset", meaning: "A temporary, nonoscillating term that shifts the waveform away from zero. The R–L circuit's time constant L/R sets how fast it decays."}
+      - {term: "Current continuity", meaning: "Current in an ideal inductor cannot jump at switching. The sum of the AC component and the offset must match the current just before switching."}
+    starter:
+      title: "Add the two current components at the same instant"
+      setup: "A series circuit with an inductor carries zero current just before a switch closes. At closing, the calculated AC component would be −8 A. A little later, the AC component is +6 A and the remaining offset is +2 A."
+      question: "What offset is needed when the switch closes, and what is the total current at the later instant?"
+      steps:
+        - "At closing, the actual current must still be zero. Add a +8 A offset to the −8 A AC component to satisfy 0 = −8 + 8."
+        - "At the later instant, add +6 A and +2 A to get +8 A. These are readings at two instants, not RMS or peak values."
+  - question: "How do the voltage before a short circuit and the impedance behind it set the first AC current?"
+    terms:
+      - {term: "Prefault voltage", meaning: "The bus voltage immediately before the fault. It is the source voltage in the Thévenin equivalent at that bus."}
+      - {term: "Thévenin equivalent", meaning: "A way to replace the rest of the network, as seen from the fault, with one voltage source and one series impedance."}
+      - {term: "Bolted fault", meaning: "An ideal short with zero impedance in the fault connection. The rest of the network can still have impedance and limit current."}
+      - {term: "Subtransient reactance X″d", meaning: "The generator reactance used to estimate the first few cycles of its symmetrical AC fault current."}
+      - {term: "Per unit (p.u.)", meaning: "A quantity divided by its base. Multiply a per-unit current by the current base to recover amperes."}
+    starter:
+      title: "Calculate an initial fault current from one source"
+      setup: "A single equivalent source has a prefault voltage of 1∠0° p.u. behind j0.25 p.u. of reactance. The current base is 500 A. Model a balanced bolted fault."
+      question: "What is the initial symmetrical RMS fault current?"
+      steps:
+        - "The fault itself adds zero impedance. Divide the prefault voltage by the source impedance: 1/(j0.25) = −j4 p.u. Dividing by j rotates the result by −90°."
+        - "The magnitude is 4 p.u., or 4 × 500 = 2,000 A RMS. This is the initial AC component; the calculation does not include a DC offset."
+  - question: "Why does a fault at one bus lower the voltage at another bus?"
+    terms:
+      - {term: "Bus-impedance matrix (Zbus)", meaning: "A table of complex impedances that translates changes in injected currents into changes in bus voltages."}
+      - {term: "Driving-point impedance Zkk", meaning: "The diagonal entry for bus k. It tells you the impedance seen when looking into the network from that bus."}
+      - {term: "Transfer impedance Zmk", meaning: "The entry in row m, column k. It tells you how a current change at bus k changes voltage at bus m."}
+      - {term: "Voltage sag", meaning: "A temporary reduction in voltage magnitude. A bus away from a short can sag without falling to zero."}
+    starter:
+      title: "Use just one column of a two-bus model"
+      setup: "Both buses start at 1∠0° p.u. Bus 1 is bolted to the reference. The first column of Zbus is j0.20 at bus 1 and j0.10 at bus 2, all in p.u."
+      question: "Find the fault current and the voltage at each bus."
+      steps:
+        - "Use the diagonal j0.20 to get the current into the fault: 1/(j0.20) = −j5 p.u."
+        - "At bus 1, subtract (j0.20)(−j5) = 1 from the prefault voltage. The new voltage is 0, as expected for a bolted fault."
+        - "At bus 2 use the transfer entry instead: subtract (j0.10)(−j5) = 0.50. The remote bus stays at 0.50 p.u. Both voltage changes came from column 1."
+  - question: "Does every breaker carry the total current flowing into a faulted bus?"
+    terms:
+      - {term: "Fault contribution", meaning: "The part of the fault current supplied through one source or branch. Contributions add as phasors."}
+      - {term: "Branch current", meaning: "Current through one path. A breaker in that path carries that current, not necessarily the sum entering the fault."}
+      - {term: "Interrupting current", meaning: "The current a breaker must interrupt when it opens. The comparison depends on when it opens and on the specified rating basis."}
+      - {term: "Continuous load current", meaning: "Current carried in normal service. It is a separate equipment check from short-circuit interruption."}
+    starter:
+      title: "Trace what goes through one breaker"
+      setup: "A generator supplies 3 kA RMS through its own breaker to a faulted bus. A motor contributes 2 kA through a separate path. The two current phasors have the same angle and both arrows point into the fault."
+      question: "What current enters the fault, and what current crosses the generator's breaker?"
+      steps:
+        - "The currents share an angle, so their magnitudes add here: 3 + 2 = 5 kA into the fault. With different angles, add the phasors instead."
+        - "Only the generator's path crosses its breaker, so that breaker carries 3 kA in this snapshot. This is a path check, not an equipment rating or selection."
+
+sequence-networks:
+  - question: "How can three currents have the same size but represent different phase patterns?"
+    terms:
+      - {term: "Phasor", meaning: "An arrow that records a sinusoid's RMS magnitude and phase angle relative to a reference. Its length and direction both matter."}
+      - {term: "Phase order", meaning: "The order in which phase waveforms reach their positive peaks. With A at 0°, B at −120° peaks after A."}
+      - {term: "Positive sequence", meaning: "Three equal-size phasors spaced by 120°, with peak order A–B–C."}
+      - {term: "Negative sequence", meaning: "The same spacing but with B and C exchanged, so the peak order is A–C–B."}
+      - {term: "Zero sequence", meaning: "Three equal phasors pointing in the same direction. Unlike the other two patterns, they do not add to zero unless all three are zero."}
+    starter:
+      title: "Name the pattern by looking at the arrows"
+      setup: "Take phase A as 0°. In all three sets the arrows have the same length."
+      question: "Which sequence is present if B is at −120° and C at +120°? What changes if you swap B and C, or point both at 0°?"
+      figure:
+        file: sequence-patterns.png
+        alt: "Positive sequence has B at minus 120 degrees and C at plus 120 degrees. Negative sequence swaps B and C. In zero sequence all three phasors point in the same direction."
+        caption: "Compare arrow directions and phase labels. Equal lengths alone do not identify the sequence."
+      steps:
+        - "B at −120° and C at +120° gives positive sequence. Swapping B and C reverses the order, giving negative sequence."
+        - "Point B and C at 0° with A and all three arrows line up. That is zero sequence. Their sum is three times one arrow, not zero."
+  - question: "Why do we rotate some phase arrows before averaging them?"
+    terms:
+      - {term: "Sequence component", meaning: "The phase-A part of one of the three patterns. Its phase-B and phase-C parts follow by the rotations for that pattern."}
+      - {term: "Rotation a = 1∠120°", meaning: "Multiplication by a turns an arrow 120° counterclockwise. Multiplication by a² turns it 240°, equivalent to −120°."}
+      - {term: "Transform", meaning: "Extract the positive, negative, and zero parts from the three original phase phasors."}
+      - {term: "Reconstruct", meaning: "Rotate the sequence components back to the proper phase positions and add them to recover the original phasors."}
+    starter:
+      title: "Align three one-ampere arrows"
+      setup: "Let the phase currents be 1∠0°, 1∠−120°, and 1∠+120° A, in A–B–C order."
+      question: "What happens if you average the arrows as drawn, and if you first rotate B by +120° and C by +240°?"
+      steps:
+        - "As drawn, the three arrows spaced by 120° sum to zero. Their direct average is the zero-sequence current, I₀ = 0."
+        - "The rotations put B at 0° and C at 360°, the same direction as A. The average is now 1∠0° A. This is the positive-sequence current."
+    follow_up:
+      title: "Break one phase current into three parts, then put it back"
+      setup: "Phase A carries 3∠0° A; phases B and C carry no current."
+      question: "What are I₀, I₁, and I₂, and how can all three be nonzero when phase B is open?"
+      steps:
+        - "In all three transform sums, only phase A contributes. Each component is 3/3 = 1∠0° A."
+        - "The three contributions to A add to 3 A. In B the contributions are 1, a², and a amperes. They are 120° apart and cancel. Phase C cancels for the same reason. A nonzero component is not itself a current in a physical phase."
+  - question: "Why can one sequence have a nonzero voltage but carry no current?"
+    terms:
+      - {term: "Sequence network", meaning: "A one-phase model for one pattern. It includes the source, impedance, and current path that apply to that pattern."}
+      - {term: "Sequence impedance Z₁, Z₂, Z₀", meaning: "The opposition a device presents to positive, negative, or zero sequence. Do not assume the three are equal."}
+      - {term: "Closed return path", meaning: "A complete route for current to flow back to where it began. Voltage alone cannot drive current through an open circuit."}
+      - {term: "Balanced passive network", meaning: "A network of symmetrically modeled parts such as lines and impedances, with no source in the parts themselves. Its separate sequence models can be solved one at a time."}
+    starter:
+      title: "Solve two closed circuits and spot one open circuit"
+      setup: "A toy source has sequence voltages V₁ = 10 V, V₂ = 2 V, and V₀ = 3 V, all at 0°. The positive and negative circuits are closed and each has 2 Ω resistance. The zero-sequence circuit is open."
+      question: "Which sequence currents flow?"
+      steps:
+        - "Use Ohm's law in each closed circuit: I₁ = 10/2 = 5 A and I₂ = 2/2 = 1 A."
+        - "The zero-sequence circuit has no return, so I₀ = 0 even though V₀ is 3 V. Check the connection before dividing by an impedance."
+  - question: "What can flow in the neutral of a wye, and what can flow inside a delta without leaving through its terminals?"
+    terms:
+      - {term: "Grounded wye", meaning: "A wye connection whose neutral is connected to ground, directly or through an impedance. Zero-sequence current still requires a complete circuit back to its source."}
+      - {term: "Neutral current", meaning: "For a return arrow out of the neutral, the phasor sum of the three incoming line currents. For equal in-phase currents it is 3I₀."}
+      - {term: "Neutral impedance Zn", meaning: "The impedance in the common return. In the per-phase zero-sequence model it appears as 3Zn because it carries 3I₀."}
+      - {term: "Delta circulation", meaning: "Current can travel around the closed winding loop while no zero-sequence current enters or leaves the delta line terminals."}
+    starter:
+      title: "Add three currents at the neutral"
+      setup: "Three in-phase currents of 1 A each enter a wye load. Their return is through a 2 Ω resistor connected to the neutral."
+      question: "What is the resistor current, and what resistor value would give the same drop if the model used only one of the 1 A phase currents?"
+      steps:
+        - "The neutral carries 1 + 1 + 1 = 3 A. The voltage drop is 3 × 2 = 6 V."
+        - "To get 6 V with 1 A in the per-phase model, use 6 Ω, which is 3Zn. The physical resistor is still 2 Ω."
+    follow_up:
+      title: "Subtract two equal voltages at a delta terminal"
+      setup: "Apply a 5∠0° V zero-sequence voltage to each line terminal of an isolated delta load, all relative to the same reference."
+      question: "What voltage is applied across one delta branch, and does this applied voltage drive line current?"
+      steps:
+        - "The A–B branch sees the difference VA − VB = 5 − 5 = 0 V. The other two branches also see zero."
+        - "This common external voltage drives no delta line current. That does not rule out current circulating inside a closed transformer delta when a voltage is induced in its windings."
+
+unsymmetrical-faults:
+  - question: "What can we reduce before choosing how a fault joins the phases?"
+    terms:
+      - {term: "Unsymmetrical fault", meaning: "A fault that affects the three phases differently, such as one phase touching ground or two phases touching one another."}
+      - {term: "Fault terminals", meaning: "The conductors or ground point connected by the fault. Draw them before choosing a sequence connection."}
+      - {term: "Boundary condition", meaning: "A voltage or current relationship forced by that connection. For example, a bolted short between B and C makes their voltages equal at the fault."}
+      - {term: "Driving-point sequence impedance", meaning: "The equivalent impedance looking back from the fault bus in one sequence at a time. The fault type determines how these equivalents are connected."}
+      - {term: "Balanced prefault model", meaning: "A model of the system before the fault with equal phase magnitudes in A–B–C order. Only positive sequence has an independent prefault source in this model."}
+    starter:
+      title: "Reduce one sequence before joining it to the others"
+      setup: "In the positive-sequence diagram, two j0.20 p.u. paths connect the prospective fault bus to the same reference after the ideal voltage sources are replaced by shorts for the impedance calculation."
+      question: "What positive-sequence impedance is seen from the bus? Is that enough to solve a phase-to-ground fault?"
+      steps:
+        - "The two equal paths share both endpoints, so they are in parallel. Their equivalent is half of either one: j0.10 p.u."
+        - "That is Z₁ only. Reduce Z₂ and Z₀ in their own diagrams. Then use which phases touch and whether they touch ground to decide how the three equivalents connect."
+  - question: "Why do all three sequence circuits carry equal current for a phase-A-to-ground fault?"
+    terms:
+      - {term: "Single line-to-ground fault (A–ground)", meaning: "Only phase A connects to ground. In the fault branch, phases B and C contribute no current."}
+      - {term: "Sequence current", meaning: "One of the three components I₀, I₁, and I₂. The physical phase-A current is their sum."}
+      - {term: "Bolted and resistive faults", meaning: "A bolted fault is modeled with zero impedance at the contact. A resistive fault has a voltage drop equal to its current times its resistance."}
+      - {term: "Series sequence connection", meaning: "The three models are connected end to end for this fault because they carry equal sequence currents. This does not mean the physical phase wires are in series."}
+    starter:
+      title: "Find the three parts of a simple ground-fault current"
+      setup: "A toy balanced source has Vprefault = 1∠0° p.u. With a bolted A-to-ground fault, use X₁ = 0.20, X₂ = 0.20, and X₀ = 0.60 p.u. and ignore resistance."
+      question: "What current flows in one sequence? What current flows into the actual fault?"
+      steps:
+        - "Only A enters the fault. Transforming [Ia, 0, 0] gives I₀ = I₁ = I₂ = Ia/3, so use one series path of j(0.20 + 0.20 + 0.60) = j1.00 p.u."
+        - "The source drives 1/(j1.00) = −j1.00 p.u. in each sequence. Phase A carries their sum, −j3.00 p.u., with magnitude 3.00 p.u."
+    follow_up:
+      title: "Use the same fault with a resistance in the contact"
+      setup: "Keep the 1∠0° p.u. source and j1.00 p.u. series path from the starter. Add 0.25 p.u. of physical resistance between A and ground."
+      question: "How much resistance enters the sequence path, and how does the current magnitude change?"
+      steps:
+        - "The physical resistance carries Ia, which is three times one sequence current. Its voltage drop is 0.25 × Ia = (3 × 0.25) × I₀. So the series path uses 0.75 + j1.00 p.u."
+        - "The path magnitude is √(0.75² + 1.00²) = 1.25 p.u. Each sequence carries 1/1.25 = 0.80 p.u. in magnitude, and phase A carries 3 × 0.80 = 2.40 p.u., less than the bolted case."
+  - question: "What changes when the same two faulted phases also touch ground?"
+    terms:
+      - {term: "Line-to-line fault (B–C)", meaning: "B and C touch with no path to ground at the fault. For a bolted connection, Vb = Vc there, and the B and C fault currents are equal and opposite."}
+      - {term: "Double line-to-ground fault", meaning: "Two phases touch ground at the fault. For a bolted B–C-to-ground connection, Vb = Vc = 0 at that point."}
+      - {term: "Fault-current reference", meaning: "An arrow chosen into the fault for each phase. A negative value on that reference means current goes the opposite way."}
+      - {term: "Ground return", meaning: "A path carrying the net current from the phase wires at the fault. Its current phasor is Ia + Ib + Ic = 3I₀."}
+    starter:
+      title: "Compare a two-phase short with and without ground"
+      setup: "Suppose a bolted B–C fault without ground has fault-current phasors of +4 A in B and −4 A in C on the same real axis, with arrows into the fault. Phase A does not enter the fault."
+      question: "What is I₀ here? If B and C are also bolted to ground, which voltage condition changes?"
+      steps:
+        - "For B–C, I₀ = (0 + 4 − 4)/3 = 0 A. Current entering through B leaves through C; none returns through ground."
+        - "In B–C without ground the two voltages are equal, but not necessarily zero. When both are bolted to ground, Vb = Vc = 0. The ground can take a nonzero sum, so B and C need not carry opposite currents."
+  - question: "How can we check the faulted phase and still find a nonzero voltage at a different bus?"
+    terms:
+      - {term: "Phase voltage reconstruction", meaning: "Add the three sequence voltage contributions after applying the correct rotations for the desired phase. Phase A needs no rotations."}
+      - {term: "Faulted and remote buses", meaning: "The faulted bus contains the short. A remote bus is another node; the short does not directly fix its voltage."}
+      - {term: "Transfer impedance", meaning: "The Zbus entry from the fault-bus column and remote-bus row, for the sequence being calculated."}
+      - {term: "Boundary check", meaning: "Use the reconstructed phase results to check the physical connection. For a bolted A-to-ground fault, Va must be zero at the faulted bus."}
+    starter:
+      title: "Reconstruct phase A and check the short"
+      setup: "At a faulted bus, the calculated sequence voltages are V₀ = −0.20, V₁ = +0.80, and V₂ = −0.60 p.u., all expressed as signed real values on the same reference."
+      question: "Find Va. Is this consistent with a bolted A-to-ground fault?"
+      steps:
+        - "For A, just add the three sequence phasors: Va = −0.20 + 0.80 − 0.60 = 0 p.u."
+        - "That is the expected voltage at a bolted phase-A-to-ground connection. It does not give Vb or Vc: those require different rotations before adding."
+    follow_up:
+      title: "Calculate one sequence voltage away from the fault"
+      setup: "Consider only the positive-sequence model. The remote bus starts at 1∠0° p.u. Its transfer impedance to the fault is j0.10 p.u., and the positive-sequence current into the fault is −j2.00 p.u."
+      question: "What is the remote positive-sequence voltage during the fault?"
+      steps:
+        - "Multiply the transfer entry by the fault current: (j0.10)(−j2.00) = 0.20 p.u. This is the amount to subtract from the prefault voltage."
+        - "The remote positive-sequence voltage is 1.00 − 0.20 = 0.80 p.u. For an unsymmetrical fault, apply the same method to the other sequence models before reconstructing the phase voltages."

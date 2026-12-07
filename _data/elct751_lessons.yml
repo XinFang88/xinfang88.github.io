@@ -305,10 +305,6 @@ sequence-networks:
     - Decide whether grounding and transformer connections allow zero-sequence current.
   topics:
     - title: Three patterns, one phase set
-      figure:
-        file: sequence-patterns.png
-        alt: In positive sequence B lags A by 120 degrees and C leads by 120. In negative sequence B and C swap. In zero sequence all three phasors point together.
-        caption: Compare phase order first. Equal amplitudes alone do not distinguish positive, negative, and zero sequence.
       text: >
         With positive phase order ABC, the phase-B phasor lags phase A by 120° and C leads A by
         120°. Negative sequence reverses that order. In zero sequence the three phasors are equal
