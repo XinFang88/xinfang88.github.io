@@ -24,6 +24,8 @@ introduction:
         text: "Treat everything joined by a closed, ideal connection as a common electrical node. Show each change of voltage level across a transformer branch."
       - label: "Read connectivity before calculating"
         text: "Trace a continuous path to the load. An open switch interrupts the path, even if it is still drawn on the map."
+      - label: "Check which AC systems run together"
+        text: "Early AC systems used a variety of frequencies, including 25 Hz. Modern 50 Hz and 60 Hz systems use different cycle lengths, and two areas with the same nominal frequency need not be in synchronism."
   - title: "Choose a model from the output you need"
     steps:
       - label: "Start with the operating point"

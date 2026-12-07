@@ -3,7 +3,7 @@
   group: Network foundations
   title: Power system overview
   deck: c1
-  summary: Trace power from generators to customers and reduce a three-phase network to a one-line diagram.
+  summary: Follow the grid from Pearl Street to modern interconnections, and use historical cases to connect equipment, engineering studies, and operation.
   concept: A one-line diagram identifies the buses, equipment, and connections needed for a study. The same diagram can support several studies, but the model changes with the question. A steady-state voltage study needs operating loads and controls; a fault study additionally needs source and branch impedances.
   example_source: "Chapter 1, Pumped Storage Hydro Power Plant"
   example: The Raccoon Mountain case shows how one plant can serve two roles. When pumping, it draws electrical power to move water to the upper reservoir. When generating, water flows back downhill through a turbine and the plant injects power into the grid.

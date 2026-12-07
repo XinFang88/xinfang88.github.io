@@ -16,6 +16,7 @@ GARNET, TEAL, BLUE = "#73000a", "#00736a", "#2d5578"
 INK, MUTED, LINE = "#222429", "#535a60", "#d7dee2"
 PAPER, PALE_BLUE, PALE_RED = "#f7f8f9", "#eff5f8", "#f8eded"
 OUT = Path(__file__).resolve().parents[1] / "assets" / "images" / "elct751"
+GENERATION_DATA = OUT.parents[1] / "data" / "elct751" / "us-generation-1949-2024.csv"
 
 
 def canvas():
@@ -50,12 +51,12 @@ def label(ax, x, y, text, **kwargs):
     ax.text(x, y, text, ha="center", va="center", **kwargs)
 
 
-def box(ax, x, y, width, height, text, fill=PAPER):
+def box(ax, x, y, width, height, text, fill=PAPER, *, fontsize=None):
     ax.add_patch(FancyBboxPatch(
         (x, y), width, height, boxstyle="round,pad=0.03,rounding_size=0.08",
         facecolor=fill, edgecolor=LINE, linewidth=1.4,
     ))
-    label(ax, x + width / 2, y + height / 2, text, weight="semibold")
+    label(ax, x + width / 2, y + height / 2, text, weight="semibold", fontsize=fontsize)
 
 
 def pumped_storage():
@@ -659,6 +660,103 @@ def feeder_drop_components():
     return fig
 
 
+def early_dc_and_ac():
+    fig, ax = diagram()
+    ax.text(.25, 4.58, "1882: local DC service", weight="semibold", color=GARNET)
+    box(ax, .25, 2.99, 2.21, .94, "Central station\n100 V DC", PALE_RED)
+    arrow(ax, (2.46, 3.46), (7.34, 3.46), GARNET)
+    label(ax, 4.9, 3.84, "Short, low-voltage feeder", color=GARNET)
+    box(ax, 7.34, 2.99, 2.38, .94, "Nearby lamps", PALE_RED)
+    ax.text(.25, 2.32, "1885–86: AC transformation", weight="semibold", color=BLUE)
+    for x, width, text in [
+        (.25, 1.55, "AC\nsource"), (2.14, 1.57, "Step-up\ntransformer"),
+        (4.05, 1.86, "High-voltage\nfeeder"), (6.25, 1.57, "Step-down\ntransformer"),
+        (8.16, 1.56, "Customer\nload"),
+    ]:
+        box(ax, x, .83, width, 1.02, text, PALE_BLUE, fontsize=13)
+    for a, b in [(1.8, 2.14), (3.71, 4.05), (5.91, 6.25), (7.82, 8.16)]:
+        arrow(ax, (a, 1.34), (b, 1.34), BLUE)
+    label(ax, 5, .34, "Lower current for the same transferred power", color=BLUE)
+    return fig
+
+
+def generation_data():
+    # EIA Monthly Energy Review, Table 7.2a. Annual series converted to TWh.
+    return np.genfromtxt(GENERATION_DATA, delimiter=",", names=True)
+
+
+def us_net_generation_history():
+    data = generation_data()
+    years, total = data["year"], data["total_twh"]
+    fig, ax = plot("Year", "U.S. net generation (TWh)")
+    ax.axvspan(1973, 1974.99, color=GARNET, alpha=.16)
+    ax.plot(years, total, color=BLUE, lw=3)
+    for year, offset, align in [(1949, (8, 45), "left"), (1972, (-7, 9), "right"), (2024, (-5, 10), "right")]:
+        value = total[years == year][0]
+        ax.scatter(year, value, color=BLUE, s=40, zorder=3)
+        ax.annotate(f"{value:,.0f} TWh", (year, value), xytext=offset, textcoords="offset points", ha=align, color=BLUE)
+    ax.annotate("1973–74 oil embargo", (1973.9, 2460), xytext=(1951, 3170), color=GARNET,
+                arrowprops={"arrowstyle": "-", "color": GARNET, "lw": 1.3})
+    ax.set(xlim=(1947, 2026), ylim=(0, 4800), xticks=[1949, 1960, 1972, 1989, 2000, 2010, 2024])
+    return fig
+
+
+def us_generation_source_trends():
+    all_years = generation_data()
+    data = all_years[all_years["year"] >= 1989]
+    fig, ax = plot("Year", "Annual net generation (TWh)")
+    for title, values, color, style in [
+        ("Coal", data["coal_twh"], GARNET, "-"),
+        ("Natural gas", data["gas_twh"], BLUE, "-"),
+        ("Nuclear", data["nuclear_twh"], "#86530e", "--"),
+        ("Wind + utility-scale solar", data["wind_twh"] + data["solar_twh"], TEAL, "-."),
+    ]:
+        ax.plot(data["year"], values, label=title, color=color, ls=style, lw=2.8)
+    ax.set(xlim=(1989, 2024), ylim=(0, 2320), xticks=[1989, 1995, 2000, 2005, 2010, 2015, 2020, 2024])
+    ax.legend(loc="lower center", bbox_to_anchor=(.5, 1.02), ncols=2, fontsize=13, frameon=False)
+    return fig
+
+
+def grid_interconnections_concept():
+    fig, ax = diagram()
+    box(ax, .36, 2.68, 2.98, 1.03, "Western\nsynchronous AC area", PALE_BLUE)
+    box(ax, 6.66, 2.68, 2.98, 1.03, "Eastern\nsynchronous AC area", PALE_BLUE)
+    box(ax, 3.51, .83, 2.98, 1.03, "ERCOT\nseparate AC area", PALE_RED)
+    label(ax, 5, 4.29, "Three major U.S. interconnections", weight="semibold")
+    arrow(ax, (3.34, 3.18), (6.66, 3.18), TEAL, style="<->", linestyle="--")
+    label(ax, 5, 2.73, "Controlled DC tie", color=TEAL, fontsize=13)
+    label(ax, 5, .36, "Schematic only; not all ties are shown", color=MUTED)
+    return fig
+
+
+def illustrative_outage_loading():
+    fig, ax = plot("", "Transfer on each line (MW)")
+    x = np.arange(2)
+    normal = ax.bar(x - .18, [50, 50], width=.34, color=BLUE, label="Both lines in service")
+    outage = ax.bar(x + .18, [0, 100], width=.34, color=GARNET, label="Line A open")
+    ax.axhline(70, color=MUTED, lw=1.5, ls="--", label="Example limit: 70 MW")
+    ax.bar_label(normal, labels=["50", "50"], padding=3)
+    ax.bar_label(outage, labels=["", "100"], padding=3)
+    ax.set(xticks=x, xticklabels=["Line A", "Line B"], ylim=(0, 131), yticks=[0, 25, 50, 75, 100, 125])
+    ax.xaxis.grid(False)
+    ax.legend(loc="upper center", fontsize=12, ncols=2, frameon=True)
+    return fig
+
+
+def pumped_storage_energy_balance():
+    fig, ax = plot("", "Energy per cycle (MWh)")
+    charge = ax.bar(0, 200, width=.53, color=BLUE)
+    ax.bar(1, 160, width=.53, color=TEAL)
+    ax.bar(1, 40, bottom=160, width=.53, color=GARNET)
+    ax.bar_label(charge, labels=["200 MWh drawn"], padding=4, color=BLUE)
+    label(ax, 1, 80, "160 MWh\nreturned", color="white", weight="semibold")
+    label(ax, 1, 180, "40 MWh lost", color="white", weight="semibold")
+    ax.set(xlim=(-.6, 1.6), ylim=(0, 234), xticks=[0, 1],
+           xticklabels=["Pumping input", "Returned + lost"], yticks=[0, 50, 100, 150, 200])
+    ax.xaxis.grid(False)
+    return fig
+
+
 def main():
     plt.rcParams.update({
         "font.size": 15, "axes.labelcolor": INK, "text.color": INK,
@@ -676,6 +774,8 @@ def main():
         voltage_transfer_current, rl_branch_power, motor_bank_power_triangle, three_zone_conversion,
         fault_contributions, open_phase_sequence, compare_fault_phases, classical_machine_model,
         lecture_critical_clearing, distance_relay_locus, feeder_drop_components,
+        early_dc_and_ac, us_net_generation_history, us_generation_source_trends,
+        grid_interconnections_concept, illustrative_outage_loading, pumped_storage_energy_balance,
     )
     by_name = {make.__name__.replace("_", "-"): make for make in figures}
     parser = ArgumentParser(description=__doc__)

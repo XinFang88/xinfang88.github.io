@@ -1,0 +1,39 @@
+{% for case in include.cases %}
+  <section id="{{ case.id }}" class="elct-history-case" aria-labelledby="{{ case.id }}-title">
+    <h3 id="{{ case.id }}-title">{{ case.title | escape }}</h3>
+    {% for paragraph in case.paragraphs %}<p>{{ paragraph | escape }}</p>{% endfor %}
+    {% if case.events %}
+      <ol class="elct-history-events" aria-label="Selected events on August 14, 2003">
+        {% for row in case.events %}
+          <li><strong>{{ row.time | escape }}</strong><span>{{ row.event | escape }}</span></li>
+        {% endfor %}
+      </ol>
+    {% endif %}
+    {% if case.figure %}
+      {% include elct751-figure.html kind='history' title=case.title figure=case.figure %}
+    {% endif %}
+    {% if case.archival %}
+      <figure class="elct-history-archive">
+        <div class="elct-history-panels">
+          {% for panel in case.archival.panels %}
+            <div>
+              <img src="{{ '/assets/images/elct751/' | append: panel.file | relative_url }}" width="{{ panel.width }}" height="{{ panel.height }}"
+                alt="{{ panel.alt | escape }}" loading="lazy">
+              <span>{{ panel.label | escape }}</span>
+            </div>
+          {% endfor %}
+        </div>
+        <figcaption>{{ case.archival.caption | escape }}</figcaption>
+      </figure>
+    {% endif %}
+    {% if case.sources %}
+      <ul class="elct-history-sources" aria-label="Sources and resources">
+        {% for source in case.sources %}
+          {% assign link = source.url %}
+          {% if source.path %}{% assign link = source.path | relative_url %}{% endif %}
+          <li><a href="{{ link | escape }}">{{ source.label | escape }}</a></li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+  </section>
+{% endfor %}

@@ -153,6 +153,22 @@
 .elct-example-reference { margin: .85em 0 1.15em; }
 .elct-walkthrough h2 { scroll-margin-top: 75px; }
 .elct-walkthrough .elct-steps > li { margin-bottom: .65em; }
+.elct .elct-history-case { margin-top: 1.4em; padding-top: .9em; border-top: 1px solid var(--course-line); scroll-margin-top: 75px; }
+.elct .elct-history-case h3 { margin: 0 0 .7em; }
+.elct .elct-history-events { padding-left: 0; margin: 0 0 1em; list-style: none; }
+.elct-history-events li { display: grid; grid-template-columns: 9.8rem minmax(0, 1fr); gap: .65em; padding: .45em 0; border-bottom: 1px solid var(--course-line); }
+.elct-history-events strong { font-variant-numeric: tabular-nums; }
+.elct .elct-history-archive { display: block; margin: 1rem 0; }
+.elct-history-panels { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.elct .elct-history-panels img { display: block; width: 100%; height: auto; margin-bottom: .3em; border-radius: 4px; }
+.elct-history-panels span { font-weight: 650; font-size: .86rem; }
+.elct .elct-history-archive figcaption { margin-top: .55em; color: var(--course-muted); font-size: .85rem; }
+.elct .elct-history-sources { display: flex; flex-wrap: wrap; gap: .3em 1.1em; padding: 0; margin: .8em 0 1.1em; font-size: .85rem; list-style: none; }
+.elct .elct-history-sources li { margin: 0; }
+@media (max-width: 540px) {
+  .elct-history-events li { grid-template-columns: minmax(0, 1fr); gap: .1em; }
+  .elct-history-panels { grid-template-columns: minmax(0, 1fr); }
+}
 .elct-formula { padding: .6em .85em; border-left: 3px solid var(--course-garnet); background: var(--course-paper); }
 .elct-steps { padding-left: 1.4em; }
 .elct .elct-takeaway { margin-top: 1em; padding-left: .85em; border-left: 3px solid var(--course-garnet); }

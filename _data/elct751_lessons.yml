@@ -7,6 +7,7 @@ introduction:
       alt: During pumping, water travels from the lower reservoir to the upper reservoir. During generation, it travels in the opposite direction.
       caption: Pumping draws electricity from the grid; generation returns electricity as the water flows downhill.
   objectives:
+    - Explain how the early DC and AC systems shaped grid development, and read historical generation data.
     - Trace the path from bulk generation to a customer and identify where voltage levels change.
     - Read a one-line diagram and distinguish a physical asset from its study model.
     - Choose between a load-flow, short-circuit, and stability study.
@@ -38,16 +39,12 @@ introduction:
         differently. The course slides introduce PowerWorld and ANDES as examples of tools that
         implement power-system studies.
     - title: Dispatch, storage, and grid operation
-      figure:
-        file: hvdc-link.png
-        alt: Power passes from the sending AC system through an AC-to-DC converter, along a DC line, and through a DC-to-AC converter into the receiving system.
-        caption: In a point-to-point HVDC link, the converters transfer power without a direct AC connection between the two terminal buses.
       text: >
         Scheduling decides when equipment should run; real-time operation responds to actual demand
         and disturbances. Storage can be either a load or a source, depending on its operating
         mode. Its energy limit matters over hours, whereas a study of the operating point at one
-        instant may treat its power injection as given. HVDC links likewise require converter
-        models rather than the same branch model used for an AC line.
+        instant may treat its power injection as given. An operator also checks whether a schedule
+        can be carried by the actual transmission network.
   steps:
     - Identify the plant's grid connection and choose positive real power to mean injection into the grid.
     - In pumping mode, the grid drives the pump and the upper reservoir stores energy, so the bus injection is negative.

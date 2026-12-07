@@ -86,6 +86,10 @@ layout: default
         </figure>
       {% endif %}
       {% if walkthrough %}{% include elct751-walkthrough.html guide=walkthrough %}{% endif %}
+      {% if page.module_id == 'introduction' %}
+        {% assign module1 = site.data.elct751_module1[topic_index] %}
+        {% include elct751-module1-cases.html cases=module1.cases %}
+      {% endif %}
       {% if topic.figure and topic.equal_area_simulation %}
         {% include elct751-figure.html kind='concept' title=topic.title figure=topic.figure %}
       {% endif %}

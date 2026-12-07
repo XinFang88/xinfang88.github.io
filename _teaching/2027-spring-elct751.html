@@ -152,6 +152,17 @@ comments: false
             {% endfor %}</ol>
           </nav>
           <p>{{ module.concept | escape }}</p>
+          {% if module.id == 'introduction' %}
+            <h3>Historical cases and figures</h3>
+            <ul class="elct-history-index">
+              {% for reading in site.data.elct751_module1 %}
+                {% assign number = forloop.index %}
+                {% for case in reading.cases %}
+                  <li><a href="{{ course_path }}{{ module.id }}/{{ number }}/#{{ case.id }}">{{ case.title | escape }}</a></li>
+                {% endfor %}
+              {% endfor %}
+            </ul>
+          {% endif %}
           {% if lesson.reference %}<p class="elct-example-source">Reference: <a href="{{ lesson.reference.url | escape }}">{{ lesson.reference.title | escape }}</a></p>{% endif %}
         </section>
         <section class="elct-lesson" aria-labelledby="{{ module.id }}--example">
