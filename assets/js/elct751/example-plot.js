@@ -1,7 +1,6 @@
 import { number } from './example-models.js';
+import { createPlotFrame } from './plot-frame.js';
 
-const ns = 'http://www.w3.org/2000/svg';
-const height = 248;
 export const plotColors = { blue: '#2d5578', green: '#146559', red: '#8b2332', muted: '#535a60' };
 
 function ticks(values, includeZero = true) {
@@ -33,64 +32,32 @@ function logTicks(values) {
 }
 
 export function renderExamplePlot(host, chart, summary) {
-  const width = Math.max(250, host.clientWidth);
-  const left = 46;
-  const right = width - 19;
-  const top = 27;
-  const bottom = height - 45;
-  const svg = document.createElementNS(ns, 'svg');
-  svg.setAttribute('viewBox', `0 0 ${width} ${height}`);
-  svg.setAttribute('role', 'img');
-  svg.setAttribute('aria-label', `${chart.title}. ${chart.yLabel} by ${chart.xLabel}. ${summary}`);
-
-  function draw(tag, attrs, text) {
-    const child = document.createElementNS(ns, tag);
-    for (const [key, value] of Object.entries(attrs)) child.setAttribute(key, value);
-    if (text !== undefined) child.textContent = text;
-    svg.append(child);
-  }
-
   const categories = chart.labels;
   const series = chart.series;
   const points = categories ? [] : series.flatMap(item => item.points);
   const values = categories ? series.flatMap(item => item.values) : points.map(([, y]) => y);
   const guides = chart.guides ?? [];
   const logScale = chart.yScale === 'log';
-  const scale = logScale ? Math.log10 : value => value;
   const yTicks = logScale ? logTicks(values) : ticks([...values, ...guides], chart.includeZero ?? true);
   const xTicks = categories ? [] : chart.xTicks || ticks(points.map(([x]) => x));
-  const xMin = categories ? 0 : xTicks[0];
-  const xMax = categories ? categories.length : xTicks.at(-1);
-  const yMin = scale(yTicks[0]);
-  const yMax = scale(yTicks.at(-1));
-  const x = value => left + (right - left) * (value - xMin) / (xMax - xMin);
-  const y = value => bottom - (bottom - top) * (scale(value) - yMin) / (yMax - yMin);
-  const label = (text, px, py, anchor) => draw('text', { x: px, y: py, 'text-anchor': anchor }, text);
-
-  for (const tick of yTicks) {
-    draw('line', { x1: left, y1: y(tick), x2: right, y2: y(tick), class: tick === 0 ? 'elct-example-zero' : 'elct-example-grid' });
-    label(logScale ? tick.toExponential(0).replace('e+', 'e') : number(tick, 3), left - 7, y(tick) + 4, 'end');
-  }
-  if (categories) {
-    categories.forEach((category, index) => label(category, x(index + .5), bottom + 18, 'middle'));
-  } else {
-    for (const tick of xTicks) {
-      draw('line', { x1: x(tick), y1: top, x2: x(tick), y2: bottom, class: 'elct-example-grid' });
-      label(number(tick, 3), x(tick), bottom + 18, 'middle');
-    }
-  }
-  label(chart.yLabel, left, 14, 'start');
-  label(chart.xLabel, (left + right) / 2, height - 4, 'middle');
+  const { x, y, draw, show } = createPlotFrame(host, {
+    description: `${chart.title}. ${chart.yLabel} by ${chart.xLabel}. ${summary}`,
+    xLabel: chart.xLabel, yLabel: chart.yLabel, xTicks, yTicks, categories,
+    formatX: tick => number(tick, 3),
+    formatY: tick => logScale ? tick.toExponential(0).replace('e+', 'e') : number(tick, 3),
+    scaleY: logScale ? Math.log10 : undefined,
+    gridClass: 'elct-example-grid', zeroClass: 'elct-example-zero',
+  });
 
   if (categories) {
-    const groupWidth = (right - left) / categories.length;
+    const groupWidth = x(1) - x(0);
     const barWidth = Math.min(60, groupWidth * .7 / series.length);
     series.forEach((item, seriesIndex) => item.values.forEach((value, index) => {
       const anchor = x(index + .5) + (seriesIndex - series.length / 2) * barWidth;
       draw('rect', { x: anchor + 1, y: Math.min(y(0), y(value)), width: barWidth - 2,
         height: Math.abs(y(value) - y(0)), fill: plotColors[item.tone], 'data-plot-mark': 'bar' });
     }));
-    for (const guide of guides) draw('line', { x1: left, x2: right, y1: y(guide), y2: y(guide),
+    for (const guide of guides) draw('line', { x1: x(0), x2: x(categories.length), y1: y(guide), y2: y(guide),
       stroke: plotColors.muted, 'stroke-dasharray': '5 4', 'data-plot-mark': 'guide' });
   } else {
     for (const item of series) {
@@ -115,5 +82,5 @@ export function renderExamplePlot(host, chart, summary) {
       }
     }
   }
-  host.replaceChildren(svg);
+  show();
 }

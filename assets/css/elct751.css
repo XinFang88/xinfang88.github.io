@@ -144,9 +144,9 @@
 .elct .elct-example-result[data-warning] { border-color: #98500c; background: #fff2e3; }
 .elct .elct-example-toggle { display: flex; align-items: center; gap: .5rem; min-height: 2.75rem; }
 .elct .elct-example-toggle input { accent-color: var(--course-garnet); margin: 0; }
-.elct-example-chart { height: 248px; min-width: 0; }
-.elct-example-chart svg { display: block; width: 100%; height: 100%; }
-.elct-example-chart text { fill: var(--course-muted); font-size: 13px; }
+.elct-example-chart, .elct-ea-chart { height: 268px; min-width: 0; font-size: 1rem; }
+.elct :is(.elct-example-chart, .elct-ea-chart) svg { display: block; width: 100%; height: 100%; }
+.elct :is(.elct-example-chart, .elct-ea-chart) text { fill: var(--course-muted); }
 .elct-example-grid { stroke: var(--course-line); }
 .elct-example-zero { stroke: var(--course-muted); }
 .elct .elct-example-legend { display: flex; flex-wrap: wrap; gap: .2em 1em; margin: .35em 0 .75em; padding: 0; font-size: var(--course-detail-size); list-style: none; }
@@ -247,9 +247,32 @@
 .elct-figure { margin: 1.2em 0; }
 .elct-figure img { display: block; width: min(100%, 38rem); height: auto; }
 .elct .elct-figure figcaption { margin-top: .3em; color: var(--course-muted); font-size: var(--course-detail-size); }
-.elct-course-figure { width: min(100%, 40rem); }
+.elct-course-figure { width: min(100%, 44rem); }
 .elct-course-figure img { width: 100%; border: 1px solid var(--course-line); }
-.elct-course-figure figcaption a { display: inline-block; }
+.elct-course-figure figcaption a { display: inline-flex; align-items: center; min-height: 44px; }
+.elct-figure-dialog {
+  box-sizing: border-box;
+  width: min(calc(100% - 24px), 72rem);
+  height: min(86dvh, 48rem);
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  border: 1px solid var(--course-line);
+  border-radius: 6px;
+  background: white;
+  color: var(--course-ink);
+}
+.elct-figure-dialog[open] { display: grid; grid-template-rows: auto minmax(0, 1fr); }
+.elct-figure-dialog::backdrop { background: rgb(16 25 30 / .75); }
+.elct-figure-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .4rem .8rem; padding: .55rem .7rem; border-bottom: 1px solid var(--course-line); }
+.elct .elct-figure-toolbar h2 { flex: 1 1 16rem; margin: 0; font-size: 1.1rem; overflow-wrap: anywhere; }
+.elct-figure-tools { display: flex; flex-wrap: wrap; gap: 5px; }
+.elct .elct-figure-tools button { width: 44px; min-height: 44px; padding: 0; font-size: 1rem; }
+.elct .elct-figure-tools [aria-pressed="true"] { background: var(--course-tint); border-color: var(--course-garnet); }
+.elct .elct-figure-tools button:disabled { opacity: .45; cursor: default; }
+.elct-figure-scroll { overflow: auto; overscroll-behavior: contain; background: var(--course-paper); }
+.elct .elct-figure-scroll:focus-visible { outline-offset: -3px; }
+.elct .elct-figure-scroll img { display: block; width: 100%; max-width: none; height: auto; transition: none; }
 .elct-video-cases h2 { scroll-margin-top: 75px; }
 .elct-video-case { display: block; margin: 1.2em 0; }
 .elct-video-case video { box-sizing: border-box; display: block; width: 100%; height: auto; aspect-ratio: 5 / 3; border: 1px solid var(--course-line); }
@@ -277,9 +300,6 @@
 .elct-ea-values { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .55em .8em; margin: 1.1em 0 0; }
 .elct-ea-values dt { color: var(--course-muted); font-size: var(--course-detail-size); }
 .elct .elct-ea-values dd { margin: 0; font-weight: 700; font-variant-numeric: tabular-nums; }
-.elct-ea-chart { min-width: 0; height: 248px; }
-.elct-ea-chart svg { display: block; width: 100%; height: 100%; }
-.elct-ea-chart text { fill: var(--course-muted); font-size: 13px; }
 .elct-ea-chart .ea-grid { stroke: var(--course-line); }
 .elct-ea-chart .ea-fault { stroke: #a64718; stroke-width: 3; }
 .elct-ea-chart .ea-recovery { stroke: #146559; stroke-width: 3; }
@@ -310,6 +330,7 @@
   .elct h1 { font-size: 2rem; }
 }
 @media (max-width: 500px) {
+  .elct-course-figure img { width: calc(100% + 20px); max-width: none; margin-inline: -10px; }
   .elct-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .elct-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .elct-filters label:first-child { grid-column: 1 / -1; }

@@ -67,6 +67,7 @@ layout: default
 
 <link rel="stylesheet" href="{{ '/assets/css/elct751.css' | relative_url }}">
 <script src="{{ '/assets/js/elct751.js' | relative_url }}" defer></script>
+<script src="{{ '/assets/js/elct751/figure-viewer.js' | relative_url }}" defer></script>
 {% if exercise.check %}<script src="{{ '/assets/js/elct751-practice.js' | relative_url }}" defer></script>{% endif %}
 {% if topic.equal_area_simulation %}<script type="module" src="{{ '/assets/js/elct751/equal-area.js' | relative_url }}?v=2"></script>{% endif %}
 {% if walkthrough.example and example_lab %}<script type="module" src="{{ '/assets/js/elct751/example-lab.js' | relative_url }}"></script>{% endif %}
@@ -101,9 +102,12 @@ layout: default
         {% include elct751-figure.html kind='concept' title=topic.title figure=topic.figure %}
       {% endif %}
       {% if page.module_id == 'introduction' and page.submodule == 2 %}
-        <figure class="elct-figure">
-          <img src="{{ '/assets/images/elct751-one-line.svg' | relative_url }}" width="760" height="225" alt="A synchronous generator connects through a step-up transformer, a transmission line, and a step-down transformer to a load. Vertical bars mark the line buses.">
-          <figcaption>One-line diagram of a generator supplying a load through a transmission corridor.</figcaption>
+        {% assign one_line_url = '/assets/images/elct751-one-line.svg' | relative_url %}
+        <figure class="elct-figure elct-course-figure">
+          <img src="{{ one_line_url }}" width="760" height="225" alt="A synchronous generator connects through a step-up transformer, a transmission line, and a step-down transformer to a load. Vertical bars mark the line buses.">
+          <figcaption>One-line diagram of a generator supplying a load through a transmission corridor.
+            <a href="{{ one_line_url }}" data-elct-figure-title="Transmission corridor one-line diagram" aria-label="View full-size figure: Transmission corridor one-line diagram">View full-size figure</a>
+          </figcaption>
         </figure>
       {% endif %}
       {% if walkthrough %}{% include elct751-walkthrough.html guide=walkthrough %}{% endif %}
@@ -184,4 +188,5 @@ layout: default
       <a class="elct-secondary" href="{{ next_href }}" rel="next"><span>Next &rarr;</span><strong>{{ next_title | escape }}</strong></a>
     </nav>
   </article>
+  {% include elct751-figure-viewer.html %}
 </main>
