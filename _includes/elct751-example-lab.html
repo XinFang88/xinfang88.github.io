@@ -4,17 +4,26 @@
   <form>
     <div class="elct-inputs">
       {% for input in include.lab.inputs %}
-        <label>
-          {{ input.label | escape }}
-          <input type="number" name="{{ input.name }}" value="{{ input.value }}" min="{{ input.min }}" max="{{ input.max }}" step="{{ input.step }}" inputmode="decimal" required>
-        </label>
+        {% if input.type == 'checkbox' %}
+          <label class="elct-example-toggle"><input type="checkbox" name="{{ input.name }}"{% if input.checked %} checked{% endif %}> {{ input.label | escape }}</label>
+        {% else %}
+          <label>
+            {{ input.label | escape }}
+            <input type="number" name="{{ input.name }}" value="{{ input.value }}" min="{{ input.min }}" max="{{ input.max }}" step="{{ input.step }}" inputmode="decimal" required>
+          </label>
+        {% endif %}
       {% endfor %}
     </div>
     <button class="elct-secondary" type="reset">Reset inputs</button>
   </form>
   <p class="elct-example-result" data-example-result role="status" aria-atomic="true"></p>
-  <h4 data-example-plot-title></h4>
-  <div class="elct-example-chart" data-example-chart></div>
-  <ul class="elct-example-legend" data-example-legend aria-label="Plot legend" hidden></ul>
+  <div data-example-plots></div>
+  <template data-example-plot-template>
+    <div>
+      <h4 data-example-plot-title></h4>
+      <div class="elct-example-chart" data-example-chart></div>
+      <ul class="elct-example-legend" data-example-legend aria-label="Plot legend" hidden></ul>
+    </div>
+  </template>
   <ol class="elct-steps elct-calculation-steps" aria-label="Calculation steps" data-example-steps></ol>
 </div>

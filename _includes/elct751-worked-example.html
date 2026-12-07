@@ -9,7 +9,8 @@
     <ol class="elct-steps">{% for step in include.steps %}<li>{{ step | escape }}</li>{% endfor %}</ol>
   {% endcapture %}
   {% if include.lab %}
-    {% include elct751-example-lab.html lab=include.lab id=include.module_id %}
+    {% assign lab_id = include.lab.model | default: include.module_id %}
+    {% include elct751-example-lab.html lab=include.lab id=lab_id %}
     <details class="elct-example-reference" data-example-reference open>
       <summary>Original worked solution</summary>
       {{ solution }}

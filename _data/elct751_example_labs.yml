@@ -73,3 +73,73 @@ distribution:
     - {name: p, label: "Load real power (MW)", value: 1, min: 0.1, max: 2, step: 0.05}
     - {name: q, label: "Load reactive power (Mvar)", value: 0.5, min: 0, max: 1, step: 0.05}
     - {name: cap, label: "Capacitor rating (Mvar)", value: 0.3, min: 0, max: 1.3, step: 0.05}
+
+load-flow:
+  submodules:
+    - model: load-flow-admittance
+      assumption: "All three branches are in service, with series impedance only. R is resistance and X is reactance; both are in per unit."
+      inputs:
+        - {name: r12, label: "Line 1–2 R (p.u.)", value: 0.02, min: 0, max: 0.5, step: 0.005}
+        - {name: x12, label: "Line 1–2 X (p.u.)", value: 0.06, min: 0.02, max: 0.8, step: 0.005}
+        - {name: r13, label: "Line 1–3 R (p.u.)", value: 0.08, min: 0, max: 0.5, step: 0.005}
+        - {name: x13, label: "Line 1–3 X (p.u.)", value: 0.24, min: 0.02, max: 0.8, step: 0.005}
+        - {name: r23, label: "Line 2–3 R (p.u.)", value: 0.06, min: 0, max: 0.5, step: 0.005}
+        - {name: x23, label: "Line 2–3 X (p.u.)", value: 0.18, min: 0.02, max: 0.8, step: 0.005}
+    - model: load-flow-bus-limit
+      assumption: "Bus 1 stays at 1.04∠0°. Bus 3 demand stays at 0.90 + j0.35 p.u. The only generator limit in this lab is the reactive upper limit at bus 2."
+      inputs:
+        - {name: pg2, label: "Bus 2 real generation (p.u.)", value: 0.60, min: 0, max: 1.4, step: 0.01}
+        - {name: pd2, label: "Bus 2 real demand (p.u.)", value: 0.20, min: 0, max: 0.6, step: 0.01}
+        - {name: qd2, label: "Bus 2 reactive demand (p.u.)", value: 0.30, min: 0, max: 0.6, step: 0.01}
+        - {name: v2, label: "Bus 2 voltage target (p.u.)", value: 1.02, min: 0.95, max: 1.10, step: 0.005}
+        - {name: qmax, label: "Bus 2 generator reactive limit (p.u.)", value: 0.40, min: 0, max: 1.5, step: 0.01}
+    - model: load-flow-newton
+      assumption: "The bus 2 generator remains a PV bus (fixed real injection and voltage magnitude). The solver stops when the largest absolute power mismatch is below 10⁻⁸ p.u. or it reaches the update limit."
+      inputs:
+        - {name: pd3, label: "Bus 3 real demand (p.u.)", value: 0.90, min: 0, max: 3, step: 0.01}
+        - {name: qd3, label: "Bus 3 reactive demand (p.u.)", value: 0.35, min: 0, max: 2, step: 0.01}
+        - {name: initialVoltage, label: "Starting bus 3 voltage (p.u.)", value: 1, min: 0.35, max: 1.25, step: 0.01}
+        - {name: initialAngle, label: "Starting bus 3 angle (degrees)", value: 0, min: -80, max: 80, step: 1}
+        - {name: maxUpdates, label: "Maximum Newton updates", value: 12, min: 1, max: 20, step: 1}
+    - model: load-flow-branch
+      assumption: "Solve the AC network first, then inspect branch 1 to 3. The lossless shortcut uses the same solved angle difference and assumes both magnitudes are 1 p.u."
+      inputs:
+        - {name: pd3, label: "Bus 3 real demand (p.u.)", value: 0.90, min: 0, max: 1.8, step: 0.01}
+        - {name: qd3, label: "Bus 3 reactive demand (p.u.)", value: 0.35, min: 0, max: 1, step: 0.01}
+        - {name: p2, label: "Bus 2 net real injection (p.u.)", value: 0.40, min: -0.5, max: 1.4, step: 0.01}
+
+state-estimation:
+  submodules:
+    - model: state-estimation-predict
+      assumption: "Bus 1 is the zero-angle reference. The arithmetic uses radians; mrad on the controls means milliradians (1 mrad = 0.001 rad)."
+      inputs:
+        - {name: theta2, label: "Trial bus 2 angle (mrad)", value: -40, min: -200, max: 200, step: 1}
+        - {name: theta3, label: "Trial bus 3 angle (mrad)", value: -90, min: -200, max: 200, step: 1}
+        - {name: p12, label: "Measured 1–2 flow (p.u.)", value: 0.204, min: -0.5, max: 0.8, step: 0.001}
+        - {name: p23, label: "Measured 2–3 flow (p.u.)", value: 0.196, min: -0.5, max: 0.8, step: 0.001}
+        - {name: p13, label: "Measured 1–3 flow (p.u.)", value: 0.199, min: -0.5, max: 0.8, step: 0.001}
+        - {name: angle3, label: "Measured bus 3 angle (mrad)", value: -101, min: -200, max: 200, step: 1}
+    - model: state-estimation-fit
+      assumption: "The four meter errors are independent. Smaller standard deviation σ gives a meter more influence on the fitted angles."
+      inputs:
+        - {name: p12, label: "Measured 1–2 flow (p.u.)", value: 0.204, min: -0.5, max: 0.8, step: 0.001}
+        - {name: s12, label: "1–2 flow σ (p.u.)", value: 0.010, min: 0.001, max: 0.2, step: 0.001}
+        - {name: p23, label: "Measured 2–3 flow (p.u.)", value: 0.196, min: -0.5, max: 0.8, step: 0.001}
+        - {name: s23, label: "2–3 flow σ (p.u.)", value: 0.020, min: 0.001, max: 0.2, step: 0.001}
+        - {name: p13, label: "Measured 1–3 flow (p.u.)", value: 0.199, min: -0.5, max: 0.8, step: 0.001}
+        - {name: s13, label: "1–3 flow σ (p.u.)", value: 0.020, min: 0.001, max: 0.2, step: 0.001}
+        - {name: angle3, label: "Measured bus 3 angle (mrad)", value: -101, min: -200, max: 200, step: 1}
+        - {name: sAngle, label: "Bus 3 angle σ (mrad)", value: 4, min: 1, max: 100, step: 1}
+    - model: state-estimation-observability
+      assumption: "Select the available meters. The two 1–2 meters are separate readings of the same flow, so they have the same sensitivity to the bus angles."
+      inputs:
+        - {name: p12, label: "1–2 flow meter", type: checkbox, checked: true}
+        - {name: copy12, label: "Duplicate 1–2 flow meter", type: checkbox, checked: true}
+        - {name: p23, label: "2–3 flow meter", type: checkbox, checked: true}
+        - {name: p13, label: "1–3 flow meter", type: checkbox}
+        - {name: angle3, label: "Bus 3 angle meter", type: checkbox}
+    - model: state-estimation-residuals
+      assumption: "Compare the original 1–3 reading of 0.199 p.u. with a changed reading. Both fits use the selected 1–3 uncertainty; the other meters stay fixed."
+      inputs:
+        - {name: p13, label: "Changed 1–3 flow (p.u.)", value: 0.270, min: -0.5, max: 0.8, step: 0.001}
+        - {name: s13, label: "1–3 flow σ (p.u.)", value: 0.020, min: 0.001, max: 0.2, step: 0.001}

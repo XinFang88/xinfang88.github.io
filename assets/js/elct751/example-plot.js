@@ -4,9 +4,17 @@ const ns = 'http://www.w3.org/2000/svg';
 const height = 248;
 export const plotColors = { blue: '#2d5578', green: '#146559', red: '#8b2332', muted: '#535a60' };
 
-function ticks(values) {
-  const min = Math.min(0, ...values);
-  const max = Math.max(0, ...values) || (min === 0 ? 1 : 0);
+function ticks(values, includeZero = true) {
+  let min = Math.min(...values), max = Math.max(...values);
+  if (includeZero) {
+    min = Math.min(0, min);
+    max = Math.max(0, max) || (min === 0 ? 1 : 0);
+  }
+  if (min === max) {
+    const padding = Math.abs(min) * .01 || .01;
+    min -= padding;
+    max += padding;
+  }
   const rough = (max - min) / 4;
   const magnitude = 10 ** Math.floor(Math.log10(rough));
   const factor = [1, 2, 2.5, 5, 10].find(candidate => candidate >= rough / magnitude) || 10;
@@ -14,6 +22,14 @@ function ticks(values) {
   const first = Math.floor(min / step);
   const last = Math.ceil(max / step);
   return Array.from({ length: last - first + 1 }, (_, index) => (first + index) * step);
+}
+
+function logTicks(values) {
+  const lower = Math.floor(Math.log10(Math.min(...values)));
+  const upper = Math.max(lower + 1, Math.ceil(Math.log10(Math.max(...values))));
+  const step = Math.ceil((upper - lower) / 5);
+  return Array.from({ length: Math.ceil((upper - lower) / step) + 1 },
+    (_, i) => 10 ** Math.min(upper, lower + step * i));
 }
 
 export function renderExamplePlot(host, chart, summary) {
@@ -37,19 +53,23 @@ export function renderExamplePlot(host, chart, summary) {
   const categories = chart.labels;
   const series = chart.series;
   const points = categories ? [] : series.flatMap(item => item.points);
-  const yTicks = ticks(categories ? series.flatMap(item => item.values) : points.map(([, y]) => y));
+  const values = categories ? series.flatMap(item => item.values) : points.map(([, y]) => y);
+  const guides = chart.guides ?? [];
+  const logScale = chart.yScale === 'log';
+  const scale = logScale ? Math.log10 : value => value;
+  const yTicks = logScale ? logTicks(values) : ticks([...values, ...guides], chart.includeZero ?? true);
   const xTicks = categories ? [] : chart.xTicks || ticks(points.map(([x]) => x));
   const xMin = categories ? 0 : xTicks[0];
   const xMax = categories ? categories.length : xTicks.at(-1);
-  const yMin = yTicks[0];
-  const yMax = yTicks.at(-1);
+  const yMin = scale(yTicks[0]);
+  const yMax = scale(yTicks.at(-1));
   const x = value => left + (right - left) * (value - xMin) / (xMax - xMin);
-  const y = value => bottom - (bottom - top) * (value - yMin) / (yMax - yMin);
+  const y = value => bottom - (bottom - top) * (scale(value) - yMin) / (yMax - yMin);
   const label = (text, px, py, anchor) => draw('text', { x: px, y: py, 'text-anchor': anchor }, text);
 
   for (const tick of yTicks) {
     draw('line', { x1: left, y1: y(tick), x2: right, y2: y(tick), class: tick === 0 ? 'elct-example-zero' : 'elct-example-grid' });
-    label(number(tick, 3), left - 7, y(tick) + 4, 'end');
+    label(logScale ? tick.toExponential(0).replace('e+', 'e') : number(tick, 3), left - 7, y(tick) + 4, 'end');
   }
   if (categories) {
     categories.forEach((category, index) => label(category, x(index + .5), bottom + 18, 'middle'));
@@ -70,6 +90,8 @@ export function renderExamplePlot(host, chart, summary) {
       draw('rect', { x: anchor + 1, y: Math.min(y(0), y(value)), width: barWidth - 2,
         height: Math.abs(y(value) - y(0)), fill: plotColors[item.tone], 'data-plot-mark': 'bar' });
     }));
+    for (const guide of guides) draw('line', { x1: left, x2: right, y1: y(guide), y2: y(guide),
+      stroke: plotColors.muted, 'stroke-dasharray': '5 4', 'data-plot-mark': 'guide' });
   } else {
     for (const item of series) {
       const color = plotColors[item.tone];
@@ -87,6 +109,9 @@ export function renderExamplePlot(host, chart, summary) {
           'stroke-linejoin': 'round', 'data-plot-mark': 'line' };
         if (item.dash) attrs['stroke-dasharray'] = '5 4';
         draw('polyline', attrs);
+        if (item.markers) for (const [px, py] of item.points) {
+          draw('circle', { cx: x(px), cy: y(py), r: 3.4, fill: color, 'data-plot-mark': 'point' });
+        }
       }
     }
   }
