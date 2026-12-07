@@ -33,20 +33,21 @@
         panel.scrollTop += row.top + row.height / 2 - (top + height / 2);
       }
     }
-    function updateSidebar() {
+    function updateSidebar(reveal) {
       root.toggleAttribute('data-sidebar-collapsed', collapsed);
       const label = collapsed ? 'Show sidebar' : 'Hide sidebar';
       sidebarToggle.setAttribute('aria-expanded', String(!collapsed));
       sidebarToggle.setAttribute('aria-label', label);
       sidebarToggle.title = label;
       fitSidebar();
+      if (reveal && !collapsed && desktop.matches) requestAnimationFrame(revealCurrentLesson);
     }
-    updateSidebar();
     sidebarToggle.hidden = false;
+    // Previous and Next load a new submodule page with its current link already marked.
+    updateSidebar(root.hasAttribute('data-elct-submodule'));
     sidebarToggle.addEventListener('click', () => {
       collapsed = !collapsed;
-      updateSidebar();
-      if (!collapsed && desktop.matches) requestAnimationFrame(revealCurrentLesson);
+      updateSidebar(true);
       try { localStorage.setItem(sidebarKey, String(collapsed)); } catch (_) { /* In-memory fallback. */ }
     });
     if (column) {
