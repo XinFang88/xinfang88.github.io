@@ -26,6 +26,7 @@ transformers:
     - {name: x, label: "Zone 3 load reactance (Ω)", value: 0.2, min: 0, max: 1, step: 0.01}
 
 symmetrical-faults:
+  topic: 4
   assumption: "Bolted three-phase bus fault. Both paths see the same prefault voltage; resistance is neglected. Base: 100 MVA, 13.8 kV."
   inputs:
     - {name: v, label: "Prefault voltage (p.u.)", value: 1.05, min: 0.8, max: 1.2, step: 0.01}

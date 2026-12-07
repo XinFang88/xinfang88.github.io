@@ -215,14 +215,25 @@ transformers:
       - "Divide the load current by four to get 31.78∠−36.87° A entering the high side. With the 472∠0° V reference, the ideal transformer draws the same complex power it delivers: 15 kVA at 0.8 lagging, or 12 kW and 9 kvar."
 
 symmetrical-faults:
-  first_example: {topic: 2, title: "Find the subtransient current at a faulted bus"}
+  first_example:
+    topic: 2
+    title: "Find the subtransient current at a faulted bus"
+    figure:
+      file: fault-thevenin.png
+      alt: From the fault bus, the generator reactance of j0.150 and motor path reactance of j0.505 per unit are in parallel to the reference, giving j0.11565 per unit.
+      caption: "Example 8.3: suppress the ideal voltage sources to find the impedance seen from the fault. The two paths then share both endpoints."
   formula_topic: 2
   objectives:
     - Separate the symmetrical RMS fault current from the effect of a transient DC offset.
-    - Build and reduce the positive-sequence network at a faulted bus.
-    - Convert per-unit fault current to amperes and identify limits of a bolted-fault estimate.
+    - Distinguish subtransient, transient, and steady-state machine current.
+    - Reduce the positive-sequence network and use a Zbus column to find fault current and other bus voltages.
+    - Convert per-unit fault current to amperes and distinguish a bus result from a breaker-duty check.
   topics:
     - title: What happens in an R–L short circuit
+      figure:
+        file: rl-fault-circuit.png
+        alt: An AC voltage source, resistor, inductor, and open fault switch are in series. Closing the switch at time zero completes the bolted fault loop.
+        caption: "One phase of the lecture's idealized R–L model. The switch represents fault inception, not the breaker opening that later clears the fault."
       text: >
         The AC component is set by the source and impedance, but inductor current cannot jump at
         the switching instant. A decaying offset supplies the difference between the initial
@@ -231,10 +242,6 @@ symmetrical-faults:
         offset persist longer. Symmetrical RMS current alone is therefore not a complete
         description of the first current peak.
     - title: Use the network appropriate to the first few cycles
-      figure:
-        file: fault-thevenin.png
-        alt: From the fault bus, the generator reactance of j0.150 and motor path reactance of j0.505 per unit are in parallel to the reference, giving j0.11565 per unit.
-        caption: With the source voltages suppressed in Example 8.3, both paths share the same two endpoints. Reduce them in parallel before calculating fault current.
       text: >
         A balanced three-phase fault produces a positive-sequence current set. For the initial
         AC component, represent synchronous machines with subtransient reactance, including relevant
@@ -259,10 +266,14 @@ symmetrical-faults:
         and withstanding current, along with timing, voltage, and applicable ratings. Do not
         equate the current from a simple bolted-fault model with the entire equipment duty.
   steps:
+    - "Use a 100 MVA base and 138 kV on the line. Its impedance base is 138²/100 = 190.44 Ω, so the 20 Ω line contributes j0.105 p.u. At bus 1 the path to the motor also includes two j0.10 p.u. transformer reactances and the motor's j0.20 p.u. reactance, totaling j0.505 p.u."
     - "Suppress the source voltages and look back from the faulted bus. The two reactance paths share the same endpoints, so Xth = (0.15 × 0.505) / (0.15 + 0.505) ≈ 0.11565 p.u."
     - "Divide the 1.05 p.u. prefault voltage by j0.11565. The fault current has magnitude about 9.079 p.u. and angle −90° on the chosen reference."
     - "The bus current base is 100 / (√3 × 13.8) ≈ 4.184 kA. Multiplying gives about 38.0 kA symmetrical RMS."
   takeaway: At a faulted bus, reduce the network first; do not simply divide by the nearest machine's reactance if other paths also feed the fault.
+  reference:
+    title: PowerWorld Simulator — single-fault setup and results
+    url: https://www.powerworld.com/WebHelp/Content/MainDocumentation_HTML/Fault_Analysis_Dialog_Single_Fault.htm
   second_example:
     topic: 1
     title: Separate symmetrical and offset current
@@ -271,11 +282,12 @@ symmetrical-faults:
       file: fault-current.png
       alt: The AC component oscillates about zero. The positive DC offset decays, and the summed fault current approaches the symmetrical AC waveform.
       caption: Instantaneous waveform for the lecture’s maximum-offset R–L case. The decay explains why the asymmetrical RMS estimate falls as clearing time increases.
-    setup: The series R–L example uses a 20 kV source, 0.8 Ω resistance, 8 Ω reactance, and maximum initial DC offset.
+    setup: The series R–L example uses a 20 kV RMS source for the modeled phase, 0.8 Ω resistance, 8 Ω reactance, and maximum positive initial DC offset. Compare the AC current with the asymmetrical RMS estimates before the modeled interruption at three cycles.
     steps:
       - "Use the impedance magnitude √(0.8² + 8²) ≈ 8.040 Ω. The symmetrical AC component is about 2.488 kA RMS."
-      - "The X/R ratio is 10. In the lecture's maximum-offset case, the asymmetrical RMS estimate is about 3.576 kA at half a cycle and 2.544 kA after three cycles."
-      - Compare those values with the symmetrical current. As the offset decays, the asymmetrical RMS estimate approaches the AC-only value.
+      - "With X/R = 10, the decay time is τ = L/R = X/(2πfR), about 26.5 ms at 60 Hz. For this closing angle the AC term starts at −√2 Iac and the offset starts at +√2 Iac (3.518 kA), so the total starts at zero."
+      - "At n cycles, the offset is √2 Iac exp(−2πn/10). Holding this offset fixed for the local RMS approximation gives Iest = Iac √[1 + 2 exp(−4πn/10)]. This is an estimate, not the exact RMS over a changing waveform window."
+      - "At 0.5 cycles the estimate is 3.576 kA; at 3 cycles it is 2.544 kA. Do not read either number as a peak or as the instantaneous value of the solid trace."
 
 sequence-networks:
   first_example:

@@ -59,7 +59,7 @@
   group: Faults and sequence networks
   title: Symmetrical faults
   deck: c4
-  summary: Estimate three-phase short-circuit current from the prefault voltage and Thevenin equivalent.
+  summary: Follow a three-phase fault from its first current waveform through machine decay, network reduction, and breaker-duty checks.
   concept: A balanced three-phase fault can be studied with the positive-sequence network alone. At the fault point, replace the source network with its prefault open-circuit voltage and driving-point impedance. A real study also distinguishes the initial symmetrical RMS current from the offset waveform and later current.
   formula: "I₁ = Vpre / (Z₁ + Zf) for a balanced three-phase fault"
   example_source: "Chapter 8, Example 8.3"

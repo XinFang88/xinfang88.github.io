@@ -210,30 +210,66 @@ transformers:
 
 symmetrical-faults:
   - title: "Separate the offset from the symmetrical current"
+    equation: "i(t) = √2 Iac sin(ωt + α − θ) − √2 Iac sin(α − θ) exp(−t/τ), with τ = L/R"
     steps:
       - label: "Enforce current continuity"
-        text: "The current of an inductive branch cannot jump at fault inception. Add an exponentially decaying term to the sinusoidal short-circuit solution to match the initial current."
+        text: "After the switch closes, the loop obeys L di/dt + Ri = √2 V sin(ωt + α). Here V is RMS, α is the voltage angle at closing, and θ = atan(X/R) is the impedance angle. The steady AC solution can start at a nonzero value, but the branch current cannot jump. Add the negative of that initial AC value as a decaying term so i(0) = 0."
       - label: "Keep the two timescales distinct"
-        text: "The initial offset depends on the fault inception angle. Its decay time for the series R–L circuit is L/R; a larger X/R at the same frequency means slower decay."
+        text: "If α = θ, the AC term starts at zero and no offset is needed. If α = θ − 90°, the AC term starts at its negative peak, so the initial offset is positive and largest in magnitude. The offset decays more slowly at larger X/R for the same frequency."
   - title: "Choose the subtransient network before reducing it"
     steps:
-      - label: "Match the stage of the fault"
-        text: "For the first few cycles, represent synchronous machines by their internal voltages behind subtransient reactances. Later currents need a model appropriate to the later time."
+      - label: "Distinguish machine decay from DC offset"
+        text: "For the first few cycles, use the internal voltage behind subtransient reactance X″d. The symmetrical AC current then decays through a transient stage toward the value set by synchronous reactance Xd. The offset is a separate, nonoscillating term with its own armature time constant."
+      - label: "Start Example 8.2 at fault inception"
+        text: "The unloaded 500 MVA, 20 kV, 60 Hz generator starts at E = 1.05 p.u. Its reactances X″d, X′d, and Xd are 0.15, 0.24, and 1.10 p.u. The initial symmetrical current is E/X″d = 7.00 p.u. With Ibase = 500/(√3 × 20) = 14.43 kA, that is 101.0 kA RMS, not the first peak."
+      - label: "Evaluate both decay terms at interruption"
+        text: "At t = 3/60 = 0.050 s, calculate the AC RMS current in per unit as E[(1/X″d − 1/X′d) exp(−t/0.035) + (1/X′d − 1/Xd) exp(−t/2.0) + 1/Xd]. This gives 4.920 p.u. or 71.0 kA. The maximum positive offset in one phase is √2 × 101.0 exp(−t/0.20) ≈ 111.3 kA. Combining those in quadrature gives the lecture's asymmetrical RMS estimate of 132.0 kA."
+        figure:
+          file: generator-fault-decay.png
+          alt: The generator AC RMS, maximum DC offset, and asymmetrical RMS estimate decrease with time. At 50 milliseconds their values are 71.0, 111.3, and 132.0 kiloamperes, respectively.
+          caption: "Example 8.2 over the first 250 ms, assuming the fault were left in place. The marker is the exercise's 50 ms interruption time. The traces describe current magnitudes and an RMS estimate, not instantaneous phase current."
       - label: "Look back into the faulted bus"
-        text: "Use only the positive-sequence network for a balanced three-phase fault. Reduce the driving-point impedance seen at that bus, including all paths that can feed the fault."
+        text: "For a balanced three-phase fault use the positive-sequence network. In Example 8.3 the generator feeds bus 1 directly, and the motor can feed it through the 138 kV line and both transformers. The hand model keeps the series reactances, neglecting resistance, shunts, and transformer phase shifts."
+        figure:
+          file: generator-motor-fault-circuit.png
+          alt: A generator behind j0.15 per unit feeds bus 1. Between buses 1 and 2, two transformers and the line contribute j0.10, j0.105, and j0.10 per unit. The motor is behind j0.20 per unit at bus 2. The fault connects bus 1 to the reference.
+          caption: "Redrawn positive-sequence circuit for Example 8.3 on a common 100 MVA base. Buses 1 and 2 are 13.8 kV, while the line zone is 138 kV."
   - title: "Read a bus-impedance column as a voltage response"
     steps:
       - label: "Start at the diagonal"
         text: "For a fault at bus k, Zkk is the driving-point impedance. Use the prefault voltage of that bus to calculate the current, adding the fault impedance if it is not bolted."
       - label: "Use the same column at other buses"
-        text: "Zmk gives the transfer impedance to bus m. Subtract Zmk times the fault current from the prefault voltage there to obtain the during-fault voltage."
+        text: "A fault withdraws If from the network, so the incremental injection at k is −If. Subtract Zmk If from the prefault voltage at each bus m. This gives zero at the fault for a bolted short; another bus can retain nonzero voltage."
+      - label: "Cross-check a software result"
+        text: "For the lecture's PowerWorld comparison, start from a solved prefault case. Run one balanced three-phase fault at a time with zero fault impedance. Compare the faulted bus current, the healthy bus voltage, and the branch result on the same bases. If they differ from the hand model, check source, load, and branch assumptions before comparing numbers."
     equation: "If = Vk,prefault / (Zkk + Zf); Vm,fault = Vm,prefault − Zmk If"
+    example:
+      title: "Compare a bolted fault at each bus with Zbus"
+      source: "Chapter 8, Example 8.4"
+      setup: "Use the generator–motor network from Example 8.3. After suppressing the two internal sources, each bus has a reference path (j0.15 at bus 1 and j0.20 at bus 2); the interbus path is j0.305 p.u. Set both prefault voltages to 1.05∠0° p.u. and neglect prefault load current."
+      steps:
+        - "Invert each branch impedance to get its admittance. At each bus, add incident admittances on the diagonal; between buses, put the negative of the interbus admittance off-diagonal. Ybus is j times the 2 × 2 matrix with rows [−9.94536, 3.27869] and [3.27869, −8.27869]."
+        - "Invert Ybus. Zbus is j times the matrix with rows [0.11565, 0.04580] and [0.04580, 0.13893]. The two diagonal terms differ; the off-diagonal term transfers the voltage change between buses."
+        - "Fault bus 1: I₁,f = 1.05/(j0.11565) ≈ −j9.079 p.u. Bus 1 falls to 0 and bus 2 remains at about 0.6342 p.u. From bus 2 toward bus 1, I₂→₁ = (0.6342 − 0)/(j0.305) ≈ −j2.079 p.u."
+        - "Fault bus 2 instead: I₂,f ≈ −j7.558 p.u. Bus 2 falls to 0 and bus 1 remains at about 0.7038 p.u. The interbus current now enters the fault from bus 1: I₁→₂ = (0.7038 − 0)/(j0.305) ≈ −j2.308 p.u."
+      figure:
+        file: zbus-fault-voltages.png
+        alt: Before either fault both buses are at 1.05 per unit. Faulting bus 1 brings it to zero and leaves bus 2 at 0.6342. Faulting bus 2 instead brings it to zero and leaves bus 1 at 0.7038.
+        caption: "Example 8.4 compares two separate faults. The nonfaulted voltage is determined by the off-diagonal term in the selected Zbus column."
   - title: "Connect fault contributions to the equipment question"
     steps:
       - label: "Distinguish bus current from branch current"
         text: "A bus fault is fed by every connected source path. The current seen by one breaker depends on which paths actually flow through that breaker."
       - label: "Check the quantity being compared"
-        text: "Initial symmetrical RMS current is not the peak current with DC offset. Specify the time and rating basis before comparing a calculation with equipment limits."
+        text: "Initial symmetrical RMS is not the first peak with offset, and neither is the continuous load current. A chosen breaker must be evaluated separately for voltage, continuous loading, making, interrupting, and short-time duties. A fuse's minimum melting time and total clearing time answer different questions."
+      - label: "Work the lecture's known-X/R screening case"
+        text: "Example 8.7 uses a 360 kV bus with 2,400 A continuous load. Its estimated symmetrical fault currents are 35 kA for a three-phase fault and 32 kA for a line-to-ground fault. The lecture's tabulated 362 kV, 3,000 A, 40 kA candidate passes these simplified comparisons with the known X/R ratios (16.5 and 14.8)."
+      - label: "Repeat the classroom comparison when X/R is unknown"
+        text: "Example 8.8 applies the lecture's simplified 80% and 70% screens to the three-phase and line-to-ground currents, respectively. On a 40 kA basis the thresholds are 32 and 28 kA, below both calculated currents. On a 50 kA basis the thresholds are 40 and 35 kA, above both calculated currents. This illustrates why the offset assumptions matter; these lecture percentages are not universal settings or an equipment approval."
+        figure:
+          file: breaker-fault-current-screen.png
+          alt: The study currents are 35 kA for the three-phase fault and 32 kA for the line-to-ground fault. The lecture's 40 kA candidate screening thresholds are 32 and 28 kA; the 50 kA candidate thresholds are 40 and 35 kA.
+          caption: "Examples 8.7 and 8.8: the bars show the lecture's unknown-X/R screening thresholds, not peak current or a guaranteed interrupting capability. An actual selection needs the applicable equipment data, timing, and rating basis."
     example:
       title: "Separate the generator and motor contributions"
       source: "Chapter 8, Example 8.3; branch contributions"
@@ -242,6 +278,7 @@ symmetrical-faults:
         - "With the prefault circuit approximation used here, divide 1.05 by j0.15 and j0.505. The path currents are −j7.000 and −j2.079 p.u."
         - "Because both paths are purely reactive, the currents have the same angle and sum to −j9.079 p.u."
         - "On the 100 MVA, 13.8 kV base, multiply by 4.184 kA per unit: about 29.3 kA from the generator and 8.7 kA from the motor, or 38.0 kA total."
+        - "In the lecture's loaded case, the prefault current is 0.9524∠−18.19° p.u. from generator to motor. Add it to the generator contribution and subtract it from the motor contribution, using both branch arrows toward the fault. The results are about 0.9048 − j7.2974 and −0.9048 − j1.7818 p.u.; their phasor sum still gives −j9.079 p.u. Their magnitudes no longer add."
       figure:
         file: fault-contributions.png
         alt: "A stacked bar shows a generator contribution of 7.000 per unit and motor contribution of 2.079 per unit, for a total of 9.079 per unit."

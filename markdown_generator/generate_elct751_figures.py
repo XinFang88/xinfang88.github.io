@@ -8,7 +8,7 @@ import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-from matplotlib.patches import FancyBboxPatch
+from matplotlib.patches import Circle, FancyBboxPatch
 import numpy as np
 
 
@@ -119,6 +119,118 @@ def fault_current():
     ax.plot(cycles, offset, color=BLUE, lw=2, ls=":", label="Decaying offset")
     ax.set(xlim=(0, 3), xticks=[0, 0.5, 1, 1.5, 2, 2.5, 3], ylim=(-4.3, 7.6))
     ax.legend(loc="upper right", frameon=True, fontsize=13)
+    return fig
+
+
+def ac_source(ax, x, y, radius=.31):
+    ax.add_patch(Circle((x, y), radius, facecolor="white", edgecolor=MUTED, linewidth=1.7, zorder=3))
+    span = np.linspace(-.63, .63)
+    ax.plot(x + radius * span, y + .26 * radius * np.sin(span * 4.7),
+            color=MUTED, lw=1.7, zorder=4)
+
+
+def rl_fault_circuit():
+    fig, ax = diagram()
+    top, bottom, left, right = 3.42, .92, 1.45, 8.62
+    for a, b in [(left, 2.75), (4.00, 4.82), (6.10, right)]:
+        ax.plot([a, b], [top, top], color=MUTED, lw=2)
+    ax.plot([left, left, right, right], [top, bottom, bottom, 1.68], color=MUTED, lw=2)
+    ax.plot([right, right], [top, 2.49], color=MUTED, lw=2)
+    ac_source(ax, left, 2.16, .34)
+    box(ax, 2.75, 3.03, 1.25, .78, r"$R = 0.8\ \Omega$", PALE_BLUE)
+    box(ax, 4.82, 3.03, 1.28, .78, r"$X = 8\ \Omega$", PALE_BLUE)
+    label(ax, .85, 2.70, "+")
+    label(ax, .85, 1.61, "−")
+    label(ax, 2.70, 2.16, "20 kV RMS")
+    arrow(ax, (6.28, 3.89), (7.77, 3.89), GARNET)
+    label(ax, 7.04, 4.27, r"$i(t)$", color=GARNET)
+    ax.plot([right, right - .40], [1.68, 2.40], color=GARNET, lw=2)
+    ax.scatter([right, right], [1.68, 2.49], s=42, facecolor="white", edgecolor=GARNET, zorder=4)
+    label(ax, 6.99, 1.98, "Fault switch\ncloses at t = 0", color=GARNET)
+    label(ax, 5, .45, "Single-phase equivalent", color=MUTED)
+    return fig
+
+
+def generator_fault_decay():
+    fig, ax = plot("Time after fault (ms)", "Current (kA)")
+    t = np.linspace(0, .25, 501)
+    current_scale = 1.05 * 500 / (np.sqrt(3) * 20)
+    ac = current_scale * ((1 / .15 - 1 / .24) * np.exp(-t / .035)
+                          + (1 / .24 - 1 / 1.1) * np.exp(-t / 2) + 1 / 1.1)
+    dc = np.sqrt(2) * current_scale / .15 * np.exp(-t / .20)
+    total = np.hypot(ac, dc)
+    for values, color, style, name in [
+        (total, GARNET, "-", "Asymmetrical RMS estimate"),
+        (dc, BLUE, "--", "Maximum DC offset"),
+        (ac, TEAL, "-.", "Symmetrical AC RMS"),
+    ]:
+        ax.plot(1000 * t, values, color=color, ls=style, lw=2.5, label=name)
+        ax.scatter([50], [np.interp(.05, t, values)], color=color, s=35, zorder=4)
+    ax.axvline(50, color=MUTED, lw=1.4, ls=":")
+    ax.annotate("50 ms: 132 kA estimate", (50, np.interp(.05, t, total)), (72, 151), color=GARNET,
+                arrowprops={"arrowstyle": "->", "color": GARNET}, fontsize=13)
+    ax.set(xlim=(0, 250), ylim=(25, 190), xticks=[0, 50, 100, 150, 200, 250])
+    ax.legend(loc="upper right", fontsize=12)
+    return fig
+
+
+def generator_motor_fault_circuit():
+    fig, ax = diagram()
+    top, bottom, left, right = 3.32, .66, .60, 9.40
+    for a, b in [(left, 1.05), (2.15, 2.93), (7.07, 7.85), (8.95, right)]:
+        ax.plot([a, b], [top, top], color=MUTED, lw=2)
+    ax.plot([left, left, right, right], [top, bottom, bottom, top], color=MUTED, lw=2)
+    ac_source(ax, left, 1.95, .29)
+    ac_source(ax, right, 1.95, .29)
+    label(ax, 1.53, 1.95, "Generator", color=BLUE)
+    label(ax, 8.63, 1.95, "Motor", color=BLUE)
+    box(ax, 1.05, 2.98, 1.10, .68, r"$j0.15$", PALE_BLUE)
+    box(ax, 7.85, 2.98, 1.10, .68, r"$j0.20$", PALE_BLUE)
+    box(ax, 2.93, 2.88, 4.14, .88, "T1 + line + T2\n" + r"$j0.10 + j0.105 + j0.10$", PAPER)
+    for bus, x in [(1, 2.56), (2, 7.44)]:
+        ax.scatter([x], [top], s=62, color=INK, zorder=4)
+        label(ax, x, 3.87, f"Bus {bus}", weight="semibold")
+    ax.plot([2.56, 2.56, 3.13], [top, 1.94, 1.94], color=GARNET, lw=2)
+    ax.plot([3.13, 3.13], [1.94, bottom], color=GARNET, lw=2)
+    ax.scatter([3.13], [bottom], s=39, color=GARNET, zorder=4)
+    label(ax, 4.21, 1.42, "Bolted fault\n at bus 1", color=GARNET)
+    label(ax, 5, .31, "Reference return", color=MUTED)
+    label(ax, 5, 4.47, "Series reactances in per unit", weight="semibold")
+    return fig
+
+
+def zbus_fault_voltages():
+    fig, ax = plot("", "Voltage magnitude (p.u.)")
+    zg, zm, line, pre = .15, .20, .305, 1.05
+    v2_when_1 = pre * line / (line + zm)
+    v1_when_2 = pre * line / (line + zg)
+    cases = np.arange(3)
+    for offset, values, color, name in [
+        (-.19, [pre, 0, v1_when_2], BLUE, "Bus 1"),
+        (.19, [pre, v2_when_1, 0], GARNET, "Bus 2"),
+    ]:
+        bars = ax.bar(cases + offset, values, width=.36, color=color, label=name)
+        ax.bar_label(bars, labels=[f"{v:.3f}" if 0 < v < 1 else f"{v:g}" for v in values], padding=4)
+    ax.set(xticks=cases, xticklabels=["Prefault", "Fault at bus 1", "Fault at bus 2"],
+           ylim=(0, 1.36), yticks=[0, .25, .5, .75, 1, 1.25])
+    ax.xaxis.grid(False)
+    ax.legend(loc="upper center", ncols=2, fontsize=13)
+    return fig
+
+
+def breaker_fault_current_screen():
+    fig, ax = plot("", "Symmetrical RMS current (kA)")
+    x, fractions = np.arange(2), np.array([.8, .7])
+    for offset, rating, color in [(-.24, 40, BLUE), (.24, 50, TEAL)]:
+        bars = ax.bar(x + offset, rating * fractions, width=.37, color=color, label=f"{rating} kA screen")
+        ax.bar_label(bars, fmt="%.0f", color=color, padding=4)
+    study = [35, 32]
+    ax.scatter(x, study, s=83, marker="D", color=GARNET, label="Study current", zorder=4)
+    for station, value in zip(x, study):
+        ax.text(station, value + 2.6, str(value), ha="center", color=GARNET)
+    ax.set(xlim=(-.61, 1.61), ylim=(0, 52), xticks=x, xticklabels=["Three-phase fault", "Line-to-ground fault"])
+    ax.xaxis.grid(False)
+    ax.legend(loc="upper center", ncols=3, fontsize=11)
     return fig
 
 
@@ -989,6 +1101,8 @@ def main():
         delta_line_equivalent, correction_power_triangles,
         transformer_polarity, transformer_practical_model, transformer_per_unit_sides,
         transformer_zone_current, transformer_connection_phasors, transformer_leakage_tradeoff,
+        rl_fault_circuit, generator_fault_decay, generator_motor_fault_circuit,
+        zbus_fault_voltages, breaker_fault_current_screen,
     )
     by_name = {make.__name__.replace("_", "-"): make for make in figures}
     parser = ArgumentParser(description=__doc__)
