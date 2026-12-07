@@ -8,7 +8,7 @@
   --course-success: #205541;
   box-sizing: border-box;
   display: grid;
-  grid-template-columns: minmax(225px, 275px) minmax(0, 1fr);
+  grid-template-columns: minmax(245px, 295px) minmax(0, 1fr);
   align-items: start;
   gap: clamp(24px, 4%, 68px);
   width: min(100%, 1400px);
@@ -34,7 +34,7 @@
 .elct ul { padding-left: 1.25em; }
 .elct li + li { margin-top: .35em; }
 .elct-label { font-size: .72rem; line-height: 1.4; font-weight: 700; text-transform: uppercase; color: var(--course-muted); }
-.elct-back { display: block; margin-bottom: 22px; font-size: .9rem; }
+.elct-back { display: block; margin-bottom: 22px; font-size: 1.05rem; }
 .elct-side {
   position: sticky;
   top: 65px;
@@ -43,20 +43,23 @@
   padding: 6px 16px 14px 2px;
   border-right: 1px solid var(--course-line);
 }
+.elct-side .elct-label { font-size: .82rem; }
 .elct-side > .elct-label { margin: 0; }
-.elct-code { display: inline-block; font-size: 1.55rem; font-weight: 800; text-decoration: none; }
-.elct-progress { display: grid; grid-template-columns: 1fr auto; gap: 3px 12px; margin: 16px 0; color: var(--course-muted); font-size: .78rem; }
+.elct-code { display: inline-block; font-size: 1.65rem; font-weight: 800; text-decoration: none; }
+.elct-progress { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 3px 12px; margin: 16px 0; color: var(--course-muted); font-size: .95rem; }
 .elct-progress label { font-size: inherit; }
 .elct-progress progress { grid-column: 1 / -1; width: 100%; height: .55rem; accent-color: var(--course-success); }
-.elct-nav a { display: flex; align-items: baseline; gap: .6em; padding: .38em .5em; text-decoration: none; color: var(--course-ink); font-size: .88rem; line-height: 1.35; }
+.elct-nav a { display: flex; align-items: baseline; gap: .6em; padding: .38em .5em; text-decoration: none; color: var(--course-ink); font-size: 1.05rem; line-height: 1.35; overflow-wrap: anywhere; }
+.elct-nav a > span[aria-hidden="true"] { flex: none; white-space: nowrap; }
 .elct-nav a:hover { background: var(--course-paper); color: var(--course-garnet); }
 .elct-nav a[aria-current] { background: var(--course-tint); color: var(--course-garnet); box-shadow: inset 2px 0 var(--course-garnet); }
 .elct-nav .elct-label { margin: 1rem 0 .25rem; padding-left: .62em; }
 .elct-nav .elct-subnav { margin: .22rem 0 .5rem .75rem; padding: 0 0 0 .5rem; border-left: 1px solid var(--course-line); list-style: none; }
 .elct-nav .elct-subnav li { margin: 0; }
-.elct-nav .elct-subnav a { font-size: .76rem; }
+.elct-nav .elct-subnav a { font-size: .96rem; }
 .elct-nav .elct-subnav a span:first-child { color: var(--course-garnet); font-variant-numeric: tabular-nums; }
 .elct-index { color: var(--course-garnet); font-size: .83rem; font-weight: 750; font-variant-numeric: tabular-nums; }
+.elct-nav .elct-index { font-size: inherit; }
 .elct-tick { color: var(--course-success); font-weight: 700; margin-left: auto; }
 .elct-content {
   --course-detail-size: 1.075rem;
@@ -276,7 +279,7 @@
 .elct .elct-figure-scroll img { display: block; width: 100%; max-width: none; height: auto; transition: none; }
 .elct-video-cases h2 { scroll-margin-top: 75px; }
 .elct-video-case { display: block; margin: 1.2em 0; }
-.elct-video-case video { box-sizing: border-box; display: block; width: 100%; height: auto; aspect-ratio: 5 / 3; border: 1px solid var(--course-line); }
+.elct-video-case video { box-sizing: border-box; display: block; width: min(100%, 23rem); height: auto; aspect-ratio: 1 / 2; border: 1px solid var(--course-line); }
 .elct .elct-video-case figcaption { margin-top: .45em; color: var(--course-muted); font-size: var(--course-detail-size); }
 .elct-ea { margin: 1.4em 0 2em; border-top: 1px solid var(--course-line); }
 .elct #equal-area-simulation { scroll-margin-top: 75px; }
@@ -323,11 +326,12 @@
   .elct-side { position: static; max-height: none; border-right: 0; padding: 0; }
   .elct-back { margin-bottom: 5px; }
   .elct-progress { max-width: 20rem; margin: 5px 0 8px; }
-  .elct-nav { display: flex; flex-wrap: nowrap; overflow-x: auto; padding: 5px 4px 9px; }
+  .elct-nav { display: flex; align-items: flex-start; flex-wrap: nowrap; overflow-x: auto; padding: 5px 4px 9px; }
   .elct-nav .elct-label { display: none; }
   .elct-nav .elct-subnav { display: none; }
   .elct-nav-module { flex: 0 0 auto; }
   .elct-nav a { flex: 0 0 auto; padding: .65em .7em; border: 1px solid var(--course-line); border-radius: 4px; margin-right: .35em; }
+  .elct-nav-module > a { max-width: 14rem; }
   .elct h1 { font-size: 2rem; }
 }
 @media (max-width: 600px) {

@@ -143,10 +143,10 @@ layout: default
           <h2 id="equal-area-videos">Equal-area example videos</h2>
           <p>The two simulations use the same machine model but different fault clearing angles. Compare the shaded areas, rotor angle, and relative speed.</p>
           {% for clip in topic.video_cases %}
-            {% assign clip_url = '/assets/videos/elct751/' | append: clip.file | relative_url %}
+            {% assign clip_url = '/assets/videos/elct751/' | append: clip.file | relative_url | append: '?v=2' %}
             <figure class="elct-video-case">
               <h3 id="video-title-{{ forloop.index }}">{{ clip.title | escape }}</h3>
-              <video controls playsinline preload="metadata" width="1400" height="840"
+              <video controls playsinline preload="metadata" width="720" height="1440"
                 aria-labelledby="video-title-{{ forloop.index }}" aria-describedby="video-description-{{ forloop.index }}">
                 <source src="{{ clip_url }}" type="video/mp4">
                 <a href="{{ clip_url }}">{{ clip.title | escape }} (MP4)</a>

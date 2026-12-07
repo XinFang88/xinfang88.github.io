@@ -23,7 +23,11 @@ export function electricalPower(degrees) {
   return transfer * Math.sin(degrees / radiansToDegrees);
 }
 
-export function simulate(clearingMs) {
+export function clearingTimeForAngle(degrees) {
+  return 1000 * Math.sqrt(2 * (degrees / radiansToDegrees - initial) / faultAcceleration);
+}
+
+export function simulate(clearingMs, { endTime = duration, angleLimit = plotLimit, includeSpeed = false } = {}) {
   const clearing = clearingMs / 1000;
   const clearAngle = initial + faultAcceleration * clearing ** 2 / 2;
   const accelerationArea = mechanical * (clearAngle - initial);
@@ -32,33 +36,37 @@ export function simulate(clearingMs) {
   const margin = brakingArea - accelerationArea;
   const stability = Math.abs(margin) < 1e-10 ? 'critical' : margin > 0 ? 'stable' : 'unstable';
   const clearingAngle = clearAngle * radiansToDegrees;
+  const point = (time, angle, speed) => includeSpeed ?
+    [time, angle * radiansToDegrees, speed * radiansToDegrees] : [time, angle * radiansToDegrees];
 
   // Solve the fault-on segment analytically, then restart exactly at clearing.
   const fault = Array.from({ length: 41 }, (_, index) => {
     const time = clearing * (index / 40);
-    return [time, (initial + faultAcceleration * time ** 2 / 2) * radiansToDegrees];
+    return point(time, initial + faultAcceleration * time ** 2 / 2, faultAcceleration * time);
   });
-  const recovery = [[clearing, clearingAngle]];
+  const recovery = [point(clearing, clearAngle, faultAcceleration * clearing)];
   const solver = new Solver(2);
   solver.denseOutput = true;
   solver.absoluteTolerance = solver.relativeTolerance = 1e-10;
   const result = solver.solve(
     (_, [angle, speed]) => [speed, speedFactor * (mechanical - transfer * Math.sin(angle))],
-    clearing, [clearAngle, faultAcceleration * clearing], duration,
-    solver.grid(0.005, (time, [angle]) => {
+    clearing, [clearAngle, faultAcceleration * clearing], endTime,
+    solver.grid(0.005, (time, [angle, speed]) => {
       if (time <= clearing) return;
       const degrees = angle * radiansToDegrees;
-      if (degrees >= plotLimit && stability === 'unstable') {
-        const [previousTime, previousAngle] = recovery.at(-1);
-        const fraction = (plotLimit - previousAngle) / (degrees - previousAngle);
-        recovery.push([previousTime + fraction * (time - previousTime), plotLimit]);
+      if (degrees >= angleLimit && stability === 'unstable') {
+        const [previousTime, previousAngle, previousSpeed] = recovery.at(-1);
+        const fraction = (angleLimit - previousAngle) / (degrees - previousAngle);
+        const endpoint = [previousTime + fraction * (time - previousTime), angleLimit];
+        if (includeSpeed) endpoint.push(previousSpeed + fraction * (speed * radiansToDegrees - previousSpeed));
+        recovery.push(endpoint);
         return false;
       }
-      recovery.push([time, degrees]);
+      recovery.push(point(time, angle, speed));
     })
   );
-  if (result.outcome === Outcome.Converged && recovery.at(-1)[0] < duration) {
-    recovery.push([duration, result.y[0] * radiansToDegrees]);
+  if (result.outcome === Outcome.Converged && recovery.at(-1)[0] < endTime) {
+    recovery.push(point(endTime, ...result.y));
   }
   return { clearing, clearingAngle, accelerationArea, brakingArea, stability, fault, recovery };
 }
