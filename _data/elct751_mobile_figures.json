@@ -1,0 +1,378 @@
+{
+  "balanced-power-sum.png": {
+    "height": 749,
+    "width": 600
+  },
+  "balanced-voltages.png": {
+    "height": 382,
+    "width": 600
+  },
+  "breaker-fault-current-screen.png": {
+    "height": 700,
+    "width": 600
+  },
+  "bus-differential-restraint.png": {
+    "height": 754,
+    "width": 600
+  },
+  "bus2-fault-sequence-paths.png": {
+    "height": 794,
+    "width": 600
+  },
+  "classical-machine-model.png": {
+    "height": 808,
+    "width": 600
+  },
+  "common-base-inertia.png": {
+    "height": 727,
+    "width": 600
+  },
+  "compare-fault-phases.png": {
+    "height": 902,
+    "width": 600
+  },
+  "correction-power-triangles.png": {
+    "height": 691,
+    "width": 600
+  },
+  "ct-pickup-scaling.png": {
+    "height": 704,
+    "width": 600
+  },
+  "delivered-power-quadrant.png": {
+    "height": 641,
+    "width": 600
+  },
+  "delta-line-equivalent.png": {
+    "height": 736,
+    "width": 600
+  },
+  "delta-wye-transformer-sequences.png": {
+    "height": 853,
+    "width": 600
+  },
+  "directional-relays.png": {
+    "height": 884,
+    "width": 600
+  },
+  "distance-relay-locus.png": {
+    "height": 700,
+    "width": 600
+  },
+  "early-dc-and-ac.png": {
+    "height": 1136,
+    "width": 600
+  },
+  "equal-area-criterion.png": {
+    "height": 700,
+    "width": 600
+  },
+  "estimated-voltage.png": {
+    "height": 641,
+    "width": 600
+  },
+  "fault-contributions.png": {
+    "height": 641,
+    "width": 600
+  },
+  "fault-current.png": {
+    "height": 700,
+    "width": 600
+  },
+  "fault-sequence-connections.png": {
+    "height": 605,
+    "width": 600
+  },
+  "fault-thevenin.png": {
+    "height": 556,
+    "width": 600
+  },
+  "feeder-capacitor.png": {
+    "height": 646,
+    "width": 600
+  },
+  "feeder-customer-interruptions.png": {
+    "height": 650,
+    "width": 600
+  },
+  "feeder-drop-components.png": {
+    "height": 650,
+    "width": 600
+  },
+  "feeder-tie-restoration.png": {
+    "height": 934,
+    "width": 600
+  },
+  "feeder-topologies.png": {
+    "height": 382,
+    "width": 600
+  },
+  "feeder-voltage-profile.png": {
+    "height": 803,
+    "width": 600
+  },
+  "generator-fault-decay.png": {
+    "height": 700,
+    "width": 600
+  },
+  "generator-motor-fault-circuit.png": {
+    "height": 736,
+    "width": 600
+  },
+  "grid-interconnections-concept.png": {
+    "height": 866,
+    "width": 600
+  },
+  "ground-fault-remote-voltages.png": {
+    "height": 853,
+    "width": 600
+  },
+  "ground-fault-resistance-sweep.png": {
+    "height": 641,
+    "width": 600
+  },
+  "ground-fault-series.png": {
+    "height": 785,
+    "width": 600
+  },
+  "ground-fault-voltages.png": {
+    "height": 382,
+    "width": 600
+  },
+  "hvdc-link.png": {
+    "height": 907,
+    "width": 600
+  },
+  "illustrative-outage-loading.png": {
+    "height": 700,
+    "width": 600
+  },
+  "lecture-critical-clearing.png": {
+    "height": 650,
+    "width": 600
+  },
+  "line-opening-equal-area.png": {
+    "height": 853,
+    "width": 600
+  },
+  "load-flow-branch-audit.png": {
+    "height": 740,
+    "width": 600
+  },
+  "load-flow-bus-specifications.png": {
+    "height": 695,
+    "width": 600
+  },
+  "load-flow-newton-mismatch.png": {
+    "height": 803,
+    "width": 600
+  },
+  "load-flow-newton-voltage.png": {
+    "height": 601,
+    "width": 600
+  },
+  "load-flow-three-bus.png": {
+    "height": 794,
+    "width": 600
+  },
+  "modified-euler-rotor-angle.png": {
+    "height": 803,
+    "width": 600
+  },
+  "motor-bank-power-triangle.png": {
+    "height": 517,
+    "width": 600
+  },
+  "open-phase-cancellation.png": {
+    "height": 382,
+    "width": 600
+  },
+  "open-phase-sequence.png": {
+    "height": 517,
+    "width": 600
+  },
+  "overlapping-protection-zones.png": {
+    "height": 605,
+    "width": 600
+  },
+  "parallel-branch-current.png": {
+    "height": 382,
+    "width": 600
+  },
+  "prefault-power-angle.png": {
+    "height": 754,
+    "width": 600
+  },
+  "protection-timing.png": {
+    "height": 517,
+    "width": 600
+  },
+  "pumped-storage-energy-balance.png": {
+    "height": 517,
+    "width": 600
+  },
+  "pumped-storage.png": {
+    "height": 704,
+    "width": 600
+  },
+  "radial-protection-one-line.png": {
+    "height": 835,
+    "width": 600
+  },
+  "radial-time-current-coordination.png": {
+    "height": 700,
+    "width": 600
+  },
+  "receiving-end-compensation.png": {
+    "height": 646,
+    "width": 600
+  },
+  "relay-trip-chain.png": {
+    "height": 736,
+    "width": 600
+  },
+  "residential-feeder-service.png": {
+    "height": 925,
+    "width": 600
+  },
+  "reverse-phase-order.png": {
+    "height": 382,
+    "width": 600
+  },
+  "rl-branch-power.png": {
+    "height": 700,
+    "width": 600
+  },
+  "rl-fault-circuit.png": {
+    "height": 556,
+    "width": 600
+  },
+  "rms-phasor-projection.png": {
+    "height": 556,
+    "width": 600
+  },
+  "rms-waveform.png": {
+    "height": 650,
+    "width": 600
+  },
+  "sequence-patterns.png": {
+    "height": 1147,
+    "width": 600
+  },
+  "starter-one-line-breaker.png": {
+    "height": 605,
+    "width": 600
+  },
+  "state-estimation-measurement-network.png": {
+    "height": 547,
+    "width": 600
+  },
+  "state-estimation-normalized-residuals.png": {
+    "height": 700,
+    "width": 600
+  },
+  "state-estimation-observability.png": {
+    "height": 1419,
+    "width": 600
+  },
+  "state-estimation-wls-contours.png": {
+    "height": 704,
+    "width": 600
+  },
+  "study-models.png": {
+    "height": 704,
+    "width": 600
+  },
+  "swing-angle.png": {
+    "height": 1035,
+    "width": 600
+  },
+  "three-phase-waveforms.png": {
+    "height": 700,
+    "width": 600
+  },
+  "three-zone-conversion.png": {
+    "height": 938,
+    "width": 600
+  },
+  "transformer-bases.png": {
+    "height": 727,
+    "width": 600
+  },
+  "transformer-connection-phasors.png": {
+    "height": 596,
+    "width": 600
+  },
+  "transformer-leakage-tradeoff.png": {
+    "height": 1035,
+    "width": 600
+  },
+  "transformer-per-unit-sides.png": {
+    "height": 637,
+    "width": 600
+  },
+  "transformer-polarity.png": {
+    "height": 506,
+    "width": 600
+  },
+  "transformer-practical-model.png": {
+    "height": 605,
+    "width": 600
+  },
+  "transformer-ratio.png": {
+    "height": 817,
+    "width": 600
+  },
+  "transformer-zone-current.png": {
+    "height": 641,
+    "width": 600
+  },
+  "two-bus-flow.png": {
+    "height": 650,
+    "width": 600
+  },
+  "unbalanced-line-current-phasors.png": {
+    "height": 547,
+    "width": 600
+  },
+  "unbalanced-line-sequence-circuits.png": {
+    "height": 943,
+    "width": 600
+  },
+  "uniform-feeder-reactive-flow.png": {
+    "height": 754,
+    "width": 600
+  },
+  "us-generation-source-trends.png": {
+    "height": 749,
+    "width": 600
+  },
+  "us-net-generation-history.png": {
+    "height": 691,
+    "width": 600
+  },
+  "voltage-transfer-current.png": {
+    "height": 517,
+    "width": 600
+  },
+  "wye-delta-load-sequence-circuits.png": {
+    "height": 803,
+    "width": 600
+  },
+  "wye-voltage-difference.png": {
+    "height": 382,
+    "width": 600
+  },
+  "zbus-fault-voltages.png": {
+    "height": 754,
+    "width": 600
+  },
+  "zbus-response.png": {
+    "height": 727,
+    "width": 600
+  },
+  "zero-sequence-return.png": {
+    "height": 556,
+    "width": 600
+  }
+}

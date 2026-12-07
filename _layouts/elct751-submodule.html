@@ -104,7 +104,10 @@ layout: default
       {% if page.module_id == 'introduction' and page.submodule == 2 %}
         {% assign one_line_url = '/assets/images/elct751-one-line.svg' | relative_url %}
         <figure class="elct-figure elct-course-figure">
-          <img src="{{ one_line_url }}" width="760" height="225" alt="A synchronous generator connects through a step-up transformer, a transmission line, and a step-down transformer to a load. Vertical bars mark the line buses.">
+          <picture class="elct-figure-picture">
+            <source media="(max-width: 600px)" srcset="{{ '/assets/images/elct751/mobile/transmission-one-line.svg' | relative_url }}" width="320" height="380">
+            <img src="{{ one_line_url }}" width="760" height="225" alt="A synchronous generator connects through a step-up transformer, a transmission line, and a step-down transformer to a load. Bars mark the line buses.">
+          </picture>
           <figcaption>One-line diagram of a generator supplying a load through a transmission corridor.
             <a href="{{ one_line_url }}" data-elct-figure-title="Transmission corridor one-line diagram" aria-label="View full-size figure: Transmission corridor one-line diagram">View full-size figure</a>
           </figcaption>

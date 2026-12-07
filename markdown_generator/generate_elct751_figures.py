@@ -2,6 +2,7 @@
 """Regenerate the public ELCT 751 figures from the lesson and example values."""
 
 from argparse import ArgumentParser
+import json
 from pathlib import Path
 
 import matplotlib
@@ -48,15 +49,16 @@ def arrow(ax, start, end, color=GARNET, style="-|>", **kwargs):
 
 
 def label(ax, x, y, text, **kwargs):
-    ax.text(x, y, text, ha="center", va="center", **kwargs)
+    return ax.text(x, y, text, ha="center", va="center", **kwargs)
 
 
 def box(ax, x, y, width, height, text, fill=PAPER, *, fontsize=None):
-    ax.add_patch(FancyBboxPatch(
+    patch = ax.add_patch(FancyBboxPatch(
         (x, y), width, height, boxstyle="round,pad=0.03,rounding_size=0.08",
         facecolor=fill, edgecolor=LINE, linewidth=1.4,
     ))
-    label(ax, x + width / 2, y + height / 2, text, weight="semibold", fontsize=fontsize)
+    caption = label(ax, x + width / 2, y + height / 2, text, weight="semibold", fontsize=fontsize)
+    caption._elct_box = patch
 
 
 def pumped_storage():
@@ -1921,17 +1923,32 @@ def main():
     )
     by_name = {make.__name__.replace("_", "-"): make for make in figures}
     parser = ArgumentParser(description=__doc__)
+    parser.add_argument("--mobile", action="store_true", help="Generate the phone-width WebP variants instead of the desktop PNGs")
     parser.add_argument("figures", nargs="*", metavar="FIGURE", help="Figure basenames to render (default: all)")
     args = parser.parse_args()
     unknown = set(args.figures) - by_name.keys()
     if unknown:
         parser.error("unknown figure(s): " + ", ".join(sorted(unknown)))
-    OUT.mkdir(parents=True, exist_ok=True)
+    destination = OUT
+    if args.mobile:
+        from elct751_mobile_figures import render_mobile
+        destination = OUT / "mobile"
+        manifest = OUT.parents[2] / "_data" / "elct751_mobile_figures.json"
+        sizes = json.loads(manifest.read_text()) if args.figures and manifest.exists() else {}
+    destination.mkdir(parents=True, exist_ok=True)
     for name in args.figures or by_name:
         make = by_name[name]
         fig = make()
-        fig.savefig(OUT / (name + ".png"), dpi=150)
+        if args.mobile:
+            try:
+                sizes[name + ".png"] = render_mobile(fig, destination / (name + ".webp"))
+            except ValueError as error:
+                raise ValueError(f"{name}: {error}") from error
+        else:
+            fig.savefig(destination / (name + ".png"), dpi=150)
         plt.close(fig)
+    if args.mobile:
+        manifest.write_text(json.dumps(sizes, indent=2, sort_keys=True) + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":

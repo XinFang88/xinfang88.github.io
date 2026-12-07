@@ -1,6 +1,13 @@
 {% assign figure_url = '/assets/images/elct751/' | append: include.figure.file | relative_url %}
+{% assign mobile = site.data.elct751_mobile_figures[include.figure.file] %}
 <figure class="elct-figure elct-course-figure elct-{{ include.kind }}-figure">
-  <img src="{{ figure_url }}" width="1320" height="720" loading="lazy" alt="{{ include.figure.alt | escape }}">
+  <picture class="elct-figure-picture">
+    {% if mobile %}
+      {% assign mobile_name = include.figure.file | replace: '.png', '.webp' %}
+      <source media="(max-width: 600px)" type="image/webp" srcset="{{ '/assets/images/elct751/mobile/' | append: mobile_name | relative_url }}" width="{{ mobile.width }}" height="{{ mobile.height }}">
+    {% endif %}
+    <img src="{{ figure_url }}" width="1320" height="720" loading="lazy" alt="{{ include.figure.alt | escape }}">
+  </picture>
   <figcaption>{{ include.figure.caption | escape }}
     <a href="{{ figure_url }}" data-elct-figure-title="{{ include.title | escape }}" aria-label="View full-size figure: {{ include.title | escape }}">View full-size figure</a>
   </figcaption>

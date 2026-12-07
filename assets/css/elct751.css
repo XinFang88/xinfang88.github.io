@@ -195,7 +195,7 @@
   .elct-history-panels { grid-template-columns: minmax(0, 1fr); }
 }
 .elct-formula { padding: .6em .85em; border-left: 3px solid var(--course-garnet); background: var(--course-paper); }
-.elct-steps { padding-left: 1.4em; }
+.elct-steps { --elct-step-indent: 1.4em; padding-left: var(--elct-step-indent); }
 .elct .elct-takeaway { margin-top: 1em; padding-left: .85em; border-left: 3px solid var(--course-garnet); }
 .elct .elct-example-source { margin: -.2em 0 .45em; color: var(--course-muted); font-size: var(--course-detail-size); }
 .elct-practice-jump { margin-top: .85em; }
@@ -248,6 +248,7 @@
 .elct-figure img { display: block; width: min(100%, 38rem); height: auto; }
 .elct .elct-figure figcaption { margin-top: .3em; color: var(--course-muted); font-size: var(--course-detail-size); }
 .elct-course-figure { width: min(100%, 44rem); }
+.elct-figure-picture { display: block; width: 100%; }
 .elct-course-figure img { width: 100%; border: 1px solid var(--course-line); }
 .elct-course-figure figcaption a { display: inline-flex; align-items: center; min-height: 44px; }
 .elct-figure-dialog {
@@ -328,6 +329,12 @@
   .elct-nav-module { flex: 0 0 auto; }
   .elct-nav a { flex: 0 0 auto; padding: .65em .7em; border: 1px solid var(--course-line); border-radius: 4px; margin-right: .35em; }
   .elct h1 { font-size: 2rem; }
+}
+@media (max-width: 600px) {
+  .elct-steps > li > .elct-course-figure {
+    width: calc(100% + var(--elct-step-indent));
+    margin-inline-start: calc(-1 * var(--elct-step-indent));
+  }
 }
 @media (max-width: 500px) {
   .elct-course-figure img { width: calc(100% + 20px); max-width: none; margin-inline: -10px; }

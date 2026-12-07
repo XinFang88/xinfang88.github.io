@@ -847,7 +847,7 @@ state-estimation:
         - "In this three-reading layout P23 is critical: removing it makes θ3 unobservable again. The line 1–3 flow or the direct bus 3 angle from 11.1 adds another way to constrain θ3. In the four-reading setup, the loss of any single reading preserves rank 2."
       figure:
         file: state-estimation-observability.png
-        alt: "The left plot shows two coincident measurement constraints fixing bus 2 angle but leaving bus 3 angle free. The right plot adds a diagonal constraint from line 2 to 3, giving a single intersection."
+        alt: "The first plot shows two coincident measurement constraints fixing bus 2 angle but leaving bus 3 angle free. The second plot adds a diagonal constraint from line 2 to 3, giving a single intersection."
         caption: "These lines show exact agreement with the stated readings. Independent measurement directions determine the rank; the added line 2–3 meter supplies the missing direction."
   - title: "Check overall fit, then examine individual channels"
     steps:
