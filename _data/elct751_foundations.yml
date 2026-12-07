@@ -206,7 +206,7 @@ symmetrical-faults:
       - {term: "Symmetrical (balanced) fault", meaning: "A fault that affects all three phases in the same way. That describes the fault connection, not whether each current waveform has an offset."}
       - {term: "Instantaneous current", meaning: "The signed current at one moment. Peak is the largest magnitude reached; RMS describes effective magnitude over a window."}
       - {term: "Symmetrical AC component", meaning: "The oscillating part of the fault current, centered on zero. Its RMS value is not a peak or a single reading from the curve."}
-      - {term: "DC offset", meaning: "A temporary, nonoscillating term that shifts the waveform away from zero. The R–L circuit's time constant L/R sets how fast it decays."}
+      - {term: "DC offset", meaning: "A temporary, nonoscillating term that shifts the waveform away from zero. In an R–L circuit the decay time constant is L/R, with inductance L and resistance R."}
       - {term: "Current continuity", meaning: "Current in an ideal inductor cannot jump at switching. The sum of the AC component and the offset must match the current just before switching."}
     starter:
       title: "Add the two current components at the same instant"
@@ -237,7 +237,7 @@ symmetrical-faults:
       - {term: "Voltage sag", meaning: "A temporary reduction in voltage magnitude. A bus away from a short can sag without falling to zero."}
     starter:
       title: "Use just one column of a two-bus model"
-      setup: "Both buses start at 1∠0° p.u. Bus 1 is bolted to the reference. The first column of Zbus is j0.20 at bus 1 and j0.10 at bus 2, all in p.u."
+      setup: "Both buses start at 1∠0° p.u. In this balanced-fault model, bus 1 is shorted to the reference. The first column of Zbus is j0.20 at bus 1 and j0.10 at bus 2, all in p.u."
       question: "Find the fault current and the voltage at each bus."
       steps:
         - "Use the diagonal j0.20 to get the current into the fault: 1/(j0.20) = −j5 p.u."
@@ -292,7 +292,7 @@ sequence-networks:
     follow_up:
       title: "Break one phase current into three parts, then put it back"
       setup: "Phase A carries 3∠0° A; phases B and C carry no current."
-      question: "What are I₀, I₁, and I₂, and how can all three be nonzero when phase B is open?"
+      question: "What are I₀, I₁, and I₂, and how can all three be nonzero when B carries no current?"
       steps:
         - "In all three transform sums, only phase A contributes. Each component is 3/3 = 1∠0° A."
         - "The three contributions to A add to 3 A. In B the contributions are 1, a², and a amperes. They are 120° apart and cancel. Phase C cancels for the same reason. A nonzero component is not itself a current in a physical phase."
