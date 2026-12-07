@@ -332,7 +332,7 @@
     align-items: center;
     justify-content: center;
     gap: .4rem;
-    align-self: flex-end;
+    align-self: flex-start;
     flex: none;
     width: var(--elct-sidebar-toggle-width);
     height: 42px;
@@ -357,7 +357,7 @@
     grid-template-columns: calc(var(--elct-sidebar-toggle-width) + 6px) minmax(0, 1fr);
     column-gap: 1.25rem;
   }
-  .elct[data-sidebar-collapsed] .elct-side { padding-inline: 3px; border-right: 0; }
+  .elct[data-sidebar-collapsed] .elct-side { padding-inline-end: 3px; border-right: 0; }
   .elct[data-sidebar-collapsed] .elct-sidebar-body { display: none; }
   .elct[data-sidebar-collapsed] .elct-sidebar-toggle i { transform: rotate(180deg); }
   .elct[data-sidebar-collapsed] .elct-lesson { max-width: 88ch; }
