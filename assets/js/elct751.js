@@ -6,6 +6,7 @@
   if (sidebarToggle) {
     const sidebarKey = 'elct751-sidebar-collapsed';
     const sidebar = sidebarToggle.closest('.elct-side');
+    const panel = sidebar.querySelector('.elct-sidebar-body');
     const column = sidebarToggle.closest('.elct-sidebar-column');
     const desktop = window.matchMedia('(min-width: 851px)');
     let collapsed = false;
@@ -20,6 +21,18 @@
         sidebar.style.setProperty('--elct-sidebar-room', `${Math.max(0, Math.min(innerHeight, Math.floor(room)))}px`);
       });
     }
+    function revealCurrentLesson() {
+      if (collapsed || !desktop.matches || !panel?.clientHeight) return;
+      const current = panel.querySelector('[data-elct-page][aria-current="page"]')
+        || panel.querySelector('[data-course-module][aria-current="location"]');
+      if (!current?.getClientRects().length) return;
+      const row = current.getBoundingClientRect();
+      const top = panel.getBoundingClientRect().top + panel.clientTop;
+      const height = panel.clientHeight;
+      if (row.top < top || row.bottom > top + height) {
+        panel.scrollTop += row.top + row.height / 2 - (top + height / 2);
+      }
+    }
     function updateSidebar() {
       root.toggleAttribute('data-sidebar-collapsed', collapsed);
       const label = collapsed ? 'Show sidebar' : 'Hide sidebar';
@@ -33,6 +46,7 @@
     sidebarToggle.addEventListener('click', () => {
       collapsed = !collapsed;
       updateSidebar();
+      if (!collapsed && desktop.matches) requestAnimationFrame(revealCurrentLesson);
       try { localStorage.setItem(sidebarKey, String(collapsed)); } catch (_) { /* In-memory fallback. */ }
     });
     if (column) {
