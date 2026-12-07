@@ -3,41 +3,46 @@
 {% if include.hub %}{% assign hub_prefix = '' %}{% endif %}
 {% assign sidebar_modules = site.data.elct751 %}
 <aside class="elct-side" aria-label="Course navigation">
-  <a class="elct-back" href="{{ '/teaching/' | relative_url }}">&larr; All courses</a>
-  <p class="elct-label">University of South Carolina</p>
-  <a class="elct-code" data-course-nav href="{{ hub_prefix }}#overview">ELCT 751</a>
-  <div class="elct-progress" hidden>
-    <label for="elct-reading">Reading progress</label>
-    <span id="elct-reading-count">0 / {{ sidebar_modules.size }}</span>
-    <progress id="elct-reading" value="0" max="{{ sidebar_modules.size }}"></progress>
+  <button type="button" class="elct-sidebar-toggle" data-sidebar-toggle aria-controls="elct-sidebar-body" aria-expanded="true" aria-label="Hide sidebar" title="Hide sidebar" hidden>
+    <i class="fas fa-angles-left" aria-hidden="true"></i>
+  </button>
+  <div class="elct-sidebar-body" id="elct-sidebar-body">
+    <a class="elct-back" href="{{ '/teaching/' | relative_url }}">&larr; All courses</a>
+    <p class="elct-label">University of South Carolina</p>
+    <a class="elct-code" data-course-nav href="{{ hub_prefix }}#overview">ELCT 751</a>
+    <div class="elct-progress" hidden>
+      <label for="elct-reading">Reading progress</label>
+      <span id="elct-reading-count">0 / {{ sidebar_modules.size }}</span>
+      <progress id="elct-reading" value="0" max="{{ sidebar_modules.size }}"></progress>
+    </div>
+    <nav class="elct-nav" aria-label="Course sections">
+      <a data-course-nav href="{{ hub_prefix }}#overview">Course overview</a>
+      <a data-course-nav href="{{ hub_prefix }}#syllabus">Syllabus</a>
+      {% assign previous_group = '' %}
+      {% for nav_module in sidebar_modules %}
+        {% if previous_group != nav_module.group %}
+          <p class="elct-label">{{ nav_module.group | escape }}</p>
+          {% assign previous_group = nav_module.group %}
+        {% endif %}
+        {% assign nav_lesson = site.data.elct751_lessons[nav_module.id] %}
+        {% assign nav_number = forloop.index %}
+        <div class="elct-nav-module">
+          <a data-course-nav data-course-module="{{ nav_module.id }}" href="{{ hub_prefix }}#{{ nav_module.id }}"{% if include.module_id == nav_module.id %} aria-current="location"{% endif %}><span aria-hidden="true" class="elct-index">{{ nav_number | prepend: '0' | slice: -2, 2 }}</span><span>{{ nav_module.title | escape }}</span><span class="elct-tick" data-tick="{{ nav_module.id }}" hidden aria-label="Reviewed">&#10003;</span></a>
+          <ul class="elct-subnav" data-subnav="{{ nav_module.id }}"{% unless include.module_id == nav_module.id %} hidden{% endunless %}>
+            {% for nav_topic in nav_lesson.topics %}
+              <li><a data-elct-page data-legacy-fragment="{{ nav_module.id }}--submodule-{{ forloop.index }}" href="{{ course_path }}{{ nav_module.id }}/{{ forloop.index }}/"{% if include.module_id == nav_module.id and include.submodule == forloop.index %} aria-current="page"{% endif %}><span aria-hidden="true">{{ nav_number }}.{{ forloop.index }}</span><span>{{ nav_topic.title | escape }}</span></a></li>
+            {% endfor %}
+            {% if nav_lesson.first_example %}
+              <li><a href="{{ course_path }}{{ nav_module.id }}/{{ nav_lesson.first_example.topic }}/#worked-example-1">Worked example{% if nav_lesson.second_example %} 1{% endif %}</a></li>
+            {% endif %}
+            {% if nav_lesson.second_example %}
+              <li><a href="{{ course_path }}{{ nav_module.id }}/{{ nav_lesson.second_example.topic }}/#worked-example-2">Worked example 2</a></li>
+            {% endif %}
+            {% if nav_module.lab %}<li><a data-course-nav href="{{ hub_prefix }}#{{ nav_module.id }}--experiment">Experiment</a></li>{% endif %}
+            <li><a data-course-nav href="{{ hub_prefix }}#{{ nav_module.id }}--practice">Module review</a></li>
+          </ul>
+        </div>
+      {% endfor %}
+    </nav>
   </div>
-  <nav class="elct-nav" aria-label="Course sections">
-    <a data-course-nav href="{{ hub_prefix }}#overview">Course overview</a>
-    <a data-course-nav href="{{ hub_prefix }}#syllabus">Syllabus</a>
-    {% assign previous_group = '' %}
-    {% for nav_module in sidebar_modules %}
-      {% if previous_group != nav_module.group %}
-        <p class="elct-label">{{ nav_module.group | escape }}</p>
-        {% assign previous_group = nav_module.group %}
-      {% endif %}
-      {% assign nav_lesson = site.data.elct751_lessons[nav_module.id] %}
-      {% assign nav_number = forloop.index %}
-      <div class="elct-nav-module">
-        <a data-course-nav data-course-module="{{ nav_module.id }}" href="{{ hub_prefix }}#{{ nav_module.id }}"{% if include.module_id == nav_module.id %} aria-current="location"{% endif %}><span aria-hidden="true" class="elct-index">{{ nav_number | prepend: '0' | slice: -2, 2 }}</span><span>{{ nav_module.title | escape }}</span><span class="elct-tick" data-tick="{{ nav_module.id }}" hidden aria-label="Reviewed">&#10003;</span></a>
-        <ul class="elct-subnav" data-subnav="{{ nav_module.id }}"{% unless include.module_id == nav_module.id %} hidden{% endunless %}>
-          {% for nav_topic in nav_lesson.topics %}
-            <li><a data-elct-page data-legacy-fragment="{{ nav_module.id }}--submodule-{{ forloop.index }}" href="{{ course_path }}{{ nav_module.id }}/{{ forloop.index }}/"{% if include.module_id == nav_module.id and include.submodule == forloop.index %} aria-current="page"{% endif %}><span aria-hidden="true">{{ nav_number }}.{{ forloop.index }}</span><span>{{ nav_topic.title | escape }}</span></a></li>
-          {% endfor %}
-          {% if nav_lesson.first_example %}
-            <li><a href="{{ course_path }}{{ nav_module.id }}/{{ nav_lesson.first_example.topic }}/#worked-example-1">Worked example{% if nav_lesson.second_example %} 1{% endif %}</a></li>
-          {% endif %}
-          {% if nav_lesson.second_example %}
-            <li><a href="{{ course_path }}{{ nav_module.id }}/{{ nav_lesson.second_example.topic }}/#worked-example-2">Worked example 2</a></li>
-          {% endif %}
-          {% if nav_module.lab %}<li><a data-course-nav href="{{ hub_prefix }}#{{ nav_module.id }}--experiment">Experiment</a></li>{% endif %}
-          <li><a data-course-nav href="{{ hub_prefix }}#{{ nav_module.id }}--practice">Module review</a></li>
-        </ul>
-      </div>
-    {% endfor %}
-  </nav>
 </aside>

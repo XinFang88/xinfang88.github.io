@@ -44,7 +44,8 @@
   border-right: 1px solid var(--course-line);
 }
 .elct-side .elct-label { font-size: .82rem; }
-.elct-side > .elct-label { margin: 0; }
+.elct-sidebar-body > .elct-label { margin: 0; }
+.elct-sidebar-toggle { display: none; }
 .elct-code { display: inline-block; font-size: 1.65rem; font-weight: 800; text-decoration: none; }
 .elct-progress { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 3px 12px; margin: 16px 0; color: var(--course-muted); font-size: .95rem; }
 .elct-progress label { font-size: inherit; }
@@ -321,9 +322,38 @@
 .elct-ea-legend .ea-braking { height: .7em; border: 1px solid #146559; background: #b9ded8; }
 .elct-ea-model { margin-top: 1em; }
 
+@media screen and (min-width: 851px) {
+  .elct-side { display: flex; flex-direction: column; overflow: visible; }
+  .elct-sidebar-body { min-height: 0; overflow: auto; padding-inline-start: 3px; }
+  .elct-sidebar-toggle {
+    display: inline-grid;
+    place-items: center;
+    align-self: flex-end;
+    flex: none;
+    width: 42px;
+    height: 42px;
+    margin: 0 0 .6rem;
+    padding: 0;
+    border: 1px solid var(--course-line);
+    border-radius: 5px;
+    background: white;
+    color: var(--course-garnet);
+    font-size: 1rem;
+    cursor: pointer;
+  }
+  .elct-sidebar-toggle:hover { background: var(--course-tint); }
+  .elct-sidebar-toggle i { transition: none; }
+  .elct[data-sidebar-collapsed] { grid-template-columns: 48px minmax(0, 1fr); column-gap: 1.25rem; }
+  .elct[data-sidebar-collapsed] .elct-side { padding-inline: 3px; border-right: 0; }
+  .elct[data-sidebar-collapsed] .elct-sidebar-body { display: none; }
+  .elct[data-sidebar-collapsed] .elct-sidebar-toggle i { transform: rotate(180deg); }
+  .elct[data-sidebar-collapsed] .elct-lesson { max-width: 88ch; }
+  .elct[data-sidebar-collapsed] .elct-course-figure { width: min(100%, 58rem); }
+}
 @media (max-width: 850px) {
   .elct { grid-template-columns: minmax(0, 1fr); gap: 16px; padding: 16px 18px 40px; }
   .elct-side { position: static; max-height: none; border-right: 0; padding: 0; }
+  .elct-sidebar-body { display: contents; }
   .elct-back { margin-bottom: 5px; }
   .elct-progress { max-width: 20rem; margin: 5px 0 8px; }
   .elct-nav { display: flex; align-items: flex-start; flex-wrap: nowrap; overflow-x: auto; padding: 5px 4px 9px; }

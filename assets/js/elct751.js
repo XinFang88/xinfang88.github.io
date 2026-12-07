@@ -2,6 +2,27 @@
   const root = document.querySelector('#course-workspace');
   if (!root) return;
 
+  const sidebarToggle = root.querySelector('[data-sidebar-toggle]');
+  if (sidebarToggle) {
+    const sidebarKey = 'elct751-sidebar-collapsed';
+    let collapsed = false;
+    try { collapsed = localStorage.getItem(sidebarKey) === 'true'; } catch (_) { /* In-memory fallback. */ }
+    function updateSidebar() {
+      root.toggleAttribute('data-sidebar-collapsed', collapsed);
+      const label = collapsed ? 'Show sidebar' : 'Hide sidebar';
+      sidebarToggle.setAttribute('aria-expanded', String(!collapsed));
+      sidebarToggle.setAttribute('aria-label', label);
+      sidebarToggle.title = label;
+    }
+    updateSidebar();
+    sidebarToggle.hidden = false;
+    sidebarToggle.addEventListener('click', () => {
+      collapsed = !collapsed;
+      updateSidebar();
+      try { localStorage.setItem(sidebarKey, String(collapsed)); } catch (_) { /* In-memory fallback. */ }
+    });
+  }
+
   const views = [...root.querySelectorAll('[data-course-view]')];
   const cards = [...root.querySelectorAll('[data-course-card]')];
   const nav = [...root.querySelectorAll('[data-course-nav]')];
