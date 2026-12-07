@@ -5,6 +5,8 @@
   const sidebarToggle = root.querySelector('[data-sidebar-toggle]');
   if (sidebarToggle) {
     const sidebarKey = 'elct751-sidebar-collapsed';
+    const scrollKey = 'elct751-sidebar-scroll';
+    const lessonPage = root.hasAttribute('data-elct-submodule');
     const sidebar = sidebarToggle.closest('.elct-side');
     const panel = sidebar.querySelector('.elct-sidebar-body');
     const column = sidebarToggle.closest('.elct-sidebar-column');
@@ -12,6 +14,10 @@
     let collapsed = false;
     let frame;
     try { collapsed = localStorage.getItem(sidebarKey) === 'true'; } catch (_) { /* In-memory fallback. */ }
+    function saveSidebarScroll() {
+      if (!lessonPage || collapsed || !desktop.matches || !panel?.clientHeight) return;
+      try { sessionStorage.setItem(scrollKey, String(panel.scrollTop)); } catch (_) { /* Storage unavailable. */ }
+    }
     function fitSidebar() {
       if (!column || !desktop.matches || collapsed || frame) return;
       frame = requestAnimationFrame(() => {
@@ -26,12 +32,20 @@
       const current = panel.querySelector('[data-elct-page][aria-current="page"]')
         || panel.querySelector('[data-course-module][aria-current="location"]');
       if (!current?.getClientRects().length) return;
+      if (lessonPage) {
+        try {
+          const offset = Number.parseFloat(sessionStorage.getItem(scrollKey));
+          if (Number.isFinite(offset)) panel.scrollTop = offset;
+        } catch (_) { /* Use the current scroll position. */ }
+      }
       const row = current.getBoundingClientRect();
       const top = panel.getBoundingClientRect().top + panel.clientTop;
-      const height = panel.clientHeight;
-      if (row.top < top || row.bottom > top + height) {
-        panel.scrollTop += row.top + row.height / 2 - (top + height / 2);
-      }
+      const bottom = top + panel.clientHeight;
+      if (row.top < top) panel.scrollTop -= Math.ceil(top - row.top);
+      else if (row.bottom > bottom) panel.scrollTop += Math.ceil(row.bottom - bottom);
+    }
+    function scheduleReveal() {
+      if (!collapsed && desktop.matches) requestAnimationFrame(revealCurrentLesson);
     }
     function updateSidebar(reveal) {
       root.toggleAttribute('data-sidebar-collapsed', collapsed);
@@ -40,16 +54,25 @@
       sidebarToggle.setAttribute('aria-label', label);
       sidebarToggle.title = label;
       fitSidebar();
-      if (reveal && !collapsed && desktop.matches) requestAnimationFrame(revealCurrentLesson);
+      if (reveal) scheduleReveal();
     }
     sidebarToggle.hidden = false;
-    // Previous and Next load a new submodule page with its current link already marked.
-    updateSidebar(root.hasAttribute('data-elct-submodule'));
+    updateSidebar(lessonPage);
     sidebarToggle.addEventListener('click', () => {
+      saveSidebarScroll();
       collapsed = !collapsed;
       updateSidebar(true);
       try { localStorage.setItem(sidebarKey, String(collapsed)); } catch (_) { /* In-memory fallback. */ }
     });
+    if (lessonPage) {
+      // Lesson links load new documents; keep the last desktop offset in this tab.
+      window.addEventListener('pagehide', saveSidebarScroll);
+      window.addEventListener('pageshow', event => {
+        if (!event.persisted) return;
+        fitSidebar();
+        scheduleReveal();
+      });
+    }
     if (column) {
       window.addEventListener('scroll', fitSidebar, { passive: true });
       window.addEventListener('resize', fitSidebar);
