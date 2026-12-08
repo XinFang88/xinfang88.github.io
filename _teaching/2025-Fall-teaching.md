@@ -10,4 +10,6 @@ redirect_from:
   - /teaching/2025-fall-teaching-2/
 type: "Undergraduate and Graduate Course"
 venue: "University of South Carolina"
+date: 2025-08-16
+term: "Fall 2025"
 ---

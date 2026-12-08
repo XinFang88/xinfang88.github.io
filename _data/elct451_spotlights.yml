@@ -1,0 +1,79 @@
+grid-overview-3:
+  title: "Frequency response: what happens before reserves arrive?"
+  source: "frequency control and operating challenges"
+  setup: "A 60 Hz grid experiences a sudden 50 MW load increase. Compare the initial slopes of -0.25 Hz/s and -0.75 Hz/s from the high- and low-inertia cases in the companion animation. Estimate frequency after the first 0.20 s using only the initial slope."
+  alt: "Two straight-line approximations start at 60 Hz. At 0.20 seconds the high-inertia line is at 59.95 Hz and the low-inertia line is at 59.85 Hz."
+  caption: "The lines are short-time approximations, not the full simulated trajectories. The steeper line has less time before it reaches a given frequency."
+  steps:
+    - "Multiply the high-inertia slope by 0.20 s. The estimated frequency deviation is -0.050 Hz."
+    - "Apply the same calculation to the low-inertia slope. The deviation is -0.150 Hz."
+    - "Add each deviation to 60 Hz. The estimated frequencies are 59.95 Hz and 59.85 Hz, respectively."
+  check: "These are early slope estimates, not nadirs. Primary response may already be developing and the slope will change with time."
+  read_more: /blogs/frequency-response-inertia-droop/
+  read_more_label: "Compare the full frequency-response animations"
+three-phase-3:
+  title: "Find line current by converting a delta load to wye"
+  source: "balanced delta and wye load equivalents"
+  setup: "A balanced 208 V line-to-line source supplies three identical delta branches of 24 + j18 ohms. Use phase A voltage to neutral as the zero-angle reference."
+  alt: "A three-sided delta load marked 24 plus j18 ohms per branch is replaced by three wye branches of 8 plus j6 ohms."
+  caption: "The equivalent wye has the same line currents and terminal power as the balanced delta. Its branch current is the line current."
+  steps:
+    - "Divide the balanced delta branch impedance by three to get an equivalent wye branch of 8 + j6 ohms, or 10 ohms at an angle of 36.87 degrees."
+    - "The equivalent wye phase voltage is 208 / sqrt(3) = 120.09 V, so the phase A line current is 12.01 A at -36.87 degrees."
+    - "Check the magnitude directly in delta. Each branch takes 208 / 30 = 6.93 A, and sqrt(3) times this is 12.01 A."
+  check: "Do not identify the 6.93 A delta branch current as a line current. Two branch currents meet at each line terminal."
+transformers-3:
+  title: "Why parallel transformers with different taps can carry current at no load"
+  source: "parallel transformers and off-nominal turns ratios"
+  setup: "On a common base, two transformers present same-angle internal voltages of 1.02 and 0.98 p.u. behind equal leakage reactances of j0.10 p.u. Their secondary terminals share a bus with no external load."
+  alt: "Source A at 1.02 per unit connects through j0.10 to a shared bus. Source B at 0.98 per unit connects through another j0.10. A loop current flows from A toward B."
+  caption: "The arrow sets the positive loop-current reference from A through the shared bus toward B. The current is reactive in this ideal lossless model."
+  steps:
+    - "With neither external current nor shunt admittance, the same loop current leaves A and enters B. The two leakage reactances add around that loop."
+    - "Divide the voltage difference by total series impedance: (1.02 - 0.98) / j0.20 = -j0.20 p.u."
+    - "The drop across the first leakage reactance is j0.10 times -j0.20, or +0.02 p.u. The shared bus is therefore at 1.00 p.u."
+  check: "Zero load current does not mean zero transformer current. Unequal internal voltage setpoints can produce circulating current."
+line-parameters-2:
+  title: "Use transposition to average unequal phase spacings"
+  source: "line transposition and geometric mean distance"
+  setup: "The three positions on a flat, transposed overhead line are 6 m apart between neighboring conductors. Each phase occupies all three positions for equal lengths. Let GMR be 0.010 m and frequency be 60 Hz."
+  alt: "Three spans show phases A B C, then C A B, then B C A in the same three pole positions. Adjacent positions are 6 meters apart, and the end positions are 12 meters apart."
+  caption: "Follow phase A across the three spans. Transposition gives each phase the same average exposure to the different spacings."
+  steps:
+    - "Use center-to-center distances of 6 m, 6 m, and 12 m."
+    - "Take their geometric mean: GMD = (6 x 6 x 12) raised to the one-third power = 7.56 m."
+    - "Substitute the result into X = 2 pi x 60 x 0.0002 ln(GMD/GMR). Per-phase series reactance is about 0.500 ohm/km."
+  check: "The inductance formula averages logarithms. Do not replace the GMD with the arithmetic mean spacing of 8 m."
+line-operation-1:
+  title: "Use a shunt reactor to reduce light-load voltage rise"
+  source: "shunt compensation for long lines"
+  setup: "For a lossless nominal-pi line, use series impedance j0.20 p.u., total line shunt admittance j0.04 p.u., and sending voltage 1.00 p.u. At no external load, compare receiving-end reactor susceptance magnitudes of 0, 0.01, and 0.02 p.u."
+  alt: "Receiving voltage falls from 1.0040 to 1.0020 and then 1.0000 per unit as reactor magnitude increases from zero to 0.01 and 0.02 per unit."
+  caption: "The reactor cancels part of the receiving-end charging current. Full local cancellation occurs at the 0.02 p.u. mark."
+  steps:
+    - "The receiving shunt before compensation is +j0.02 p.u. If the reactor magnitude is b, net receiving shunt is j(0.02 - b)."
+    - "The voltage relation is Vs = Vr[1 + j0.20 x j(0.02 - b)]. With b = 0, Vr = 1/0.996 = 1.0040 p.u."
+    - "At b = 0.01, Vr = 1/0.998 = 1.0020 p.u. At b = 0.02, the receiving shunt cancels and Vr = 1.0000 p.u."
+  check: "The sending-end shunt still draws current at full receiving-end cancellation. Nor should a light-load compensation result be applied unchanged at full load."
+power-flow-3:
+  title: "Take a Newton step with both P and Q mismatches"
+  source: "the four Jacobian blocks in AC power flow"
+  setup: "A lossless two-bus line of X = 0.50 p.u. connects a slack bus (1.00 p.u. at zero angle) to a PQ bus. The scheduled injections at the PQ bus are -0.60 p.u. of P and -0.20 p.u. of Q. Start with its voltage at 1.00 p.u., angle zero."
+  alt: "Grouped bars show active mismatch magnitude dropping from 0.60 to 0.068, and reactive mismatch magnitude dropping from 0.20 to 0.100, after the first Newton step."
+  caption: "Unlike the one-variable example, this update changes both the angle and voltage magnitude. The bars show magnitudes only."
+  steps:
+    - "At a flat start the calculated injections are both zero. In this simple network, the derivatives at the flat start are dP/d(angle) = dQ/dV = 2, and the cross derivatives vanish."
+    - "Solve for both first corrections: -0.60/2 = -0.30 rad and -0.20/2 = -0.10 p.u. The new trial voltage is 0.90 p.u. at -0.30 rad."
+    - "Recalculate injections using P = V sin(angle) / X and Q = [V squared - V cos(angle)] / X. They are about -0.532 and -0.100 p.u.; the mismatch magnitudes fall to about 0.068 and 0.100 p.u."
+  check: "The cross derivatives vanish only at this flat start in this particular model. Recalculate the Jacobian at the new state before another full Newton step."
+grid-economics-1:
+  title: "Compare marginal costs delivered to the load"
+  source: "economic dispatch with transmission losses"
+  setup: "A remote generator can increase output at 18 dollars/MWh. A local generator costs 19 dollars/MWh and has negligible incremental delivery loss. Suppose 10% of the next increment from the remote unit is lost in transit."
+  alt: "The remote delivered-cost curve rises from 18 dollars per MWh at zero incremental loss to 20 at 10 percent. A horizontal local bid of 19 crosses it at about 5.3 percent."
+  caption: "Read the crossover as the incremental loss rate at which the two additional sources cost the same per MWh delivered."
+  steps:
+    - "To deliver 1 MWh remotely at 10% incremental loss, generate 1 / 0.90 = 1.111 MWh."
+    - "The remote cost per delivered MWh is 18 / 0.90 = 20 dollars. At 19 dollars/MWh, local is cheaper for the next increment."
+    - "Solve 18/(1 - loss rate) = 19 for the crossover. The result is 1 - 18/19, or 5.26%."
+  check: "Use the loss on the next increment of output, not the average fraction of all generation lost. This simplified example keeps incremental loss fixed."

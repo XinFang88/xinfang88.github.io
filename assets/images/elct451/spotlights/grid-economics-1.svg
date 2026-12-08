@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 330" width="540" height="330" role="img" aria-labelledby="title">
+<title id="title">Delivered cost rises with incremental remote losses</title>
+<defs><marker id="tip" markerWidth="11" markerHeight="11" refX="9" refY="5.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0l11 5.5L0 11z" fill="#315d75"/></marker></defs>
+<rect width="540" height="330" fill="#f7f9fa"/>
+<g fill="#222429" font-family="system-ui, sans-serif" font-size="22" font-weight="600" stroke-linecap="round" stroke-linejoin="round">
+<line x1="114" y1="24" x2="140" y2="24" stroke="#73000a" stroke-width="4"/>
+<text x="149" y="31" text-anchor="start" font-size="21">Remote</text>
+<line x1="320" y1="24" x2="346" y2="24" stroke="#315d75" stroke-width="4" stroke-dasharray="9 6"/>
+<text x="355" y="31" text-anchor="start" font-size="21">Local</text>
+<line x1="86" y1="245.6" x2="518" y2="245.6" stroke="#d6dfe2" stroke-width="1.5"/>
+<text x="78" y="252.6" text-anchor="end" font-size="22">18</text>
+<line x1="86" y1="191" x2="518" y2="191" stroke="#d6dfe2" stroke-width="1.5"/>
+<text x="78" y="198" text-anchor="end" font-size="22">19</text>
+<line x1="86" y1="136.4" x2="518" y2="136.4" stroke="#d6dfe2" stroke-width="1.5"/>
+<text x="78" y="143.4" text-anchor="end" font-size="22">20</text>
+<line x1="86" y1="81.8" x2="518" y2="81.8" stroke="#d6dfe2" stroke-width="1.5"/>
+<text x="78" y="88.8" text-anchor="end" font-size="22">21</text>
+<line x1="86" y1="60" x2="86" y2="262" stroke="#d6dfe2" stroke-width="1.5"/>
+<text x="86" y="289" text-anchor="middle" font-size="22">0</text>
+<line x1="240.3" y1="60" x2="240.3" y2="262" stroke="#d6dfe2" stroke-width="1.5"/>
+<text x="240.3" y="289" text-anchor="middle" font-size="22">5</text>
+<line x1="394.6" y1="60" x2="394.6" y2="262" stroke="#d6dfe2" stroke-width="1.5"/>
+<text x="394.6" y="289" text-anchor="middle" font-size="22">10</text>
+<line x1="518" y1="60" x2="518" y2="262" stroke="#d6dfe2" stroke-width="1.5"/>
+<text x="518" y="289" text-anchor="middle" font-size="22">14</text>
+<line x1="86" y1="60" x2="86" y2="262" stroke="#485c65" stroke-width="2"/>
+<line x1="86" y1="262" x2="518" y2="262" stroke="#485c65" stroke-width="2"/>
+<g transform="translate(25 161) rotate(-90)"><text x="0" y="0" text-anchor="middle" font-size="23">Delivered cost ($/MWh)</text></g>
+<text x="302" y="322" text-anchor="middle" font-size="23">Incremental remote loss (%)</text>
+<polyline points="86,245.6 92.8,243.5 99.5,241.3 106.3,239.1 113,236.9 119.8,234.8 126.5,232.6 133.3,230.3 140,228.1 146.8,225.9 153.5,223.6 160.3,221.4 167,219.1 173.8,216.9 180.5,214.6 187.3,212.3 194,210 200.8,207.7 207.5,205.3 214.3,203 221,200.7 227.8,198.3 234.5,195.9 241.3,193.6 248,191.2 254.8,188.8 261.5,186.4 268.3,183.9 275,181.5 281.8,179.1 288.5,176.6 295.3,174.1 302,171.7 308.8,169.2 315.5,166.7 322.3,164.1 329,161.6 335.8,159.1 342.5,156.5 349.3,154 356,151.4 362.8,148.8 369.5,146.2 376.3,143.6 383,141 389.8,138.3 396.5,135.7 403.3,133 410,130.3 416.8,127.6 423.5,124.9 430.3,122.2 437,119.5 443.8,116.7 450.5,114 457.3,111.2 464,108.4 470.8,105.6 477.5,102.8 484.3,100 491,97.2 497.8,94.3 504.5,91.4 511.3,88.5 518,85.6" fill="none" stroke="#73000a" stroke-width="4"/>
+<circle cx="248.4" cy="191" r="5.5" fill="#73000a"/>
+<circle cx="394.6" cy="136.4" r="5.5" fill="#73000a"/>
+<polyline points="86,191 518,191" fill="none" stroke="#315d75" stroke-width="4" stroke-dasharray="9 6"/>
+</g>
+</svg>

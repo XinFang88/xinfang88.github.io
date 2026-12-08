@@ -33,8 +33,10 @@ export function createPlotFrame(host, {
   const groupWidth = categories ? (right - left) / categories.length : 0;
   const groups = categories?.map(name => wrapLabel(name, groupWidth - 6, textWidth)) ?? [];
   const categoryRows = Math.max(1, ...groups.map(lines => lines.length));
+  // Leave room between the lowest y tick and a wide first x tick.
+  const tickGap = categories ? 0 : Math.ceil(fontSize * .4);
   const top = yTitle.length * leading + 13;
-  const bottom = height - (categoryRows + xTitle.length) * leading - 14;
+  const bottom = height - (categoryRows + xTitle.length) * leading - 14 - tickGap;
   const xMin = categories ? 0 : xTicks[0];
   const xMax = categories ? categories.length : xTicks.at(-1);
   const yMin = scaleY(yTicks[0]);
@@ -73,7 +75,7 @@ export function createPlotFrame(host, {
       const half = textWidth(xNames[index]) / 2;
       draw('line', { x1: px, y1: top, x2: px, y2: bottom, class: gridClass });
       if (index === 0 || index === xTicks.length - 1 || (px - half >= occupied + 8 && px + half <= endStart - 8)) {
-        label([xNames[index]], px, bottom + leading, 'middle');
+        label([xNames[index]], px, bottom + leading + tickGap, 'middle');
         occupied = px + half;
       }
     });

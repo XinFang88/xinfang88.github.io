@@ -5,6 +5,7 @@
   <nav class="elct-lesson-nav" aria-label="In this submodule">
     <a href="#key-terms">Key terms</a>
     <a href="#worked-example">Worked examples</a>
+    {% if interactive_case %}<a href="#lecture-case">Interactive case</a>{% endif %}
     <a href="#practice">Practice</a>
   </nav>
 </header>
@@ -41,12 +42,31 @@
       <h2 id="lecture-case">Lecture case: {{ lecture_case.title | escape }}</h2>
       <p class="elct-example-source">Adapted from the lecture on {{ lecture_case.focus | escape }}.</p>
       <p>{{ lecture_case.setup | escape }}</p>
+      {% if interactive_case %}{% include elct751-example-lab.html id=interactive_case_id lab=interactive_case %}{% endif %}
+      <details class="elct-example-reference" data-example-reference open>
+        <summary>Original figure and worked solution</summary>
+        <figure class="elct-figure elct-course-figure elct451-case-figure">
+          <img src="{{ figure_path }}" width="540" height="330" loading="lazy" alt="{{ lecture_case.alt | escape }}">
+          <figcaption>{{ lecture_case.look | escape }} <a href="{{ figure_path }}">View full-size figure</a>.</figcaption>
+        </figure>
+        <ol class="elct-steps">{% for step in lecture_case.steps %}<li>{{ step | escape }}</li>{% endfor %}</ol>
+        <p class="elct-takeaway"><strong>Watch for:</strong> {{ lecture_case.watch | escape }}</p>
+      </details>
+    </section>
+  {% endif %}
+  {% if spotlight %}
+    {% assign spotlight_path = '/assets/images/elct451/spotlights/' | append: interactive_case_id | append: '.svg' | relative_url %}
+    <section class="elct-worked-example" aria-labelledby="lecture-spotlight">
+      <h2 id="lecture-spotlight">{{ spotlight.title | escape }}</h2>
+      <p class="elct-example-source">From the lecture on {{ spotlight.source | escape }}.</p>
+      <p>{{ spotlight.setup | escape }}</p>
       <figure class="elct-figure elct-course-figure elct451-case-figure">
-        <img src="{{ figure_path }}" width="540" height="330" loading="lazy" alt="{{ lecture_case.alt | escape }}">
-        <figcaption>{{ lecture_case.look | escape }} <a href="{{ figure_path }}">View full-size figure</a>.</figcaption>
+        <img src="{{ spotlight_path }}" width="540" height="330" loading="lazy" alt="{{ spotlight.alt | escape }}">
+        <figcaption>{{ spotlight.caption | escape }} <a href="{{ spotlight_path }}">View full-size figure</a>.</figcaption>
       </figure>
-      <ol class="elct-steps">{% for step in lecture_case.steps %}<li>{{ step | escape }}</li>{% endfor %}</ol>
-      <p class="elct-takeaway"><strong>Watch for:</strong> {{ lecture_case.watch | escape }}</p>
+      <ol class="elct-steps">{% for step in spotlight.steps %}<li>{{ step | escape }}</li>{% endfor %}</ol>
+      <p class="elct-takeaway"><strong>Check:</strong> {{ spotlight.check | escape }}</p>
+      {% if spotlight.read_more %}<p><a href="{{ spotlight.read_more | relative_url }}">{{ spotlight.read_more_label | escape }}</a></p>{% endif %}
     </section>
   {% endif %}
   <section class="elct-lesson" aria-labelledby="practice">

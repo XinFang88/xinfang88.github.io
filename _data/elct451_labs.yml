@@ -1,0 +1,487 @@
+grid-overview-1:
+  assumption: "Only unused tie-line capacity counts as deliverable reserve. Load and losses stay fixed; response time is not modeled."
+  inputs:
+    - name: lost
+      label: "Generation lost (MW)"
+      value: 30
+      min: 1
+      max: 150
+      step: 1
+    - name: local
+      label: "Local reserve (MW)"
+      value: 12
+      min: 0
+      max: 150
+      step: 1
+    - name: remote
+      label: "Neighboring reserve (MW)"
+      value: 25
+      min: 0
+      max: 150
+      step: 1
+    - name: tie
+      label: "Spare tie-line capacity (MW)"
+      value: 17
+      min: 0
+      max: 150
+      step: 1
+grid-overview-2:
+  assumption: "Illustrative losses at the same delivered power. DC converter losses are the total for both ends; costs and other design limits are not modeled."
+  inputs:
+    - name: length
+      label: "Route length (km)"
+      value: 200
+      min: 0
+      max: 1200
+      step: 5
+    - name: ac
+      label: "AC loss per kilometer (MW/km)"
+      value: 0.04
+      min: 0.005
+      max: 0.15
+      step: 0.001
+    - name: dc
+      label: "DC loss per kilometer (MW/km)"
+      value: 0.025
+      min: 0.005
+      max: 0.15
+      step: 0.001
+    - name: fixed
+      label: "DC converter losses (MW)"
+      value: 3
+      min: 0
+      max: 30
+      step: 0.1
+grid-overview-3:
+  assumption: "Positive power is delivered to the grid. Negative power is used for pumping. Keep a two-hour pause between pumping and generation."
+  inputs:
+    - name: power
+      label: "Pumping power (MW)"
+      value: 30
+      min: 1
+      max: 100
+      step: 1
+    - name: pump
+      label: "Pumping duration (h)"
+      value: 4
+      min: 1
+      max: 12
+      step: 0.5
+    - name: gen
+      label: "Generating duration (h)"
+      value: 3
+      min: 1
+      max: 12
+      step: 0.5
+    - name: efficiency
+      label: "Round-trip efficiency (%)"
+      value: 80
+      min: 40
+      max: 100
+      step: 1
+three-phase-1:
+  assumption: "Both waveforms are normalized by their own peaks. The angle sets the relative shift, and frequency sets the length of one cycle."
+  inputs:
+    - name: frequency
+      label: "Frequency (Hz)"
+      value: 60
+      min: 40
+      max: 90
+      step: 1
+    - name: lag
+      label: "Current lag (degrees)"
+      value: 60
+      min: 0
+      max: 180
+      step: 1
+three-phase-2:
+  assumption: "Compare a resistor and a selected lagging load at the same RMS voltage and current. Frequency is fixed at 60 Hz."
+  inputs:
+    - name: v
+      label: "Voltage (V RMS)"
+      value: 120
+      min: 20
+      max: 300
+      step: 1
+    - name: i
+      label: "Current (A RMS)"
+      value: 5
+      min: 1
+      max: 30
+      step: 0.5
+    - name: lag
+      label: "Selected current lag (degrees)"
+      value: 90
+      min: 0
+      max: 90
+      step: 1
+three-phase-3:
+  assumption: "The three capacitor branches are identical. Compare delta and wye for the same total bank kvar and line-to-line voltage."
+  inputs:
+    - name: v
+      label: "Line-to-line voltage (V)"
+      value: 480
+      min: 180
+      max: 750
+      step: 1
+    - name: q
+      label: "Total bank rating (kvar)"
+      value: 36
+      min: 1
+      max: 120
+      step: 1
+    - name: frequency
+      label: "Frequency (Hz)"
+      value: 60
+      min: 40
+      max: 90
+      step: 1
+transformers-1:
+  assumption: "An ideal balanced delta-to-wye transformer. Nameplate voltages are line-to-line; a turns ratio compares individual windings."
+  inputs:
+    - name: high
+      label: "Primary line voltage (kV)"
+      value: 12.47
+      min: 4
+      max: 35
+      step: 0.01
+    - name: low
+      label: "Secondary line voltage (V)"
+      value: 480
+      min: 120
+      max: 1000
+      step: 1
+transformers-2:
+  assumption: "Use single-phase open-circuit readings from one winding side. Ignore series impedance in this excitation-branch estimate."
+  inputs:
+    - name: v
+      label: "Test voltage (V RMS)"
+      value: 240
+      min: 60
+      max: 500
+      step: 1
+    - name: i
+      label: "Excitation current (A RMS)"
+      value: 1.2
+      min: 0.1
+      max: 8
+      step: 0.1
+    - name: p
+      label: "Measured real power (W)"
+      value: 60
+      min: 1
+      max: 500
+      step: 1
+transformers-3:
+  assumption: "The system base is 50 MVA. Select the nominal voltage base in each zone, then apply the same per-unit reading across all three."
+  inputs:
+    - name: v1
+      label: "Zone 1 base (kV)"
+      value: 69
+      min: 34
+      max: 230
+      step: 0.1
+    - name: v2
+      label: "Zone 2 base (kV)"
+      value: 13.8
+      min: 2
+      max: 35
+      step: 0.1
+    - name: v3
+      label: "Zone 3 base (kV)"
+      value: 4.16
+      min: 0.24
+      max: 15
+      step: 0.01
+    - name: reading
+      label: "Voltage reading (p.u.)"
+      value: 0.95
+      min: 0.8
+      max: 1.2
+      step: 0.01
+line-parameters-1:
+  assumption: "Three identical phase conductors carry the same current. Use a linear temperature coefficient of 0.004 per degree C, referenced to 20 C."
+  inputs:
+    - name: r
+      label: "Resistance per phase at 20 C (ohms)"
+      value: 0.6
+      min: 0.05
+      max: 2
+      step: 0.01
+    - name: temp
+      label: "Conductor temperature (C)"
+      value: 80
+      min: 20
+      max: 110
+      step: 1
+    - name: i
+      label: "Line current (A)"
+      value: 100
+      min: 30
+      max: 250
+      step: 5
+line-parameters-2:
+  assumption: "Use a transposed 60 Hz line with two identical subconductors in each phase bundle. Compare to one conductor per phase."
+  inputs:
+    - name: gmd
+      label: "Phase GMD (m)"
+      value: 8
+      min: 3
+      max: 15
+      step: 0.1
+    - name: gmr
+      label: "Subconductor GMR (m)"
+      value: 0.01
+      min: 0.005
+      max: 0.04
+      step: 0.001
+    - name: spacing
+      label: "Subconductor spacing (m)"
+      value: 0.4
+      min: 0.15
+      max: 1
+      step: 0.01
+line-parameters-3:
+  assumption: "Use the same circuit length and line voltage for both cases. Frequency is 60 Hz and voltage is approximately uniform along each circuit."
+  inputs:
+    - name: length
+      label: "Circuit length (km)"
+      value: 20
+      min: 1
+      max: 60
+      step: 1
+    - name: v
+      label: "Line-to-line voltage (kV)"
+      value: 115
+      min: 34
+      max: 230
+      step: 1
+    - name: overhead
+      label: "Overhead capacitance (nF/km per phase)"
+      value: 10
+      min: 5
+      max: 30
+      step: 1
+    - name: cable
+      label: "Cable capacitance (nF/km per phase)"
+      value: 200
+      min: 50
+      max: 400
+      step: 5
+line-operation-1:
+  assumption: "Ideal lossless line with no receiving load. Electrical length is beta times route length and is entered in radians."
+  inputs:
+    - name: length
+      label: "Electrical length (rad)"
+      value: 0.2
+      min: 0
+      max: 0.5
+      step: 0.01
+    - name: sending
+      label: "Sending voltage (p.u.)"
+      value: 1
+      min: 0.9
+      max: 1.1
+      step: 0.01
+line-operation-2:
+  assumption: "Hold receiving voltage at 1.00 p.u. Use a short line with fixed series resistance of 0.02 p.u. and no charging."
+  inputs:
+    - name: p
+      label: "Real load (p.u.)"
+      value: 0.8
+      min: 0.1
+      max: 1.5
+      step: 0.05
+    - name: x
+      label: "Series reactance (p.u.)"
+      value: 0.1
+      min: 0.03
+      max: 0.3
+      step: 0.01
+    - name: before
+      label: "Net reactive load before (p.u.)"
+      value: 0.3
+      min: 0
+      max: 0.6
+      step: 0.01
+    - name: after
+      label: "Net reactive load after (p.u.)"
+      value: 0.1
+      min: -0.2
+      max: 0.6
+      step: 0.01
+line-operation-3:
+  assumption: "The lossless distributed line has equal, fixed voltage magnitudes at both ends. The plotted limit is theoretical, not a line rating."
+  inputs:
+    - name: v
+      label: "Line-to-line voltage (kV)"
+      value: 230
+      min: 69
+      max: 500
+      step: 1
+    - name: surge
+      label: "Surge impedance (ohms)"
+      value: 400
+      min: 200
+      max: 600
+      step: 5
+    - name: length
+      label: "Electrical length (degrees)"
+      value: 25
+      min: 10
+      max: 65
+      step: 1
+    - name: angle
+      label: "Bus angle difference (degrees)"
+      value: 25
+      min: 0
+      max: 90
+      step: 1
+power-flow-1:
+  assumption: "Use only the branches incident to bus 3. Enter each series susceptance by magnitude; its signed value is negative. The capacitive shunt is positive."
+  inputs:
+    - name: line31
+      label: "Branch 3-1 susceptance magnitude (p.u.)"
+      value: 3
+      min: 0.5
+      max: 10
+      step: 0.1
+    - name: line32
+      label: "Branch 3-2 susceptance magnitude (p.u.)"
+      value: 4.5
+      min: 0.5
+      max: 10
+      step: 0.1
+    - name: shunt
+      label: "Bus 3 shunt susceptance (p.u.)"
+      value: 0.8
+      min: 0
+      max: 3
+      step: 0.1
+power-flow-2:
+  assumption: "The left-hand coefficients stay 2x + y and x + 2y. Start x at zero. Gauss-Seidel reuses the newest x; Jacobi does not."
+  inputs:
+    - name: a
+      label: "Right-hand side of 2x + y"
+      value: 4
+      min: -8
+      max: 12
+      step: 0.1
+    - name: b
+      label: "Right-hand side of x + 2y"
+      value: 3
+      min: -8
+      max: 12
+      step: 0.1
+    - name: y0
+      label: "Starting value of y"
+      value: 0
+      min: -4
+      max: 4
+      step: 0.1
+    - name: count
+      label: "Number of sweeps"
+      value: 5
+      min: 1
+      max: 12
+      step: 1
+    - name: jacobi
+      label: "Compare using Jacobi instead"
+      type: checkbox
+      checked: false
+power-flow-3:
+  assumption: "Reduced lossless two-bus case with both voltage magnitudes fixed at 1.0 p.u. Newton iterations stay on the low-angle branch from -90 to 90 degrees."
+  inputs:
+    - name: load
+      label: "Scheduled load at bus 2 (p.u.)"
+      value: 1.5
+      min: 0.1
+      max: 5
+      step: 0.05
+    - name: x
+      label: "Series reactance (p.u.)"
+      value: 0.4
+      min: 0.2
+      max: 1
+      step: 0.01
+    - name: start
+      label: "Starting bus angle (degrees)"
+      value: 0
+      min: -80
+      max: 80
+      step: 1
+    - name: tol
+      label: "Stopping tolerance (p.u.)"
+      value: 0.001
+      min: 0.0001
+      max: 0.05
+      step: 0.0001
+grid-economics-1:
+  assumption: "The two marginal-cost curves are fixed. Unit 1 has the chosen output limit; unit 2 can meet the remaining demand. Ignore losses."
+  inputs:
+    - name: demand
+      label: "Demand (MW)"
+      value: 120
+      min: 10
+      max: 220
+      step: 1
+    - name: cap
+      label: "Unit 1 maximum (MW)"
+      value: 50
+      min: 0
+      max: 200
+      step: 1
+grid-economics-2:
+  assumption: "The load stays at 100 MW. Both generators have sufficient capacity. Compare the original transfer limit with a capacity increase."
+  inputs:
+    - name: limit
+      label: "Original transfer limit (MW)"
+      value: 55
+      min: 0
+      max: 130
+      step: 1
+    - name: add
+      label: "Extra transfer capacity (MW)"
+      value: 10
+      min: 0
+      max: 60
+      step: 1
+    - name: remote
+      label: "Remote bid (dollars/MWh)"
+      value: 10
+      min: 5
+      max: 50
+      step: 1
+    - name: local
+      label: "Local bid (dollars/MWh)"
+      value: 30
+      min: 5
+      max: 60
+      step: 1
+grid-economics-3:
+  assumption: "Lossless triangle with reactances x12 = 0.10, x13 = 0.30, and x23 = 0.20 p.u. Only line 1-3 has a limit. The cheap unit is at bus 1."
+  inputs:
+    - name: demand
+      label: "Base demand at bus 3 (MW)"
+      value: 100
+      min: 20
+      max: 180
+      step: 1
+    - name: limit
+      label: "Line 1-3 limit (MW)"
+      value: 50
+      min: 10
+      max: 120
+      step: 0.1
+    - name: bid1
+      label: "Unit 1 bid (dollars/MWh)"
+      value: 10
+      min: 5
+      max: 20
+      step: 1
+    - name: bid2
+      label: "Unit 2 bid (dollars/MWh)"
+      value: 30
+      min: 25
+      max: 60
+      step: 1
