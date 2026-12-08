@@ -1,0 +1,39 @@
+<div class="elct-sidebar-column">
+  <aside class="elct-side" aria-label="ELCT 451 and 551 course navigation">
+    <button type="button" class="elct-sidebar-toggle" aria-expanded="true" aria-controls="elct451-sidebar-body" data-course-toggle hidden>
+      <i class="fas fa-angles-left" aria-hidden="true"></i>
+      <span data-toggle-label>Hide sidebar</span>
+    </button>
+    <div class="elct-sidebar-body" id="elct451-sidebar-body">
+      <a class="elct-back" href="{{ '/teaching/' | relative_url }}">&larr; All courses</a>
+      <p class="elct-label">University of South Carolina</p>
+      <a class="elct-code" href="{{ course_path }}">ELCT 451 / 551</a>
+      <div class="elct-progress" data-course-progress hidden>
+        <label for="elct451-reading">Modules reviewed</label>
+        <span data-review-count>0 / {{ module_ids.size }}</span>
+        <progress id="elct451-reading" value="0" max="{{ module_ids.size }}"></progress>
+      </div>
+      <nav class="elct-nav" aria-label="Course sections">
+        <a href="{{ course_path }}"{% if page.course_view == 'overview' %} aria-current="page"{% endif %}>Overview</a>
+        <a href="{{ course_path }}syllabus/"{% if page.course_view == 'syllabus' %} aria-current="page"{% endif %}>Syllabus</a>
+        <p class="elct-label">Lecture modules</p>
+        {% for id in module_ids %}
+          {% assign nav_module = curriculum[id] %}
+          {% assign number = forloop.index %}
+          <div class="elct-nav-module">
+            <a data-module-link="{{ id }}" href="{{ course_path }}{{ id }}/"{% if page.module_id == id %} aria-current="{% if page.lesson %}location{% else %}page{% endif %}"{% endif %}><span class="elct-index" aria-hidden="true">{{ number | prepend: '0' | slice: -2, 2 }}</span><span>{{ nav_module.title | escape }}</span><span data-reviewed="{{ id }}" class="elct-tick" hidden aria-label="Reviewed">&#10003;</span></a>
+            {% if page.module_id == id %}
+              <ul class="elct-subnav">
+                {% for lesson in nav_module.lessons %}
+                  <li><a data-lesson-link href="{{ course_path }}{{ id }}/{{ forloop.index }}/"{% if page.lesson == forloop.index %} aria-current="page"{% endif %}><span aria-hidden="true">{{ number }}.{{ forloop.index }}</span><span>{{ lesson.title | escape }}</span></a></li>
+                {% endfor %}
+                <li><a href="{{ course_path }}{{ id }}/#elct451-extension">ELCT 551 extension</a></li>
+                <li><a href="{{ course_path }}{{ id }}/#{{ id }}--quiz">Module quiz</a></li>
+              </ul>
+            {% endif %}
+          </div>
+        {% endfor %}
+      </nav>
+    </div>
+  </aside>
+</div>

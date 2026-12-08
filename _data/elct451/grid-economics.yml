@@ -1,0 +1,104 @@
+title: Economic dispatch and optimal power flow
+summary: Allocate generation by marginal cost, add the network to the problem, and explain how congestion changes the price of serving load.
+objectives:
+  - Use incremental production costs to dispatch an unconstrained system.
+  - Express balance and network limits in a lossless DC optimal power flow.
+  - Interpret locational marginal prices as the marginal cost of serving demand at a bus.
+figure:
+  topic: 2
+  alt: An inexpensive generator serves a remote load through a 60 MW corridor. A more expensive local generator can meet the remaining demand.
+  caption: With transfer limited to 60 MW, the remote generator cannot serve the entire 100 MW load.
+extension:
+  title: Value a binding limit in a meshed network
+  prompt: Return to the three-bus system in Lesson 7.3. Hold demand at 100 MW, but tighten the 1-3 limit from 50 MW to 49 MW. Use F13 = 0.5 P1 + (1/3) P2 with P1 + P2 = 100. Find the new dispatch and cost. Is another MW of capacity still valuable after the limit increases above 50 MW?
+  solution: Substitute P2 = 100 - P1 to obtain P1 = 94 MW and P2 = 6 MW at the 49 MW limit. Cost rises from 1,000 to 1,120 dollars per hour. Capacity between 49 and 50 MW is worth 120 dollars per hour per MW in this model. Above 50 MW, the cheap unit already serves all demand, so a further increase has zero value in this case.
+quiz:
+  - prompt: In lossless economic dispatch, what is equalized among units that are free to adjust and not at limits?
+    choices: [Their output in MW, Their marginal production cost, Their nameplate capacity]
+    answer: 2
+    explanation: Moving power between two free units improves cost unless their incremental costs agree.
+  - prompt: A cheap unit can deliver at most 40 MW to a 70 MW remote load. How much power must the local unit supply if losses are ignored?
+    unit: MW
+    value: 30
+    tolerance: 0.01
+    explanation: The receiving bus needs 70 MW, of which only 40 MW can arrive through the line.
+  - prompt: What does locational marginal price measure?
+    choices: [Average production cost of all generators, Marginal system cost of more demand at a particular bus, The cost of building the nearest line]
+    answer: 2
+    explanation: The marginal cost depends on which generators can respond under the network limits.
+lessons:
+  - title: Economic dispatch and generator limits
+    goal: Use incremental cost and generator limits to allocate demand.
+    terms:
+      - [Economic dispatch, Choosing outputs of available generating units to meet demand at minimum cost.]
+      - [Marginal cost, The added cost per additional MWh of production at the operating point.]
+      - [Binding limit, A constraint reached at the operating point that restricts further adjustments.]
+    concept:
+      - In a lossless single-bus model, minimize total production cost while generation equals demand. For smooth convex cost curves, units not at output limits share a common marginal cost in an optimum.
+      - Test output bounds before accepting the equal-cost solution. When a unit hits a bound, hold it there and allocate the remaining demand among units that can move. This does not determine whether a unit should be started; that is a different decision.
+    formula: Minimize sum_i C_i(P_i) subject to sum_i P_i = demand and P_min,i <= P_i <= P_max,i
+    starter: With constant costs of 10 and 30 dollars/MWh and no binding limits, serve the entire demand from the cheaper unit.
+    example:
+      title: Equalize two rising marginal costs
+      setup: Demand is 150 MW. Marginal costs are 10 + 0.04 P1 and 12 + 0.02 P2 dollars/MWh, and neither unit has a binding limit.
+      steps:
+        - Set P2 = 150 - P1 by the power balance.
+        - Set 10 + 0.04 P1 = 12 + 0.02(150 - P1), or 0.06 P1 = 5.
+        - Dispatch P1 = 83.33 MW and P2 = 66.67 MW. The common marginal cost is about 13.33 dollars/MWh.
+      check: Outputs add to 150 MW, and both units have the same incremental cost.
+    practice:
+      prompt: In the worked example, unit 1 now has a 70 MW maximum. Find unit 2 output at the constrained optimum.
+      unit: MW
+      answer: 80
+      tolerance: 0.05
+      steps: ["The unconstrained optimum would put 83.33 MW on unit 1, so hold it at its 70 MW maximum.", Unit 2 supplies 150 - 70 = 80 MW.]
+  - title: Network constraints and DC optimal power flow
+    goal: Explain why the least expensive generator cannot always serve the next increment of demand.
+    terms:
+      - [Optimal power flow, A cost minimization that includes a power-flow model and operating limits.]
+      - [DC power flow, A linearized model of AC real-power flow using small angle differences and approximately fixed voltage magnitudes.]
+      - [Congestion, A network limit that restricts a lower-cost dispatch.]
+    concept:
+      - A DC model relates real-power flow to angle differences divided by line reactance. Enforce balance at every bus and set one angle to zero as a reference. The model neglects real losses and does not check AC voltage or reactive-power feasibility.
+      - Add limits for line flow and generator output. In a meshed network, line flows follow the model equations rather than an individually selected path from each generator to each load.
+    formula: F_ij = (theta_i - theta_j) / X_ij; net real injection at i = sum_j F_ij
+    starter: If a cheap remote generator can send at most 25 MW to a 40 MW load, at least 15 MW must be supplied locally.
+    example:
+      title: Dispatch around a transfer limit
+      setup: Bus 2 has 100 MW of load. Generation at bus 1 costs 10 dollars/MWh and generation at bus 2 costs 30 dollars/MWh. The only connecting line can carry at most 60 MW. Ignore losses and assume sufficient generation capacity.
+      steps:
+        - Supply as much as possible with the cheaper unit. Its export is limited to 60 MW.
+        - Supply the remaining 40 MW from the local unit.
+        - Compute 60 x 10 + 40 x 30 = 1,800 dollars per hour, compared with 1,000 per hour without the limit.
+      check: Bus 2 receives exactly 100 MW and the line is at, but not above, its rating.
+    practice:
+      prompt: Keep the worked example unchanged except raise the transfer limit to 75 MW. What is the new hourly generation cost?
+      unit: dollars per hour
+      answer: 1500
+      tolerance: 0.5
+      steps: [Serve 75 MW from bus 1 and the remaining 25 MW from bus 2., "Total cost is 75 x 10 + 25 x 30 = 1,500 dollars per hour."]
+  - title: Congestion and locational marginal prices
+    goal: Compute the marginal cost of serving one more MW at a constrained load bus.
+    terms:
+      - [Locational marginal price (LMP), "The change in least-cost dispatch cost per increment of demand at a particular bus, usually in dollars per MWh."]
+      - [Flow sensitivity, A line-flow change per unit injection at one bus and a matching withdrawal at another.]
+      - [Counterflow, A flow change that offsets flow in the constrained direction.]
+    concept:
+      - In a lossless network with no binding constraints, the same marginal generation can serve load throughout the grid. A binding line limit can require more than 1 MW of expensive generation and a reduction of cheap generation to supply 1 MW of load.
+      - Use fixed load locations, an explicit line direction, and balanced generation changes when interpreting flow sensitivities. For a binding limit, a permitted infinitesimal change cannot increase flow further in its constrained direction.
+    formula: Marginal system cost = sum of generator marginal cost x change in output per MW of added load
+    starter: In the two-bus example of Lesson 7.2, another MW at bus 2 costs 30 dollars/MWh if the line is binding and the local generator still has headroom.
+    example:
+      title: See how a price can exceed both bid prices
+      setup: Three buses form a triangle with X12 = 0.10, X13 = 0.30, and X23 = 0.20 p.u. Units 1 and 2 cost 10 and 30 dollars/MWh, respectively. Load at bus 3 is 100 MW and the 1-to-3 line is already at its 50 MW limit. Assume no other binding limits.
+      steps:
+        - For a transfer from bus 1 to bus 3, equal path reactances send one half directly on line 1-3. A transfer from bus 2 to bus 3 sends one third through the 2-1-3 path.
+        - For 1 MW more load, solve change P1 + change P2 = 1 and 0.5 change P1 + (1/3) change P2 = 0. The increments are -2 MW at unit 1 and +3 MW at unit 2.
+        - The resulting marginal cost is -2 x 10 + 3 x 30 = 70 dollars/MWh at bus 3.
+      check: Generation increases by 1 MW in total, and the 1-3 flow change is -1 + 1 = 0 MW.
+    practice:
+      prompt: The same network and limits require the same redispatch for one more MW at bus 3. Unit 1 stays at 10 dollars/MWh, but unit 2 now costs 35 dollars/MWh. Find the bus 3 marginal price.
+      unit: dollars per MWh
+      answer: 85
+      tolerance: 0.1
+      steps: [Use the same feasible changes of -2 MW at unit 1 and +3 MW at unit 2., Compute -2 x 10 + 3 x 35 = 85 dollars/MWh.]

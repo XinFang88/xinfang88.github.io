@@ -1,0 +1,104 @@
+title: Phasors and three-phase fundamentals
+summary: Convert sinusoids to phasors, track real and reactive power, and analyze balanced three-phase loads.
+objectives:
+  - Convert between time-domain sinusoidal quantities and RMS phasors.
+  - Use complex power and stated sign conventions to identify inductive and capacitive loads.
+  - Convert line and phase quantities and estimate the benefit of power factor correction.
+figure:
+  topic: 3
+  alt: Three equal phase-voltage phasors are separated by 120 degrees. The line voltage Vab is the difference between Va and Vb.
+  caption: For positive A-B-C sequence, Vab leads Va by 30 degrees and has sqrt(3) times its magnitude.
+extension:
+  title: Compare two reactive compensation targets
+  prompt: A 300 kW load on a 480 V balanced bus has 0.80 lagging power factor. Compare the capacitor ratings and line currents at 0.95 lagging and unity power factor. Hold voltage and real power fixed.
+  solution: Original Q is 225 kvar. At 0.95 lagging, Q is 300 tan(acos(0.95)) = 98.6 kvar, so the capacitor supplies 126.4 kvar and current is about 380 A. At unity, it supplies 225 kvar and current is about 361 A. The added 98.6 kvar saves only about 19 A, so the last increment may not be economical.
+quiz:
+  - prompt: In an RMS phasor, what happens to the peak magnitude of a cosine?
+    choices: [It is multiplied by sqrt(2), It is divided by sqrt(2), It is unchanged]
+    answer: 2
+    explanation: The phasor uses RMS magnitude and keeps the phase angle of the cosine.
+  - prompt: An inductive load draws 48 kW at 0.80 lagging power factor. Find the apparent power.
+    unit: kVA
+    value: 60
+    tolerance: 0.1
+    explanation: Use apparent power = real power / power factor.
+  - prompt: In a balanced wye load, how are line and phase currents related?
+    choices: [Line current equals phase current, Line current is twice phase current, Line current is sqrt(3) times phase current]
+    answer: 1
+    explanation: Each line conductor connects to one phase winding or load branch.
+lessons:
+  - title: Sinusoids, RMS values, and phasors
+    goal: Represent a steady AC waveform as a magnitude and angle.
+    terms:
+      - [RMS magnitude, The AC magnitude that produces the same average heating as that magnitude of DC current in a resistor.]
+      - [Phasor, A complex number that stores magnitude and phase for a sinusoid at a fixed frequency.]
+      - [Reference angle, The chosen zero-angle waveform against which other phases are measured.]
+    concept:
+      - Use cosine as the common time reference. Divide a peak magnitude by sqrt(2) for an RMS phasor and keep the angle. Sinusoids must have the same frequency for ordinary phasor addition.
+      - In a steady AC circuit, V = ZI still holds in phasor form. Divide magnitudes and subtract angles when dividing by an impedance in polar form.
+    formula: v(t) = sqrt(2) |V| cos(omega t + theta); phasor V = |V| at angle theta
+    starter: A cosine with peak 141.4 V and angle 0 degrees is approximately 100 V RMS at 0 degrees.
+    example:
+      title: Find current through an inductive impedance
+      setup: A source of 120 V RMS at 20 degrees feeds a series impedance of 10 ohms at 30 degrees.
+      steps:
+        - Use I = V / Z. The magnitude is 120 / 10 = 12 A RMS.
+        - Subtract the impedance angle from the source angle. Current is 12 A RMS at -10 degrees.
+        - The current peak is sqrt(2) x 12 = 16.97 A.
+      check: Current lags voltage by 30 degrees, as expected for an inductive impedance.
+    practice:
+      prompt: A voltage waveform has a peak of 339.4 V. Find its RMS magnitude.
+      unit: V
+      answer: 240
+      tolerance: 0.2
+      steps: [Use RMS = peak / sqrt(2) for a sinusoid., Divide 339.4 by sqrt(2) to obtain about 240 V.]
+  - title: Complex power and power factor
+    goal: Calculate real, reactive, and apparent power using a consistent sign convention.
+    terms:
+      - [Real power, Average energy transfer rate in watts.]
+      - [Reactive power, Oscillatory energy exchange described in vars.]
+      - [Lagging power factor, Current lags voltage; an inductive load absorbs positive reactive power in the load convention.]
+    concept:
+      - With current entering the positive voltage terminal, absorbed complex power is S = V I*. The conjugate makes the power angle equal to voltage angle minus current angle.
+      - Real and reactive powers add across loads. Add P and Q first, then compute the magnitude and power factor of the total. Do not add the individual apparent power magnitudes unless their angles are the same.
+    formula: S = P + jQ; |S| = sqrt(P^2 + Q^2); PF = P / |S|
+    starter: A load absorbs 3 kW and 4 kvar. Its apparent power is 5 kVA and its power factor is 0.60 lagging.
+    example:
+      title: Combine two loads
+      setup: A motor absorbs 40 kW and 30 kvar. A heater in parallel absorbs 20 kW at unity power factor.
+      steps:
+        - Sum real power to get 60 kW. Sum reactive power to get 30 kvar.
+        - Compute sqrt(60^2 + 30^2) = 67.08 kVA.
+        - Divide 60 by 67.08 to get 0.894 lagging.
+      check: Adding a resistive heater raises the combined power factor from the motor's 0.80 without reducing its kvar.
+    practice:
+      prompt: A load absorbs 80 kW and 60 kvar. Find its apparent power.
+      unit: kVA
+      answer: 100
+      tolerance: 0.1
+      steps: [Square the two orthogonal components and add them., Take sqrt(80^2 + 60^2) = 100 kVA.]
+  - title: Balanced three-phase loads and compensation
+    goal: Use phase quantities to find total three-phase power and reduce reactive demand.
+    terms:
+      - [Line-to-line voltage, The voltage difference between two phase conductors.]
+      - [Wye load, Three phase elements sharing a common neutral point.]
+      - [Shunt capacitor, A parallel element that supplies capacitive reactive power locally.]
+    concept:
+      - Balanced phase voltages have equal magnitude and are separated by 120 degrees. In wye, the line voltage magnitude is sqrt(3) times phase-to-neutral voltage and line current equals phase current. In delta, line voltage equals branch voltage and the line current magnitude is sqrt(3) times branch current.
+      - A shunt capacitor offsets some inductive Q. At a fixed voltage and real load, a reduction in apparent power means less current from the source. Size compensation for operating conditions rather than assuming unity power factor at all times.
+    formula: "|S_3phase| = sqrt(3) V_LL I_L; Q_cap = P (tan(phi_before) - tan(phi_after))"
+    starter: On a 208 V balanced wye system, each load branch sees about 120 V to neutral.
+    example:
+      title: Improve a 480 V motor load
+      setup: A balanced 90 kW motor load at 0.80 lagging power factor is corrected to 0.95 lagging. Bus voltage is held at 480 V.
+      steps:
+        - Original reactive demand is 90 x tan(acos(0.80)) = 67.5 kvar.
+        - Target reactive demand is 90 x tan(acos(0.95)) = 29.6 kvar. Supply about 37.9 kvar with the capacitor.
+        - Source line current falls from 90,000 / (sqrt(3) x 480 x 0.80) = 135 A to about 114 A.
+      check: Source current decreases even though the motor's real-power demand stays at 90 kW.
+    practice:
+      prompt: A 60 kW load has 0.80 lagging power factor. What capacitor rating would correct it to unity at its operating voltage?
+      unit: kvar
+      answer: 45
+      tolerance: 0.15
+      steps: ["At 0.80 power factor, tan(phi) equals 0.75.", The required capacitor offsets 60 x 0.75 = 45 kvar.]

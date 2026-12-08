@@ -1,0 +1,10 @@
+.elct451 .elct451-extension {
+  border-inline-start: 3px solid var(--course-success);
+  padding-inline-start: 1em;
+}
+
+.elct451 .elct-course-figure img { width: 100%; height: auto; }
+.elct451 .elct451-feedback:not(:empty) { margin: .6em 0; }
+.elct451 .elct451-review-link { margin-top: 1.2em; }
+.elct451 .elct-contents .elct-lecture-focus { display: block; }
+.elct451 :is(h2, details) { scroll-margin-top: 80px; }

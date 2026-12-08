@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 250" width="640" height="250" role="img" aria-labelledby="title">
+  <title id="title">Nominal-pi transmission line</title>
+  <style>
+    text { font: 600 23px system-ui, sans-serif; fill: #222429; }
+    .wire { fill: none; stroke: #315d75; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+    .accent { fill: none; stroke: #73000a; stroke-width: 4; stroke-linecap: round; }
+    .guide { fill: none; stroke: #78909a; stroke-width: 2; stroke-dasharray: 5 5; }
+    .dot { fill: #315d75; }
+    .em { fill: #73000a; }
+    .muted { fill: #485c65; font-size: 21px; }
+  </style>
+  <rect width="640" height="250" fill="#f7f9fa"/>
+  <g class="wire"><path d="M46 85h228m90 0h230M155 85v43m0 48v38M485 85v43m0 48v38M130 214h50m-42 10h34m-25 10h16M460 214h50m-42 10h34m-25 10h16"/><rect x="274" y="68" width="90" height="34"/><rect x="138" y="128" width="34" height="48"/><rect x="468" y="128" width="34" height="48"/></g><circle cx="155" cy="85" r="6" class="dot"/><circle cx="485" cy="85" r="6" class="dot"/><g text-anchor="middle"><text x="80" y="61">Sending</text><text x="316" y="57" class="em">Z</text><text x="556" y="61">Receiving</text><text x="219" y="160">Y/2</text><text x="423" y="160">Y/2</text></g>
+</svg>

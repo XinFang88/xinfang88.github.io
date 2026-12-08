@@ -1,0 +1,103 @@
+title: Transmission line steady-state operation
+summary: Select a line model, calculate terminal voltages, and separate operating limits from ideal power-transfer limits.
+objectives:
+  - Use short-line and nominal-pi two-port relations with a consistent current direction.
+  - Interpret voltage regulation and light-load voltage rise.
+  - Distinguish the ideal power-angle limit from equipment and voltage limits.
+figure:
+  topic: 1
+  alt: A nominal-pi line has series impedance Z between its terminals and shunt admittance Y over 2 at each end.
+  caption: The nominal-pi model splits total line charging between the two ends.
+extension:
+  title: Compensate a light-load voltage rise
+  prompt: A lossless nominal-pi line has Z = j0.30 p.u. and shunt admittance Y = j0.10 p.u. Hold the sending end at 1.00 p.u. Estimate the open-circuit receiving voltage, then predict the effect of adding a receiving-end reactor with admittance -j0.05 p.u.
+  solution: Without the reactor, A = 1 + ZY/2 = 0.985 and the receiving voltage is 1 / 0.985 = 1.0152 p.u. The added reactor cancels the receiving-end shunt in this model, so the series current vanishes at no load and the receiving voltage becomes 1.00 p.u. The sending-end shunt still draws charging current.
+quiz:
+  - prompt: What does a nominal-pi line do with its total shunt admittance?
+    choices: [It places half at each terminal, It places all of it in series, It ignores it]
+    answer: 1
+    explanation: The pi circuit divides the shunt admittance equally between its two ends.
+  - prompt: Which behavior can appear at no load when line capacitance matters?
+    choices: [Receiving voltage above sending voltage, Exactly zero sending current for every line model, Real-power delivery above the generator output]
+    answer: 1
+    explanation: Charging current through line reactance can raise the receiving voltage.
+  - prompt: For fixed voltage magnitudes on a lossless line, what happens to ideal maximum transfer if series reactance doubles?
+    choices: [It doubles, It falls to one half, It stays constant]
+    answer: 2
+    explanation: The ideal maximum is the product of voltage magnitudes divided by series reactance.
+lessons:
+  - title: Short, nominal-pi, and distributed line models
+    goal: Choose a line representation and calculate the no-load receiving voltage.
+    terms:
+      - [Two-port model, A relation between the voltage and current at one end and the voltage and current at the other.]
+      - [Nominal-pi line, A series impedance with half the total shunt admittance at each end.]
+      - [Distributed model, A line model that represents electrical parameters continuously along the route.]
+    concept:
+      - Let I_R point out of the line into the receiving load. Then V_S = A V_R + B I_R and I_S = C V_R + D I_R. In the short-line model, A and D are 1, B is the series impedance, and C is zero.
+      - For a nominal-pi line, A = D = 1 + ZY/2, B = Z, and C = Y(1 + ZY/4). When distributed effects matter, use the exact model with A = D = cosh(gamma times length), B = Z_c sinh(gamma times length), and C = sinh(gamma times length) / Z_c.
+    formula: "Nominal pi at no load: I_R = 0 and V_R = V_S / (1 + ZY/2)"
+    starter: The short-line model predicts no change in voltage from end to end at no load because it neglects charging.
+    example:
+      title: Find light-load voltage rise
+      setup: A lossless nominal-pi line has Z = j0.20 p.u. and Y = j0.04 p.u. Hold the sending end at 1.00 p.u. and leave the receiving end open.
+      steps:
+        - Evaluate ZY = -0.008, so A = 1 - 0.008/2 = 0.996.
+        - Set I_R to zero. Receiving voltage is 1.00 / 0.996 = 1.0040 p.u.
+        - The receiving voltage is about 0.40% higher, despite zero current into an external load.
+      check: There is still internal charging current; setting receiving load current to zero does not remove the shunt branches.
+    practice:
+      prompt: For a nominal-pi line with Z = j0.10 p.u. and Y = j0.06 p.u., calculate the real coefficient A.
+      unit: p.u.
+      answer: 0.997
+      tolerance: 0.0005
+      steps: [Compute ZY = -0.006 because j times j equals -1., Divide the product by two and add one to get 0.997.]
+  - title: Voltage regulation and reactive power
+    goal: Estimate the sending voltage needed to hold a receiving bus at its target.
+    terms:
+      - [Voltage regulation, "The change in receiving voltage from rated load to no load at fixed sending voltage, expressed relative to the loaded voltage."]
+      - [Lagging load, A load that draws positive Q under the absorption convention.]
+      - [Voltage drop, The phasor difference between sending and receiving voltage.]
+    concept:
+      - In a short line, V_S = V_R + ZI. Set receiving voltage as the angle reference, calculate I from S = V_R I*, and add the complex drop to V_R before taking a magnitude.
+      - For small drops and V_R near 1 p.u., R P + X Q approximates the in-phase drop. Positive Q on an inductive line increases that term. Large drops and significant shunt charging require the full voltage and current model.
+    formula: Regulation = 100 (|V_R,no-load| - |V_R,loaded|) / |V_R,loaded|
+    starter: For a purely resistive line of 0.02 p.u. carrying 1 p.u. in-phase current, the sending voltage is 0.02 p.u. higher than the receiving voltage.
+    example:
+      title: Find regulation for a loaded short line
+      setup: Receiving voltage is 1.00 p.u. at 0 degrees, load is 0.80 + j0.30 p.u., and series impedance is 0.02 + j0.10 p.u.
+      steps:
+        - Find current by conjugating S divided by V_R. It is 0.80 - j0.30 p.u.
+        - Multiply by impedance to get 0.046 + j0.074 p.u. Add it to V_R to get 1.046 + j0.074 p.u.
+        - The sending magnitude is about 1.0486 p.u. With the same sending voltage and no load, the short-line receiving voltage equals it. Regulation is about 4.86%.
+      check: The approximate in-phase drop is 0.046 p.u., close to the full magnitude change of 0.0486 p.u.
+    practice:
+      prompt: Estimate the in-phase voltage drop near 1 p.u. with R = 0.01, X = 0.20, P = 0.90, and Q = 0.20, all in per unit.
+      unit: p.u.
+      answer: 0.049
+      tolerance: 0.001
+      steps: [Calculate the real-power contribution 0.01 x 0.90 = 0.009., Add the reactive-power contribution 0.20 x 0.20 = 0.040 to get 0.049 p.u.]
+  - title: Power angle and line loading limits
+    goal: Relate line reactance and bus angle difference to real-power transfer.
+    terms:
+      - [Power angle, The sending bus voltage angle minus the receiving bus voltage angle.]
+      - [Thermal limit, A current or MVA limit set by equipment heating and related constraints.]
+      - [Surge impedance loading, The natural loading of an ideal lossless line; line capacitance and inductance balance their reactive exchange at that loading.]
+    concept:
+      - In a lossless series model with fixed bus voltage magnitudes, real power follows a sine curve in the angle difference. The 90-degree peak is a feature of the model, not a recommended operating point.
+      - Thermal, voltage, and stability requirements can bind earlier. Surge impedance loading, approximately V_LL^2 / Z_c for a lossless line, is a useful reference, not a rating.
+    formula: P_S to R = (|V_S| |V_R| / X) sin(delta)
+    starter: With both buses at 1.0 p.u. and X = 0.50 p.u., a 30-degree separation gives 1.0 p.u. of transfer.
+    example:
+      title: Compare transfer with a rating
+      setup: A lossless line has X = 0.60 p.u., with sending and receiving voltage magnitudes 1.05 and 1.00 p.u. Assume a separate real-power transfer limit of 0.80 p.u.
+      steps:
+        - The coefficient is 1.05 x 1.00 / 0.60 = 1.75 p.u.
+        - At 30 degrees, transfer is 1.75 x 0.5 = 0.875 p.u., which exceeds the stated limit.
+        - On the low-angle branch, solve sin(delta) = 0.80 / 1.75. The limit corresponds to about 27.2 degrees.
+      check: The operating transfer limit binds well before the ideal sine-curve peak.
+    practice:
+      prompt: On a lossless line with X = 0.40 p.u. and both voltage magnitudes 1.0 p.u., find the real-power transfer at 30 degrees.
+      unit: p.u.
+      answer: 1.25
+      tolerance: 0.01
+      steps: [The power-angle coefficient is 1 / 0.40 = 2.50 p.u., Multiply by sin(30 degrees) = 0.5 to obtain 1.25 p.u.]

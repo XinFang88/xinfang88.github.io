@@ -1,0 +1,84 @@
+<header class="elct-heading">
+  <p class="elct-label"><a href="{{ module_path }}">{{ chapter.title | escape }}</a> / {{ module_number }}.{{ page.lesson }}</p>
+  <h1 id="elct451-title">{{ topic.title | escape }}</h1>
+  <p>{{ topic.goal | escape }}</p>
+  <nav class="elct-lesson-nav" aria-label="In this submodule">
+    <a href="#key-terms">Key terms</a>
+    <a href="#worked-example">Worked example</a>
+    <a href="#practice">Practice</a>
+  </nav>
+</header>
+<div class="elct-lesson elct-topic-body">
+  <section class="elct-key-terms" aria-labelledby="key-terms">
+    <h2 id="key-terms">Key terms</h2>
+    <dl>{% for term in topic.terms %}<dt>{{ term[0] | escape }}</dt><dd>{{ term[1] | escape }}</dd>{% endfor %}</dl>
+  </section>
+  <section aria-labelledby="elct451-concept-title">
+    <h2 id="elct451-concept-title">Concept</h2>
+    {% for paragraph in topic.concept %}<p>{{ paragraph | escape }}</p>{% endfor %}
+    {% if topic.formula %}<p class="elct-formula">{{ topic.formula | escape }}</p>{% endif %}
+    {% if chapter.figure.topic == page.lesson %}
+      {% assign image_path = '/assets/images/elct451/' | append: page.module_id | append: '.svg' %}
+      <figure class="elct-figure elct-course-figure">
+        <img src="{{ image_path | relative_url }}" width="640" height="250" alt="{{ chapter.figure.alt | escape }}">
+        <figcaption>{{ chapter.figure.caption | escape }} <a href="{{ image_path | relative_url }}">View full-size diagram</a>.</figcaption>
+      </figure>
+    {% endif %}
+  </section>
+  <section aria-labelledby="elct451-starter">
+    <h2 id="elct451-starter">Start with a simple case</h2>
+    <p>{{ topic.starter | escape }}</p>
+  </section>
+  <section aria-labelledby="worked-example">
+    <h2 id="worked-example">Worked example: {{ topic.example.title | escape }}</h2>
+    <p>{{ topic.example.setup | escape }}</p>
+    <ol class="elct-steps">{% for step in topic.example.steps %}<li>{{ step | escape }}</li>{% endfor %}</ol>
+    <p class="elct-takeaway"><strong>Check:</strong> {{ topic.example.check | escape }}</p>
+  </section>
+  <section class="elct-lesson" aria-labelledby="practice">
+    <h2 id="practice">Practice problem</h2>
+    <p>{{ topic.practice.prompt | escape }}</p>
+    <form data-lesson-check hidden>
+      <div class="elct-inputs"><label>Answer ({{ topic.practice.unit | escape }})
+        <input type="number" step="any" required data-answer="{{ topic.practice.answer }}" data-tolerance="{{ topic.practice.tolerance }}">
+      </label></div>
+      <button type="submit" class="elct-primary">Check answer</button>
+      <p class="elct451-feedback" role="status"></p>
+    </form>
+    <details data-lesson-solution>
+      <summary>Show solution</summary>
+      <ol class="elct-steps">{% for step in topic.practice.steps %}<li>{{ step | escape }}</li>{% endfor %}</ol>
+    </details>
+  </section>
+  <p class="elct451-review-link"><a href="{{ module_path }}#{{ page.module_id }}--quiz">Go to the module quiz</a></p>
+</div>
+{% if page.lesson > 1 %}
+  {% assign previous_topic_index = lesson_index | minus: 1 %}
+  {% assign previous_title = chapter.lessons[previous_topic_index].title %}
+  {% assign previous_url = module_path | append: lesson_index | append: '/' %}
+{% elsif module_index > 0 %}
+  {% assign previous_module_index = module_index | minus: 1 %}
+  {% assign previous_id = module_ids[previous_module_index] %}
+  {% assign previous_chapter = curriculum[previous_id] %}
+  {% assign previous_title = previous_chapter.lessons.last.title %}
+  {% assign previous_url = course_path | append: previous_id | append: '/' | append: previous_chapter.lessons.size | append: '/' %}
+{% else %}
+  {% assign previous_title = 'Course overview' %}
+  {% assign previous_url = course_path %}
+{% endif %}
+{% if page.lesson < chapter.lessons.size %}
+  {% assign next_number = page.lesson | plus: 1 %}
+  {% assign next_title = chapter.lessons[page.lesson].title %}
+  {% assign next_url = module_path | append: next_number | append: '/' %}
+{% elsif module_number < module_ids.size %}
+  {% assign next_id = module_ids[module_number] %}
+  {% assign next_title = curriculum[next_id].lessons.first.title %}
+  {% assign next_url = course_path | append: next_id | append: '/1/' %}
+{% else %}
+  {% assign next_title = 'Final module quiz' %}
+  {% assign next_url = module_path | append: '#' | append: page.module_id | append: '--quiz' %}
+{% endif %}
+<nav class="elct-page-turn" aria-label="Adjacent submodules">
+  <a class="elct-secondary" rel="prev" href="{{ previous_url }}"><span>&larr; Previous</span><strong>{{ previous_title | escape }}</strong></a>
+  <a class="elct-secondary" rel="next" href="{{ next_url }}"><span>Next &rarr;</span><strong>{{ next_title | escape }}</strong></a>
+</nav>

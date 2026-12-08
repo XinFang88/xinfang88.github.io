@@ -1,0 +1,105 @@
+title: Transformers and per-unit models
+summary: Use turns ratios, test data, and common bases to represent transformers and connect voltage levels in a network model.
+objectives:
+  - Refer voltages, currents, and impedances across an ideal transformer.
+  - Separate excitation and leakage effects using open- and short-circuit tests.
+  - Convert impedances to a common power base and derive voltage bases by winding ratio.
+figure:
+  topic: 2
+  alt: A practical transformer referred to one side has a parallel excitation branch and a series winding resistance and leakage reactance.
+  caption: The excitation branch is measured mainly by the open-circuit test. The series branch is measured mainly by the short-circuit test.
+extension:
+  title: Off-nominal tap near the voltage limit
+  prompt: Define a as the primary-to-secondary turns ratio divided by the nominal ratio. An ideal transformer has a = 1.05 and a primary voltage of 1.00 p.u. Find the no-load secondary voltage. Would moving to a = 1.00 raise or lower it?
+  solution: With voltage bases using the nominal ratio, the secondary voltage is 1.00 / 1.05 = 0.9524 p.u. Decreasing a to 1.00 raises the no-load voltage to 1.00 p.u. In a power-flow study, use the declared tap convention and include leakage and loading before judging voltage compliance.
+quiz:
+  - prompt: If the primary-to-secondary turns ratio is 4, by what factor does a secondary impedance increase when referred to the primary?
+    unit: times
+    value: 16
+    tolerance: 0.01
+    explanation: Impedance scales with the square of the turns ratio.
+  - prompt: Which test is most useful for estimating winding resistance and leakage reactance?
+    choices: [Open-circuit test, Short-circuit test, No electrical test is needed]
+    answer: 2
+    explanation: The short-circuit test drives current at a low applied voltage, making the series elements dominant.
+  - prompt: If voltage base stays fixed and power base doubles, how does the per-unit impedance change?
+    choices: [It halves, It is unchanged, It doubles]
+    answer: 3
+    explanation: The impedance base halves, so the same physical impedance gives twice the per-unit value.
+lessons:
+  - title: Ideal transformers and impedance referral
+    goal: Predict voltage and current ratios without confusing them with the impedance ratio.
+    terms:
+      - [Turns ratio, The primary turns divided by the secondary turns.]
+      - [Referred impedance, The impedance that produces the same terminal effect when viewed from the other winding.]
+      - [Ideal transformer, A model that changes voltage and current with no losses or leakage.]
+    concept:
+      - For an ideal transformer, voltage follows the turns ratio and current magnitude follows its inverse. The change preserves apparent power. Specify the winding side before stating any voltage, current, or impedance.
+      - To refer an impedance, use Z = V / I. Because voltage and current scale oppositely, their ratio scales with the square of the turns ratio. In a three-phase transformer, refer to the winding or line voltage ratio consistently with the connection.
+    formula: a = N1 / N2; V1 = a V2; |I1| = |I2| / a; Z_load referred to primary = a^2 Z_load
+    starter: A 2-to-1 transformer supplying 5 ohms on the secondary presents 20 ohms at its primary.
+    example:
+      title: Work from either winding
+      setup: A single-phase 2,400/240 V ideal transformer supplies a 12 ohm resistive load. The primary is held at 2,400 V.
+      steps:
+        - The ratio is 10, so secondary voltage is 240 V and secondary current is 240 / 12 = 20 A.
+        - The primary current is 20 / 10 = 2 A.
+        - Refer the load to the primary to obtain 10^2 x 12 = 1,200 ohms. The primary calculation gives 2,400 / 1,200 = 2 A.
+      check: Both sides carry 4.8 kVA in this lossless example.
+    practice:
+      prompt: Refer an 8 ohm secondary load to the primary of an ideal transformer with a primary-to-secondary turns ratio of 5.
+      unit: ohms
+      answer: 200
+      tolerance: 0.05
+      steps: [Square the turns ratio to get 25., Multiply by 8 ohms to obtain 200 ohms on the primary side.]
+  - title: Practical transformers and test data
+    goal: Identify the series and shunt elements of a practical equivalent circuit.
+    terms:
+      - [Leakage reactance, The series effect of flux that does not link both windings.]
+      - [Excitation branch, A shunt branch representing magnetizing current and core loss.]
+      - [Copper loss, Real power dissipated in the winding resistances.]
+    concept:
+      - Apply rated voltage with the other winding open to estimate the excitation branch. In a short-circuit test, apply only enough voltage to achieve the desired current. The small excitation then makes series effects easier to isolate.
+      - Use data from one consistent winding side. The following test relations are for a single-phase transformer or per-phase quantities already converted to that side.
+      - In an open-circuit test, the in-phase current is P_OC / V_OC. Subtract its square from I_OC squared and take the square root for the magnetizing current. The core-loss resistance is V_OC squared divided by P_OC; the magnetizing reactance is V_OC divided by the magnetizing current.
+    formula: "|Z_eq| = V_SC / I_SC; R_eq = P_SC / I_SC^2; X_eq = sqrt(|Z_eq|^2 - R_eq^2)"
+    starter: If 10 V drives 20 A in a short-circuit test, the equivalent impedance magnitude is 0.5 ohm.
+    example:
+      title: Separate series resistance from reactance
+      setup: A short-circuit test gives 12 V, 20 A, and 80 W on the tested side of a single-phase transformer.
+      steps:
+        - The impedance magnitude is 12 / 20 = 0.60 ohm.
+        - Winding resistance is 80 / 20^2 = 0.20 ohm.
+        - Leakage reactance is sqrt(0.60^2 - 0.20^2) = 0.566 ohm.
+      check: Resistance and reactance add as perpendicular components. Adding 0.20 and 0.566 would not give the correct magnitude.
+    practice:
+      prompt: A short-circuit test gives 15 V, 25 A, and 125 W. What is the equivalent series resistance referred to the tested winding?
+      unit: ohms
+      answer: 0.2
+      tolerance: 0.005
+      steps: [Use the measured real power as the series loss in the approximation., Divide 125 by 25 squared to obtain 0.20 ohm.]
+  - title: Per-unit quantities and base changes
+    goal: Normalize network quantities and combine equipment ratings on one system base.
+    terms:
+      - [Base quantity, A reference value used to normalize a physical quantity.]
+      - [Per-unit value, The physical quantity divided by its corresponding base.]
+      - [Voltage zone, A network section whose base voltage follows the nominal transformer ratios.]
+    concept:
+      - Choose one three-phase power base for the connected system. Pick a line-to-line voltage base in one zone and follow the nominal winding ratios into the other zones. This makes an ideal nominal-ratio transformer disappear from the per-unit series model.
+      - A nameplate impedance is normally given on the equipment rating base. Convert it before adding it to a line or another transformer represented on the system base.
+    formula: Z_base = (V_LL,base)^2 / S_3phase,base; Z_pu,new = Z_pu,old (S_new / S_old) (V_old / V_new)^2
+    starter: A 0.95 p.u. voltage on a 13.8 kV base is 13.11 kV line-to-line.
+    example:
+      title: Use two voltage zones on a common base
+      setup: Use a 100 MVA system base and a 69/13.8 kV transformer rated 25 MVA with 0.08 p.u. leakage impedance on its own base. A low-voltage cable has 0.19044 ohm phase impedance.
+      steps:
+        - Keep 69 kV and 13.8 kV as the corresponding line-to-line bases.
+        - With unchanged voltage bases, transformer impedance becomes 0.08 x (100 / 25) = 0.32 p.u.
+        - On the low side, Z_base = 13.8^2 / 100 = 1.9044 ohms. Cable impedance is 0.19044 / 1.9044 = 0.10 p.u.
+      check: Both devices are now on the same power base, so their per-unit series impedances can be combined with their appropriate complex angles.
+    practice:
+      prompt: Convert 0.06 p.u. from a 30 MVA base to a 60 MVA base with no voltage-base change.
+      unit: p.u.
+      answer: 0.12
+      tolerance: 0.002
+      steps: [The voltage-base ratio is 1., Multiply 0.06 by 60 / 30 to obtain 0.12 p.u.]

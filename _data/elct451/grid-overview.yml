@@ -1,0 +1,104 @@
+title: Power system overview
+summary: Read a one-line diagram, trace power from generators to customers, and check the balance between supply, demand, and losses.
+objectives:
+  - Identify generation, transmission, distribution, and load on a one-line diagram.
+  - Explain why increasing line voltage can reduce conductor losses.
+  - Distinguish instantaneous demand in MW from energy delivered in MWh.
+figure:
+  topic: 1
+  alt: Generation feeds transmission through a step-up transformer. A step-down transformer connects transmission to a distribution feeder and load.
+  caption: A one-line diagram uses one stroke to stand for all three phases of a balanced network.
+extension:
+  title: Reserve after a generator outage
+  prompt: A grid serves 180 MW of load with 5 MW of losses. Units A and B supply 100 MW and 85 MW, respectively. B is rated for 125 MW. If A trips, how much additional response is needed after B reaches its limit? Assume the load and losses stay fixed.
+  solution: B has 40 MW of upward headroom, so 100 MW lost minus 40 MW supplied leaves a 60 MW gap. This is a steady power balance; it does not show whether response ramps fast enough to maintain frequency during the outage.
+quiz:
+  - prompt: What does a bus represent on a one-line diagram?
+    choices: [The electrical connection point for equipment, The power rating of a line, The speed of a generator]
+    answer: 1
+    explanation: Branches and equipment are connected at buses.
+  - prompt: A 12 MW load runs for 30 minutes. How much energy does it use?
+    unit: MWh
+    value: 6
+    tolerance: 0.01
+    explanation: Thirty minutes is 0.5 hours, so use 12 times 0.5.
+  - prompt: What happens to the conductor loss if line voltage doubles at the same real power, power factor, and resistance?
+    choices: [It doubles, It falls to one quarter, It falls to one half]
+    answer: 2
+    explanation: Current halves, and the loss is proportional to current squared.
+lessons:
+  - title: From generator to customer
+    goal: Trace a power delivery path and check that power balances.
+    terms:
+      - [Bus, A node where electrical equipment is connected.]
+      - [One-line diagram, A compact picture of a power network that usually represents three phases with one line.]
+      - [Real-power loss, Power converted into heat or other forms instead of reaching the load.]
+    concept:
+      - Early electric systems often served customers over short distances. AC transformers made it practical to raise voltage for longer-distance delivery and lower it again for local distribution.
+      - Label the buses, branches, transformers, and loads first. Power enters at generation or an intertie, flows through branches, and is delivered to loads. In steady operation, total supply equals demand plus losses.
+    formula: Generated MW + imported MW = load MW + losses MW
+    starter: A local plant delivers 10 MW to a load of 9 MW. If there are no other loads or transfers, the missing 1 MW is the loss.
+    example:
+      title: Find an import requirement
+      setup: A local plant produces 72 MW, customers draw 100 MW, and the network loses 4 MW. An intertie supplies the balance.
+      steps:
+        - Add customer load and system losses. The total requirement is 100 + 4 = 104 MW.
+        - Subtract local generation. The import is 104 - 72 = 32 MW.
+        - Mark the intertie direction as into the local system because the import is positive.
+      check: The input is 72 + 32 = 104 MW, equal to the output plus losses.
+    practice:
+      prompt: A city uses 85 MW and its delivery network loses 3 MW. Local generation supplies 60 MW. Find the required import.
+      unit: MW
+      answer: 28
+      tolerance: 0.01
+      steps: [Add 85 MW of demand and 3 MW of losses to get 88 MW., Subtract the 60 MW produced locally to get 28 MW.]
+  - title: Why transmission uses high voltage
+    goal: Connect voltage, current, and conductor heating at fixed delivered power.
+    terms:
+      - [Voltage level, The nominal voltage used for a part of the network.]
+      - [Power factor, The ratio of real power to apparent power.]
+      - [Conductor loss, Resistive heating proportional to current squared.]
+    concept:
+      - For the same three-phase real power and power factor, raising line-to-line voltage reduces line current. A transformer changes voltage and current but does not create power.
+      - Higher voltage requires more insulation and clearance. Grid design trades capital and siting costs against electrical losses and power-transfer needs.
+    formula: P = sqrt(3) V_LL I_L PF; three-phase conductor loss = 3 I_L^2 R_phase
+    starter: If the voltage doubles while real power and power factor stay fixed, current halves and conductor loss falls to one quarter.
+    example:
+      title: Compare delivery at 13.8 kV and 69 kV
+      setup: Deliver 12 MW at unity power factor. For comparison, use 0.5 ohm of series resistance per phase at both voltages.
+      steps:
+        - At 13.8 kV, current is 12,000 kW / (sqrt(3) x 13.8 kV) = 502 A.
+        - At 69 kV, the same calculation gives about 100.4 A.
+        - The losses are about 378 kW and 15.1 kW, respectively, from 3 I^2 R.
+      check: The voltage ratio is 5, so the loss ratio is 25 for the same resistance.
+    practice:
+      prompt: A balanced three-phase line carries 100 A with 0.40 ohm of resistance per phase. Calculate total conductor loss.
+      unit: kW
+      answer: 12
+      tolerance: 0.05
+      steps: ["Each phase dissipates 100^2 x 0.40 = 4,000 W.", Multiply by three and convert to get 12 kW.]
+  - title: Demand, energy, and operating headroom
+    goal: Read a load profile and distinguish energy from capacity.
+    terms:
+      - [Demand, The rate at which a load uses energy at a particular time.]
+      - [Energy, Power accumulated over an interval.]
+      - [Headroom, The difference between available output and current output.]
+    concept:
+      - A load profile records how power changes over time. Its peak affects how much capacity is needed, but the area under the curve determines energy use.
+      - Spare generating capacity counts as useful operating headroom only if it is available and can respond in time. A static MW balance does not establish dynamic performance.
+    formula: Energy (MWh) = sum of average power (MW) x duration (h)
+    starter: Serving 5 MW for half an hour delivers 2.5 MWh. The grid still needs to supply the full 5 MW during that half hour.
+    example:
+      title: Read a two-block demand profile
+      setup: A district uses 36 MW for 3 hours, then 54 MW for 2 hours. Local resources have 65 MW of available capacity.
+      steps:
+        - The first block requires 36 x 3 = 108 MWh. The second requires 54 x 2 = 108 MWh.
+        - Total energy is 216 MWh and average demand is 216 / 5 = 43.2 MW.
+        - At the 54 MW peak, available headroom is 65 - 54 = 11 MW, ignoring losses and ramp limits.
+      check: Average demand is between the two block demands. Headroom is measured in MW, not MWh.
+    practice:
+      prompt: A feeder uses 24 MW for 45 minutes and then 30 MW for 15 minutes. Find its total energy use.
+      unit: MWh
+      answer: 25.5
+      tolerance: 0.05
+      steps: [Convert the durations to 0.75 h and 0.25 h., Add 24 x 0.75 and 30 x 0.25 to get 25.5 MWh.]

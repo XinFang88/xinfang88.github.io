@@ -1,0 +1,104 @@
+title: AC power flow
+summary: Classify bus types, construct the admittance matrix, and understand how iterative solvers close power mismatches.
+objectives:
+  - Identify the specified and unknown quantities at slack, PV, and PQ buses.
+  - Assemble an admittance matrix and carry out a Gauss-Seidel update.
+  - Interpret Newton-Raphson updates, mismatch tolerance, and reactive limits.
+figure:
+  topic: 1
+  alt: The three-bus example has a slack bus, a voltage-controlled PV generator bus, and a PQ load bus, connected in a triangle.
+  caption: Each bus type fixes two of the four quantities P, Q, voltage magnitude, and voltage angle.
+extension:
+  title: Enforce a generator reactive limit
+  prompt: On a two-bus lossless line with X = 0.50 p.u., bus 1 is at 1.04 p.u. and angle zero. A preliminary PV solution has bus 2 at 1.00 p.u. and 20 degrees with a maximum Q of 0.03 p.u. Estimate bus 2 reactive injection and determine how to re-solve if it violates its limit.
+  solution: Q2 = [1.00^2 - 1.00 x 1.04 cos(20 degrees)] / 0.50 = 0.0454 p.u., above the limit. Fix Q2 at 0.03 p.u. and temporarily treat bus 2 as PQ, allowing its voltage magnitude to move instead of enforcing both voltage and Q.
+quiz:
+  - prompt: What quantities are specified at a PV bus?
+    choices: [Real power and voltage magnitude, Real and reactive power, Voltage magnitude and angle]
+    answer: 1
+    explanation: A PV bus regulates voltage within its reactive capability.
+  - prompt: Two buses are connected only by a branch with series admittance -j4 p.u. What is the imaginary part of its contribution to the off-diagonal Ybus entry?
+    unit: p.u.
+    value: 4
+    tolerance: 0.01
+    explanation: The off-diagonal entry is the negative of the branch admittance, so it is +j4.
+  - prompt: Why check branch flows after power-flow mismatches are small?
+    choices: [Convergence by itself does not enforce all operating limits, A converged solution means branch flows must be zero, Only the largest generator can violate limits]
+    answer: 1
+    explanation: Residual convergence establishes the modeled balances, not compliance with ratings or voltage bounds.
+lessons:
+  - title: Bus types and the admittance matrix
+    goal: Turn a network drawing into bus equations and decide what the solver must find.
+    terms:
+      - [Slack bus, A bus that fixes voltage magnitude and reference angle while its real and reactive injections are computed.]
+      - [PV bus, A bus with specified net real-power injection and voltage magnitude.]
+      - [PQ bus, A bus with specified net real and reactive injections.]
+    concept:
+      - Use generation minus demand as the injection convention. For a simple branch without off-nominal taps, add its admittance to both diagonals and subtract it from the two off-diagonal entries. Shunts contribute to the corresponding diagonal.
+      - At each bus, I = Ybus V and S_i = V_i I_i*. Because complex power depends on both voltage and current, solving for bus voltages from specified powers is generally nonlinear.
+    formula: I_i = sum_j Y_ij V_j; S_i = P_i + jQ_i = V_i I_i*
+    starter: A load of 0.40 p.u. and generator output of 0.15 p.u. at the same bus gives a net real-power injection of -0.25 p.u.
+    example:
+      title: Build the entries for bus 2
+      setup: In a three-bus network, branch 1-2 has admittance -j5 p.u. and branch 2-3 has -j2 p.u. Ignore shunts and taps.
+      steps:
+        - Add the two incident branch admittances to get Y22 = -j7.
+        - Enter the opposite signs off the diagonal. Y21 = +j5 and Y23 = +j2.
+        - Write I2 = j5 V1 - j7 V2 + j2 V3.
+      check: The row sums to zero when there is no shunt. Equal voltages at all three buses would drive no branch current.
+    practice:
+      prompt: Bus 3 connects to two branches with admittances -j4 and -j2 p.u. It also has a +j0.5 p.u. shunt to ground. Find the signed imaginary part of Y33.
+      unit: p.u.
+      answer: -5.5
+      tolerance: 0.01
+      steps: [Add the two series contributions to get -j6., Add the shunt to get -j5.5. The signed imaginary part is -5.5.]
+  - title: Gauss-Seidel updates
+    goal: Update one unknown bus voltage and compare successive estimates.
+    terms:
+      - [Flat start, An initial approximation near 1 p.u. voltage and zero angle where quantities are not specified.]
+      - [Iteration, Repeating a calculation using estimates from previous steps.]
+      - [Gauss-Seidel method, Updating one unknown at a time and reusing the most recent available estimates.]
+    concept:
+      - At a PQ bus, use the current estimate (S_i / V_i)*, then rearrange that row of I = Ybus V to update V_i. Keep the slack voltage fixed. Use the latest available voltages at other buses.
+      - A small voltage change is useful for monitoring, but always check power mismatches as well. Convergence depends on the network and loading; successive estimates need not converge for every starting value.
+    formula: V_i,new = [(S_i / V_i,old)* - sum_(j not i) Y_ij V_j] / Y_ii
+    starter: If the trial voltage is 1.0 p.u. real and a PQ load has net S = -0.2 p.u. real, the corresponding trial injection current is -0.2 p.u.
+    example:
+      title: Iterate on a resistive two-bus teaching model
+      setup: Bus 1 is held at 1.0 p.u. real. A purely resistive 0.10 p.u. branch connects it to bus 2, which absorbs 1.0 p.u. of real power with no reactive power. Start V2 at 1.0.
+      steps:
+        - The row is I2 = 10 V2 - 10. For real voltages and loads, I2 = -1 / V2,old.
+        - With V2,old = 1.0, solve 10 V2,new - 10 = -1.0 for V2,new = 0.90.
+        - The next estimate uses I2 = -1 / 0.90 = -1.1111. This gives V2,new = 0.8889.
+      check: The nearby high-voltage root is about 0.8873 p.u. The receiving voltage falls below the source voltage when the load draws power.
+    practice:
+      prompt: Use the same two-bus resistive model but reduce the bus 2 load to 0.60 p.u. What is the first update from a flat start?
+      unit: p.u.
+      answer: 0.94
+      tolerance: 0.002
+      steps: [At the flat start the trial injection current is -0.60 p.u., Solve 10 V2 - 10 = -0.60 to get V2 = 0.94 p.u.]
+  - title: Newton-Raphson and power mismatches
+    goal: Use a slope to correct a trial operating point and verify the solution.
+    terms:
+      - [Mismatch, Specified minus calculated power at a bus.]
+      - [Jacobian, The matrix of local sensitivities of calculated powers to voltage angles and magnitudes.]
+      - [Tolerance, The largest residual magnitude accepted as converged.]
+    concept:
+      - At each iteration, use the latest voltages to calculate bus powers. Solve a linear correction system with the Jacobian for the angle and magnitude updates, then recalculate the mismatches. In a usual polar formulation, P mismatches apply at non-slack buses and Q mismatches apply at PQ buses.
+      - Check voltage and branch limits after the numerical solve. In a practical AC study, a PV bus that reaches its reactive limit may need to become a PQ bus at that limit instead of continuing to enforce its voltage setpoint.
+    formula: J times change in state = specified power - calculated power
+    starter: If the calculated injection is -0.90 p.u. and the specified value is -1.00 p.u., the P mismatch is -0.10 p.u.
+    example:
+      title: Take a one-variable Newton step
+      setup: Both voltage magnitudes on a lossless two-bus line are held at 1.0 p.u. The line reactance is 0.50 p.u., bus 1 is the angle reference, and bus 2 needs an injection of -1.0 p.u. Use the simplified P equation only.
+      steps:
+        - Bus 2 calculated injection is 2 sin(delta2). At the flat start it is 0 and the derivative is 2 p.u. per radian.
+        - The first angle correction is (-1 - 0) / 2 = -0.50 rad, or -28.65 degrees.
+        - At the new angle, calculated power is about -0.959 p.u.; the mismatch is now about -0.041 p.u. Continue updating toward -30 degrees.
+      check: The mismatch shrank from 1.000 to 0.041 p.u. This reduced example holds both magnitudes fixed; a general AC solve also updates unknown magnitudes.
+    practice:
+      prompt: For the same simplified line, use a scheduled bus 2 injection of -0.60 p.u. Find the first angle change from zero.
+      unit: rad
+      answer: -0.30
+      tolerance: 0.003
+      steps: [The flat-start calculated injection is zero and the derivative is 2., Divide the -0.60 p.u. mismatch by 2 to obtain -0.30 rad.]

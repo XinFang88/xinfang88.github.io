@@ -1,0 +1,113 @@
+---
+layout: default
+---
+{% assign course_path = '/teaching/elct451/' | relative_url %}
+{% assign curriculum = site.data.elct451 %}
+{% assign module_ids = curriculum.sequence %}
+{% if page.module_id %}
+  {% assign chapter = curriculum[page.module_id] %}
+  {% for id in module_ids %}
+    {% if id == page.module_id %}
+      {% assign module_index = forloop.index0 %}
+      {% assign module_number = forloop.index %}
+      {% break %}
+    {% endif %}
+  {% endfor %}
+  {% assign module_path = course_path | append: page.module_id | append: '/' %}
+{% endif %}
+{% if page.lesson %}
+  {% assign lesson_index = page.lesson | minus: 1 %}
+  {% assign topic = chapter.lessons[lesson_index] %}
+{% endif %}
+<link rel="stylesheet" href="{{ '/assets/css/elct751.css' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/css/elct451.css' | relative_url }}">
+<script src="{{ '/assets/js/elct451.js' | relative_url }}" defer></script>
+{% if page.course_view == 'module' %}<script src="{{ '/assets/js/elct751-quiz.js' | relative_url }}" defer></script>{% endif %}
+<main class="elct elct451" id="course-workspace">
+  {% include elct451-sidebar.html %}
+  <article class="elct-content" aria-labelledby="elct451-title">
+    {% case page.course_view %}
+    {% when 'syllabus' %}
+      {{ content }}
+    {% when 'module' %}
+      <header class="elct-heading">
+        <p class="elct-label">ELCT 451 / 551 &middot; Module {{ module_number }}</p>
+        <h1 id="elct451-title">{{ chapter.title | escape }}</h1>
+        <p>{{ chapter.summary | escape }}</p>
+        <div class="elct-actions">
+          <a class="elct-primary" href="{{ module_path }}1/">Start lesson {{ module_number }}.1</a>
+          <a class="elct-secondary" href="#{{ page.module_id }}--quiz">Module quiz</a>
+          <button type="button" class="elct-secondary elct-review" data-review-module="{{ page.module_id }}" aria-pressed="false" hidden>Mark as reviewed</button>
+        </div>
+      </header>
+      <section class="elct-lesson" aria-labelledby="elct451-objectives">
+        <h2 id="elct451-objectives">Learning objectives</h2>
+        <ul>{% for objective in chapter.objectives %}<li>{{ objective | escape }}</li>{% endfor %}</ul>
+        <h2 id="elct451-lessons">Submodules</h2>
+        <nav class="elct-contents" aria-labelledby="elct451-lessons">
+          <ol>
+            {% for lesson in chapter.lessons %}
+              <li><a href="{{ module_path }}{{ forloop.index }}/"><span class="elct-index">{{ module_number }}.{{ forloop.index }}</span> {{ lesson.title | escape }}</a>
+                <span class="elct-lecture-focus">{{ lesson.goal | escape }}</span></li>
+            {% endfor %}
+          </ol>
+        </nav>
+      </section>
+      <section class="elct-lesson elct451-extension" aria-labelledby="elct451-extension">
+        <h2 id="elct451-extension">ELCT 551 Graduate Extension</h2>
+        <h3>{{ chapter.extension.title | escape }}</h3>
+        <p>{{ chapter.extension.prompt | escape }}</p>
+        <details>
+          <summary>Check your reasoning</summary>
+          <p>{{ chapter.extension.solution | escape }}</p>
+        </details>
+      </section>
+      {% include elct751-quiz.html id=page.module_id questions=chapter.quiz %}
+      <nav class="elct-pager" aria-label="Adjacent modules">
+        {% if module_index > 0 %}
+          {% assign previous_index = module_index | minus: 1 %}
+          {% assign previous_id = module_ids[previous_index] %}
+          <a href="{{ course_path }}{{ previous_id }}/">&larr; {{ curriculum[previous_id].title | escape }}</a>
+        {% else %}<a href="{{ course_path }}">&larr; Course overview</a>{% endif %}
+        {% assign next_id = module_ids[module_number] %}
+        {% if next_id %}<a href="{{ course_path }}{{ next_id }}/">{{ curriculum[next_id].title | escape }} &rarr;</a>
+        {% else %}<a href="{{ course_path }}">Course overview &rarr;</a>{% endif %}
+      </nav>
+    {% when 'lesson' %}
+      {% include elct451-lesson.html %}
+    {% else %}
+      <header class="elct-heading">
+        <p class="elct-label">ELCT 451 / 551 &middot; University of South Carolina</p>
+        <h1 id="elct451-title">Power Systems Design and Analysis</h1>
+        <p>Follow electrical power from generation to load, build the models engineers use to study the grid, and see how network limits shape operating decisions.</p>
+        <div class="elct-actions">
+          <a class="elct-primary" href="{{ course_path }}{{ module_ids.first }}/1/" data-resume-reading>Start with Lesson 1.1</a>
+          <a class="elct-secondary" href="{{ course_path }}syllabus/">Syllabus overview</a>
+          <a class="elct-secondary" href="https://blackboard.sc.edu/">USC Blackboard</a>
+        </div>
+      </header>
+      <div class="elct-summary">
+        <div><span class="elct-label">Instructor</span><a href="mailto:fangxin@sc.edu">Dr. Xin Fang</a></div>
+        <div><span class="elct-label">Core course</span>{{ module_ids.size }} modules</div>
+        <div><span class="elct-label">Graduate track</span>ELCT 551 extensions</div>
+      </div>
+      <section aria-labelledby="elct451-modules-title">
+        <h2 id="elct451-modules-title">Lecture modules</h2>
+        <ol class="elct-modules">
+          {% for id in module_ids %}
+            {% assign item = curriculum[id] %}
+            <li>
+              <span class="elct-index" aria-hidden="true">{{ forloop.index | prepend: '0' | slice: -2, 2 }}</span>
+              <div>
+                <a href="{{ course_path }}{{ id }}/">{{ item.title | escape }}</a>
+                <p>{{ item.summary | escape }}</p>
+                <small>{{ item.lessons.size }} submodules &middot; ELCT 551 extension</small>
+              </div>
+              <span class="elct-tick" data-reviewed="{{ id }}" hidden aria-label="Reviewed">&#10003;</span>
+            </li>
+          {% endfor %}
+        </ol>
+      </section>
+    {% endcase %}
+  </article>
+</main>

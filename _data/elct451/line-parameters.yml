@@ -1,0 +1,103 @@
+title: Transmission and distribution line parameters
+summary: Translate conductor material and geometry into series resistance and inductance and shunt capacitance.
+objectives:
+  - Compute resistance from conductor dimensions and account for temperature.
+  - Relate phase spacing and conductor geometry to inductance and reactance.
+  - Use line capacitance to estimate charging current and reactive power.
+figure:
+  topic: 2
+  alt: Three equally spaced conductors are labeled A, B, and C. Their center-to-center distances define phase spacing, while GMR describes one conductor.
+  caption: The phase distances determine geometric mean distance. Geometric mean radius is a property of the conductor or bundle.
+extension:
+  title: Compare two conductor spacings
+  prompt: Hold effective GMR at 0.01 m. Compare the per-phase inductive reactance per kilometer at 60 Hz when GMD is 8 m versus 12 m. State one physical constraint on choosing spacing.
+  solution: X per km is 2 pi x 60 x (2e-4) ln(GMD / GMR) ohms/km. The values are about 0.504 and 0.535 ohm/km, a 6.1% increase. Required clearances, insulation and tower geometry constrain spacing; electrical reactance alone cannot determine it.
+quiz:
+  - prompt: For constant cross-section and temperature, how does DC resistance change when conductor length doubles?
+    choices: [It doubles, It quadruples, It stays constant]
+    answer: 1
+    explanation: Resistance is resistivity times length divided by area under these assumptions.
+  - prompt: For a transposed line and fixed GMR, what happens to inductance if GMD increases?
+    choices: [It decreases, It increases logarithmically, It stays fixed]
+    answer: 2
+    explanation: The inductance expression includes ln(GMD/GMR).
+  - prompt: How does charging reactive power change when voltage doubles and capacitance and frequency stay fixed?
+    choices: [It doubles, It halves, It quadruples]
+    answer: 3
+    explanation: Charging reactive power is proportional to voltage squared.
+lessons:
+  - title: Conductor resistance and temperature
+    goal: Compute line resistance and identify when a DC estimate needs refinement.
+    terms:
+      - [Resistivity, A material property that relates conductor geometry to resistance.]
+      - [Temperature coefficient, The fractional resistance change per degree near a reference temperature.]
+      - [Skin effect, The tendency of AC current to concentrate toward the conductor surface.]
+    concept:
+      - Begin with a uniform conductor at a stated temperature. A longer conductor increases resistance, and a larger cross-sectional area decreases it. Convert square millimeters to square meters before using SI units.
+      - An operating model can use manufacturer or engineering tables to account for AC effects, stranding, and temperature. Use the resistance for the full segment or the value per unit length, as required by the model.
+    formula: R = rho L / A; R_T approximately R_ref [1 + alpha (T - T_ref)]
+    starter: Two conductors of the same material and length have areas A and 2A. The larger one has half the DC resistance.
+    example:
+      title: Adjust the resistance of a warm conductor
+      setup: For one conductor, use length 10 km, area 300 mm^2, resistivity 2.82e-8 ohm m at 20 C, and alpha = 0.004 per C.
+      steps:
+        - Convert length to 10,000 m and area to 0.000300 m^2.
+        - Compute R_20 = 2.82e-8 x 10,000 / 0.000300 = 0.94 ohm.
+        - At 75 C, multiply by 1 + 0.004(75 - 20) = 1.22 to get 1.147 ohms.
+      check: The warm conductor has about 22% more resistance in this linear approximation.
+    practice:
+      prompt: A conductor has 0.80 ohm at 20 C and alpha = 0.004 per C. Estimate its resistance at 70 C.
+      unit: ohms
+      answer: 0.96
+      tolerance: 0.005
+      steps: [Compute the multiplier 1 + 0.004 x 50 = 1.20., Multiply 0.80 ohm by 1.20 to obtain 0.96 ohm.]
+  - title: Phase spacing and inductive reactance
+    goal: Estimate per-phase inductance from GMD and GMR, then convert it to reactance.
+    terms:
+      - [Geometric mean distance (GMD), For a transposed three-phase line the cube root of the product of its three pairwise phase distances.]
+      - [Geometric mean radius (GMR), An effective geometric radius used in the inductance model.]
+      - [Transposition, Exchanging phase positions along the route so each phase sees the same average geometry.]
+    concept:
+      - Current produces magnetic flux, and the flux linkage contributes to inductance. Greater phase spacing increases flux linkage in this model. A larger effective conductor or bundle GMR lowers the calculated inductance for the same phase spacing.
+      - Use the per-phase expression for a transposed overhead line with consistent distances in meters. Multiply inductance by angular frequency and route length to get the segment's series reactance.
+    formula: L_per_m = 2e-7 ln(GMD / GMR) H/m; X = 2 pi f L_total
+    starter: For three equally spaced phases with 6 m pairwise spacing, GMD is 6 m.
+    example:
+      title: Convert geometry to ohms per kilometer
+      setup: A transposed 60 Hz line has GMD = 8 m and GMR = 0.01 m.
+      steps:
+        - Compute the ratio 8 / 0.01 = 800 and its natural logarithm, 6.685.
+        - Inductance is 2e-7 x 6.685 = 1.337e-6 H/m, or 1.337 mH/km.
+        - Compute 2 pi x 60 x 0.001337 = 0.504 ohm/km per phase.
+      check: Inductance depends on the logarithm of the geometry ratio, not directly on the spacing ratio.
+    practice:
+      prompt: A 60 Hz line has 1.20 mH/km of inductance per phase. Find the total series reactance per phase for 40 km.
+      unit: ohms
+      answer: 18.10
+      tolerance: 0.06
+      steps: [Convert 40 x 1.20 mH to 0.048 H., Multiply 0.048 by 2 pi x 60 to obtain 18.10 ohms.]
+  - title: Capacitance and line charging
+    goal: Explain why an energized unloaded line still draws current.
+    terms:
+      - [Shunt capacitance, Electric-field storage represented by a capacitor from a phase to its effective reference.]
+      - [Charging current, Capacitive current that flows when voltage is applied even without a load at the remote end.]
+      - [Susceptance, The imaginary part of admittance. For a capacitor it equals omega C.]
+    concept:
+      - Phase voltages produce electric fields and charge on the conductors. The AC charge changes every cycle, so charging current is present whenever the line is energized.
+      - Use the whole-line per-phase capacitance for a lumped estimate with approximately uniform voltage. In capacitance calculations the physical radius is distinct from the inductive GMR. A later two-port model accounts for voltage changes along a long line.
+    formula: I_ch = omega C_phase,total V_phase; |Q_ch,3phase| approximately omega C_phase,total V_LL^2
+    starter: If voltage rises by 10% at the same capacitance and frequency, charging reactive power rises by about 21%.
+    example:
+      title: Estimate the charging of a 115 kV line
+      setup: A 60 km line has 10 nF/km of capacitance per phase and operates near 115 kV line-to-line at 60 Hz.
+      steps:
+        - Convert the total per-phase capacitance to 600 nF = 0.60 microfarads.
+        - Multiply 2 pi x 60 by 0.60e-6 F and (115,000 V)^2.
+        - The result is about 2.99 Mvar of capacitive reactive power for all three phases.
+      check: The line-to-line voltage squared already accounts for the three-phase factor in this formula.
+    practice:
+      prompt: Estimate charging reactive power magnitude for a 50 km, 69 kV, 60 Hz line with 8 nF/km per phase.
+      unit: Mvar
+      answer: 0.718
+      tolerance: 0.01
+      steps: [The total capacitance is 400 nF per phase., Evaluate 2 pi x 60 x 400e-9 x 69000^2 and convert to 0.718 Mvar.]
