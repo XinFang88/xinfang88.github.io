@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 416" width="540" height="416" role="img" aria-labelledby="title">
+<title id="title">Power mismatch and stopping tolerance</title>
+<rect width="540" height="416" fill="#f7f9fa"/>
+<g font-family="system-ui, sans-serif" font-weight="600" fill="#222429" stroke-linecap="round" stroke-linejoin="round">
+<text x="13" y="34" text-anchor="start" font-size="28">Mismatch (p.u., log scale)</text>
+<line x1="94" y1="255.4" x2="507" y2="255.4" stroke="#d6dfe2" stroke-width="1.3"/>
+<text x="85" y="263.4" text-anchor="end" font-size="27">10⁻⁶</text>
+<line x1="94" y1="198" x2="507" y2="198" stroke="#d6dfe2" stroke-width="1.3"/>
+<line x1="94" y1="169.4" x2="507" y2="169.4" stroke="#d6dfe2" stroke-width="1.3"/>
+<text x="85" y="177.4" text-anchor="end" font-size="27">0.001</text>
+<line x1="94" y1="140.6" x2="507" y2="140.6" stroke="#d6dfe2" stroke-width="1.3"/>
+<line x1="94" y1="83.4" x2="507" y2="83.4" stroke="#d6dfe2" stroke-width="1.3"/>
+<text x="85" y="91.4" text-anchor="end" font-size="27">1</text>
+<line x1="94" y1="69" x2="94" y2="284" stroke="#485c65" stroke-width="1.7"/>
+<line x1="94" y1="284" x2="507" y2="284" stroke="#485c65" stroke-width="1.7"/>
+<line x1="94" y1="69" x2="94" y2="284" stroke="#d6dfe2" stroke-width="1.3"/>
+<text x="94" y="318" text-anchor="middle" font-size="27">0</text>
+<line x1="226.4" y1="69" x2="226.4" y2="284" stroke="#d6dfe2" stroke-width="1.3"/>
+<text x="226.4" y="318" text-anchor="middle" font-size="27">1</text>
+<line x1="358.7" y1="69" x2="358.7" y2="284" stroke="#d6dfe2" stroke-width="1.3"/>
+<text x="358.7" y="318" text-anchor="middle" font-size="27">2</text>
+<line x1="491.1" y1="69" x2="491.1" y2="284" stroke="#d6dfe2" stroke-width="1.3"/>
+<text x="491.1" y="318" text-anchor="middle" font-size="27">3</text>
+<polyline points="94,169.4 507,169.4" fill="none" stroke="#315d75" stroke-width="4" stroke-dasharray="9 7"/>
+<polyline points="94,78.3 226.4,113.5 358.7,165.9 491.1,269.2" fill="none" stroke="#73000a" stroke-width="4"/>
+<circle cx="94" cy="78.3" r="5" fill="#73000a"/>
+<circle cx="226.4" cy="113.5" r="5" fill="#73000a"/>
+<circle cx="358.7" cy="165.9" r="5" fill="#73000a"/>
+<circle cx="491.1" cy="269.2" r="5" fill="#73000a"/>
+<text x="270" y="355" text-anchor="middle" font-size="28">Newton iteration</text>
+<line x1="16" y1="389" x2="39" y2="389" stroke="#73000a" stroke-width="4"/>
+<text x="48" y="397" text-anchor="start" font-size="26">Mismatch</text>
+<line x1="200.2" y1="389" x2="223.2" y2="389" stroke="#315d75" stroke-width="4" stroke-dasharray="7 5"/>
+<text x="232.2" y="397" text-anchor="start" font-size="26">Tolerance</text>
+</g>
+</svg>

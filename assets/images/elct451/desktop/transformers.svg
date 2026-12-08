@@ -1,0 +1,14 @@
+<svg aria-labelledby='title' height='250' role='img' viewBox='0 0 640 250' width='640' xmlns='http://www.w3.org/2000/svg'>
+  <title id='title'>Referred equivalent circuit</title>
+  <style>
+    text { font: 650 29px system-ui, sans-serif; fill: #222429; }
+    .wire { fill: none; stroke: #315d75; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+    .accent { fill: none; stroke: #73000a; stroke-width: 4; stroke-linecap: round; }
+    .guide { fill: none; stroke: #78909a; stroke-width: 2; stroke-dasharray: 5 5; }
+    .dot { fill: #315d75; }
+    .em { fill: #73000a; }
+    .muted { fill: #485c65; font-size: 26px; }
+  </style>
+  <rect fill='#f7f9fa' height='250' width='640'/>
+  <g class='wire'><path d='M34 62h313m74 0h45m76 0h64M34 210h572M150 62v44m0 50v54M250 62v44m0 50v54'/><rect height='50' width='36' x='132' y='106'/><rect height='50' width='36' x='232' y='106'/><rect height='30' width='74' x='347' y='47'/><rect height='30' width='76' x='466' y='47'/></g><g class='dot'><circle cx='150' cy='62' r='6'/><circle cx='250' cy='62' r='6'/><circle cx='150' cy='210' r='6'/><circle cx='250' cy='210' r='6'/></g><g text-anchor='middle'><text x='380' y='37'>R eq</text><text x='506' y='37'>jX eq</text><text text-anchor='end' x='128' y='143'>Rc</text><text text-anchor='start' x='279' y='143'>jXm</text><text class='muted' x='205' y='242'>Excitation</text><text class='muted' x='469' y='116'>Series impedance</text></g>
+</svg>

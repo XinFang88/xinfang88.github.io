@@ -1,0 +1,15 @@
+<svg aria-labelledby='title' height='330' role='img' viewBox='0 0 540 330' width='540' xmlns='http://www.w3.org/2000/svg'>
+<title id='title'>Open-circuit current components</title>
+<defs><marker id='tip' markerHeight='11' markerUnits='userSpaceOnUse' markerWidth='11' orient='auto' refX='9' refY='5.5'><path d='M0 0l11 5.5L0 11z' fill='#315d75'/></marker></defs>
+<rect fill='#f7f9fa' height='330' width='540'/>
+<g fill='#222429' font-family='system-ui, sans-serif' font-size='28' font-weight='650' stroke-linecap='round' stroke-linejoin='round'>
+<polyline fill='none' points='143,73 184,73 184,265 143,73' stroke='#315d75' stroke-width='4'/>
+<polyline fill='none' points='168,73 168,89 184,89' stroke='#485c65' stroke-width='2'/>
+<text font-size='29' text-anchor='middle' x='163' y='52'>0.25 A</text>
+<text fill='#485c65' font-size='26' text-anchor='middle' x='274' y='78'>In phase</text>
+<text font-size='29' text-anchor='middle' x='274' y='175'>1.174 A</text>
+<text fill='#485c65' font-size='26' text-anchor='middle' x='274' y='205'>magnetizing</text>
+<text font-size='29' text-anchor='middle' x='105' y='192'>1.20 A</text>
+<text fill='#485c65' font-size='25' text-anchor='middle' x='270' y='307'>Components of excitation current</text>
+</g>
+</svg>

@@ -1,0 +1,20 @@
+<svg aria-labelledby='title' height='330' role='img' viewBox='0 0 540 330' width='540' xmlns='http://www.w3.org/2000/svg'>
+<title id='title'>Three voltage bases on one system MVA base</title>
+<defs><marker id='tip' markerHeight='11' markerUnits='userSpaceOnUse' markerWidth='11' orient='auto' refX='9' refY='5.5'><path d='M0 0l11 5.5L0 11z' fill='#315d75'/></marker></defs>
+<rect fill='#f7f9fa' height='330' width='540'/>
+<g fill='#222429' font-family='system-ui, sans-serif' font-size='28' font-weight='650' stroke-linecap='round' stroke-linejoin='round'>
+<text font-size='32' text-anchor='middle' x='270' y='62'>One system base: 50 MVA</text>
+<rect fill='#eaf0f3' height='104' rx='5' stroke='#315d75' stroke-width='2' width='143' x='12' y='115'/>
+<rect fill='#eaf0f3' height='104' rx='5' stroke='#315d75' stroke-width='2' width='143' x='198' y='115'/>
+<rect fill='#eaf0f3' height='104' rx='5' stroke='#315d75' stroke-width='2' width='143' x='385' y='115'/>
+<line marker-end='url(#tip)' stroke='#315d75' stroke-width='4' x1='155' x2='196' y1='167' y2='167'/>
+<line marker-end='url(#tip)' stroke='#315d75' stroke-width='4' x1='341' x2='383' y1='167' y2='167'/>
+<text text-anchor='middle' x='83' y='151'>Zone 1</text>
+<text font-size='31' text-anchor='middle' x='83' y='193'>69 kV</text>
+<text text-anchor='middle' x='269' y='151'>Zone 2</text>
+<text font-size='31' text-anchor='middle' x='269' y='193'>13.8 kV</text>
+<text text-anchor='middle' x='457' y='151'>Zone 3</text>
+<text font-size='31' text-anchor='middle' x='457' y='193'>4.16 kV</text>
+<text font-size='26' text-anchor='middle' x='270' y='279'>Voltage bases follow the transformer ratios</text>
+</g>
+</svg>

@@ -1,0 +1,14 @@
+<svg aria-labelledby='title' height='250' role='img' viewBox='0 0 640 250' width='640' xmlns='http://www.w3.org/2000/svg'>
+  <title id='title'>Bus types in a three-bus network</title>
+  <style>
+    text { font: 650 29px system-ui, sans-serif; fill: #222429; }
+    .wire { fill: none; stroke: #315d75; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+    .accent { fill: none; stroke: #73000a; stroke-width: 4; stroke-linecap: round; }
+    .guide { fill: none; stroke: #78909a; stroke-width: 2; stroke-dasharray: 5 5; }
+    .dot { fill: #315d75; }
+    .em { fill: #73000a; }
+    .muted { fill: #485c65; font-size: 26px; }
+  </style>
+  <rect fill='#f7f9fa' height='250' width='640'/>
+  <path class='wire' d='M150 164L320 63l170 101z'/><g class='accent'><path d='M109 164h82m88-101h82m88 101h82'/><path d='M320 20v43M150 164v28m340-28v28'/></g><g text-anchor='middle'><text x='145' y='224'>1: Slack</text><text x='483' y='224'>3: PQ load</text><text x='427' y='41'>2: PV generator</text><text class='muted' x='137' y='139'>|V|, angle</text><text class='muted' x='574' y='169'>P, Q</text><text class='muted' x='438' y='73'>P, |V|</text></g>
+</svg>

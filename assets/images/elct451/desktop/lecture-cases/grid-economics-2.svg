@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 374" width="540" height="374" role="img" aria-labelledby="title">
+<title id="title">Minimum hourly dispatch cost versus transfer limit</title>
+<rect width="540" height="374" fill="#f7f9fa"/>
+<g font-family="system-ui, sans-serif" font-weight="600" fill="#222429" stroke-linecap="round" stroke-linejoin="round">
+<text x="13" y="34" text-anchor="start" font-size="28">Total cost ($/h)</text>
+<line x1="86" y1="269.9" x2="507" y2="269.9" stroke="#d6dfe2" stroke-width="1.3"/>
+<text x="77" y="277.9" text-anchor="end" font-size="27">1000</text>
+<line x1="86" y1="223.3" x2="507" y2="223.3" stroke="#d6dfe2" stroke-width="1.3"/>
+<text x="77" y="231.3" text-anchor="end" font-size="27">1500</text>
+<line x1="86" y1="176.5" x2="507" y2="176.5" stroke="#d6dfe2" stroke-width="1.3"/>
+<text x="77" y="184.5" text-anchor="end" font-size="27">2000</text>
+<line x1="86" y1="129.7" x2="507" y2="129.7" stroke="#d6dfe2" stroke-width="1.3"/>
+<text x="77" y="137.7" text-anchor="end" font-size="27">2500</text>
+<line x1="86" y1="83.1" x2="507" y2="83.1" stroke="#d6dfe2" stroke-width="1.3"/>
+<text x="77" y="91.1" text-anchor="end" font-size="27">3000</text>
+<line x1="86" y1="69" x2="86" y2="284" stroke="#485c65" stroke-width="1.7"/>
+<line x1="86" y1="284" x2="507" y2="284" stroke="#485c65" stroke-width="1.7"/>
+<line x1="86" y1="69" x2="86" y2="284" stroke="#d6dfe2" stroke-width="1.3"/>
+<text x="86" y="318" text-anchor="middle" font-size="27">0</text>
+<line x1="169.6" y1="69" x2="169.6" y2="284" stroke="#d6dfe2" stroke-width="1.3"/>
+<text x="169.6" y="318" text-anchor="middle" font-size="27">25</text>
+<line x1="253.1" y1="69" x2="253.1" y2="284" stroke="#d6dfe2" stroke-width="1.3"/>
+<text x="253.1" y="318" text-anchor="middle" font-size="27">50</text>
+<line x1="336.6" y1="69" x2="336.6" y2="284" stroke="#d6dfe2" stroke-width="1.3"/>
+<text x="336.6" y="318" text-anchor="middle" font-size="27">75</text>
+<line x1="420.1" y1="69" x2="420.1" y2="284" stroke="#d6dfe2" stroke-width="1.3"/>
+<text x="420.1" y="318" text-anchor="middle" font-size="27">100</text>
+<line x1="503.7" y1="69" x2="503.7" y2="284" stroke="#d6dfe2" stroke-width="1.3"/>
+<text x="503.7" y="318" text-anchor="middle" font-size="27">125</text>
+<polyline points="86,83.1 420.1,269.9 507,269.9" fill="none" stroke="#73000a" stroke-width="4"/>
+<circle cx="269.8" cy="185.8" r="5" fill="#73000a"/>
+<circle cx="303.2" cy="204.5" r="5" fill="#73000a"/>
+<circle cx="420.1" cy="269.9" r="5" fill="#73000a"/>
+<text x="270" y="355" text-anchor="middle" font-size="28">Transfer limit (MW)</text>
+</g>
+</svg>

@@ -10,7 +10,7 @@
 .elct451 .elct-contents .elct-lecture-focus { display: block; }
 .elct451 :is(h2, details) { scroll-margin-top: 80px; }
 
-@media (max-width: 600px) {
+@media (max-width: 600px), (min-width: 851px) {
   .elct451 .elct-example-chart {
     height: 332px;
     font-size: 1.2rem;
@@ -23,4 +23,8 @@
   }
   .elct451 .elct-example-legend > li { min-width: 0; }
   .elct451 .elct-example-swatch[data-kind="line"] { border-top-width: 3px; }
+}
+
+@media (min-width: 851px) {
+  .elct451 .elct-example-chart { --plot-title-gap: 24px; }
 }

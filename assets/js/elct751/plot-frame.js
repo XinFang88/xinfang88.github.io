@@ -35,7 +35,8 @@ export function createPlotFrame(host, {
   const categoryRows = Math.max(1, ...groups.map(lines => lines.length));
   // Leave room between the lowest y tick and a wide first x tick.
   const tickGap = categories ? 0 : Math.ceil(fontSize * .4);
-  const top = yTitle.length * leading + 13;
+  const titleGap = parseFloat(style.getPropertyValue('--plot-title-gap')) || 13;
+  const top = yTitle.length * leading + titleGap;
   const bottom = height - (categoryRows + xTitle.length) * leading - 14 - tickGap;
   const xMin = categories ? 0 : xTicks[0];
   const xMax = categories ? categories.length : xTicks.at(-1);

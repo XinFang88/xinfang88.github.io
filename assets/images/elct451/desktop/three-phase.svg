@@ -1,0 +1,14 @@
+<svg aria-labelledby='title' height='250' role='img' viewBox='0 0 640 250' width='640' xmlns='http://www.w3.org/2000/svg'>
+  <title id='title'>Positive-sequence phase and line voltages</title>
+  <style>
+    text { font: 650 29px system-ui, sans-serif; fill: #222429; }
+    .wire { fill: none; stroke: #315d75; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+    .accent { fill: none; stroke: #73000a; stroke-width: 4; stroke-linecap: round; }
+    .guide { fill: none; stroke: #78909a; stroke-width: 2; stroke-dasharray: 5 5; }
+    .dot { fill: #315d75; }
+    .em { fill: #73000a; }
+    .muted { fill: #485c65; font-size: 26px; }
+  </style>
+  <rect fill='#f7f9fa' height='250' width='640'/>
+  <defs><marker id='a' markerHeight='8' markerUnits='userSpaceOnUse' markerWidth='8' orient='auto' refX='6' refY='4'><path d='M0 0l8 4-8 4z' fill='#315d75'/></marker><marker id='b' markerHeight='10' markerUnits='userSpaceOnUse' markerWidth='10' orient='auto' refX='8' refY='5'><path d='M0 0l10 5-10 5z' fill='#73000a'/></marker></defs><g class='wire' marker-end='url(#a)'><path d='M205 133h104'/><path d='M205 133l-52 90'/><path d='M205 133l-52-90'/></g><path class='accent' d='M205 133l156-90' marker-end='url(#b)'/><circle class='dot' cx='205' cy='133' r='6'/><path class='guide' d='M254 133a49 49 0 0 0-7-24'/><text x='321' y='141'>Va</text><text x='114' y='227'>Vb</text><text x='115' y='43'>Vc</text><text class='em' x='366' y='43'>Vab</text><text x='408' y='116'>Vab = Va - Vb</text><text class='muted' x='408' y='154'>30&#176; lead over Va</text>
+</svg>

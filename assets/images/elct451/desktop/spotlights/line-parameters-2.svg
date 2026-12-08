@@ -1,0 +1,42 @@
+<svg aria-labelledby='title' height='330' role='img' viewBox='0 0 540 330' width='540' xmlns='http://www.w3.org/2000/svg'>
+<title id='title'>Three spans of a transposed flat three-phase line</title>
+<defs><marker id='tip' markerHeight='11' markerUnits='userSpaceOnUse' markerWidth='11' orient='auto' refX='9' refY='5.5'><path d='M0 0l11 5.5L0 11z' fill='#315d75'/></marker></defs>
+<rect fill='#f7f9fa' height='330' width='540'/>
+<g fill='#222429' font-family='system-ui, sans-serif' font-size='28' font-weight='650' stroke-linecap='round' stroke-linejoin='round'>
+<text text-anchor='start' x='26' y='55'>Span</text>
+<text text-anchor='middle' x='192' y='55'>Left</text>
+<text text-anchor='middle' x='322' y='55'>Center</text>
+<text text-anchor='middle' x='452' y='55'>Right</text>
+<text text-anchor='middle' x='47' y='116'>1</text>
+<line stroke='#485c65' stroke-width='2' x1='159' x2='485' y1='109' y2='109'/>
+<circle cx='192' cy='109' fill='#73000a' r='22'/>
+<text fill='#fff' font-size='27' text-anchor='middle' x='192' y='116'>A</text>
+<circle cx='322' cy='109' fill='#315d75' r='22'/>
+<text fill='#fff' font-size='27' text-anchor='middle' x='322' y='116'>B</text>
+<circle cx='452' cy='109' fill='#146559' r='22'/>
+<text fill='#fff' font-size='27' text-anchor='middle' x='452' y='116'>C</text>
+<text text-anchor='middle' x='47' y='187'>2</text>
+<line stroke='#485c65' stroke-width='2' x1='159' x2='485' y1='180' y2='180'/>
+<circle cx='192' cy='180' fill='#146559' r='22'/>
+<text fill='#fff' font-size='27' text-anchor='middle' x='192' y='187'>C</text>
+<circle cx='322' cy='180' fill='#73000a' r='22'/>
+<text fill='#fff' font-size='27' text-anchor='middle' x='322' y='187'>A</text>
+<circle cx='452' cy='180' fill='#315d75' r='22'/>
+<text fill='#fff' font-size='27' text-anchor='middle' x='452' y='187'>B</text>
+<text text-anchor='middle' x='47' y='258'>3</text>
+<line stroke='#485c65' stroke-width='2' x1='159' x2='485' y1='251' y2='251'/>
+<circle cx='192' cy='251' fill='#315d75' r='22'/>
+<text fill='#fff' font-size='27' text-anchor='middle' x='192' y='258'>B</text>
+<circle cx='322' cy='251' fill='#146559' r='22'/>
+<text fill='#fff' font-size='27' text-anchor='middle' x='322' y='258'>C</text>
+<circle cx='452' cy='251' fill='#73000a' r='22'/>
+<text fill='#fff' font-size='27' text-anchor='middle' x='452' y='258'>A</text>
+<text font-size='26' text-anchor='middle' x='256' y='303'>6 m</text>
+<text font-size='26' text-anchor='middle' x='388' y='303'>6 m</text>
+<line stroke='#485c65' stroke-width='2' x1='192' x2='322' y1='280' y2='280'/>
+<line stroke='#485c65' stroke-width='2' x1='322' x2='452' y1='280' y2='280'/>
+<line stroke='#485c65' stroke-width='2' x1='192' x2='192' y1='274' y2='286'/>
+<line stroke='#485c65' stroke-width='2' x1='322' x2='322' y1='274' y2='286'/>
+<line stroke='#485c65' stroke-width='2' x1='452' x2='452' y1='274' y2='286'/>
+</g>
+</svg>
