@@ -30,6 +30,9 @@
 }
 
 @media screen and (min-width: 851px) {
+  .elct451:not([data-sidebar-collapsed]) {
+    grid-template-columns: clamp(330px, 35%, 380px) minmax(0, 1fr);
+  }
   .elct451 .elct-nav-module > a { font-size: 1.25rem; }
   .elct451 .elct-subnav a[data-lesson-link] { font-size: 1.125rem; }
 }
