@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 303" width="300" height="303" role="img" aria-labelledby="title">
+<title id="title">Geometry of a balanced overhead line</title>
+<rect width="300" height="303" fill="#f7f9fa"/>
+<g font-family="system-ui, sans-serif" font-weight="600" fill="#222429" stroke-linecap="round" stroke-linejoin="round">
+<polyline points="53,213 150,45 247,213 53,213" fill="none" stroke="#485c65" stroke-width="2" stroke-dasharray="6 5"/>
+<circle cx="53" cy="213" r="12" fill="#315d75"/>
+<circle cx="53" cy="213" r="8" fill="#f7f9fa"/>
+<circle cx="150" cy="45" r="12" fill="#315d75"/>
+<circle cx="150" cy="45" r="8" fill="#f7f9fa"/>
+<circle cx="247" cy="213" r="12" fill="#315d75"/>
+<circle cx="247" cy="213" r="8" fill="#f7f9fa"/>
+<text x="28" y="224" text-anchor="middle" font-size="19">A</text>
+<text x="150" y="25" text-anchor="middle" font-size="19">B</text>
+<text x="273" y="224" text-anchor="middle" font-size="19">C</text>
+<text x="62" y="117" text-anchor="middle" font-size="19">Dab</text>
+<text x="238" y="117" text-anchor="middle" font-size="19">Dbc</text>
+<text x="150" y="201" text-anchor="middle" font-size="19">Dac</text>
+<text x="150" y="257" text-anchor="middle" font-size="20">GMR describes one</text>
+<text x="150" y="282" text-anchor="middle" font-size="20">conductor or bundle</text>
+</g>
+</svg>

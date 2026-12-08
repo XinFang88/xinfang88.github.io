@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 307" width="300" height="307" role="img" aria-labelledby="title">
+<title id="title">Ideal power-angle curve and natural loading</title>
+<rect width="300" height="307" fill="#f7f9fa"/>
+<g font-family="system-ui, sans-serif" font-weight="600" fill="#222429" stroke-linecap="round" stroke-linejoin="round">
+<text x="11" y="26" text-anchor="start" font-size="20">Transfer (MW)</text>
+<line x1="52" y1="235" x2="280" y2="235" stroke="#d6dfe2" stroke-width="1"/>
+<text x="44" y="241" text-anchor="end" font-size="19">0</text>
+<line x1="52" y1="182.7" x2="280" y2="182.7" stroke="#d6dfe2" stroke-width="1"/>
+<text x="44" y="188.7" text-anchor="end" font-size="19">100</text>
+<line x1="52" y1="130.4" x2="280" y2="130.4" stroke="#d6dfe2" stroke-width="1"/>
+<text x="44" y="136.4" text-anchor="end" font-size="19">200</text>
+<line x1="52" y1="78.2" x2="280" y2="78.2" stroke="#d6dfe2" stroke-width="1"/>
+<text x="44" y="84.2" text-anchor="end" font-size="19">300</text>
+<line x1="52" y1="52" x2="52" y2="235" stroke="#485c65" stroke-width="1.5"/>
+<line x1="52" y1="235" x2="280" y2="235" stroke="#485c65" stroke-width="1.5"/>
+<line x1="52" y1="52" x2="52" y2="235" stroke="#d6dfe2" stroke-width="1"/>
+<text x="52" y="261" text-anchor="middle" font-size="19">0</text>
+<line x1="83.7" y1="52" x2="83.7" y2="235" stroke="#d6dfe2" stroke-width="1"/>
+<text x="83.7" y="261" text-anchor="middle" font-size="19">25</text>
+<line x1="128" y1="52" x2="128" y2="235" stroke="#d6dfe2" stroke-width="1"/>
+<text x="128" y="261" text-anchor="middle" font-size="19">60</text>
+<line x1="166" y1="52" x2="166" y2="235" stroke="#d6dfe2" stroke-width="1"/>
+<text x="166" y="261" text-anchor="middle" font-size="19">90</text>
+<line x1="204" y1="52" x2="204" y2="235" stroke="#d6dfe2" stroke-width="1"/>
+<line x1="242" y1="52" x2="242" y2="235" stroke="#d6dfe2" stroke-width="1"/>
+<line x1="280" y1="52" x2="280" y2="235" stroke="#d6dfe2" stroke-width="1"/>
+<text x="280" y="261" text-anchor="middle" font-size="19">180</text>
+<polyline points="52,235 55.2,227.9 58.3,220.7 61.5,213.7 64.7,206.6 67.8,199.6 71,192.6 74.2,185.8 77.3,179.1 80.5,172.4 83.7,165.8 86.8,159.5 90,153.2 93.2,147.1 96.3,141.2 99.5,135.4 102.7,129.9 105.8,124.5 109,119.3 112.2,114.4 115.3,109.6 118.5,105.2 121.7,101 124.8,97 128,93.3 131.2,89.9 134.3,86.7 137.5,83.9 140.7,81.2 143.8,79 147,77 150.2,75.3 153.3,73.8 156.5,72.8 159.7,72 162.8,71.5 166,71.3 169.2,71.5 172.3,72 175.5,72.8 178.7,73.8 181.8,75.3 185,77 188.2,79 191.3,81.2 194.5,83.9 197.7,86.7 200.8,89.9 204,93.3 207.2,97 210.3,101 213.5,105.2 216.7,109.6 219.8,114.4 223,119.3 226.2,124.5 229.3,129.9 232.5,135.4 235.7,141.2 238.8,147.1 242,153.2 245.2,159.5 248.3,165.8 251.5,172.4 254.7,179.1 257.8,185.8 261,192.6 264.2,199.6 267.3,206.6 270.5,213.7 273.7,220.7 276.8,227.9 280,235" fill="none" stroke="#73000a" stroke-width="2.7"/>
+<circle cx="83.7" cy="165.8" r="3.7" fill="#73000a"/>
+<circle cx="166" cy="71.3" r="3.7" fill="#73000a"/>
+<text x="150" y="291" text-anchor="middle" font-size="20">Bus angle difference (°)</text>
+</g>
+</svg>

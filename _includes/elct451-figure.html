@@ -1,0 +1,11 @@
+{% assign image_path = '/assets/images/elct451/' | append: include.file | relative_url %}
+{% assign phone_height = site.data.elct451_mobile_figures[include.file] %}
+<figure class="elct-figure elct-course-figure{% if include.case_figure %} elct451-case-figure{% endif %}">
+  <picture class="elct-figure-picture">
+    {% if phone_height %}
+      <source media="(max-width: 520px)" type="image/svg+xml" srcset="{{ '/assets/images/elct451/mobile/' | append: include.file | relative_url }}" width="300" height="{{ phone_height }}">
+    {% endif %}
+    <img src="{{ image_path }}" width="{{ include.width }}" height="{{ include.height }}" loading="lazy" alt="{{ include.alt | escape }}">
+  </picture>
+  <figcaption>{{ include.caption | escape }} <a href="{{ image_path }}">View full-size {{ include.kind | default: 'figure' }}</a>.</figcaption>
+</figure>

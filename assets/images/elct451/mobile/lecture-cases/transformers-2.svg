@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 319" width="300" height="319" role="img" aria-labelledby="title">
+<title id="title">Open-circuit current components</title>
+<rect width="300" height="319" fill="#f7f9fa"/>
+<g font-family="system-ui, sans-serif" font-weight="600" fill="#222429" stroke-linecap="round" stroke-linejoin="round">
+<polyline points="95,86 132,86 132,258 95,86" fill="none" stroke="#315d75" stroke-width="3"/>
+<polyline points="118,86 118,100 132,100" fill="none" stroke="#485c65" stroke-width="2"/>
+<text x="112" y="28" text-anchor="middle" font-size="19">In-phase current</text>
+<text x="112" y="55" text-anchor="middle" font-size="21">0.25 A</text>
+<text x="57" y="194" text-anchor="middle" font-size="19">1.20 A</text>
+<text x="207" y="174" text-anchor="middle" font-size="19">Magnetizing</text>
+<text x="207" y="202" text-anchor="middle" font-size="21">1.174 A</text>
+<text x="150" y="301" text-anchor="middle" font-size="18">Excitation current components</text>
+</g>
+</svg>

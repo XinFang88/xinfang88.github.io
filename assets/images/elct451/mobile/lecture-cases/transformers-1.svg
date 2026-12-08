@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 269" width="300" height="269" role="img" aria-labelledby="title">
+<title id="title">Winding voltages on a delta-wye transformer</title>
+<rect width="300" height="269" fill="#f7f9fa"/>
+<g font-family="system-ui, sans-serif" font-weight="600" fill="#222429" stroke-linecap="round" stroke-linejoin="round">
+<text x="74" y="34" text-anchor="middle" font-size="19">Delta primary</text>
+<text x="223" y="34" text-anchor="middle" font-size="19">Wye secondary</text>
+<polyline points="18,166 74,69 132,166 18,166" fill="none" stroke="#315d75" stroke-width="3"/>
+<circle cx="18" cy="166" r="4" fill="#315d75"/>
+<circle cx="74" cy="69" r="4" fill="#315d75"/>
+<circle cx="132" cy="166" r="4" fill="#315d75"/>
+<line x1="223" y1="126" x2="223" y2="69" stroke="#315d75" stroke-width="3"/>
+<line x1="223" y1="126" x2="168" y2="166" stroke="#315d75" stroke-width="3"/>
+<line x1="223" y1="126" x2="278" y2="166" stroke="#315d75" stroke-width="3"/>
+<circle cx="223" cy="126" r="4" fill="#315d75"/>
+<circle cx="223" cy="69" r="4" fill="#315d75"/>
+<circle cx="168" cy="166" r="4" fill="#315d75"/>
+<circle cx="278" cy="166" r="4" fill="#315d75"/>
+<text x="74" y="210" text-anchor="middle" font-size="19">12.47 kV L-L</text>
+<text x="223" y="210" text-anchor="middle" font-size="19">480 V L-L</text>
+<text x="74" y="242" text-anchor="middle" font-size="18">12.47 kV coil</text>
+<text x="223" y="242" text-anchor="middle" font-size="18">277 V coil</text>
+</g>
+</svg>

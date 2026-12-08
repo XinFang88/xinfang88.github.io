@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 331" width="300" height="331" role="img" aria-labelledby="title">
+<title id="title">Resistance per phase versus conductor temperature</title>
+<rect width="300" height="331" fill="#f7f9fa"/>
+<g font-family="system-ui, sans-serif" font-weight="600" fill="#222429" stroke-linecap="round" stroke-linejoin="round">
+<text x="11" y="26" text-anchor="start" font-size="20">Resistance (ohms)</text>
+<line x1="45" y1="206.8" x2="280" y2="206.8" stroke="#d6dfe2" stroke-width="1"/>
+<text x="37" y="212.8" text-anchor="end" font-size="19">0.6</text>
+<line x1="45" y1="136.4" x2="280" y2="136.4" stroke="#d6dfe2" stroke-width="1"/>
+<text x="37" y="142.4" text-anchor="end" font-size="19">0.7</text>
+<line x1="45" y1="66" x2="280" y2="66" stroke="#d6dfe2" stroke-width="1"/>
+<text x="37" y="72" text-anchor="end" font-size="19">0.8</text>
+<line x1="45" y1="52" x2="45" y2="235" stroke="#485c65" stroke-width="1.5"/>
+<line x1="45" y1="235" x2="280" y2="235" stroke="#485c65" stroke-width="1.5"/>
+<line x1="45" y1="52" x2="45" y2="235" stroke="#d6dfe2" stroke-width="1"/>
+<text x="45" y="261" text-anchor="middle" font-size="19">20</text>
+<line x1="102.3" y1="52" x2="102.3" y2="235" stroke="#d6dfe2" stroke-width="1"/>
+<text x="102.3" y="261" text-anchor="middle" font-size="19">40</text>
+<line x1="159.6" y1="52" x2="159.6" y2="235" stroke="#d6dfe2" stroke-width="1"/>
+<text x="159.6" y="261" text-anchor="middle" font-size="19">60</text>
+<line x1="217" y1="52" x2="217" y2="235" stroke="#d6dfe2" stroke-width="1"/>
+<text x="217" y="261" text-anchor="middle" font-size="19">80</text>
+<line x1="274.3" y1="52" x2="274.3" y2="235" stroke="#d6dfe2" stroke-width="1"/>
+<text x="274.3" y="261" text-anchor="middle" font-size="19">100</text>
+<polyline points="45,206.8 274.3,71.7" fill="none" stroke="#73000a" stroke-width="2.7"/>
+<circle cx="45" cy="206.8" r="3.7" fill="#73000a"/>
+<circle cx="217" cy="105.5" r="3.7" fill="#73000a"/>
+<text x="150" y="291" text-anchor="middle" font-size="20">Conductor temperature</text>
+<text x="150" y="315" text-anchor="middle" font-size="20">(°C)</text>
+</g>
+</svg>

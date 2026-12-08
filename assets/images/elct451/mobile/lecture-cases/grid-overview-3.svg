@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 338" width="300" height="338" role="img" aria-labelledby="title">
+<title id="title">Pumping and generation across a nine-hour cycle</title>
+<rect width="300" height="338" fill="#f7f9fa"/>
+<g font-family="system-ui, sans-serif" font-weight="600" fill="#222429" stroke-linecap="round" stroke-linejoin="round">
+<text x="11" y="26" text-anchor="start" font-size="20">Grid export (MW)</text>
+<line x1="51" y1="220.6" x2="280" y2="220.6" stroke="#d6dfe2" stroke-width="1"/>
+<text x="43" y="226.6" text-anchor="end" font-size="19">-30</text>
+<line x1="51" y1="148.3" x2="280" y2="148.3" stroke="#d6dfe2" stroke-width="1"/>
+<text x="43" y="154.3" text-anchor="end" font-size="19">0</text>
+<line x1="51" y1="71.3" x2="280" y2="71.3" stroke="#d6dfe2" stroke-width="1"/>
+<text x="43" y="77.3" text-anchor="end" font-size="19">32</text>
+<line x1="51" y1="148.3" x2="280" y2="148.3" stroke="#485c65" stroke-width="1.5"/>
+<line x1="51" y1="52" x2="51" y2="235" stroke="#485c65" stroke-width="1.5"/>
+<line x1="51" y1="235" x2="280" y2="235" stroke="#485c65" stroke-width="1.5"/>
+<line x1="51" y1="52" x2="51" y2="235" stroke="#d6dfe2" stroke-width="1"/>
+<text x="51" y="261" text-anchor="middle" font-size="19">0</text>
+<line x1="100.8" y1="52" x2="100.8" y2="235" stroke="#d6dfe2" stroke-width="1"/>
+<text x="100.8" y="261" text-anchor="middle" font-size="19">2</text>
+<line x1="150.6" y1="52" x2="150.6" y2="235" stroke="#d6dfe2" stroke-width="1"/>
+<text x="150.6" y="261" text-anchor="middle" font-size="19">4</text>
+<line x1="200.3" y1="52" x2="200.3" y2="235" stroke="#d6dfe2" stroke-width="1"/>
+<text x="200.3" y="261" text-anchor="middle" font-size="19">6</text>
+<line x1="275" y1="52" x2="275" y2="235" stroke="#d6dfe2" stroke-width="1"/>
+<text x="275" y="261" text-anchor="middle" font-size="19">9</text>
+<polyline points="51,220.6 150.6,220.6 150.6,148.3 200.3,148.3" fill="none" stroke="#315d75" stroke-width="2.7"/>
+<polyline points="200.3,148.3 200.3,71.3 275,71.3 275,148.3" fill="none" stroke="#73000a" stroke-width="2.7" stroke-dasharray="7 5"/>
+<text x="150" y="291" text-anchor="middle" font-size="20">Time (h)</text>
+<line x1="12" y1="316" x2="29" y2="316" stroke="#315d75" stroke-width="3"/>
+<text x="37" y="322" text-anchor="start" font-size="19">Pumping</text>
+<line x1="128.3" y1="316" x2="145.3" y2="316" stroke="#73000a" stroke-width="3" stroke-dasharray="5 4"/>
+<text x="153.3" y="322" text-anchor="start" font-size="19">Generating</text>
+</g>
+</svg>

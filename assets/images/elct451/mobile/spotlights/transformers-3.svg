@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 334" width="300" height="334" role="img" aria-labelledby="title">
+<title id="title">Tap mismatch across parallel transformers</title>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0l8 4-8 4z" fill="#315d75"/></marker></defs>
+<rect width="300" height="334" fill="#f7f9fa"/>
+<g font-family="system-ui, sans-serif" font-weight="600" fill="#222429" stroke-linecap="round" stroke-linejoin="round">
+<text x="61" y="30" text-anchor="middle" font-size="20">Source A</text>
+<text x="240" y="30" text-anchor="middle" font-size="20">Source B</text>
+<rect x="16" y="45" width="90" height="54" rx="4" fill="#eaf0f3" stroke="#315d75" stroke-width="2"/>
+<rect x="194" y="45" width="90" height="54" rx="4" fill="#eaf0f3" stroke="#315d75" stroke-width="2"/>
+<text x="61" y="78" text-anchor="middle" font-size="19">1.02 p.u.</text>
+<text x="239" y="78" text-anchor="middle" font-size="19">0.98 p.u.</text>
+<polyline points="60,99 60,132 74,132" fill="none" stroke="#315d75" stroke-width="3"/>
+<polyline points="240,99 240,132 226,132" fill="none" stroke="#315d75" stroke-width="3"/>
+<rect x="74" y="117" width="53" height="30" rx="1" fill="#f7f9fa" stroke="#315d75" stroke-width="2"/>
+<rect x="173" y="117" width="53" height="30" rx="1" fill="#f7f9fa" stroke="#315d75" stroke-width="2"/>
+<text x="100" y="139" text-anchor="middle" font-size="18">j0.10</text>
+<text x="200" y="139" text-anchor="middle" font-size="18">j0.10</text>
+<line x1="127" y1="132" x2="173" y2="132" stroke="#315d75" stroke-width="3"/>
+<circle cx="150" cy="132" r="4" fill="#315d75"/>
+<line x1="150" y1="132" x2="150" y2="169" stroke="#315d75" stroke-width="3"/>
+<text x="150" y="197" text-anchor="middle" font-size="20">Shared bus: 1.00 p.u.</text>
+<line x1="47" y1="235" x2="253" y2="235" stroke="#315d75" stroke-width="3" marker-end="url(#arrow)"/>
+<text x="150" y="271" text-anchor="middle" font-size="19">Loop-current reference</text>
+<text x="150" y="306" text-anchor="middle" font-size="20" fill="#485c65">No external load</text>
+</g>
+</svg>

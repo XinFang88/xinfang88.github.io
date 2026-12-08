@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" width="300" height="300" role="img" aria-labelledby="title">
+<title id="title">Three spans of a transposed flat three-phase line</title>
+<rect width="300" height="300" fill="#f7f9fa"/>
+<g font-family="system-ui, sans-serif" font-weight="600" fill="#222429" stroke-linecap="round" stroke-linejoin="round">
+<text x="12" y="34" text-anchor="start" font-size="19">Span</text>
+<text x="108" y="34" text-anchor="middle" font-size="19">Left</text>
+<text x="189" y="34" text-anchor="middle" font-size="19">Center</text>
+<text x="268" y="34" text-anchor="middle" font-size="19">Right</text>
+<text x="34" y="90" text-anchor="middle" font-size="19">1</text>
+<line x1="86" y1="83" x2="291" y2="83" stroke="#485c65" stroke-width="2"/>
+<circle cx="108" cy="83" r="21" fill="#73000a"/>
+<text x="108" y="90" text-anchor="middle" font-size="21" fill="#fff">A</text>
+<circle cx="188" cy="83" r="21" fill="#315d75"/>
+<text x="188" y="90" text-anchor="middle" font-size="21" fill="#fff">B</text>
+<circle cx="268" cy="83" r="21" fill="#146559"/>
+<text x="268" y="90" text-anchor="middle" font-size="21" fill="#fff">C</text>
+<text x="34" y="160" text-anchor="middle" font-size="19">2</text>
+<line x1="86" y1="153" x2="291" y2="153" stroke="#485c65" stroke-width="2"/>
+<circle cx="108" cy="153" r="21" fill="#146559"/>
+<text x="108" y="160" text-anchor="middle" font-size="21" fill="#fff">C</text>
+<circle cx="188" cy="153" r="21" fill="#73000a"/>
+<text x="188" y="160" text-anchor="middle" font-size="21" fill="#fff">A</text>
+<circle cx="268" cy="153" r="21" fill="#315d75"/>
+<text x="268" y="160" text-anchor="middle" font-size="21" fill="#fff">B</text>
+<text x="34" y="230" text-anchor="middle" font-size="19">3</text>
+<line x1="86" y1="223" x2="291" y2="223" stroke="#485c65" stroke-width="2"/>
+<circle cx="108" cy="223" r="21" fill="#315d75"/>
+<text x="108" y="230" text-anchor="middle" font-size="21" fill="#fff">B</text>
+<circle cx="188" cy="223" r="21" fill="#146559"/>
+<text x="188" y="230" text-anchor="middle" font-size="21" fill="#fff">C</text>
+<circle cx="268" cy="223" r="21" fill="#73000a"/>
+<text x="268" y="230" text-anchor="middle" font-size="21" fill="#fff">A</text>
+<line x1="108" y1="253" x2="268" y2="253" stroke="#485c65" stroke-width="2"/>
+<line x1="108" y1="247" x2="108" y2="259" stroke="#485c65" stroke-width="2"/>
+<line x1="188" y1="247" x2="188" y2="259" stroke="#485c65" stroke-width="2"/>
+<line x1="268" y1="247" x2="268" y2="259" stroke="#485c65" stroke-width="2"/>
+<text x="148" y="282" text-anchor="middle" font-size="19">6 m</text>
+<text x="228" y="282" text-anchor="middle" font-size="19">6 m</text>
+</g>
+</svg>

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 303" width="300" height="303" role="img" aria-labelledby="title">
+<title id="title">Equal terminal behavior after a balanced delta to wye conversion</title>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0l8 4-8 4z" fill="#315d75"/></marker></defs>
+<rect width="300" height="303" fill="#f7f9fa"/>
+<g font-family="system-ui, sans-serif" font-weight="600" fill="#222429" stroke-linecap="round" stroke-linejoin="round">
+<text x="72" y="36" text-anchor="middle" font-size="20">Delta load</text>
+<text x="220" y="36" text-anchor="middle" font-size="20">Equivalent</text>
+<text x="220" y="62" text-anchor="middle" font-size="20">wye</text>
+<polyline points="21,186 72,98 123,186 21,186" fill="none" stroke="#315d75" stroke-width="3"/>
+<circle cx="21" cy="186" r="4" fill="#315d75"/>
+<circle cx="72" cy="98" r="4" fill="#315d75"/>
+<circle cx="123" cy="186" r="4" fill="#315d75"/>
+<line x1="220" y1="142" x2="220" y2="91" stroke="#315d75" stroke-width="3"/>
+<line x1="220" y1="142" x2="171" y2="186" stroke="#315d75" stroke-width="3"/>
+<line x1="220" y1="142" x2="269" y2="186" stroke="#315d75" stroke-width="3"/>
+<circle cx="220" cy="142" r="4" fill="#315d75"/>
+<circle cx="220" cy="91" r="4" fill="#315d75"/>
+<circle cx="171" cy="186" r="4" fill="#315d75"/>
+<circle cx="269" cy="186" r="4" fill="#315d75"/>
+<line x1="134" y1="132" x2="163" y2="132" stroke="#315d75" stroke-width="3" marker-end="url(#arrow)"/>
+<text x="72" y="239" text-anchor="middle" font-size="20">24 + j18 Ω</text>
+<text x="220" y="239" text-anchor="middle" font-size="20">8 + j6 Ω</text>
+<text x="72" y="268" text-anchor="middle" font-size="19">per branch</text>
+<text x="220" y="268" text-anchor="middle" font-size="19">per branch</text>
+</g>
+</svg>

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 332" width="300" height="332" role="img" aria-labelledby="title">
+<title id="title">Power delivery path</title>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0l8 4-8 4z" fill="#315d75"/></marker></defs>
+<rect width="300" height="332" fill="#f7f9fa"/>
+<g font-family="system-ui, sans-serif" font-weight="600" fill="#222429" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="68" cy="37" r="17" fill="none" stroke="#315d75" stroke-width="3"/>
+<path d="M57 38q5 -10 11 0t11 0" fill="none" stroke="#315d75" stroke-width="3"/>
+<line x1="68" y1="54" x2="68" y2="85" stroke="#315d75" stroke-width="3"/>
+<ellipse cx="68" cy="97" rx="22" ry="12" fill="none" stroke="#315d75" stroke-width="3"/>
+<ellipse cx="68" cy="109" rx="22" ry="12" fill="none" stroke="#315d75" stroke-width="3"/>
+<line x1="68" y1="121" x2="68" y2="142" stroke="#315d75" stroke-width="3"/>
+<line x1="68" y1="142" x2="68" y2="212" stroke="#73000a" stroke-width="4"/>
+<circle cx="68" cy="142" r="4" fill="#315d75"/>
+<circle cx="68" cy="212" r="4" fill="#315d75"/>
+<line x1="68" y1="212" x2="68" y2="231" stroke="#315d75" stroke-width="3"/>
+<ellipse cx="68" cy="243" rx="22" ry="12" fill="none" stroke="#315d75" stroke-width="3"/>
+<ellipse cx="68" cy="255" rx="22" ry="12" fill="none" stroke="#315d75" stroke-width="3"/>
+<line x1="68" y1="267" x2="68" y2="304" stroke="#315d75" stroke-width="3" marker-end="url(#arrow)"/>
+<text x="117" y="44" text-anchor="start" font-size="21">Source</text>
+<text x="117" y="110" text-anchor="start" font-size="21">Step up</text>
+<text x="117" y="183" text-anchor="start" font-size="21">Transmission</text>
+<text x="117" y="253" text-anchor="start" font-size="21">Step down</text>
+<text x="117" y="309" text-anchor="start" font-size="21">Load</text>
+</g>
+</svg>

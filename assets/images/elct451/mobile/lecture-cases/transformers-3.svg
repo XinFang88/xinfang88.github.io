@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 368" width="300" height="368" role="img" aria-labelledby="title">
+<title id="title">Three voltage bases on one system MVA base</title>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0l8 4-8 4z" fill="#315d75"/></marker></defs>
+<rect width="300" height="368" fill="#f7f9fa"/>
+<g font-family="system-ui, sans-serif" font-weight="600" fill="#222429" stroke-linecap="round" stroke-linejoin="round">
+<text x="150" y="33" text-anchor="middle" font-size="21">Common base: 50 MVA</text>
+<rect x="36" y="52" width="228" height="76" rx="4" fill="#eaf0f3" stroke="#315d75" stroke-width="2"/>
+<text x="150" y="81" text-anchor="middle" font-size="19">Zone 1</text>
+<text x="150" y="109" text-anchor="middle" font-size="23">69 kV</text>
+<rect x="36" y="152" width="228" height="76" rx="4" fill="#eaf0f3" stroke="#315d75" stroke-width="2"/>
+<text x="150" y="181" text-anchor="middle" font-size="19">Zone 2</text>
+<text x="150" y="209" text-anchor="middle" font-size="23">13.8 kV</text>
+<rect x="36" y="252" width="228" height="76" rx="4" fill="#eaf0f3" stroke="#315d75" stroke-width="2"/>
+<text x="150" y="281" text-anchor="middle" font-size="19">Zone 3</text>
+<text x="150" y="309" text-anchor="middle" font-size="23">4.16 kV</text>
+<line x1="150" y1="129" x2="150" y2="150" stroke="#315d75" stroke-width="3" marker-end="url(#arrow)"/>
+<line x1="150" y1="229" x2="150" y2="250" stroke="#315d75" stroke-width="3" marker-end="url(#arrow)"/>
+<text x="150" y="353" text-anchor="middle" font-size="18">Bases follow the turns ratios</text>
+</g>
+</svg>

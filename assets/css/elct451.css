@@ -3,10 +3,24 @@
   padding-inline-start: 1em;
 }
 
-.elct451 .elct-course-figure img { width: 100%; height: auto; }
-.elct451 .elct451-case-figure img { margin-inline: 0; }
+.elct451 .elct-course-figure img { width: 100%; height: auto; margin-inline: 0; }
 .elct451 .elct-example-toggle input { flex: none; width: 1.1rem; height: 1.1rem; }
 .elct451 .elct451-feedback:not(:empty) { margin: .6em 0; }
 .elct451 .elct451-review-link { margin-top: 1.2em; }
 .elct451 .elct-contents .elct-lecture-focus { display: block; }
 .elct451 :is(h2, details) { scroll-margin-top: 80px; }
+
+@media (max-width: 600px) {
+  .elct451 .elct-example-chart {
+    height: 332px;
+    font-size: 1.2rem;
+    font-weight: 600;
+  }
+  .elct451 .elct-example-legend {
+    gap: .35em .9em;
+    font-size: 1.2rem;
+    font-weight: 600;
+  }
+  .elct451 .elct-example-legend > li { min-width: 0; }
+  .elct451 .elct-example-swatch[data-kind="line"] { border-top-width: 3px; }
+}

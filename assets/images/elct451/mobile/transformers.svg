@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 282" width="300" height="282" role="img" aria-labelledby="title">
+<title id="title">Referred transformer equivalent circuit</title>
+<rect width="300" height="282" fill="#f7f9fa"/>
+<g font-family="system-ui, sans-serif" font-weight="600" fill="#222429" stroke-linecap="round" stroke-linejoin="round">
+<line x1="15" y1="66" x2="151" y2="66" stroke="#315d75" stroke-width="3"/>
+<rect x="151" y="54" width="48" height="24" rx="1" fill="#f7f9fa" stroke="#315d75" stroke-width="2"/>
+<line x1="199" y1="66" x2="226" y2="66" stroke="#315d75" stroke-width="3"/>
+<rect x="226" y="54" width="48" height="24" rx="1" fill="#f7f9fa" stroke="#315d75" stroke-width="2"/>
+<line x1="274" y1="66" x2="286" y2="66" stroke="#315d75" stroke-width="3"/>
+<line x1="15" y1="212" x2="286" y2="212" stroke="#315d75" stroke-width="3"/>
+<line x1="55" y1="66" x2="55" y2="111" stroke="#315d75" stroke-width="3"/>
+<rect x="41" y="111" width="28" height="39" rx="1" fill="#f7f9fa" stroke="#315d75" stroke-width="2"/>
+<line x1="55" y1="150" x2="55" y2="212" stroke="#315d75" stroke-width="3"/>
+<line x1="113" y1="66" x2="113" y2="111" stroke="#315d75" stroke-width="3"/>
+<rect x="99" y="111" width="28" height="39" rx="1" fill="#f7f9fa" stroke="#315d75" stroke-width="2"/>
+<line x1="113" y1="150" x2="113" y2="212" stroke="#315d75" stroke-width="3"/>
+<circle cx="55" cy="66" r="4" fill="#315d75"/>
+<circle cx="113" cy="66" r="4" fill="#315d75"/>
+<circle cx="55" cy="212" r="4" fill="#315d75"/>
+<circle cx="113" cy="212" r="4" fill="#315d75"/>
+<text x="175" y="42" text-anchor="middle" font-size="19">R eq</text>
+<text x="251" y="42" text-anchor="middle" font-size="19">jX eq</text>
+<text x="29" y="184" text-anchor="middle" font-size="19">Rc</text>
+<text x="146" y="184" text-anchor="middle" font-size="19">jXm</text>
+<text x="220" y="115" text-anchor="middle" font-size="19">Series</text>
+<text x="220" y="140" text-anchor="middle" font-size="19">impedance</text>
+<text x="86" y="251" text-anchor="middle" font-size="20">Excitation</text>
+</g>
+</svg>

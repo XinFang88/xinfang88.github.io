@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 388" width="300" height="388" role="img" aria-labelledby="title">
+<title id="title">Approximate frequency from the initial slope</title>
+<rect width="300" height="388" fill="#f7f9fa"/>
+<g font-family="system-ui, sans-serif" font-weight="600" fill="#222429" stroke-linecap="round" stroke-linejoin="round">
+<text x="11" y="26" text-anchor="start" font-size="20">Frequency (Hz)</text>
+<line x1="70" y1="215.5" x2="280" y2="215.5" stroke="#d6dfe2" stroke-width="1"/>
+<text x="62" y="221.5" text-anchor="end" font-size="19">59.85</text>
+<line x1="70" y1="166.9" x2="280" y2="166.9" stroke="#d6dfe2" stroke-width="1"/>
+<text x="62" y="172.9" text-anchor="end" font-size="19">59.9</text>
+<line x1="70" y1="118.2" x2="280" y2="118.2" stroke="#d6dfe2" stroke-width="1"/>
+<text x="62" y="124.2" text-anchor="end" font-size="19">59.95</text>
+<line x1="70" y1="69.5" x2="280" y2="69.5" stroke="#d6dfe2" stroke-width="1"/>
+<text x="62" y="75.5" text-anchor="end" font-size="19">60</text>
+<line x1="70" y1="52" x2="70" y2="235" stroke="#485c65" stroke-width="1.5"/>
+<line x1="70" y1="235" x2="280" y2="235" stroke="#485c65" stroke-width="1.5"/>
+<line x1="70" y1="52" x2="70" y2="235" stroke="#d6dfe2" stroke-width="1"/>
+<text x="70" y="261" text-anchor="middle" font-size="19">0</text>
+<line x1="167.7" y1="52" x2="167.7" y2="235" stroke="#d6dfe2" stroke-width="1"/>
+<text x="167.7" y="261" text-anchor="middle" font-size="19">0.10</text>
+<line x1="265.3" y1="52" x2="265.3" y2="235" stroke="#d6dfe2" stroke-width="1"/>
+<text x="265.3" y="261" text-anchor="middle" font-size="19">0.20</text>
+<polyline points="70,69.5 265.3,118.2" fill="none" stroke="#315d75" stroke-width="2.7"/>
+<circle cx="265.3" cy="118.2" r="3.7" fill="#315d75"/>
+<polyline points="70,69.5 265.3,215.5" fill="none" stroke="#73000a" stroke-width="2.7" stroke-dasharray="7 5"/>
+<circle cx="265.3" cy="215.5" r="3.7" fill="#73000a"/>
+<text x="150" y="291" text-anchor="middle" font-size="20">Time after the load step</text>
+<text x="150" y="315" text-anchor="middle" font-size="20">(s)</text>
+<line x1="12" y1="340" x2="29" y2="340" stroke="#315d75" stroke-width="3"/>
+<text x="37" y="346" text-anchor="start" font-size="19">High inertia</text>
+<line x1="12" y1="366" x2="29" y2="366" stroke="#73000a" stroke-width="3" stroke-dasharray="5 4"/>
+<text x="37" y="372" text-anchor="start" font-size="19">Low inertia</text>
+</g>
+</svg>

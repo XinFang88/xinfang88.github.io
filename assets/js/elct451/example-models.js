@@ -26,7 +26,7 @@ function reserve({lost, local, remote, tie}) {
       ['Check the tie-line constraint', `The neighbor offers ${n(remote)} MW, but the tie can carry only ${n(tie)} MW more. At most ${n(remoteAvailable)} MW can reach the area; ${n(imported)} MW is used.`],
       ['Close the power balance', `${n(lost)} − ${n(localUsed)} − ${n(imported)} = ${n(shortfall)} MW still needed. This checks capacity, not response speed.`],
     ],
-    chart: groups('Reserve used after the outage', 'Contribution', 'Power (MW)', ['Local', 'Imported', 'Shortfall'],
+    chart: groups('Reserve used after the outage', 'Contribution', 'Power (MW)', ['Local', 'Import', 'Gap'],
       [bars('', 'blue', [localUsed, imported, shortfall])]),
   };
 }

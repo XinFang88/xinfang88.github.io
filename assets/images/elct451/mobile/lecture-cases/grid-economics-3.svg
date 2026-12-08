@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 336" width="300" height="336" role="img" aria-labelledby="title">
+<title id="title">Three-bus congestion and marginal response</title>
+<rect width="300" height="336" fill="#f7f9fa"/>
+<g font-family="system-ui, sans-serif" font-weight="600" fill="#222429" stroke-linecap="round" stroke-linejoin="round">
+<text x="67" y="31" text-anchor="middle" font-size="19">$10/MWh</text>
+<text x="234" y="31" text-anchor="middle" font-size="19">$30/MWh</text>
+<rect x="15" y="55" width="105" height="48" rx="4" fill="#eaf0f3" stroke="#315d75" stroke-width="2"/>
+<rect x="180" y="55" width="105" height="48" rx="4" fill="#eaf0f3" stroke="#315d75" stroke-width="2"/>
+<text x="67" y="86" text-anchor="middle" font-size="19">Bus 1</text>
+<text x="232" y="86" text-anchor="middle" font-size="19">Bus 2</text>
+<line x1="120" y1="79" x2="180" y2="79" stroke="#315d75" stroke-width="3"/>
+<text x="150" y="52" text-anchor="middle" font-size="19">x = 0.10</text>
+<line x1="67" y1="103" x2="142" y2="252" stroke="#73000a" stroke-width="3"/>
+<line x1="232" y1="103" x2="158" y2="252" stroke="#315d75" stroke-width="3"/>
+<text x="10" y="158" text-anchor="start" font-size="19" fill="#73000a">x = 0.30</text>
+<text x="10" y="186" text-anchor="start" font-size="19" fill="#73000a">50 MW</text>
+<text x="10" y="210" text-anchor="start" font-size="19" fill="#73000a">limit</text>
+<text x="291" y="176" text-anchor="end" font-size="19">x = 0.20</text>
+<rect x="95" y="252" width="110" height="45" rx="4" fill="#faeef0" stroke="#73000a" stroke-width="2"/>
+<text x="150" y="281" text-anchor="middle" font-size="19">Bus 3</text>
+<text x="150" y="324" text-anchor="middle" font-size="19">100 MW load</text>
+</g>
+</svg>

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 345" width="300" height="345" role="img" aria-labelledby="title">
+<title id="title">Branches that contribute to one row of Ybus</title>
+<rect width="300" height="345" fill="#f7f9fa"/>
+<g font-family="system-ui, sans-serif" font-weight="600" fill="#222429" stroke-linecap="round" stroke-linejoin="round">
+<rect x="14" y="24" width="105" height="51" rx="4" fill="#eaf0f3" stroke="#315d75" stroke-width="2"/>
+<rect x="181" y="24" width="105" height="51" rx="4" fill="#eaf0f3" stroke="#315d75" stroke-width="2"/>
+<polyline points="67,75 67,108 114,165" fill="none" stroke="#315d75" stroke-width="3"/>
+<polyline points="233,75 233,108 186,165" fill="none" stroke="#315d75" stroke-width="3"/>
+<text x="67" y="56" text-anchor="middle" font-size="21">Bus 1</text>
+<text x="233" y="56" text-anchor="middle" font-size="21">Bus 2</text>
+<text x="73" y="147" text-anchor="middle" font-size="19">−j3</text>
+<text x="234" y="147" text-anchor="middle" font-size="19">−j4.5</text>
+<rect x="94" y="165" width="112" height="49" rx="4" fill="#faeef0" stroke="#73000a" stroke-width="2"/>
+<text x="150" y="196" text-anchor="middle" font-size="20">Bus 3</text>
+<line x1="150" y1="214" x2="150" y2="233" stroke="#315d75" stroke-width="3"/>
+<rect x="137" y="233" width="26" height="27" rx="1" fill="#eaf0f3" stroke="#315d75" stroke-width="2"/>
+<line x1="150" y1="260" x2="150" y2="293" stroke="#315d75" stroke-width="3"/>
+<line x1="134" y1="293" x2="166" y2="293" stroke="#315d75" stroke-width="3"/>
+<line x1="139" y1="301" x2="161" y2="301" stroke="#315d75" stroke-width="2"/>
+<line x1="145" y1="309" x2="155" y2="309" stroke="#315d75" stroke-width="2"/>
+<text x="183" y="252" text-anchor="start" font-size="19">+j0.8 shunt</text>
+<text x="150" y="333" text-anchor="middle" font-size="19">All values in p.u.</text>
+</g>
+</svg>

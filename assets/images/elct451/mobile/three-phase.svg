@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 302" width="300" height="302" role="img" aria-labelledby="title">
+<title id="title">Positive-sequence phase and line voltages</title>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0l8 4-8 4z" fill="#315d75"/></marker></defs>
+<rect width="300" height="302" fill="#f7f9fa"/>
+<g font-family="system-ui, sans-serif" font-weight="600" fill="#222429" stroke-linecap="round" stroke-linejoin="round">
+<line x1="110" y1="130" x2="197" y2="130" stroke="#315d75" stroke-width="3" marker-end="url(#arrow)"/>
+<line x1="110" y1="130" x2="67" y2="205" stroke="#315d75" stroke-width="3" marker-end="url(#arrow)"/>
+<line x1="110" y1="130" x2="67" y2="55" stroke="#315d75" stroke-width="3" marker-end="url(#arrow)"/>
+<line x1="110" y1="130" x2="241" y2="55" stroke="#73000a" stroke-width="3"/>
+<polyline points="229,55 241,55 234,65" fill="none" stroke="#73000a" stroke-width="3"/>
+<circle cx="110" cy="130" r="5" fill="#315d75"/>
+<path d="M152 130a42 42 0 0 0-6-21" fill="none" stroke="#485c65" stroke-width="2" stroke-dasharray="3 3"/>
+<text x="218" y="140" text-anchor="middle" font-size="19">Va</text>
+<text x="43" y="230" text-anchor="middle" font-size="19">Vb</text>
+<text x="42" y="49" text-anchor="middle" font-size="19">Vc</text>
+<text x="250" y="46" text-anchor="middle" font-size="19" fill="#73000a">Vab</text>
+<text x="150" y="257" text-anchor="middle" font-size="22">Vab = Va − Vb</text>
+<text x="150" y="285" text-anchor="middle" font-size="20">30° lead over Va</text>
+</g>
+</svg>

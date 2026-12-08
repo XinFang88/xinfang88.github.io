@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 338" width="300" height="338" role="img" aria-labelledby="title">
+<title id="title">Power mismatch and stopping tolerance</title>
+<rect width="300" height="338" fill="#f7f9fa"/>
+<g font-family="system-ui, sans-serif" font-weight="600" fill="#222429" stroke-linecap="round" stroke-linejoin="round">
+<text x="11" y="26" text-anchor="start" font-size="20">Mismatch (p.u.)</text>
+<line x1="70" y1="210.6" x2="280" y2="210.6" stroke="#d6dfe2" stroke-width="1"/>
+<text x="62" y="216.6" text-anchor="end" font-size="19">10⁻⁶</text>
+<line x1="70" y1="161.8" x2="280" y2="161.8" stroke="#d6dfe2" stroke-width="1"/>
+<text x="62" y="167.8" text-anchor="end" font-size="19">10⁻⁴</text>
+<line x1="70" y1="137.4" x2="280" y2="137.4" stroke="#d6dfe2" stroke-width="1"/>
+<text x="62" y="143.4" text-anchor="end" font-size="19">0.001</text>
+<line x1="70" y1="113" x2="280" y2="113" stroke="#d6dfe2" stroke-width="1"/>
+<text x="62" y="119" text-anchor="end" font-size="19">0.01</text>
+<line x1="70" y1="64.2" x2="280" y2="64.2" stroke="#d6dfe2" stroke-width="1"/>
+<text x="62" y="70.2" text-anchor="end" font-size="19">1</text>
+<line x1="70" y1="52" x2="70" y2="235" stroke="#485c65" stroke-width="1.5"/>
+<line x1="70" y1="235" x2="280" y2="235" stroke="#485c65" stroke-width="1.5"/>
+<line x1="70" y1="52" x2="70" y2="235" stroke="#d6dfe2" stroke-width="1"/>
+<text x="70" y="261" text-anchor="middle" font-size="19">0</text>
+<line x1="137.3" y1="52" x2="137.3" y2="235" stroke="#d6dfe2" stroke-width="1"/>
+<text x="137.3" y="261" text-anchor="middle" font-size="19">1</text>
+<line x1="204.6" y1="52" x2="204.6" y2="235" stroke="#d6dfe2" stroke-width="1"/>
+<text x="204.6" y="261" text-anchor="middle" font-size="19">2</text>
+<line x1="271.9" y1="52" x2="271.9" y2="235" stroke="#d6dfe2" stroke-width="1"/>
+<text x="271.9" y="261" text-anchor="middle" font-size="19">3</text>
+<polyline points="70,137.4 280,137.4" fill="none" stroke="#315d75" stroke-width="2.7" stroke-dasharray="7 5"/>
+<polyline points="70,59.9 137.3,89.9 204.6,134.4 271.9,222.4" fill="none" stroke="#73000a" stroke-width="2.7"/>
+<circle cx="70" cy="59.9" r="3.7" fill="#73000a"/>
+<circle cx="137.3" cy="89.9" r="3.7" fill="#73000a"/>
+<circle cx="204.6" cy="134.4" r="3.7" fill="#73000a"/>
+<circle cx="271.9" cy="222.4" r="3.7" fill="#73000a"/>
+<text x="150" y="291" text-anchor="middle" font-size="20">Newton iteration</text>
+<line x1="12" y1="316" x2="29" y2="316" stroke="#73000a" stroke-width="3"/>
+<text x="37" y="322" text-anchor="start" font-size="19">Mismatch</text>
+<line x1="145.6" y1="316" x2="162.6" y2="316" stroke="#315d75" stroke-width="3" stroke-dasharray="5 4"/>
+<text x="170.6" y="322" text-anchor="start" font-size="19">Tolerance</text>
+</g>
+</svg>

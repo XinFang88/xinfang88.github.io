@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 364" width="300" height="364" role="img" aria-labelledby="title">
+<title id="title">Gauss-Seidel estimates versus sweep count</title>
+<rect width="300" height="364" fill="#f7f9fa"/>
+<g font-family="system-ui, sans-serif" font-weight="600" fill="#222429" stroke-linecap="round" stroke-linejoin="round">
+<text x="11" y="26" text-anchor="start" font-size="20">Estimate</text>
+<line x1="45" y1="235" x2="280" y2="235" stroke="#d6dfe2" stroke-width="1"/>
+<text x="37" y="241" text-anchor="end" font-size="19">0</text>
+<line x1="45" y1="193.4" x2="280" y2="193.4" stroke="#d6dfe2" stroke-width="1"/>
+<text x="37" y="199.4" text-anchor="end" font-size="19">0.5</text>
+<line x1="45" y1="151.8" x2="280" y2="151.8" stroke="#d6dfe2" stroke-width="1"/>
+<text x="37" y="157.8" text-anchor="end" font-size="19">1</text>
+<line x1="45" y1="110.3" x2="280" y2="110.3" stroke="#d6dfe2" stroke-width="1"/>
+<text x="37" y="116.3" text-anchor="end" font-size="19">1.5</text>
+<line x1="45" y1="68.7" x2="280" y2="68.7" stroke="#d6dfe2" stroke-width="1"/>
+<text x="37" y="74.7" text-anchor="end" font-size="19">2</text>
+<line x1="45" y1="52" x2="45" y2="235" stroke="#485c65" stroke-width="1.5"/>
+<line x1="45" y1="235" x2="280" y2="235" stroke="#485c65" stroke-width="1.5"/>
+<line x1="45" y1="52" x2="45" y2="235" stroke="#d6dfe2" stroke-width="1"/>
+<text x="45" y="261" text-anchor="middle" font-size="19">0</text>
+<line x1="90.6" y1="52" x2="90.6" y2="235" stroke="#d6dfe2" stroke-width="1"/>
+<text x="90.6" y="261" text-anchor="middle" font-size="19">1</text>
+<line x1="136.3" y1="52" x2="136.3" y2="235" stroke="#d6dfe2" stroke-width="1"/>
+<text x="136.3" y="261" text-anchor="middle" font-size="19">2</text>
+<line x1="181.9" y1="52" x2="181.9" y2="235" stroke="#d6dfe2" stroke-width="1"/>
+<text x="181.9" y="261" text-anchor="middle" font-size="19">3</text>
+<line x1="227.5" y1="52" x2="227.5" y2="235" stroke="#d6dfe2" stroke-width="1"/>
+<text x="227.5" y="261" text-anchor="middle" font-size="19">4</text>
+<line x1="273.1" y1="52" x2="273.1" y2="235" stroke="#d6dfe2" stroke-width="1"/>
+<text x="273.1" y="261" text-anchor="middle" font-size="19">5</text>
+<polyline points="45,235 90.6,68.7 136.3,89.4 181.9,94.7 227.5,95.9 273.1,96.3" fill="none" stroke="#73000a" stroke-width="2.7"/>
+<circle cx="45" cy="235" r="3.7" fill="#73000a"/>
+<circle cx="90.6" cy="68.7" r="3.7" fill="#73000a"/>
+<circle cx="136.3" cy="89.4" r="3.7" fill="#73000a"/>
+<circle cx="181.9" cy="94.7" r="3.7" fill="#73000a"/>
+<circle cx="227.5" cy="95.9" r="3.7" fill="#73000a"/>
+<circle cx="273.1" cy="96.3" r="3.7" fill="#73000a"/>
+<polyline points="45,235 90.6,193.4 136.3,183 181.9,180.4 227.5,179.7 273.1,179.6" fill="none" stroke="#315d75" stroke-width="2.7" stroke-dasharray="7 5"/>
+<circle cx="45" cy="235" r="3.7" fill="#315d75"/>
+<circle cx="90.6" cy="193.4" r="3.7" fill="#315d75"/>
+<circle cx="136.3" cy="183" r="3.7" fill="#315d75"/>
+<circle cx="181.9" cy="180.4" r="3.7" fill="#315d75"/>
+<circle cx="227.5" cy="179.7" r="3.7" fill="#315d75"/>
+<circle cx="273.1" cy="179.6" r="3.7" fill="#315d75"/>
+<text x="150" y="291" text-anchor="middle" font-size="20">Completed sweeps</text>
+<line x1="12" y1="316" x2="29" y2="316" stroke="#73000a" stroke-width="3"/>
+<text x="37" y="322" text-anchor="start" font-size="19">x estimate</text>
+<line x1="12" y1="342" x2="29" y2="342" stroke="#315d75" stroke-width="3" stroke-dasharray="5 4"/>
+<text x="37" y="348" text-anchor="start" font-size="19">y estimate</text>
+</g>
+</svg>
