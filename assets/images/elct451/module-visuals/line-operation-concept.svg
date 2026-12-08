@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="380" height="250" viewBox="0 0 380 250" role="img" aria-labelledby="title">
+  <title id="title">Short, nominal pi, and distributed transmission line models</title>
+  <rect width="380" height="250" fill="#f7f9fa"/>
+  <path d="M20 81h340m-340 78h340" fill="none" stroke="#cbd3d9" stroke-width="2"/>
+  <g fill="#edf4f8" stroke="#315d75" stroke-width="3">
+    <path d="M189 42h57m55 0h57m-169 68h57m55 0h57"/>
+    <rect x="246" y="31" width="55" height="22"/><rect x="246" y="99" width="55" height="22"/>
+    <path d="M189 190h18m32 0h20m32 0h20m32 0h15"/>
+    <rect x="207" y="181" width="32" height="18"/><rect x="259" y="181" width="32" height="18"/><rect x="311" y="181" width="32" height="18"/>
+  </g>
+  <path d="M219 110v16m-9 0h18m-18 6h18m-9 0v11m-9 0h18m100-33v16m-9 0h18m-18 6h18m-9 0v11m-9 0h18M198 190v18m-9 0h18m-18 6h18m-9 0v14m-9 0h18m42-38v18m-9 0h18m-18 6h18m-9 0v14m-9 0h18m43-38v18m-9 0h18m-18 6h18m-9 0v14m-9 0h18m43-38v18m-9 0h18m-18 6h18m-9 0v14m-9 0h18" fill="none" stroke="#73000a" stroke-width="3"/>
+  <g font-family="system-ui,sans-serif" font-size="20" font-weight="650" fill="#222429">
+    <text x="23" y="49">Short</text>
+    <text x="23" y="118">Nominal &#960;</text>
+    <text x="23" y="200">Distributed</text>
+    <text x="23" y="226" fill="#535a60">Along the line</text>
+  </g>
+</svg>

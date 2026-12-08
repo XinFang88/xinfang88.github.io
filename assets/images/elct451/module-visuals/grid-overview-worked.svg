@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="380" height="250" viewBox="0 0 380 250" role="img" aria-labelledby="title">
+  <title id="title">Line losses for the same transfer at two voltages</title>
+  <rect width="380" height="250" fill="#f7f9fa"/>
+  <path d="M28 73v125" fill="none" stroke="#535a60" stroke-width="2"/>
+  <rect x="29" y="90" width="290" height="28" fill="#73000a"/>
+  <rect x="29" y="161" width="11.6" height="28" fill="#315d75"/>
+  <g font-family="system-ui,sans-serif" font-size="20" font-weight="650" fill="#222429">
+    <text x="190" y="36" text-anchor="middle">Loss for a 12 MW transfer</text>
+    <text x="30" y="82">13.8 kV</text>
+    <text x="307" y="111" text-anchor="end" fill="white">378 kW</text>
+    <text x="30" y="152">69 kV</text>
+    <text x="51" y="181">15.1 kW</text>
+    <text x="190" y="224" text-anchor="middle" fill="#535a60">Same resistance per phase</text>
+  </g>
+</svg>

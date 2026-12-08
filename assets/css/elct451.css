@@ -28,3 +28,8 @@
 @media (min-width: 851px) {
   .elct451 .elct-example-chart { --plot-title-gap: 24px; }
 }
+
+@media screen and (min-width: 851px) {
+  .elct451 .elct-nav-module > a { font-size: 1.25rem; }
+  .elct451 .elct-subnav a[data-lesson-link] { font-size: 1.125rem; }
+}

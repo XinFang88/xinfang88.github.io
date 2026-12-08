@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="380" height="250" viewBox="0 0 380 250" role="img" aria-labelledby="title">
+  <title id="title">Redispatch to serve another MW without increasing flow on the binding line</title>
+  <rect width="380" height="250" fill="#f7f9fa"/>
+  <rect x="17" y="180" width="346" height="49" rx="4" fill="#edf4f8"/>
+  <path d="M17 63h346m-346 59h346" fill="none" stroke="#aeb9bf" stroke-width="2"/>
+  <g fill="none" stroke="#87949a" stroke-width="2" stroke-linejoin="round">
+    <path d="M221 93h33m-8-6 8 6-8 6m-25 55h33m-8-6 8 6-8 6"/>
+  </g>
+  <g text-anchor="middle" font-family="system-ui,sans-serif" font-size="19" font-weight="650" fill="#222429">
+    <text x="163" y="43">Generation</text><text x="302" y="43">Flow on 1&#8211;3</text>
+    <text x="56" y="100">Unit 1</text><text x="163" y="100" fill="#73000a">&#8722;2 MW</text><text x="302" y="100" fill="#73000a">&#8722;1 MW</text>
+    <text x="56" y="161">Unit 2</text><text x="163" y="161" fill="#315d75">+3 MW</text><text x="302" y="161" fill="#315d75">+1 MW</text>
+    <text x="56" y="211">Net</text><text x="163" y="211">+1 MW</text><text x="302" y="211">0 MW</text>
+  </g>
+</svg>

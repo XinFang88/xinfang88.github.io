@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="380" height="250" viewBox="0 0 380 250" role="img" aria-labelledby="title">
+  <title id="title">Transformer and cable on a common power base</title>
+  <rect width="380" height="250" fill="#f7f9fa"/>
+  <g fill="none" stroke="#315d75" stroke-width="3">
+    <path d="M34 118h28m112 0h33m128 0h12"/>
+    <rect x="62" y="91" width="112" height="54" rx="4" fill="#edf4f8"/>
+    <rect x="207" y="91" width="128" height="54" rx="4" fill="#edf4f8"/>
+    <path d="M34 106v24m313-24v24"/>
+  </g>
+  <g text-anchor="middle" font-family="system-ui,sans-serif" font-size="19" font-weight="650" fill="#222429">
+    <text x="190" y="33" font-size="22">Common 100 MVA base</text>
+    <text x="113" y="70">69 kV side</text>
+    <text x="274" y="70">13.8 kV side</text>
+    <text x="118" y="125">0.32 p.u.</text><text x="271" y="125">0.10 p.u.</text>
+    <text x="118" y="175">Transformer</text><text x="271" y="175">Cable</text>
+    <text x="118" y="209" fill="#73000a">0.08 &#215; (100/25)</text>
+    <text x="271" y="209" fill="#73000a">0.19044/1.9044</text>
+  </g>
+</svg>

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="380" height="250" viewBox="0 0 380 250" role="img" aria-labelledby="title">
+  <title id="title">First two Gauss-Seidel updates on a resistive two-bus line</title>
+  <rect width="380" height="250" fill="#f7f9fa"/>
+  <path d="M62 49v144h297M62 61h297m-297 100h297" fill="none" stroke="#aeb9bf" stroke-width="2"/>
+  <path d="M62 173.7h297" fill="none" stroke="#315d75" stroke-width="2" stroke-dasharray="5 4"/>
+  <path d="M329 87h28" fill="none" stroke="#315d75" stroke-width="2" stroke-dasharray="5 4"/>
+  <path d="M83 61 197 161 330 172.1" fill="none" stroke="#73000a" stroke-width="4" stroke-linejoin="round"/>
+  <g fill="#73000a"><circle cx="83" cy="61" r="5"/><circle cx="197" cy="161" r="5"/><circle cx="330" cy="172.1" r="5"/></g>
+  <g font-family="system-ui,sans-serif" font-size="19" font-weight="650" fill="#222429">
+    <text x="62" y="32">Bus 2 voltage (p.u.)</text>
+    <text x="52" y="68" text-anchor="end">1.00</text><text x="52" y="168" text-anchor="end">0.90</text>
+    <text x="198" y="223" text-anchor="middle">Update 1</text>
+    <text x="83" y="223" text-anchor="middle">Start</text>
+    <text x="329" y="223" text-anchor="middle">Update 2</text>
+    <text x="329" y="153" text-anchor="middle" fill="#73000a">0.8889</text>
+    <text x="322" y="93" text-anchor="end" fill="#315d75">Solution: 0.8873</text>
+  </g>
+</svg>

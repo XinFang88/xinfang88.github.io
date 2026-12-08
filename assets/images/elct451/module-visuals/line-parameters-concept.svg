@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="380" height="250" viewBox="0 0 380 250" role="img" aria-labelledby="title">
+  <title id="title">Doubling conductor area halves DC resistance</title>
+  <rect width="380" height="250" fill="#f7f9fa"/>
+  <g stroke-width="3">
+    <circle cx="107" cy="110" r="36" fill="#edf4f8" stroke="#315d75"/>
+    <circle cx="273" cy="110" r="50.91" fill="#f8edef" stroke="#73000a"/>
+  </g>
+  <g text-anchor="middle" font-family="system-ui,sans-serif" font-size="20" font-weight="650" fill="#222429">
+    <text x="190" y="35" font-size="22">Conductor cross sections</text>
+    <text x="107" y="117">A</text><text x="273" y="117">2A</text>
+    <text x="107" y="191">R</text><text x="273" y="191">R / 2</text>
+    <text x="190" y="227" fill="#535a60">Same material and length</text>
+  </g>
+</svg>

@@ -1,0 +1,63 @@
+grid-overview:
+  concept:
+    lesson: 1
+    alt: "Power balance: 72 MW of local generation plus 32 MW of imports equals 100 MW delivered to customers plus 4 MW of network losses."
+    caption: "Count local generation and imports on the supply side, and customer demand and losses on the other. The two totals must match."
+  worked:
+    lesson: 2
+    alt: "Conductor losses at 13.8 kV and 69 kV are 378 and 15.1 kW, respectively, for the same 12 MW transfer."
+    caption: "A fivefold voltage increase reduces current from about 502 A to 100.4 A. With the same conductor resistance, the loss is one twenty-fifth as large."
+three-phase:
+  concept:
+    lesson: 1
+    alt: "A cosine voltage swings between plus and minus 141.4 V. A horizontal reference at 100 V marks its RMS value."
+    caption: "RMS is the DC voltage that would deliver the same average power in a resistor. It is the sinusoid's peak divided by the square root of two, not its average voltage."
+  worked:
+    lesson: 2
+    alt: "The combined-load power triangle has a horizontal leg at 60 kW, a vertical leg at 30 kvar, and a hypotenuse of 67.08 kVA."
+    caption: "Add real and reactive power separately. The triangle's horizontal leg divided by the hypotenuse gives 0.894 lagging power factor."
+transformers:
+  concept:
+    lesson: 1
+    alt: "A 2-to-1 ideal transformer supplies a 5-ohm secondary load, which appears as 20 ohms when viewed from the primary."
+    caption: "Voltage and current scale in opposite directions. Their ratio, impedance, therefore changes by the square of the turns ratio."
+  worked:
+    lesson: 3
+    alt: "On a common 100 MVA base, transformer leakage impedance is 0.32 per unit and the 13.8 kV cable is 0.10 per unit."
+    caption: "The transformer keeps its 69 and 13.8 kV voltage bases. Changing from 25 to 100 MVA multiplies its per-unit impedance by four; the cable uses the low-side impedance base."
+line-parameters:
+  concept:
+    lesson: 1
+    alt: "Two conductors have the same length and material. The one with twice the cross-sectional area has half the DC resistance."
+    caption: "Use the metal cross-sectional area, not the diameter, in the DC resistance formula. The comparison assumes equal temperature."
+  worked:
+    lesson: 3
+    alt: "Reactive charging increases quadratically with line-to-line voltage. The example line supplies 2.99 Mvar at 115 kV and 3.62 Mvar at 126.5 kV."
+    caption: "With length, capacitance, and frequency held constant, raising voltage by 10% multiplies the three-phase charging magnitude by 1.1 squared."
+line-operation:
+  concept:
+    lesson: 1
+    alt: "The short model has one series impedance, the nominal pi model adds two terminal shunts, and the distributed model has series impedance and shunt admittance along the entire line."
+    caption: "Choose the model by how much line charging and distributed behavior matter. The repeated sections in the bottom sketch represent impedance and charging spread continuously along the line."
+  worked:
+    lesson: 2
+    alt: "With sending voltage fixed at 1.0486 per unit, receiving voltage is 1.00 per unit at load and rises to 1.0486 per unit with no load in the short-line model."
+    caption: "Compare the two receiving-end magnitudes with the same sending voltage. With no current, there is no drop across the series impedance, so regulation is 4.86%."
+power-flow:
+  concept:
+    lesson: 1
+    alt: "Slack bus: specify voltage magnitude and angle. PV bus: specify real power and voltage magnitude. PQ bus: specify real and reactive power."
+    caption: "Each bus contributes two specified quantities. A PV generator at a reactive limit is handled by fixing reactive power instead of holding voltage magnitude."
+  worked:
+    lesson: 2
+    alt: "Gauss-Seidel voltage estimates drop from 1.0000 to 0.9000 and then 0.8889 per unit, nearing the high-voltage solution at 0.8873."
+    caption: "Use each new voltage in the next current calculation. The second update is smaller because the estimate is already close to the high-voltage solution."
+grid-economics:
+  concept:
+    lesson: 1
+    alt: "For 90 MW of demand, a 60 MW unit bidding 10 dollars per MWh runs at its limit, and a 30-dollar-per-MWh unit supplies the last 30 MW."
+    caption: "Without network limits or losses, stack constant marginal costs from lowest to highest. The cheaper unit is fully used, so the next MW comes from the second unit if it has headroom."
+  worked:
+    lesson: 3
+    alt: "To serve 1 MW more at bus 3, generator 1 backs down 2 MW and generator 2 rises 3 MW. Their respective impacts on line 1-3 are minus 1 and plus 1 MW."
+    caption: "The opposite flow changes cancel on the binding line. The net generation change is 1 MW, and the marginal cost is 3 times 30 minus 2 times 10, or $70 per MWh."

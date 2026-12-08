@@ -17,6 +17,10 @@
   <section aria-labelledby="elct451-starter">
     <h2 id="elct451-starter">Start with a simple case</h2>
     <p>{{ topic.starter | escape }}</p>
+    {% if module_visuals.concept.lesson == page.lesson %}
+      {% assign overview_figure = 'module-visuals/' | append: page.module_id | append: '-concept.svg' %}
+      {% include elct451-figure.html file=overview_figure width=380 height=250 alt=module_visuals.concept.alt caption=module_visuals.concept.caption kind='diagram' %}
+    {% endif %}
   </section>
   <section aria-labelledby="elct451-concept-title">
     <h2 id="elct451-concept-title">Concept</h2>
@@ -31,6 +35,10 @@
     <h2 id="worked-example">Worked example: {{ topic.example.title | escape }}</h2>
     <p>{{ topic.example.setup | escape }}</p>
     <ol class="elct-steps">{% for step in topic.example.steps %}<li>{{ step | escape }}</li>{% endfor %}</ol>
+    {% if module_visuals.worked.lesson == page.lesson %}
+      {% assign worked_figure = 'module-visuals/' | append: page.module_id | append: '-worked.svg' %}
+      {% include elct451-figure.html file=worked_figure width=380 height=250 alt=module_visuals.worked.alt caption=module_visuals.worked.caption %}
+    {% endif %}
     <p class="elct-takeaway"><strong>Check:</strong> {{ topic.example.check | escape }}</p>
   </section>
   {% if lecture_case %}

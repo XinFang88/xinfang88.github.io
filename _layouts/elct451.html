@@ -7,6 +7,7 @@ layout: default
 {% if page.module_id %}
   {% assign chapter = curriculum[page.module_id] %}
   {% assign lecture_companion = site.data.elct451_lecture_cases[page.module_id] %}
+  {% assign module_visuals = site.data.elct451_module_visuals[page.module_id] %}
   {% for id in module_ids %}
     {% if id == page.module_id %}
       {% assign module_index = forloop.index0 %}
@@ -53,6 +54,10 @@ layout: default
         {% endif %}
         <h2 id="elct451-objectives">Learning objectives</h2>
         <ul>{% for objective in chapter.objectives %}<li>{{ objective | escape }}</li>{% endfor %}</ul>
+        {% if module_visuals.concept %}
+          {% assign overview_figure = 'module-visuals/' | append: page.module_id | append: '-concept.svg' %}
+          {% include elct451-figure.html file=overview_figure width=380 height=250 alt=module_visuals.concept.alt caption=module_visuals.concept.caption kind='diagram' %}
+        {% endif %}
         <h2 id="elct451-lessons">Submodules</h2>
         <nav class="elct-contents" aria-labelledby="elct451-lessons">
           <ol>

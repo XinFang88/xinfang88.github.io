@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="380" height="250" viewBox="0 0 380 250" role="img" aria-labelledby="title">
+  <title id="title">Charging power versus line-to-line voltage</title>
+  <rect width="380" height="250" fill="#f7f9fa"/>
+  <path d="M63 43v147h298m-298-68h149v68m-149-113h218v113" fill="none" stroke="#87949a" stroke-width="2"/>
+  <path d="M97 181 Q218 126 317 52" fill="none" stroke="#73000a" stroke-width="4"/>
+  <g fill="#73000a"><circle cx="212" cy="122" r="5"/><circle cx="281" cy="77" r="5"/></g>
+  <g font-family="system-ui,sans-serif" font-size="19" font-weight="650" fill="#222429">
+    <text x="63" y="32">Charging (Mvar)</text>
+    <text x="53" y="84" text-anchor="end">3.62</text><text x="53" y="129" text-anchor="end">2.99</text>
+    <text x="212" y="213" text-anchor="middle">115</text><text x="281" y="213" text-anchor="middle">126.5</text>
+    <text x="357" y="238" text-anchor="end">Line-to-line voltage (kV)</text>
+  </g>
+</svg>

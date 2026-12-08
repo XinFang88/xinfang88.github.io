@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="380" height="250" viewBox="0 0 380 250" role="img" aria-labelledby="title">
+  <title id="title">Loaded and unloaded receiving voltage</title>
+  <rect width="380" height="250" fill="#f7f9fa"/>
+  <g fill="none" stroke-width="4" stroke-linecap="round">
+    <path d="M164 77h158" stroke="#315d75"/>
+    <path d="M164 155 322 205" stroke="#73000a"/>
+  </g>
+  <g fill="#315d75"><circle cx="164" cy="77" r="5"/><circle cx="322" cy="77" r="5"/></g>
+  <g fill="#73000a"><circle cx="164" cy="155" r="5"/><circle cx="322" cy="205" r="5"/></g>
+  <g text-anchor="middle" font-family="system-ui,sans-serif" font-size="19" font-weight="650" fill="#222429">
+    <text x="164" y="34">Sending</text><text x="322" y="34">Receiving</text>
+    <text x="164" y="65">1.0486</text><text x="322" y="65">1.0486</text>
+    <text x="164" y="141">1.0486</text><text x="322" y="233">1.0000</text>
+    <g text-anchor="start">
+      <text x="18" y="85" fill="#315d75">No load</text>
+      <text x="18" y="163" fill="#73000a">Loaded</text>
+      <text x="18" y="233" fill="#535a60">Voltage (p.u.)</text>
+    </g>
+  </g>
+</svg>

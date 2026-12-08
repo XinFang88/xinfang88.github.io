@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="380" height="250" viewBox="0 0 380 250" role="img" aria-labelledby="title">
+  <title id="title">Power triangle for the motor and heater together</title>
+  <rect width="380" height="250" fill="#f7f9fa"/>
+  <path d="M29 177H265V59Z" fill="#edf4f8"/>
+  <path d="M29 177H265V59" fill="none" stroke="#315d75" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M29 177 265 59" stroke="#73000a" stroke-width="4"/>
+  <path d="M245 177v-20h20" fill="none" stroke="#535a60" stroke-width="2"/>
+  <g font-family="system-ui,sans-serif" font-size="20" font-weight="650" fill="#222429">
+    <text x="28" y="34">Combined power</text>
+    <text x="121" y="94" text-anchor="middle" fill="#73000a">67.08 kVA</text>
+    <text x="279" y="114">30 kvar</text>
+    <text x="147" y="205" text-anchor="middle">60 kW</text>
+    <text x="190" y="232" text-anchor="middle" fill="#535a60">Power factor = 0.894 lagging</text>
+  </g>
+</svg>

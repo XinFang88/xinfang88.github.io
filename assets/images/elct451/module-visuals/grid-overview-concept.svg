@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="380" height="250" viewBox="0 0 380 250" role="img" aria-labelledby="title">
+  <title id="title">Balancing generation, imports, demand, and losses</title>
+  <rect width="380" height="250" fill="#f7f9fa"/>
+  <g stroke-width="2">
+    <rect x="22" y="22" width="336" height="79" rx="5" fill="#edf4f8" stroke="#315d75"/>
+    <rect x="22" y="149" width="336" height="79" rx="5" fill="#f8edef" stroke="#73000a"/>
+  </g>
+  <g text-anchor="middle" font-family="system-ui,sans-serif" font-weight="650" fill="#222429">
+    <text x="190" y="54" font-size="22">Power supplied</text>
+    <text x="190" y="83" font-size="19">72 MW local + 32 MW imported</text>
+    <text x="190" y="136" font-size="22">= 104 MW =</text>
+    <text x="190" y="181" font-size="22">Power used</text>
+    <text x="190" y="210" font-size="19">100 MW demand + 4 MW losses</text>
+  </g>
+</svg>

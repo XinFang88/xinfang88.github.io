@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="380" height="250" viewBox="0 0 380 250" role="img" aria-labelledby="title">
+  <title id="title">Specified and solved quantities for each power-flow bus type</title>
+  <rect width="380" height="250" fill="#f7f9fa"/>
+  <rect x="117" y="19" width="113" height="210" rx="5" fill="#edf4f8"/>
+  <rect x="236" y="19" width="124" height="210" rx="5" fill="#f8edef"/>
+  <path d="M21 66h338m-338 53h338m-338 53h338" fill="none" stroke="#aeb9bf" stroke-width="2"/>
+  <g text-anchor="middle" font-family="system-ui,sans-serif" font-size="21" font-weight="650" fill="#222429">
+    <text x="59" y="51">Bus</text><text x="174" y="51" fill="#315d75">Specify</text><text x="298" y="51" fill="#73000a">Solve</text>
+    <text x="59" y="99">Slack</text><text x="174" y="99">|V|, &#952;</text><text x="298" y="99">P, Q</text>
+    <text x="59" y="152">PV</text><text x="174" y="152">P, |V|</text><text x="298" y="152">Q, &#952;</text>
+    <text x="59" y="205">PQ</text><text x="174" y="205">P, Q</text><text x="298" y="205">|V|, &#952;</text>
+  </g>
+</svg>

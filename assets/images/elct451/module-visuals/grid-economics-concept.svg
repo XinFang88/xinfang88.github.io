@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="380" height="250" viewBox="0 0 380 250" role="img" aria-labelledby="title">
+  <title id="title">Merit-order dispatch for 90 MW of demand</title>
+  <rect width="380" height="250" fill="#f7f9fa"/>
+  <path d="M63 49v138h289" fill="none" stroke="#87949a" stroke-width="2"/>
+  <path d="M63 145H240" fill="none" stroke="#315d75" stroke-width="5"/>
+  <path d="M240 69h88" fill="none" stroke="#73000a" stroke-width="5"/>
+  <path d="M240 69v118m88-118v118" fill="none" stroke="#87949a" stroke-width="2" stroke-dasharray="5 4"/>
+  <circle cx="328" cy="69" r="5" fill="#73000a"/>
+  <g font-family="system-ui,sans-serif" font-size="19" font-weight="650" fill="#222429">
+    <text x="63" y="31">Marginal cost ($/MWh)</text>
+    <text x="53" y="76" text-anchor="end">30</text><text x="53" y="152" text-anchor="end">10</text>
+    <text x="146" y="132" text-anchor="middle" fill="#315d75">Unit 1</text>
+    <text x="283" y="57" text-anchor="middle" fill="#73000a">Unit 2</text>
+    <text x="63" y="211" text-anchor="middle">0</text><text x="240" y="211" text-anchor="middle">60</text><text x="328" y="211" text-anchor="middle">90</text>
+    <text x="351" y="237" text-anchor="end">Total dispatched (MW)</text>
+  </g>
+</svg>

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="380" height="250" viewBox="0 0 380 250" role="img" aria-labelledby="title">
+  <title id="title">The RMS value of a sinusoidal voltage</title>
+  <rect width="380" height="250" fill="#f7f9fa"/>
+  <path d="M91 31v167h261M91 112h261" fill="none" stroke="#7b8389" stroke-width="2"/>
+  <path d="M91 60.4h261" fill="none" stroke="#315d75" stroke-width="2" stroke-dasharray="6 5"/>
+  <path d="M91 39 C113 39 134 74 156 112 S199 185 221 185 S264 150 286 112 S329 39 351 39" fill="none" stroke="#73000a" stroke-width="4"/>
+  <circle cx="91" cy="39" r="4" fill="#73000a"/>
+  <g font-family="system-ui,sans-serif" font-size="19" font-weight="650" fill="#222429">
+    <g text-anchor="end"><text x="81" y="44">141.4</text><text x="81" y="66">100</text><text x="81" y="118">0</text><text x="81" y="191">&#8722;141.4</text></g>
+    <text x="92" y="24">Voltage (V)</text>
+    <text x="164" y="50" fill="#315d75">100 V RMS</text>
+    <text x="351" y="224" text-anchor="end">Time</text>
+  </g>
+</svg>
