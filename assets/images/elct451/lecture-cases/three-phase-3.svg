@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 330" width="540" height="330" role="img" aria-labelledby="title">
+<title id="title">Balanced delta capacitor bank</title>
+<defs><marker id="tip" markerWidth="11" markerHeight="11" refX="9" refY="5.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0l11 5.5L0 11z" fill="#315d75"/></marker></defs>
+<rect width="540" height="330" fill="#f7f9fa"/>
+<g fill="#222429" font-family="system-ui, sans-serif" font-size="22" font-weight="600" stroke-linecap="round" stroke-linejoin="round">
+<text x="270" y="40" text-anchor="middle">480 V between any two lines</text>
+<polyline points="124,242 270,84 416,242 124,242" fill="none" stroke="#315d75" stroke-width="4"/>
+<circle cx="124" cy="242" r="6" fill="#315d75"/>
+<circle cx="270" cy="84" r="6" fill="#315d75"/>
+<circle cx="416" cy="242" r="6" fill="#315d75"/>
+<text x="99" y="253" text-anchor="middle">A</text>
+<text x="271" y="73" text-anchor="middle">B</text>
+<text x="444" y="253" text-anchor="middle">C</text>
+<rect x="145" y="143" width="99" height="37" rx="5" fill="#eaf0f3" stroke="#315d75" stroke-width="2"/>
+<text x="194" y="169" text-anchor="middle" font-size="20">138 µF</text>
+<rect x="296" y="143" width="99" height="37" rx="5" fill="#eaf0f3" stroke="#315d75" stroke-width="2"/>
+<text x="345" y="169" text-anchor="middle" font-size="20">138 µF</text>
+<rect x="219" y="223" width="102" height="37" rx="5" fill="#eaf0f3" stroke="#315d75" stroke-width="2"/>
+<text x="270" y="249" text-anchor="middle" font-size="20">138 µF</text>
+<text x="270" y="298" text-anchor="middle">12 kvar per branch</text>
+</g>
+</svg>

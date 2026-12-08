@@ -126,9 +126,9 @@
       const tolerance = Number(input.dataset.tolerance) + Number.EPSILON * Math.max(1, Math.abs(answer));
       const correct = Math.abs(input.valueAsNumber - answer) <= tolerance;
       feedback.className = correct ? 'elct451-feedback elct-practice-correct' : 'elct451-feedback elct-practice-revisit';
-      feedback.textContent = correct ? 'Correct. The solution below shows the steps.' : 'Not quite. Check your setup against the solution below, then try again.';
+      const hint = input.dataset.hint || 'Check your setup and units, then try again.';
+      feedback.textContent = correct ? 'Correct. You can reveal the steps below.' : `Not quite. ${hint}`;
       solution.hidden = false;
-      solution.open = true;
     });
   }
 })();

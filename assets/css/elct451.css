@@ -4,6 +4,7 @@
 }
 
 .elct451 .elct-course-figure img { width: 100%; height: auto; }
+.elct451 .elct451-case-figure img { margin-inline: 0; }
 .elct451 .elct451-feedback:not(:empty) { margin: .6em 0; }
 .elct451 .elct451-review-link { margin-top: 1.2em; }
 .elct451 .elct-contents .elct-lecture-focus { display: block; }

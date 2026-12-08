@@ -1,10 +1,13 @@
 ---
-title: "ELCT 451: Power System Design and Analysis"
+title: "ELCT 451 / 551: Power Systems Design and Analysis"
 collection: teaching
-type: "Undergraduate Course"
-permalink: /teaching/2025-fall-teaching-2
-venue: "Fall 2025, EE, University of South Carolina"
-date: 2025-08-16
+excerpt: "Undergraduate power systems lessons with diagrams, worked examples, practice and module quizzes, plus labeled ELCT 551 graduate extensions."
+layout: elct451
+course_view: overview
+permalink: /teaching/elct451/
+redirect_from:
+  - /teaching/2025-fall-teaching-2
+  - /teaching/2025-fall-teaching-2/
+type: "Undergraduate and Graduate Course"
+venue: "University of South Carolina"
 ---
-
-[Open the ELCT 451 / 551 online course companion]({{ '/teaching/elct451/' | relative_url }}).

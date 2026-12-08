@@ -6,6 +6,7 @@ layout: default
 {% assign module_ids = curriculum.sequence %}
 {% if page.module_id %}
   {% assign chapter = curriculum[page.module_id] %}
+  {% assign lecture_companion = site.data.elct451_lecture_cases[page.module_id] %}
   {% for id in module_ids %}
     {% if id == page.module_id %}
       {% assign module_index = forloop.index0 %}
@@ -18,6 +19,7 @@ layout: default
 {% if page.lesson %}
   {% assign lesson_index = page.lesson | minus: 1 %}
   {% assign topic = chapter.lessons[lesson_index] %}
+  {% assign lecture_case = lecture_companion.cases[lesson_index] %}
 {% endif %}
 <link rel="stylesheet" href="{{ '/assets/css/elct751.css' | relative_url }}">
 <link rel="stylesheet" href="{{ '/assets/css/elct451.css' | relative_url }}">
@@ -41,6 +43,10 @@ layout: default
         </div>
       </header>
       <section class="elct-lesson" aria-labelledby="elct451-objectives">
+        {% if lecture_companion.recall %}
+          <h2>Before you start</h2>
+          <p>{{ lecture_companion.recall | escape }}</p>
+        {% endif %}
         <h2 id="elct451-objectives">Learning objectives</h2>
         <ul>{% for objective in chapter.objectives %}<li>{{ objective | escape }}</li>{% endfor %}</ul>
         <h2 id="elct451-lessons">Submodules</h2>

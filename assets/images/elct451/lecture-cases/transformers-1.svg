@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 330" width="540" height="330" role="img" aria-labelledby="title">
+<title id="title">Winding voltages on a delta-wye transformer</title>
+<defs><marker id="tip" markerWidth="11" markerHeight="11" refX="9" refY="5.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0l11 5.5L0 11z" fill="#315d75"/></marker></defs>
+<rect width="540" height="330" fill="#f7f9fa"/>
+<g fill="#222429" font-family="system-ui, sans-serif" font-size="22" font-weight="600" stroke-linecap="round" stroke-linejoin="round">
+<text x="125" y="43" text-anchor="middle">Delta primary</text>
+<text x="415" y="43" text-anchor="middle">Wye secondary</text>
+<polyline points="55,206 125,86 195,206 55,206" fill="none" stroke="#315d75" stroke-width="4"/>
+<circle cx="55" cy="206" r="6" fill="#315d75"/>
+<circle cx="125" cy="86" r="6" fill="#315d75"/>
+<circle cx="195" cy="206" r="6" fill="#315d75"/>
+<line x1="415" y1="162" x2="415" y2="85" stroke="#315d75" stroke-width="4"/>
+<line x1="415" y1="162" x2="353" y2="206" stroke="#315d75" stroke-width="4"/>
+<line x1="415" y1="162" x2="477" y2="206" stroke="#315d75" stroke-width="4"/>
+<circle cx="415" cy="162" r="6" fill="#315d75"/>
+<circle cx="415" cy="85" r="6" fill="#315d75"/>
+<circle cx="353" cy="206" r="6" fill="#315d75"/>
+<circle cx="477" cy="206" r="6" fill="#315d75"/>
+<line x1="244" y1="149" x2="293" y2="149" stroke="#315d75" stroke-width="4" marker-end="url(#tip)"/>
+<text x="125" y="248" text-anchor="middle" font-size="22">12.47 kV L-L</text>
+<text x="415" y="248" text-anchor="middle" font-size="22">480 V L-L</text>
+<text x="125" y="295" text-anchor="middle" font-size="19">12.47 kV per winding</text>
+<text x="415" y="295" text-anchor="middle" font-size="19">277 V per winding</text>
+</g>
+</svg>

@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 330" width="540" height="330" role="img" aria-labelledby="title">
+<title id="title">Incremental cost and a generator limit</title>
+<defs><marker id="tip" markerWidth="11" markerHeight="11" refX="9" refY="5.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0l11 5.5L0 11z" fill="#315d75"/></marker></defs>
+<rect width="540" height="330" fill="#f7f9fa"/>
+<g fill="#222429" font-family="system-ui, sans-serif" font-size="22" font-weight="600" stroke-linecap="round" stroke-linejoin="round">
+<line x1="110" y1="24" x2="136" y2="24" stroke="#73000a" stroke-width="4"/>
+<text x="145" y="31" text-anchor="start" font-size="21">Unit 1</text>
+<line x1="305" y1="24" x2="331" y2="24" stroke="#315d75" stroke-width="4" stroke-dasharray="10 7"/>
+<text x="340" y="31" text-anchor="start" font-size="21">Unit 2</text>
+<line x1="86" y1="245.2" x2="518" y2="245.2" stroke="#d6dfe2" stroke-width="1.5"/>
+<text x="78" y="252.2" text-anchor="end" font-size="22">10</text>
+<line x1="86" y1="203.1" x2="518" y2="203.1" stroke="#d6dfe2" stroke-width="1.5"/>
+<text x="78" y="210.1" text-anchor="end" font-size="22">11</text>
+<line x1="86" y1="161" x2="518" y2="161" stroke="#d6dfe2" stroke-width="1.5"/>
+<text x="78" y="168" text-anchor="end" font-size="22">12</text>
+<line x1="86" y1="118.9" x2="518" y2="118.9" stroke="#d6dfe2" stroke-width="1.5"/>
+<text x="78" y="125.9" text-anchor="end" font-size="22">13</text>
+<line x1="86" y1="76.8" x2="518" y2="76.8" stroke="#d6dfe2" stroke-width="1.5"/>
+<text x="78" y="83.8" text-anchor="end" font-size="22">14</text>
+<line x1="86" y1="60" x2="86" y2="262" stroke="#d6dfe2" stroke-width="1.5"/>
+<text x="86" y="289" text-anchor="middle" font-size="22">0</text>
+<line x1="194" y1="60" x2="194" y2="262" stroke="#d6dfe2" stroke-width="1.5"/>
+<text x="194" y="289" text-anchor="middle" font-size="22">25</text>
+<line x1="302" y1="60" x2="302" y2="262" stroke="#d6dfe2" stroke-width="1.5"/>
+<text x="302" y="289" text-anchor="middle" font-size="22">50</text>
+<line x1="388.4" y1="60" x2="388.4" y2="262" stroke="#d6dfe2" stroke-width="1.5"/>
+<text x="388.4" y="289" text-anchor="middle" font-size="22">70</text>
+<line x1="518" y1="60" x2="518" y2="262" stroke="#d6dfe2" stroke-width="1.5"/>
+<text x="518" y="289" text-anchor="middle" font-size="22">100</text>
+<line x1="86" y1="60" x2="86" y2="262" stroke="#485c65" stroke-width="2"/>
+<line x1="86" y1="262" x2="518" y2="262" stroke="#485c65" stroke-width="2"/>
+<g transform="translate(25 161) rotate(-90)"><text x="0" y="0" text-anchor="middle" font-size="23">Cost ($/MWh)</text></g>
+<text x="302" y="322" text-anchor="middle" font-size="23">Unit output (MW)</text>
+<polyline points="86,245.2 302,161" fill="none" stroke="#73000a" stroke-width="4"/>
+<circle cx="302" cy="161" r="5.5" fill="#73000a"/>
+<polyline points="86,161 518,76.8" fill="none" stroke="#315d75" stroke-width="4" stroke-dasharray="10 7"/>
+<circle cx="388.4" cy="102.1" r="5.5" fill="#315d75"/>
+</g>
+</svg>

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 330" width="540" height="330" role="img" aria-labelledby="title">
+<title id="title">Two-area reserve sharing after a generator outage</title>
+<defs><marker id="tip" markerWidth="11" markerHeight="11" refX="9" refY="5.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0l11 5.5L0 11z" fill="#315d75"/></marker></defs>
+<rect width="540" height="330" fill="#f7f9fa"/>
+<g fill="#222429" font-family="system-ui, sans-serif" font-size="22" font-weight="600" stroke-linecap="round" stroke-linejoin="round">
+<rect x="18" y="97" width="143" height="113" rx="5" fill="#eaf0f3" stroke="#315d75" stroke-width="2"/>
+<rect x="379" y="97" width="143" height="113" rx="5" fill="#faeef0" stroke="#73000a" stroke-width="2"/>
+<line x1="162" y1="153" x2="376" y2="153" stroke="#315d75" stroke-width="4" marker-end="url(#tip)"/>
+<text x="269" y="133" text-anchor="middle">17 MW spare</text>
+<text x="89" y="128" text-anchor="middle">Area B</text>
+<text x="89" y="165" text-anchor="middle" font-size="22">25 MW</text>
+<text x="89" y="191" text-anchor="middle" font-size="20">reserve</text>
+<text x="450" y="128" text-anchor="middle">Area A</text>
+<text x="450" y="174" text-anchor="middle" font-size="21" fill="#73000a">30 MW lost</text>
+<text x="450" y="236" text-anchor="middle" font-size="21">12 MW local</text>
+<text x="270" y="276" text-anchor="middle" font-size="25">12 + 17 = 29 MW delivered</text>
+<text x="270" y="307" text-anchor="middle" font-size="23" fill="#73000a">1 MW remains</text>
+</g>
+</svg>

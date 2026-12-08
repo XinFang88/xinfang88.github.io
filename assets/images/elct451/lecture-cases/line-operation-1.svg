@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 330" width="540" height="330" role="img" aria-labelledby="title">
+<title id="title">Open-circuit voltage as electrical length increases</title>
+<defs><marker id="tip" markerWidth="11" markerHeight="11" refX="9" refY="5.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0l11 5.5L0 11z" fill="#315d75"/></marker></defs>
+<rect width="540" height="330" fill="#f7f9fa"/>
+<g fill="#222429" font-family="system-ui, sans-serif" font-size="22" font-weight="600" stroke-linecap="round" stroke-linejoin="round">
+<line x1="87" y1="24" x2="113" y2="24" stroke="#485c65" stroke-width="4"/>
+<text x="122" y="31" text-anchor="start" font-size="21">Short</text>
+<line x1="221" y1="24" x2="247" y2="24" stroke="#315d75" stroke-width="4"/>
+<text x="256" y="31" text-anchor="start" font-size="21">Distributed</text>
+<line x1="382" y1="24" x2="408" y2="24" stroke="#73000a" stroke-width="4" stroke-dasharray="9 7"/>
+<text x="417" y="31" text-anchor="start" font-size="21">Nominal pi</text>
+<line x1="101" y1="254.2" x2="518" y2="254.2" stroke="#d6dfe2" stroke-width="1.5"/>
+<text x="93" y="261.2" text-anchor="end" font-size="22">1.00</text>
+<line x1="101" y1="202.4" x2="518" y2="202.4" stroke="#d6dfe2" stroke-width="1.5"/>
+<text x="93" y="209.4" text-anchor="end" font-size="22">1.02</text>
+<line x1="101" y1="150.6" x2="518" y2="150.6" stroke="#d6dfe2" stroke-width="1.5"/>
+<text x="93" y="157.6" text-anchor="end" font-size="22">1.04</text>
+<line x1="101" y1="98.8" x2="518" y2="98.8" stroke="#d6dfe2" stroke-width="1.5"/>
+<text x="93" y="105.8" text-anchor="end" font-size="22">1.06</text>
+<line x1="101" y1="60" x2="101" y2="262" stroke="#d6dfe2" stroke-width="1.5"/>
+<text x="101" y="289" text-anchor="middle" font-size="22">0</text>
+<line x1="220.1" y1="60" x2="220.1" y2="262" stroke="#d6dfe2" stroke-width="1.5"/>
+<text x="220.1" y="289" text-anchor="middle" font-size="22">0.1</text>
+<line x1="339.3" y1="60" x2="339.3" y2="262" stroke="#d6dfe2" stroke-width="1.5"/>
+<text x="339.3" y="289" text-anchor="middle" font-size="22">0.2</text>
+<line x1="458.4" y1="60" x2="458.4" y2="262" stroke="#d6dfe2" stroke-width="1.5"/>
+<text x="458.4" y="289" text-anchor="middle" font-size="22">0.3</text>
+<line x1="101" y1="60" x2="101" y2="262" stroke="#485c65" stroke-width="2"/>
+<line x1="101" y1="262" x2="518" y2="262" stroke="#485c65" stroke-width="2"/>
+<g transform="translate(25 161) rotate(-90)"><text x="0" y="0" text-anchor="middle" font-size="23">Receiving voltage (p.u.)</text></g>
+<text x="309.5" y="322" text-anchor="middle" font-size="23">Electrical length (rad)</text>
+<polyline points="101,254.2 518,254.2" fill="none" stroke="#485c65" stroke-width="4"/>
+<polyline points="101,254.2 108,254.2 114.9,254.1 121.9,253.8 128.8,253.5 135.8,253.1 142.7,252.6 149.6,252.1 156.6,251.4 163.6,250.7 170.5,249.8 177.5,248.9 184.4,247.9 191.4,246.8 198.3,245.6 205.3,244.3 212.2,242.9 219.2,241.4 226.1,239.9 233.1,238.2 240,236.5 247,234.7 253.9,232.8 260.9,230.7 267.8,228.6 274.8,226.4 281.7,224.2 288.7,221.8 295.6,219.3 302.5,216.7 309.5,214.1 316.5,211.3 323.4,208.4 330.3,205.5 337.3,202.4 344.3,199.3 351.2,196.1 358.2,192.7 365.1,189.3 372.1,185.7 379,182.1 386,178.4 392.9,174.5 399.8,170.6 406.8,166.5 413.7,162.4 420.7,158.1 427.7,153.8 434.6,149.3 441.6,144.7 448.5,140 455.5,135.2 462.4,130.3 469.4,125.3 476.3,120.2 483.3,115 490.2,109.6 497.2,104.2 504.1,98.6 511.1,92.9 518,87.1" fill="none" stroke="#315d75" stroke-width="4"/>
+<polyline points="101,254.2 108,254.2 114.9,254.1 121.9,253.8 128.8,253.5 135.8,253.1 142.7,252.6 149.6,252.1 156.6,251.4 163.6,250.7 170.5,249.8 177.5,248.9 184.4,247.9 191.4,246.8 198.3,245.6 205.3,244.3 212.2,242.9 219.2,241.4 226.1,239.9 233.1,238.2 240,236.5 247,234.7 253.9,232.7 260.9,230.7 267.8,228.6 274.8,226.4 281.7,224.1 288.7,221.7 295.6,219.2 302.5,216.6 309.5,214 316.5,211.2 323.4,208.3 330.3,205.3 337.3,202.3 344.3,199.1 351.2,195.8 358.2,192.5 365.1,189 372.1,185.4 379,181.8 386,178 392.9,174.1 399.8,170.1 406.8,166 413.7,161.8 420.7,157.5 427.7,153.1 434.6,148.6 441.6,143.9 448.5,139.2 455.5,134.3 462.4,129.3 469.4,124.2 476.3,119 483.3,113.7 490.2,108.3 497.2,102.7 504.1,97 511.1,91.2 518,85.3" fill="none" stroke="#73000a" stroke-width="4" stroke-dasharray="9 7"/>
+<circle cx="339.3" cy="201.4" r="5.5" fill="#73000a"/>
+</g>
+</svg>

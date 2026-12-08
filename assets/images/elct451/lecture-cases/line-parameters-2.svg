@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 330" width="540" height="330" role="img" aria-labelledby="title">
+<title id="title">Subconductor spacing and bundle GMR</title>
+<defs><marker id="tip" markerWidth="11" markerHeight="11" refX="9" refY="5.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0l11 5.5L0 11z" fill="#315d75"/></marker></defs>
+<rect width="540" height="330" fill="#f7f9fa"/>
+<g fill="#222429" font-family="system-ui, sans-serif" font-size="22" font-weight="600" stroke-linecap="round" stroke-linejoin="round">
+<text x="270" y="49" text-anchor="middle" font-size="26">One phase bundle</text>
+<rect x="35" y="82" width="470" height="153" rx="5" fill="#eef3f5" stroke="#315d75" stroke-width="2"/>
+<circle cx="140" cy="139" r="27" fill="#315d75"/>
+<circle cx="397" cy="139" r="27" fill="#315d75"/>
+<circle cx="140" cy="139" r="17" fill="#f7f9fa"/>
+<circle cx="397" cy="139" r="17" fill="#f7f9fa"/>
+<line x1="140" y1="178" x2="140" y2="214" stroke="#315d75" stroke-width="2"/>
+<line x1="397" y1="178" x2="397" y2="214" stroke="#315d75" stroke-width="2"/>
+<line x1="142" y1="208" x2="395" y2="208" stroke="#315d75" stroke-width="3" marker-end="url(#tip)"/>
+<text x="270" y="193" text-anchor="middle">0.40 m</text>
+<text x="270" y="271" text-anchor="middle" font-size="21">Each subconductor GMR = 0.010 m</text>
+<text x="270" y="306" text-anchor="middle" font-size="22" fill="#73000a">Effective bundle GMR = 0.0632 m</text>
+</g>
+</svg>

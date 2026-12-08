@@ -4,7 +4,7 @@
   <p>{{ topic.goal | escape }}</p>
   <nav class="elct-lesson-nav" aria-label="In this submodule">
     <a href="#key-terms">Key terms</a>
-    <a href="#worked-example">Worked example</a>
+    <a href="#worked-example">Worked examples</a>
     <a href="#practice">Practice</a>
   </nav>
 </header>
@@ -12,6 +12,10 @@
   <section class="elct-key-terms" aria-labelledby="key-terms">
     <h2 id="key-terms">Key terms</h2>
     <dl>{% for term in topic.terms %}<dt>{{ term[0] | escape }}</dt><dd>{{ term[1] | escape }}</dd>{% endfor %}</dl>
+  </section>
+  <section aria-labelledby="elct451-starter">
+    <h2 id="elct451-starter">Start with a simple case</h2>
+    <p>{{ topic.starter | escape }}</p>
   </section>
   <section aria-labelledby="elct451-concept-title">
     <h2 id="elct451-concept-title">Concept</h2>
@@ -25,22 +29,32 @@
       </figure>
     {% endif %}
   </section>
-  <section aria-labelledby="elct451-starter">
-    <h2 id="elct451-starter">Start with a simple case</h2>
-    <p>{{ topic.starter | escape }}</p>
-  </section>
   <section aria-labelledby="worked-example">
     <h2 id="worked-example">Worked example: {{ topic.example.title | escape }}</h2>
     <p>{{ topic.example.setup | escape }}</p>
     <ol class="elct-steps">{% for step in topic.example.steps %}<li>{{ step | escape }}</li>{% endfor %}</ol>
     <p class="elct-takeaway"><strong>Check:</strong> {{ topic.example.check | escape }}</p>
   </section>
+  {% if lecture_case %}
+    {% assign figure_path = '/assets/images/elct451/lecture-cases/' | append: page.module_id | append: '-' | append: page.lesson | append: '.svg' | relative_url %}
+    <section class="elct-worked-example" aria-labelledby="lecture-case">
+      <h2 id="lecture-case">Lecture case: {{ lecture_case.title | escape }}</h2>
+      <p class="elct-example-source">Adapted from the lecture on {{ lecture_case.focus | escape }}.</p>
+      <p>{{ lecture_case.setup | escape }}</p>
+      <figure class="elct-figure elct-course-figure elct451-case-figure">
+        <img src="{{ figure_path }}" width="540" height="330" loading="lazy" alt="{{ lecture_case.alt | escape }}">
+        <figcaption>{{ lecture_case.look | escape }} <a href="{{ figure_path }}">View full-size figure</a>.</figcaption>
+      </figure>
+      <ol class="elct-steps">{% for step in lecture_case.steps %}<li>{{ step | escape }}</li>{% endfor %}</ol>
+      <p class="elct-takeaway"><strong>Watch for:</strong> {{ lecture_case.watch | escape }}</p>
+    </section>
+  {% endif %}
   <section class="elct-lesson" aria-labelledby="practice">
     <h2 id="practice">Practice problem</h2>
     <p>{{ topic.practice.prompt | escape }}</p>
     <form data-lesson-check hidden>
       <div class="elct-inputs"><label>Answer ({{ topic.practice.unit | escape }})
-        <input type="number" step="any" required data-answer="{{ topic.practice.answer }}" data-tolerance="{{ topic.practice.tolerance }}">
+        <input type="number" step="any" required data-answer="{{ topic.practice.answer }}" data-tolerance="{{ topic.practice.tolerance }}"{% if lecture_case.hint %} data-hint="{{ lecture_case.hint | escape }}"{% endif %}>
       </label></div>
       <button type="submit" class="elct-primary">Check answer</button>
       <p class="elct451-feedback" role="status"></p>

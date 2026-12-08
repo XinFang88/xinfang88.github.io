@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 330" width="540" height="330" role="img" aria-labelledby="title">
+<title id="title">Regulation at fixed real load and varied reactive demand</title>
+<defs><marker id="tip" markerWidth="11" markerHeight="11" refX="9" refY="5.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0l11 5.5L0 11z" fill="#315d75"/></marker></defs>
+<rect width="540" height="330" fill="#f7f9fa"/>
+<g fill="#222429" font-family="system-ui, sans-serif" font-size="22" font-weight="600" stroke-linecap="round" stroke-linejoin="round">
+<line x1="86" y1="262" x2="518" y2="262" stroke="#d6dfe2" stroke-width="1.5"/>
+<text x="78" y="269" text-anchor="end" font-size="22">0</text>
+<line x1="86" y1="189.6" x2="518" y2="189.6" stroke="#d6dfe2" stroke-width="1.5"/>
+<text x="78" y="196.6" text-anchor="end" font-size="22">2</text>
+<line x1="86" y1="117.2" x2="518" y2="117.2" stroke="#d6dfe2" stroke-width="1.5"/>
+<text x="78" y="124.2" text-anchor="end" font-size="22">4</text>
+<line x1="86" y1="44.9" x2="518" y2="44.9" stroke="#d6dfe2" stroke-width="1.5"/>
+<text x="78" y="51.9" text-anchor="end" font-size="22">6</text>
+<line x1="86" y1="34" x2="86" y2="262" stroke="#d6dfe2" stroke-width="1.5"/>
+<text x="86" y="289" text-anchor="middle" font-size="22">0</text>
+<line x1="194" y1="34" x2="194" y2="262" stroke="#d6dfe2" stroke-width="1.5"/>
+<text x="194" y="289" text-anchor="middle" font-size="22">0.10</text>
+<line x1="302" y1="34" x2="302" y2="262" stroke="#d6dfe2" stroke-width="1.5"/>
+<text x="302" y="289" text-anchor="middle" font-size="22">0.20</text>
+<line x1="410" y1="34" x2="410" y2="262" stroke="#d6dfe2" stroke-width="1.5"/>
+<text x="410" y="289" text-anchor="middle" font-size="22">0.30</text>
+<line x1="518" y1="34" x2="518" y2="262" stroke="#d6dfe2" stroke-width="1.5"/>
+<text x="518" y="289" text-anchor="middle" font-size="22">0.40</text>
+<line x1="86" y1="34" x2="86" y2="262" stroke="#485c65" stroke-width="2"/>
+<line x1="86" y1="262" x2="518" y2="262" stroke="#485c65" stroke-width="2"/>
+<g transform="translate(25 148) rotate(-90)"><text x="0" y="0" text-anchor="middle" font-size="23">Regulation (%)</text></g>
+<text x="302" y="322" text-anchor="middle" font-size="23">Net reactive load (p.u.)</text>
+<polyline points="86,192.7 95,189.8 104,186.8 113,183.8 122,180.9 131,177.9 140,175 149,172 158,169 167,166.1 176,163.1 185,160.2 194,157.2 203,154.2 212,151.3 221,148.3 230,145.3 239,142.4 248,139.4 257,136.5 266,133.5 275,130.5 284,127.6 293,124.6 302,121.6 311,118.7 320,115.7 329,112.7 338,109.8 347,106.8 356,103.9 365,100.9 374,97.9 383,95 392,92 401,89 410,86.1 419,83.1 428,80.1 437,77.2 446,74.2 455,71.2 464,68.3 473,65.3 482,62.3 491,59.4 500,56.4 509,53.4 518,50.5" fill="none" stroke="#73000a" stroke-width="4"/>
+<circle cx="194" cy="157.2" r="5.5" fill="#73000a"/>
+<circle cx="410" cy="86.1" r="5.5" fill="#73000a"/>
+</g>
+</svg>
