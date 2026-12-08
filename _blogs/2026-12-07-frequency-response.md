@@ -71,7 +71,9 @@ The second animation separates **frequency** (solid blue), **inertial power** (d
 
 - **Immediately after the step:** The inertial contribution rises first. It supplies power while frequency is falling. The orange trace can briefly go negative during the rebound, when accelerating machines take back kinetic energy.
 - **Over the next few seconds:** Droop power builds as resources respond to the frequency deviation. The nadir occurs when the net power imbalance first reaches zero and frequency stops falling.
-- **After the transient:** Inertial power returns to zero because frequency is no longer changing. Droop power remains: about **48.8 MW** for the stronger gain and **47.6 MW** for the weaker gain. Notice that twice the gain does not mean twice the settled power. The stronger response settles at a smaller frequency error.
+- **After the transient:** Inertial power returns to zero because frequency is no longer changing. Droop power remains, but twice the gain does not mean twice the settled power: the stronger response settles at a smaller frequency error.
+
+**Why doesn't droop reach 50 MW?** The full 50 MW must be balanced, but it does not all have to come from generation. The plotted numbers are consistent with *load damping*: some electrical demand decreases as frequency falls. With stronger droop, **48.8 MW from droop + about 1.2 MW of load relief** balances the step. With weaker droop, the lower settled frequency means more load relief: **47.6 MW from droop + about 2.4 MW of load relief**. With frequency-independent demand and no other sustained response, both droop settings would have to supply the full 50 MW, but they would still settle at different frequencies.
 
 **What to look for in a real event:** Read the initial slope, the nadir, and the settling frequency separately. They tell you how quickly the problem developed, how close the system came to a frequency limit, and how much error remained after primary control. These four simulations hold other settings fixed; on a real grid, response speed, available headroom, deadbands, and how demand changes with frequency also matter.
 
