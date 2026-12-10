@@ -11,7 +11,15 @@ excerpt: "Start with two buses, then solve the PJM five-bus case yourself. See h
 
 Imagine two towns connected by a power line. One town has a cheap generator, but the line is already carrying as much power as it can. When the other town needs more electricity, it may have to turn up a more expensive local generator. That's how the next unit of electricity can have a different price at two places on the same grid.
 
-[Jump to the five-bus lab](#five-bus-lab)
+<link rel="stylesheet" href="{{ '/assets/css/five-bus-dispatch.css' | relative_url }}">
+<nav class="dispatch-section-nav" aria-label="Blog sections">
+  <a href="#two-bus-example">Two-bus example</a>
+  <a href="#pjm-lab">PJM lab</a>
+  <a href="#dispatch-experiments">Experiments</a>
+  <a href="#dispatch-model">Model &amp; code</a>
+</nav>
+
+<section class="dispatch-reading-section" id="two-bus-example" markdown="1">
 
 ## Start with two buses
 
@@ -19,12 +27,24 @@ A **bus** is a connection point on the grid, where a generator, a customer load,
 
 Suppose Bus B needs **40 MW** for an hour. A generator at Bus A offers power at **$10/MWh**. Another generator at B offers it at **$35/MWh**. Both generators can supply the full load, but the line connecting them can carry only **30 MW**.
 
+<figure class="blog-figure dispatch-starter-figure">
+  <img src="{{ '/assets/images/blog/two-bus-dispatch.svg' | relative_url }}" width="440" height="248"
+       alt="G1 at Bus A bids $10 per MWh. G2 at Bus B bids $35 per MWh. A line rated at 30 MW connects A and B, and a 40 MW load is connected to Bus B.">
+  <figcaption>Only 30 MW can come across the line from A. The generator already at B supplies the remaining 10 MW.</figcaption>
+</figure>
+
 - **Ignore the line limit:** buy all 40 MW from A. The hour costs **$400**.
 - **Respect the line limit:** buy 30 MW from A and the remaining 10 MW from B. The hour costs **$650**.
 
 **Economic dispatch (ED)** means deciding how much each generator should produce to meet demand at the lowest cost. The second calculation also respects what the network can carry. A line at its limit is often called **congested**.
 
 Now ask: **What would one more MWh cost at B?** The line from A is full, so B's own generator must supply it for **$35**. But one more MWh used at A costs **$10**, because A's generator can serve it locally. This cost of the *next* unit at a particular bus is the **locational marginal price (LMP)**. It's not the average cost of all electricity already being supplied.
+
+<p><a href="#pjm-lab" data-dispatch-section-link>Continue to the PJM lab &rarr;</a></p>
+
+</section>
+
+<section class="dispatch-reading-section" id="pjm-lab" markdown="1">
 
 ## Read the five-bus diagram
 
@@ -34,11 +54,25 @@ The lab starts with the **modified PJM five-bus case** from my [2019 IEEE Transa
 2. **Follow the arrows.** They show which way power is flowing. Find the E-to-D line highlighted as *At flow limit*. In **Line flows**, its flow is shown as **&minus;240 MW** because the table lists the line from D to E, opposite to the actual flow.
 3. **Compare the prices.** The dollar values beside the circles are LMPs, in dollars per MWh. Start with **$10 at E** and **$35 at D**. In **Generator dispatch**, see how much the generator at D produces when the network limits are included.
 
-<link rel="stylesheet" href="{{ '/assets/css/five-bus-dispatch.css' | relative_url }}">
 {% include five-bus-dispatch.html %}
-<script type="module" src="{{ '/assets/js/five-bus-dispatch/lab.mjs' | relative_url }}"></script>
+
+<details markdown="1" id="what-the-inputs-mean">
+<summary>What the inputs mean</summary>
+
+- **Generator output and bid.** The minimum and maximum outputs (Pmin and Pmax) tell the model how far each generator can turn down or up. A bid is the modeled cost per MWh. The wind units W1 and W2 start at fixed output because their minimum and maximum are both 300 MW.
+- **Line settings.** **From** and **To** tell you which buses the line connects and how to read the sign of its flow. **Reactance (X)** helps determine how power splits between paths. The **flow limit** caps the size of the flow in either direction. Leaving it blank removes the cap; unchecking **In service** disconnects the line.
+
+</details>
+
+<p><a href="#dispatch-experiments" data-dispatch-section-link>Continue to the experiments &rarr;</a></p>
+
+</section>
+
+<section class="dispatch-reading-section" id="dispatch-experiments" markdown="1">
 
 ## Change one thing at a time
+
+<p><a href="#dispatch-controls" data-dispatch-section-link>Open the lab controls</a> to try each experiment.</p>
 
 ### 1. What if the lines could carry more?
 
@@ -63,15 +97,11 @@ Select **D&ndash;E line outage**. The dashed line is disconnected, not simply gi
 
 </details>
 
-## What the inputs mean
+</section>
 
-- **Generator output and bid.** The minimum and maximum outputs (Pmin and Pmax) tell the model how far each generator can turn down or up. A bid is the modeled cost per MWh. The wind units W1 and W2 start at fixed output because their minimum and maximum are both 300 MW.
-- **Line settings.** **From** and **To** tell you which buses the line connects and how to read the sign of its flow. **Reactance (X)** helps determine how power splits between paths. The **flow limit** caps the size of the flow in either direction. Leaving it blank removes the cap; unchecking **In service** disconnects the line.
+<section class="dispatch-reading-section" id="dispatch-model" markdown="1">
 
-## Go deeper
-
-<details markdown="1" id="dispatch-model">
-<summary>Show the equations, code, and case sources</summary>
+## Model, code, and sources
 
 **Plain economic dispatch** minimizes hourly bid cost, &sum;<sub>g</sub> c<sub>g</sub>P<sub>g</sub>. Total generation must meet total demand and each generator must stay between its minimum and maximum. It ignores the network.
 
@@ -91,4 +121,7 @@ The [optimization source]({{ '/assets/js/five-bus-dispatch/model.mjs' | relative
 
 **Case notes.** Figure 2 and Table II of the [accepted manuscript](https://www.osti.gov/pages/servlets/purl/1492512#page=6) give the network, generator bids and maxima, line limits, and load and wind forecasts. The reactances and system base come from the [Li and Bo benchmark as documented in MATPOWER](https://matpower.org/docs/ref/matpower6.0/case5.html). Thermal minima are set to zero and the fixed wind output has zero modeled bid cost. The A&ndash;C tie is an added experiment. The lab uses [lossless DC optimal power flow](https://matpower.app/manual/matpower/StandardDCOPF.html) and computes ordinary LMPs, not the paper's uncertainty-adjusted prices. It does not model voltage magnitudes, reactive power, forecast errors, reserves, or generator start-up and ramping.
 
-</details>
+</section>
+
+<script type="module" src="{{ '/assets/js/five-bus-dispatch/reading-sections.mjs' | relative_url }}"></script>
+<script type="module" src="{{ '/assets/js/five-bus-dispatch/lab.mjs' | relative_url }}"></script>

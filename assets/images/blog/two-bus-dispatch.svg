@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="248" viewBox="0 0 440 248" role="img" aria-labelledby="title desc">
+  <title id="title">Two-bus dispatch example</title>
+  <desc id="desc">G1 at Bus A bids 10 dollars per megawatt-hour. G2 at Bus B bids 35 dollars per megawatt-hour. A 30 megawatt line connects A and B, and a 40 megawatt load is connected to B.</desc>
+  <rect width="440" height="248" fill="#f4f8f8"/>
+  <path d="M100 94v18m240-18v18" fill="none" stroke="#456876" stroke-width="3"/>
+  <path d="M100 138h240" fill="none" stroke="#984118" stroke-width="4"/>
+  <path d="M100 112v50m240-50v50" fill="none" stroke="#202a30" stroke-width="7"/>
+  <path d="M340 162v41" fill="none" stroke="#456876" stroke-width="3"/>
+  <path d="M331 201h18l-9 12z" fill="#456876"/>
+  <g fill="white" stroke="#146559" stroke-width="3">
+    <circle cx="100" cy="68" r="26"/>
+    <circle cx="340" cy="68" r="26"/>
+  </g>
+  <g fill="#202a30" font-family="system-ui,sans-serif" font-size="24" font-weight="650" text-anchor="middle">
+    <text x="100" y="30">$10/MWh</text><text x="340" y="30">$35/MWh</text>
+    <text x="100" y="77">G1</text><text x="340" y="77">G2</text>
+    <text x="220" y="124" fill="#984118">30 MW limit</text>
+    <text x="85" y="158" text-anchor="end">Bus A</text><text x="355" y="158" text-anchor="start">Bus B</text>
+    <text x="340" y="237">40 MW load</text>
+  </g>
+</svg>
