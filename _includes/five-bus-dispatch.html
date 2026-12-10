@@ -1,7 +1,7 @@
 <section class="dispatch-lab" id="five-bus-lab" aria-labelledby="dispatch-lab-title">
   <header class="dispatch-lab__header">
     <h2 id="dispatch-lab-title">PJM five-bus dispatch lab</h2>
-    <p>Single hour &middot; 100 MVA base &middot; Linear generator bids</p>
+    <p>One hour &middot; Five buses &middot; Six lines in the starting case</p>
   </header>
 
   <figure class="dispatch-network">
@@ -39,7 +39,7 @@
         <div class="dispatch-scroll" tabindex="0" role="region" aria-label="Generator input table">
           <table>
             <caption>Generators</caption>
-            <thead><tr><th scope="col">Unit</th><th scope="col">Bus</th><th scope="col">Pmin (MW)</th><th scope="col">Pmax (MW)</th><th scope="col">Bid ($/MWh)</th></tr></thead>
+            <thead><tr><th scope="col">Unit</th><th scope="col">Bus</th><th scope="col">Min output (MW)</th><th scope="col">Max output (MW)</th><th scope="col">Bid ($/MWh)</th></tr></thead>
             <tbody data-dispatch-generators></tbody>
           </table>
         </div>
@@ -57,7 +57,7 @@
       <div class="dispatch-scroll" tabindex="0" role="region" aria-label="Transmission line input table">
         <table class="dispatch-line-edit">
           <caption>Line configuration</caption>
-          <thead><tr><th scope="col">Line</th><th scope="col">In service</th><th scope="col">From</th><th scope="col">To</th><th scope="col">X (p.u.)</th><th scope="col">Limit (MW)</th><th scope="col">Remove</th></tr></thead>
+          <thead><tr><th scope="col">Line</th><th scope="col">In service</th><th scope="col">From</th><th scope="col">To</th><th scope="col">Reactance (p.u.)</th><th scope="col">Limit (MW)</th><th scope="col">Remove</th></tr></thead>
           <tbody data-dispatch-lines></tbody>
         </table>
       </div>
@@ -73,9 +73,9 @@
     </div>
     <dl class="dispatch-metrics">
       <div><dt>Total load</dt><dd data-dispatch-metric="load"></dd></div>
-      <div><dt>Network dispatch</dt><dd data-dispatch-metric="cost"></dd></div>
-      <div><dt>ED without lines</dt><dd data-dispatch-metric="ed"></dd></div>
-      <div><dt>Congestion cost</dt><dd data-dispatch-metric="premium"></dd></div>
+      <div><dt>Cost with network</dt><dd data-dispatch-metric="cost"></dd></div>
+      <div><dt>Cost ignoring network</dt><dd data-dispatch-metric="ed"></dd></div>
+      <div><dt>Extra cost from network</dt><dd data-dispatch-metric="premium"></dd></div>
     </dl>
     <div class="dispatch-scroll" tabindex="0" role="region" aria-label="Bus prices and power balances">
       <table>
@@ -87,7 +87,7 @@
     <div class="dispatch-scroll" tabindex="0" role="region" aria-label="Generator dispatch results">
       <table>
         <caption>Generator dispatch</caption>
-        <thead><tr><th scope="col">Unit</th><th scope="col">Bus</th><th scope="col">Network (MW)</th><th scope="col">ED (MW)</th><th scope="col">Energy cost ($/h)</th></tr></thead>
+        <thead><tr><th scope="col">Unit</th><th scope="col">Bus</th><th scope="col">With network (MW)</th><th scope="col">Ignoring network (MW)</th><th scope="col">Energy cost ($/h)</th></tr></thead>
         <tbody data-dispatch-outputs></tbody>
       </table>
     </div>

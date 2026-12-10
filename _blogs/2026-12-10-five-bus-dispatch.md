@@ -6,36 +6,78 @@ share: true
 collection: blogs
 permalink: /blogs/pjm-five-bus-economic-dispatch/
 date: 2026-12-10
-excerpt: "Run economic dispatch on the published PJM five-bus test case. Change bids, loads, and line limits to see why local electricity prices separate."
+excerpt: "Start with two buses, then solve the PJM five-bus case yourself. See how a full power line can make the next unit of electricity cost more at one location."
 ---
 
-In this five-bus grid, serving one additional megawatt-hour at Bus E costs **$10**. At Bus D it costs **$35**, even though a line directly connects the two buses. The line already carries 240 MW from E to D, so the cheapest generator cannot supply that next megawatt without violating a limit.
+Imagine two towns connected by a power line. One town has a cheap generator, but the line is already carrying as much power as it can. When the other town needs more electricity, it may have to turn up a more expensive local generator. That's how the next unit of electricity can have a different price at two places on the same grid.
 
-The interactive case below uses the **modified PJM five-bus system** from my [2019 IEEE Transactions on Power Systems paper on uncertainty components in LMPs](https://doi.org/10.1109/TPWRS.2018.2881131). It isolates the conventional, deterministic dispatch so we can see what the network alone does to the price.
+[Jump to the five-bus lab](#five-bus-lab)
+
+## Start with two buses
+
+A **bus** is a connection point on the grid, where a generator, a customer load, or a transmission line can connect. A **load** is the power customers are using. We measure power in **megawatts (MW)** and energy in **megawatt-hours (MWh)**: using 1 MW for one hour uses 1 MWh.
+
+Suppose Bus B needs **40 MW** for an hour. A generator at Bus A offers power at **$10/MWh**. Another generator at B offers it at **$35/MWh**. Both generators can supply the full load, but the line connecting them can carry only **30 MW**.
+
+- **Ignore the line limit:** buy all 40 MW from A. The hour costs **$400**.
+- **Respect the line limit:** buy 30 MW from A and the remaining 10 MW from B. The hour costs **$650**.
+
+**Economic dispatch (ED)** means deciding how much each generator should produce to meet demand at the lowest cost. The second calculation also respects what the network can carry. A line at its limit is often called **congested**.
+
+Now ask: **What would one more MWh cost at B?** The line from A is full, so B's own generator must supply it for **$35**. But one more MWh used at A costs **$10**, because A's generator can serve it locally. This cost of the *next* unit at a particular bus is the **locational marginal price (LMP)**. It's not the average cost of all electricity already being supplied.
+
+## Read the five-bus diagram
+
+The lab starts with the **modified PJM five-bus case** from my [2019 IEEE Transactions on Power Systems paper](https://doi.org/10.1109/TPWRS.2018.2881131). Start with the default solution before changing any numbers:
+
+1. **Find the buses.** The circles labeled A through E are the five connection points. Loads at B, C, and D each use 450 MW. Wind supplies a fixed 300 MW at B and another 300 MW at C in the starting case.
+2. **Follow the arrows.** They show which way power is flowing. Find the E-to-D line highlighted as *At flow limit*. In **Line flows**, its flow is shown as **&minus;240 MW** because the table lists the line from D to E, opposite to the actual flow.
+3. **Compare the prices.** The dollar values beside the circles are LMPs, in dollars per MWh. Start with **$10 at E** and **$35 at D**. In **Generator dispatch**, see how much the generator at D produces when the network limits are included.
 
 <link rel="stylesheet" href="{{ '/assets/css/five-bus-dispatch.css' | relative_url }}">
 {% include five-bus-dispatch.html %}
 <script type="module" src="{{ '/assets/js/five-bus-dispatch/lab.mjs' | relative_url }}"></script>
 
-## Try three comparisons
+## Change one thing at a time
 
-1. **Relax the line limits.** The base case costs **$10,535.14/h**, compared with **$8,140/h** for economic dispatch without the network. Remove the limits while keeping the same lines in service, and all five prices become **$15/MWh**. The network still carries power; it just no longer forces a different dispatch.
-2. **Add 1 MW at Bus D.** Reset to the paper case, change D's load from 450 to 451 MW, and run dispatch. The objective increases by **$35/h**. In this case, the added demand is supplied by the local Sundance generator. Try the same at Bus B: there the change involves a different mix of generators.
-3. **Open D&ndash;E or add an A&ndash;C tie.** Compare the line flows before and after, not just the total cost. Power redistributes across the remaining paths. In this particular lossless model, opening D&ndash;E shifts the binding constraint to A&ndash;D. That result is not a recommendation to open a real line; reliability, voltage, and contingency constraints are outside this model.
+### 1. What if the lines could carry more?
 
-The paper case has 450 MW of demand at each of B, C, and D, and none at A or E. Wind forecasts of 300 MW each at B and C appear as **W1** and **W2**, fixed at their forecasts by setting Pmin equal to Pmax. **G1 and G2** are at Park City (A), **G3** at Solitude (C), **G4** at Sundance (D), and **G5** at Brighton (E). The editor lets you change the bus, bounds, and bid for each unit. Leave a line's limit blank to omit its flow constraint; unchecking *In service* removes the branch from the electrical network. The proposed A&ndash;C tie is an experiment, not part of the published case.
+In **Scenario**, select **Relaxed line limits**. The wires stay connected, but the model stops enforcing their flow limits. Predict whether the five prices will move closer together before looking.
 
-## The optimization behind the page
+**What to look for:** The prices all become **$15/MWh**. The total cost falls from **$10,535.14** to **$8,140** for the hour. Without the limits, the model can meet the same demand with more low-cost generation.
 
-**Economic dispatch (ED)** minimizes the hourly bid cost, &sum;<sub>g</sub> c<sub>g</sub>P<sub>g</sub>, subject to total generation meeting total demand and each generator staying between Pmin and Pmax. It treats the grid as one bus. With fixed wind serving 600 MW, the cheapest 750 MW of thermal generation meets the rest of the base load in this benchmark.
+### 2. Can you check the $35 price at D?
 
-**Network-constrained dispatch (DC optimal power flow)** uses the same objective and generator bounds, with three additions:
+Select **Reset** to return to the starting case. Under **Bus loads**, change D from **450 MW** to **451 MW**, then select **Run dispatch**. Keep the other inputs unchanged.
 
-- **Balance each bus.** Generation minus net outward flow equals that bus's load, in MW.
-- **Enforce the flow law.** On line *i* to *j*, F<sub>ij</sub> = (100 / X<sub>ij</sub>)(&theta;<sub>i</sub> &minus; &theta;<sub>j</sub>) MW. Reactance is in per unit on a 100 MVA base, and angles are in radians in the model. One angle in each connected island is fixed to zero.
-- **Enforce bidirectional limits.** Where a rating is given, the magnitude of the flow must stay within it. A negative flow in the table goes from the *To* bus toward the *From* bus.
+**What to look for:** The cost for the hour rises from **$10,535.14** to **$10,570.14**. Bus D's local generator supplies the extra 1 MW. Since the case lasts one hour, the extra 1 MWh costs **$35**, which is the LMP you saw at D.
 
-Because the bids, balances, and constraints are linear, the two dispatches are linear programs. The **locational marginal price (LMP)** is the dual value of each bus's balance equation. It tells us how the optimized cost changes for a small increment of load there, as long as the same constraints remain active. At a kink there can be multiple valid dual prices; the solver reports one, and a finite load change can move the system to a different set of active constraints. A bus with no generation and no connection has no price.
+### 3. What happens when a line is disconnected?
+
+Select **D&ndash;E line outage**. The dashed line is disconnected, not simply given a larger limit. Look for the line that is now marked *At limit*.
+
+<details markdown="1">
+<summary>Check your prediction</summary>
+
+**A&ndash;D reaches its 400 MW limit.** When a line is disconnected, power takes other paths through the grid. A different line can become congested. This is a simplified model, not a recommendation to disconnect a line on a real grid.
+
+</details>
+
+## What the inputs mean
+
+- **Generator output and bid.** The minimum and maximum outputs (Pmin and Pmax) tell the model how far each generator can turn down or up. A bid is the modeled cost per MWh. The wind units W1 and W2 start at fixed output because their minimum and maximum are both 300 MW.
+- **Line settings.** **From** and **To** tell you which buses the line connects and how to read the sign of its flow. **Reactance (X)** helps determine how power splits between paths. The **flow limit** caps the size of the flow in either direction. Leaving it blank removes the cap; unchecking **In service** disconnects the line.
+
+## Go deeper
+
+<details markdown="1" id="dispatch-model">
+<summary>Show the equations, code, and case sources</summary>
+
+**Plain economic dispatch** minimizes hourly bid cost, &sum;<sub>g</sub> c<sub>g</sub>P<sub>g</sub>. Total generation must meet total demand and each generator must stay between its minimum and maximum. It ignores the network.
+
+**DC optimal power flow** adds the network to the same optimization. Generation minus net outward flow must equal the load at *each* bus. On line *i* to *j*, F<sub>ij</sub> = (100 / X<sub>ij</sub>)(&theta;<sub>i</sub> &minus; &theta;<sub>j</sub>) MW, with reactance in per unit on a 100 MVA base and angles in radians. Where a flow limit is given, the magnitude of the flow must stay within it. One bus angle in each connected part of the network is fixed to zero as a reference.
+
+The two dispatches are **linear programs**. The LMP is the **dual value** of a bus's balance equation: it measures how the optimized cost changes for a small change in that bus's load. At the point where a different constraint becomes binding, the rate of change can switch and more than one dual price may be valid. A bus with neither generation nor a connection has no price.
 
 ```javascript
 const { networkLP, edLP } = prepareDispatch(caseData);
@@ -45,6 +87,8 @@ const copperPlate = highs.solve(edLP, { solver: 'simplex' });
 const priceAtD = network.Rows.find(row => row.Name === 'balance_4').Dual;
 ```
 
-The [optimization source]({{ '/assets/js/five-bus-dispatch/model.mjs' | relative_url }}) builds both models, checks input feasibility, and extracts dispatch, flows, and prices from the solution. **Download LP model** gives you the network model for your current solved case. Both optimizations run on your device with [HiGHS compiled to WebAssembly](https://github.com/lovasoa/highs-js/tree/v1.8.0); the lab does not send your inputs to a server.
+The [optimization source]({{ '/assets/js/five-bus-dispatch/model.mjs' | relative_url }}) builds both models and extracts their results. **Download LP model** gives you the network model for the current solved case. Both optimizations run on your device with [HiGHS compiled to WebAssembly](https://github.com/lovasoa/highs-js/tree/v1.8.0); the lab does not send your inputs to a server.
 
-**Case notes.** Figure 2 and Table II of the [accepted manuscript](https://www.osti.gov/pages/servlets/purl/1492512#page=6) give the topology, thermal maxima and bids, 400 MW A&ndash;D and 240 MW D&ndash;E limits, and the load and wind forecasts. Branch reactances and the 100 MVA base come from the [Li and Bo benchmark as documented in MATPOWER](https://matpower.org/docs/ref/matpower6.0/case5.html). Thermal minima are set to zero; the fixed wind forecasts have zero modeled bid cost. This exercise omits forecast errors, chance constraints, losses, voltage magnitudes, reactive power, reserves, ramping, and commitment. It computes ordinary LMPs, not the paper's uncertainty-adjusted prices. For the underlying network model, see [MATPOWER's standard DC OPF formulation](https://matpower.app/manual/matpower/StandardDCOPF.html).
+**Case notes.** Figure 2 and Table II of the [accepted manuscript](https://www.osti.gov/pages/servlets/purl/1492512#page=6) give the network, generator bids and maxima, line limits, and load and wind forecasts. The reactances and system base come from the [Li and Bo benchmark as documented in MATPOWER](https://matpower.org/docs/ref/matpower6.0/case5.html). Thermal minima are set to zero and the fixed wind output has zero modeled bid cost. The A&ndash;C tie is an added experiment. The lab uses [lossless DC optimal power flow](https://matpower.app/manual/matpower/StandardDCOPF.html) and computes ordinary LMPs, not the paper's uncertainty-adjusted prices. It does not model voltage magnitudes, reactive power, forecast errors, reserves, or generator start-up and ramping.
+
+</details>
