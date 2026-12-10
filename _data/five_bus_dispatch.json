@@ -1,0 +1,21 @@
+{
+  "baseMva": 100,
+  "loads": [0, 450, 450, 450, 0],
+  "generators": [
+    {"name": "G1", "bus": 1, "min": 0, "max": 110, "cost": 14},
+    {"name": "G2", "bus": 1, "min": 0, "max": 100, "cost": 15},
+    {"name": "G3", "bus": 3, "min": 0, "max": 520, "cost": 30},
+    {"name": "G4", "bus": 4, "min": 0, "max": 200, "cost": 35},
+    {"name": "G5", "bus": 5, "min": 0, "max": 600, "cost": 10},
+    {"name": "W1", "bus": 2, "min": 300, "max": 300, "cost": 0},
+    {"name": "W2", "bus": 3, "min": 300, "max": 300, "cost": 0}
+  ],
+  "lines": [
+    {"from": 1, "to": 2, "x": 0.0281, "limit": null, "on": true},
+    {"from": 1, "to": 4, "x": 0.0304, "limit": 400, "on": true},
+    {"from": 1, "to": 5, "x": 0.0064, "limit": null, "on": true},
+    {"from": 2, "to": 3, "x": 0.0108, "limit": null, "on": true},
+    {"from": 3, "to": 4, "x": 0.0297, "limit": null, "on": true},
+    {"from": 4, "to": 5, "x": 0.0297, "limit": 240, "on": true}
+  ]
+}

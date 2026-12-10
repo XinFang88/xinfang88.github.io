@@ -1,0 +1,103 @@
+<section class="dispatch-lab" id="five-bus-lab" aria-labelledby="dispatch-lab-title">
+  <header class="dispatch-lab__header">
+    <h2 id="dispatch-lab-title">PJM five-bus dispatch lab</h2>
+    <p>Single hour &middot; 100 MVA base &middot; Linear generator bids</p>
+  </header>
+
+  <figure class="dispatch-network">
+    <div data-dispatch-network>
+      <img src="{{ '/assets/images/blog/five-bus-dispatch.svg' | relative_url }}" width="540" height="368"
+        alt="PJM test case with buses A through E. Branches connect A to B, D and E; B to C; C to D; and D to E.">
+    </div>
+    <figcaption class="dispatch-key">
+      <span><i aria-hidden="true"></i> In service</span>
+      <span><i class="dispatch-key__limit" aria-hidden="true"></i> At flow limit</span>
+      <span><i class="dispatch-key__open" aria-hidden="true"></i> Out of service</span>
+      <span data-dispatch-price-key hidden>Bus prices: $/MWh</span>
+    </figcaption>
+  </figure>
+
+  <form id="dispatch-controls" data-dispatch-form hidden>
+    <div class="dispatch-toolbar">
+      <label for="dispatch-scenario">Scenario
+        <select id="dispatch-scenario" data-dispatch-preset>
+          <option value="base">Paper base case</option>
+          <option value="relaxed">Relaxed line limits</option>
+          <option value="tie">Add an A&ndash;C tie line</option>
+          <option value="outage">D&ndash;E line outage</option>
+          <option value="custom" disabled>Custom inputs</option>
+        </select>
+      </label>
+      <button type="submit" class="dispatch-primary" data-dispatch-solve>Run dispatch</button>
+      <button type="button" data-dispatch-reset>Reset</button>
+      <a href="#dispatch-results-title" data-dispatch-jump hidden>View results &darr;</a>
+    </div>
+    <p class="dispatch-status" role="status" aria-live="polite"></p>
+    <details open class="dispatch-input-group">
+      <summary>Generator and load inputs</summary>
+      <div class="dispatch-supply">
+        <div class="dispatch-scroll" tabindex="0" role="region" aria-label="Generator input table">
+          <table>
+            <caption>Generators</caption>
+            <thead><tr><th scope="col">Unit</th><th scope="col">Bus</th><th scope="col">Pmin (MW)</th><th scope="col">Pmax (MW)</th><th scope="col">Bid ($/MWh)</th></tr></thead>
+            <tbody data-dispatch-generators></tbody>
+          </table>
+        </div>
+        <div class="dispatch-scroll" tabindex="0" role="region" aria-label="Load input table">
+          <table>
+            <caption>Bus loads</caption>
+            <thead><tr><th scope="col">Bus</th><th scope="col">Load (MW)</th></tr></thead>
+            <tbody data-dispatch-loads></tbody>
+          </table>
+        </div>
+      </div>
+    </details>
+    <details open class="dispatch-input-group">
+      <summary>Transmission lines</summary>
+      <div class="dispatch-scroll" tabindex="0" role="region" aria-label="Transmission line input table">
+        <table class="dispatch-line-edit">
+          <caption>Line configuration</caption>
+          <thead><tr><th scope="col">Line</th><th scope="col">In service</th><th scope="col">From</th><th scope="col">To</th><th scope="col">X (p.u.)</th><th scope="col">Limit (MW)</th><th scope="col">Remove</th></tr></thead>
+          <tbody data-dispatch-lines></tbody>
+        </table>
+      </div>
+      <button type="button" data-dispatch-add>Add line</button>
+    </details>
+  </form>
+
+  <noscript><p>The interactive solver requires JavaScript. The article below includes the base-case results and the model equations.</p></noscript>
+  <section class="dispatch-results" data-dispatch-results hidden aria-labelledby="dispatch-results-title">
+    <div class="dispatch-results__header">
+      <h3 id="dispatch-results-title">Dispatch results</h3>
+      <button type="button" data-dispatch-export>Download LP model</button>
+    </div>
+    <dl class="dispatch-metrics">
+      <div><dt>Total load</dt><dd data-dispatch-metric="load"></dd></div>
+      <div><dt>Network dispatch</dt><dd data-dispatch-metric="cost"></dd></div>
+      <div><dt>ED without lines</dt><dd data-dispatch-metric="ed"></dd></div>
+      <div><dt>Congestion cost</dt><dd data-dispatch-metric="premium"></dd></div>
+    </dl>
+    <div class="dispatch-scroll" tabindex="0" role="region" aria-label="Bus prices and power balances">
+      <table>
+        <caption>Bus prices and power balances</caption>
+        <thead><tr><th scope="col">Bus</th><th scope="col">Load (MW)</th><th scope="col">Generation (MW)</th><th scope="col">Angle (&deg;)</th><th scope="col">LMP ($/MWh)</th></tr></thead>
+        <tbody data-dispatch-prices></tbody>
+      </table>
+    </div>
+    <div class="dispatch-scroll" tabindex="0" role="region" aria-label="Generator dispatch results">
+      <table>
+        <caption>Generator dispatch</caption>
+        <thead><tr><th scope="col">Unit</th><th scope="col">Bus</th><th scope="col">Network (MW)</th><th scope="col">ED (MW)</th><th scope="col">Energy cost ($/h)</th></tr></thead>
+        <tbody data-dispatch-outputs></tbody>
+      </table>
+    </div>
+    <div class="dispatch-scroll" tabindex="0" role="region" aria-label="Line flow results">
+      <table>
+        <caption>Line flows <span>(negative means flow toward the From bus)</span></caption>
+        <thead><tr><th scope="col">Line</th><th scope="col">From &rarr; To</th><th scope="col">Flow (MW)</th><th scope="col">Limit (MW)</th><th scope="col">Loading</th><th scope="col">Status</th></tr></thead>
+        <tbody data-dispatch-flows></tbody>
+      </table>
+    </div>
+  </section>
+  <script type="application/json" data-dispatch-case>{{ site.data.five_bus_dispatch | jsonify }}</script>
+</section>

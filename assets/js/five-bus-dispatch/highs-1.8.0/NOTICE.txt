@@ -1,0 +1,6 @@
+Unmodified highs.js and highs.wasm from the pinned npm release:
+https://registry.npmjs.org/highs/-/highs-1.8.0.tgz
+
+Wrapper source: https://github.com/lovasoa/highs-js/tree/v1.8.0
+HiGHS solver source: https://github.com/ERGO-Code/HiGHS/tree/fcfb534
+The respective MIT licenses are included alongside this notice.

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="540" height="368" viewBox="0 0 540 368" role="img" aria-labelledby="title desc">
+  <title id="title">PJM five-bus one-line diagram</title>
+  <desc id="desc">The six branches are A to B, A to D, A to E, B to C, C to D, and D to E.</desc>
+  <rect width="540" height="368" fill="#f4f8f8"/>
+  <path d="M92 169 192 85H348L448 169 270 292Z M92 169H448" fill="none" stroke="#456876" stroke-width="4"/>
+  <g fill="white" stroke="#146559" stroke-width="3">
+    <circle cx="92" cy="169" r="28"/><circle cx="192" cy="85" r="28"/><circle cx="348" cy="85" r="28"/>
+    <circle cx="448" cy="169" r="28"/><circle cx="270" cy="292" r="28"/>
+  </g>
+  <g font-family="system-ui,sans-serif" font-weight="650" font-size="26" fill="#202a30" text-anchor="middle">
+    <text x="92" y="178">A</text><text x="192" y="94">B</text><text x="348" y="94">C</text>
+    <text x="448" y="178">D</text><text x="270" y="301">E</text>
+  </g>
+</svg>
