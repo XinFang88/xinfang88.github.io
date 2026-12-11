@@ -1,6 +1,5 @@
 import { MAX_LINES, busName, prepareDispatch, readDispatch } from './model.mjs';
 import { drawNetwork } from './diagram.mjs';
-import { mountDispatchPlots } from './result-plots.mjs';
 
 const lab = document.querySelector('.dispatch-lab');
 const get = key => lab.querySelector(`[data-dispatch-${key}]`);
@@ -10,12 +9,13 @@ const scenario = get('preset');
 const runButton = get('solve');
 const addButton = get('add');
 const results = get('results');
+const plots = get('plots');
+const plotNote = get('plot-note');
 const status = lab.querySelector('.dispatch-status');
 const formatNumber = new Intl.NumberFormat('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const format = value => value == null ? '\u2014' : formatNumber.format(Math.abs(value) < 0.005 ? 0 : value);
 const dollars = value => value < 0 ? '-$' + format(-value) : '$' + format(value);
-const updatePlots = mountDispatchPlots(get('plots'), format);
-let worker, pending, answer, version = 0;
+let worker, pending, answer, plotRenderer, version = 0;
 
 const make = (tag, attributes = {}, text) => {
   const el = document.createElement(tag);
@@ -111,10 +111,31 @@ function invalidate(data) {
   version++;
   pending = answer = undefined;
   results.hidden = true;
+  if (plots) plots.hidden = true;
+  if (plotNote) plotNote.hidden = true;
   get('jump').hidden = true;
   get('price-key').hidden = true;
   setBusy(false);
   drawNetwork(get('network'), data, null, format);
+}
+
+async function renderPlots(data, result) {
+  if (!plots) return;
+  try {
+    // Match the entry module's build version and keep charts optional.
+    const moduleURL = new URL('./result-plots.mjs', import.meta.url);
+    moduleURL.search = new URL(import.meta.url).search;
+    plotRenderer ||= import(moduleURL.href).then(module => module.mountDispatchPlots(plots, format));
+    const update = await plotRenderer;
+    if (answer !== result) return;
+    plots.hidden = false;
+    update(data, result);
+  } catch {
+    plotRenderer = undefined;
+    if (answer !== result) return;
+    plots.hidden = true;
+    if (plotNote) plotNote.hidden = false;
+  }
 }
 
 function renderResult(data, result) {
@@ -141,7 +162,7 @@ function renderResult(data, result) {
   }));
   drawNetwork(get('network'), data, result, format);
   results.hidden = false;
-  updatePlots(data, result);
+  renderPlots(data, result);
   get('jump').hidden = false;
   get('price-key').hidden = false;
   const count = result.flow.filter(line => line.atLimit).length;

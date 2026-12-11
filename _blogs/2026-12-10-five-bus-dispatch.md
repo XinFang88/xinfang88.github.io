@@ -11,7 +11,8 @@ excerpt: "Start with two buses, then solve the PJM five-bus case yourself. See h
 
 Imagine two towns connected by a power line. One town has a cheap generator, but the line is already carrying as much power as it can. When the other town needs more electricity, it may have to turn up a more expensive local generator. That's how the next unit of electricity can have a different price at two places on the same grid.
 
-<link rel="stylesheet" href="{{ '/assets/css/five-bus-dispatch.css' | relative_url }}">
+{% assign dispatch_asset_version = site.time | date: '%s' %}
+<link rel="stylesheet" href="{{ '/assets/css/five-bus-dispatch.css' | relative_url }}?v={{ dispatch_asset_version }}">
 <nav class="dispatch-section-nav" aria-label="Blog sections">
   <a href="#two-bus-example">Two-bus example</a>
   <a href="#pjm-lab">PJM lab</a>
@@ -137,6 +138,6 @@ The interactive lab still runs on your device with [HiGHS compiled to WebAssembl
 
 </section>
 
-<script type="module" src="{{ '/assets/js/five-bus-dispatch/reading-sections.mjs' | relative_url }}"></script>
-<script type="module" src="{{ '/assets/js/five-bus-dispatch/two-bus-lab.mjs' | relative_url }}"></script>
-<script type="module" src="{{ '/assets/js/five-bus-dispatch/lab.mjs' | relative_url }}"></script>
+<script type="module" src="{{ '/assets/js/five-bus-dispatch/reading-sections.mjs' | relative_url }}?v={{ dispatch_asset_version }}"></script>
+<script type="module" src="{{ '/assets/js/five-bus-dispatch/two-bus-lab.mjs' | relative_url }}?v={{ dispatch_asset_version }}"></script>
+<script type="module" src="{{ '/assets/js/five-bus-dispatch/lab.mjs' | relative_url }}?v={{ dispatch_asset_version }}"></script>
