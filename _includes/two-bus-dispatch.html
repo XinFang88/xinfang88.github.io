@@ -1,0 +1,41 @@
+<section class="two-bus-lab" aria-labelledby="two-bus-lab-title" data-two-bus>
+  <h3 id="two-bus-lab-title">Try the two-bus dispatch</h3>
+  <div data-two-bus-controls hidden>
+    <div class="two-bus-inputs">
+      <div>
+        <label for="two-bus-load">Bus B load (MW)</label>
+        <div class="two-bus-adjustment">
+          <input type="range" id="two-bus-load" min="0" max="100" step="1" value="40" aria-valuetext="40 MW">
+          <input type="number" data-two-bus-exact="load" min="0" max="100" step="1" value="40" required aria-label="Exact Bus B load in MW">
+        </div>
+      </div>
+      <div>
+        <label for="two-bus-limit">Line limit (MW)</label>
+        <div class="two-bus-adjustment">
+          <input type="range" id="two-bus-limit" min="0" max="100" step="1" value="30" aria-valuetext="30 MW">
+          <input type="number" data-two-bus-exact="limit" min="0" max="100" step="1" value="30" required aria-label="Exact line limit in MW">
+        </div>
+      </div>
+    </div>
+    <button type="button" data-two-bus-reset>Reset two-bus case</button>
+    <span class="screen-reader-text" role="status" data-two-bus-field="announcement"></span>
+  </div>
+  <div class="two-bus-workspace">
+    <figure class="blog-figure dispatch-starter-figure">
+      {% include two-bus-dispatch-diagram.svg %}
+      <figcaption data-two-bus-field="summary">30 MW flows from A to B. G2 at Bus B supplies the remaining 10 MW.</figcaption>
+    </figure>
+    <div class="two-bus-results">
+      <table>
+        <caption>Dispatch and prices</caption>
+        <thead><tr><th scope="col">Generator</th><th scope="col">Output (MW)</th><th scope="col">LMP ($/MWh)</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">G1 at A</th><td data-two-bus-field="gen-a">30</td><td data-two-bus-field="price-a">10</td></tr>
+          <tr><th scope="row">G2 at B</th><td data-two-bus-field="gen-b">10</td><td data-two-bus-field="price-b">35</td></tr>
+        </tbody>
+      </table>
+      <p class="two-bus-total"><span>Total cost</span> <strong data-two-bus-field="cost">$650/h</strong></p>
+      <p class="two-bus-note" data-two-bus-field="price-note">The line is full, so the next MWh at Bus B costs $35.</p>
+    </div>
+  </div>
+</section>

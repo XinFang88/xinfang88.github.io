@@ -27,18 +27,18 @@ A **bus** is a connection point on the grid, where a generator, a customer load,
 
 Suppose Bus B needs **40 MW** for an hour. A generator at Bus A offers power at **$10/MWh**. Another generator at B offers it at **$35/MWh**. Both generators can supply the full load, but the line connecting them can carry only **30 MW**.
 
-<figure class="blog-figure dispatch-starter-figure">
-  <img src="{{ '/assets/images/blog/two-bus-dispatch.svg' | relative_url }}" width="440" height="248"
-       alt="G1 at Bus A bids $10 per MWh. G2 at Bus B bids $35 per MWh. A line rated at 30 MW connects A and B, and a 40 MW load is connected to Bus B.">
-  <figcaption>Only 30 MW can come across the line from A. The generator already at B supplies the remaining 10 MW.</figcaption>
-</figure>
+**Economic dispatch (ED)** means deciding how much each generator should produce to meet demand at the lowest cost. The **locational marginal price (LMP)** is the cost of supplying a little more electricity at a particular bus. It's the price of the *next* unit, not an average of all the units already supplied.
+
+{% include two-bus-dispatch.html %}
+
+### Check the starting case
 
 - **Ignore the line limit:** buy all 40 MW from A. The hour costs **$400**.
 - **Respect the line limit:** buy 30 MW from A and the remaining 10 MW from B. The hour costs **$650**.
 
-**Economic dispatch (ED)** means deciding how much each generator should produce to meet demand at the lowest cost. The second calculation also respects what the network can carry. A line at its limit is often called **congested**.
+Now ask: **What would one more MWh cost at B?** The line from A is full, so B's own generator must supply it for **$35**. One more MWh used at A costs **$10**, because A's generator can serve it locally.
 
-Now ask: **What would one more MWh cost at B?** The line from A is full, so B's own generator must supply it for **$35**. But one more MWh used at A costs **$10**, because A's generator can serve it locally. This cost of the *next* unit at a particular bus is the **locational marginal price (LMP)**. It's not the average cost of all electricity already being supplied.
+**Try it:** Keep the load at 40 MW and raise the line limit to 40 MW, then to 41 MW. Watch when G2 stops generating and when the price at B falls. At exactly 40 MW, the line can serve the current load, but it has no room for an increase. At that boundary, the example reports the price for adding demand.
 
 <p><a href="#pjm-lab" data-dispatch-section-link>Continue to the PJM lab &rarr;</a></p>
 
@@ -124,4 +124,5 @@ The [optimization source]({{ '/assets/js/five-bus-dispatch/model.mjs' | relative
 </section>
 
 <script type="module" src="{{ '/assets/js/five-bus-dispatch/reading-sections.mjs' | relative_url }}"></script>
+<script type="module" src="{{ '/assets/js/five-bus-dispatch/two-bus-lab.mjs' | relative_url }}"></script>
 <script type="module" src="{{ '/assets/js/five-bus-dispatch/lab.mjs' | relative_url }}"></script>
