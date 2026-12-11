@@ -1,5 +1,12 @@
 import { MAX_LINES, busName, prepareDispatch, readDispatch } from './model.mjs';
-import { drawNetwork } from './diagram.mjs';
+
+function versionedModule(path) {
+  const url = new URL(path, import.meta.url);
+  url.search = new URL(import.meta.url).search;
+  return url.href;
+}
+
+const { drawNetwork } = await import(versionedModule('./diagram.mjs'));
 
 const lab = document.querySelector('.dispatch-lab');
 const get = key => lab.querySelector(`[data-dispatch-${key}]`);
@@ -91,7 +98,7 @@ function readInputs() {
         : Number(el.value)])
   )));
   return { baseMva: initial.baseMva, generators: rows('generators', x => x).map((unit, i) => ({
-    ...unit, name: initial.generators[i].name
+    ...initial.generators[i], ...unit
   })),
     loads: rows('loads', x => x.load), lines: rows('lines', x => x) };
 }
@@ -123,9 +130,8 @@ async function renderPlots(data, result) {
   if (!plots) return;
   try {
     // Match the entry module's build version and keep charts optional.
-    const moduleURL = new URL('./result-plots.mjs', import.meta.url);
-    moduleURL.search = new URL(import.meta.url).search;
-    plotRenderer ||= import(moduleURL.href).then(module => module.mountDispatchPlots(plots, format));
+    plotRenderer ||= import(versionedModule('./result-plots.mjs'))
+      .then(module => module.mountDispatchPlots(plots, format));
     const update = await plotRenderer;
     if (answer !== result) return;
     plots.hidden = false;

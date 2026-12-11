@@ -1,14 +1,37 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="540" height="368" viewBox="0 0 540 368" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="536" viewBox="0 0 560 536" role="img" aria-labelledby="title desc">
   <title id="title">PJM five-bus one-line diagram</title>
-  <desc id="desc">The six branches are A to B, A to D, A to E, B to C, C to D, and D to E.</desc>
-  <rect width="540" height="368" fill="#f4f8f8"/>
-  <path d="M92 169 192 85H348L448 169 270 292Z M92 169H448" fill="none" stroke="#456876" stroke-width="4"/>
-  <g fill="white" stroke="#146559" stroke-width="3">
-    <circle cx="92" cy="169" r="28"/><circle cx="192" cy="85" r="28"/><circle cx="348" cy="85" r="28"/>
-    <circle cx="448" cy="169" r="28"/><circle cx="270" cy="292" r="28"/>
+  <desc id="desc">A has thermal units G1 and G2. B has wind unit W1 and a 450 MW load. C has thermal unit G3, wind unit W2, and a 450 MW load. D has thermal unit G4 and a 450 MW load. E has thermal unit G5. The six branches are A to B, A to D, A to E, B to C, C to D, and D to E.</desc>
+  <defs>
+    <g id="thermal" fill="white" stroke="#60416a" stroke-width="3">
+      <circle r="18"/><path d="M-11 0 C-6 -10 -4 -10 0 0 S6 10 11 0" fill="none" stroke-linecap="round"/>
+    </g>
+    <g id="wind" fill="white" stroke="#146559" stroke-width="3">
+      <circle r="18"/><path d="M0 -4 V-13 M0 -4 L-10 2 M0 -4 L10 2 M0 -4 V12" fill="none" stroke-linecap="round"/>
+    </g>
+    <path id="load" d="M0 -18 L15 9 H-15 Z" fill="#344e67"/>
+  </defs>
+  <rect width="560" height="536" fill="#f4f8f8"/>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M133 265 177 153H383L427 265 280 376Z M133 265H427" stroke="#456876" stroke-width="4"/>
+    <path d="M133 265H78V223H50 M133 265H78V307H50 M383 153V100H307V60 M427 265H482V223H510 M280 376V478" stroke="#60416a" stroke-width="2.6"/>
+    <path d="M177 153V100H215V60 M383 153V60" stroke="#146559" stroke-width="2.6"/>
+    <path d="M177 153V100H139V60 M383 153V100H459V60 M427 265H482V307H510" stroke="#344e67" stroke-width="2.6"/>
   </g>
-  <g font-family="system-ui,sans-serif" font-weight="650" font-size="26" fill="#202a30" text-anchor="middle">
-    <text x="92" y="178">A</text><text x="192" y="94">B</text><text x="348" y="94">C</text>
-    <text x="448" y="178">D</text><text x="270" y="301">E</text>
+  <g>
+    <use href="#thermal" x="50" y="223"/><use href="#thermal" x="50" y="307"/>
+    <use href="#thermal" x="307" y="60"/><use href="#thermal" x="510" y="223"/><use href="#thermal" x="280" y="478"/>
+    <use href="#wind" x="215" y="60"/><use href="#wind" x="383" y="60"/>
+    <use href="#load" x="139" y="60"/><use href="#load" x="459" y="60"/><use href="#load" transform="translate(510 307) rotate(90)"/>
+  </g>
+  <g fill="white" stroke="#146559" stroke-width="3">
+    <rect x="86" y="230" width="94" height="70" rx="9"/><rect x="130" y="118" width="94" height="70" rx="9"/>
+    <rect x="336" y="118" width="94" height="70" rx="9"/><rect x="380" y="230" width="94" height="70" rx="9"/>
+    <rect x="233" y="341" width="94" height="70" rx="9"/>
+  </g>
+  <g font-family="system-ui,sans-serif" font-weight="650" font-size="26" text-anchor="middle">
+    <g fill="#202a30"><text x="133" y="274">A</text><text x="177" y="162">B</text><text x="383" y="162">C</text><text x="427" y="274">D</text><text x="280" y="385">E</text></g>
+    <g fill="#60416a"><text x="50" y="265">G1</text><text x="50" y="349">G2</text><text x="307" y="31">G3</text><text x="510" y="265">G4</text><text x="280" y="520">G5</text></g>
+    <g fill="#146559"><text x="215" y="31">W1</text><text x="383" y="31">W2</text></g>
+    <g fill="#344e67" font-size="23"><text x="139" y="31">450 MW</text><text x="459" y="31">450 MW</text><text x="510" y="349">450 MW</text></g>
   </g>
 </svg>

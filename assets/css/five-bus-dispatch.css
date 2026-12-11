@@ -193,11 +193,18 @@
 .dispatch-network svg { font: 650 26px system-ui, sans-serif; }
 .dispatch-network .dispatch-bus { fill: white; stroke: var(--dispatch-green); stroke-width: 3; }
 .dispatch-network .dispatch-bus-number { fill: var(--dispatch-ink); text-anchor: middle; }
-.dispatch-network .dispatch-price { fill: var(--dispatch-green); text-anchor: middle; font-size: 24px; }
+.dispatch-network .dispatch-price { fill: var(--dispatch-green); text-anchor: middle; }
 .dispatch-network .dispatch-branch { stroke: #456876; stroke-width: 4; color: #456876; }
 .dispatch-network .dispatch-branch--limit { stroke: var(--dispatch-orange); stroke-width: 6; color: var(--dispatch-orange); }
 .dispatch-network .dispatch-branch--open { stroke: #798a92; stroke-dasharray: 8 7; stroke-width: 3; }
 .dispatch-network .dispatch-arrow { fill: currentColor; stroke: none; }
+.dispatch-device--thermal { color: #60416a; }
+.dispatch-device--wind { color: #146559; }
+.dispatch-device--load { color: #344e67; }
+.dispatch-device-shell { fill: white; stroke: currentColor; stroke-width: 3; }
+.dispatch-device-lead, .dispatch-device-mark { fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; }
+.dispatch-load-head, .dispatch-device-label { fill: currentColor; }
+.dispatch-device-label { text-anchor: middle; }
 .dispatch-lab .dispatch-key {
   display: flex;
   flex-wrap: wrap;
@@ -210,6 +217,7 @@
   font-size: .8rem;
 }
 .dispatch-key > span { display: inline-flex; align-items: center; gap: .38rem; }
+.dispatch-key > span svg { flex: none; width: 1.2rem; height: 1.2rem; }
 .dispatch-key i { display: inline-block; width: 1rem; border-top: 3px solid #456876; }
 .dispatch-key .dispatch-key__limit { border-top: 4px solid var(--dispatch-orange); }
 .dispatch-key .dispatch-key__open { border-top: 2px dashed #798a92; }

@@ -6,10 +6,13 @@
 
   <figure class="dispatch-network">
     <div data-dispatch-network>
-      <img src="{{ '/assets/images/blog/five-bus-dispatch.svg' | relative_url }}" width="540" height="368"
-        alt="PJM test case with buses A through E. Branches connect A to B, D and E; B to C; C to D; and D to E.">
+      <img src="{{ '/assets/images/blog/five-bus-dispatch.svg' | relative_url }}?v={{ dispatch_asset_version }}" width="560" height="536"
+        alt="PJM test case: thermal generators G1 and G2 at A, G3 at C, G4 at D, and G5 at E; wind W1 at B and W2 at C. B, C, and D each have a 450 MW load.">
     </div>
     <figcaption class="dispatch-key">
+      <span><svg class="dispatch-device--thermal" viewBox="-20 -20 40 40" aria-hidden="true"><circle class="dispatch-device-shell" r="18"/><path class="dispatch-device-mark" d="M-11 0 C-6 -10 -4 -10 0 0 S6 10 11 0"/></svg> Thermal unit</span>
+      <span><svg class="dispatch-device--wind" viewBox="-20 -20 40 40" aria-hidden="true"><circle class="dispatch-device-shell" r="18"/><path class="dispatch-device-mark" d="M0 -4 V-13 M0 -4 L-10 2 M0 -4 L10 2 M0 -4 V12"/></svg> Wind unit</span>
+      <span><svg class="dispatch-device--load" viewBox="-20 -20 40 40" aria-hidden="true"><path class="dispatch-load-head" d="M0 15 L-14 -10 H14 Z"/></svg> Load</span>
       <span><i aria-hidden="true"></i> In service</span>
       <span><i class="dispatch-key__limit" aria-hidden="true"></i> At flow limit</span>
       <span><i class="dispatch-key__open" aria-hidden="true"></i> Out of service</span>
