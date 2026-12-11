@@ -40,6 +40,8 @@ Now ask: **What would one more MWh cost at B?** The line from A is full, so B's 
 
 **Try it:** Keep the load at 40 MW and raise the line limit to 40 MW, then to 41 MW. Watch when G2 stops generating and when the price at B falls. At exactly 40 MW, the line can serve the current load, but it has no room for an increase. At that boundary, the example reports the price for adding demand.
 
+In the plots, the **line limit** is the load where the cost curve bends and Bus B's price jumps. Beyond that point, each extra MW at B comes from the $35/MWh generator instead of the $10/MWh one.
+
 <p><a href="#pjm-lab" data-dispatch-section-link>Continue to the PJM lab &rarr;</a></p>
 
 </section>

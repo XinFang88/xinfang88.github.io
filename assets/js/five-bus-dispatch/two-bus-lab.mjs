@@ -1,4 +1,5 @@
 import { solveTwoBus } from './two-bus-model.mjs';
+import { mountTwoBusPlots } from './two-bus-plots.mjs';
 
 const lab = document.querySelector('[data-two-bus]');
 const fields = new Map([...lab.querySelectorAll('[data-two-bus-field]')]
@@ -11,6 +12,7 @@ const put = (key, text) => { fields.get(key).textContent = text; };
 const dollars = new Intl.NumberFormat('en-US', {
   style: 'currency', currency: 'USD', maximumFractionDigits: 0
 });
+const updatePlots = mountTwoBusPlots(lab.querySelector('[data-two-bus-plots]'), Number(inputs[0].range.max));
 
 function render(announce = false) {
   const [load, limit] = inputs.map(({ range }) => {
@@ -39,6 +41,7 @@ function render(announce = false) {
     : limit === 0 ? 'The line cannot carry any power, so G2 supplies the next MWh at Bus B for $35.'
       : genB === 0 ? 'G2 produces no power yet, but the line is full. The next MWh at Bus B costs $35.'
         : 'The line is full, so the next MWh at Bus B costs $35.');
+  updatePlots(load, limit, { cost, priceA, priceB });
   if (announce) put('announcement', `G1: ${genA} MW. G2: ${genB} MW. Total cost: ${dollars.format(cost)} per hour. LMP: ${priceA} dollars at A and ${priceB} dollars at B per megawatt-hour.`);
 }
 

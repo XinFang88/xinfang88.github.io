@@ -98,11 +98,65 @@
   font-variant-numeric: tabular-nums;
 }
 .two-bus-lab .two-bus-note { margin: 0; color: #51636b; font-size: .9em; }
+.two-bus-plots {
+  --two-bus-cost: #146559;
+  --two-bus-a: #146559;
+  --two-bus-b: #284f89;
+  --two-bus-limit: #984118;
+  --two-bus-selected: #616d73;
+  margin-top: 1rem;
+  padding-top: .55rem;
+  border-top: 1px solid #cdd8db;
+}
+.two-bus-charts {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: .75rem 1rem;
+}
+.two-bus-charts figure { display: block; margin: 0; min-width: 0; }
+.two-bus-charts figcaption { margin: 0 0 .2rem; color: #202a30; font: inherit; font-weight: 700; }
+.two-bus-chart {
+  height: 222px;
+  color: #46565d;
+  font: 600 .82rem system-ui, sans-serif;
+}
+.two-bus-chart svg { display: block; width: 100%; height: 100%; }
+.two-bus-chart text { fill: currentColor; }
+.two-bus-plot-grid { stroke: #dce4e7; }
+.two-bus-plot-zero { stroke: #9aabb2; }
+.two-bus-plot-limit { stroke: var(--two-bus-limit); stroke-width: 2; stroke-dasharray: 5 4; }
+.two-bus-plot-selected { stroke: var(--two-bus-selected); stroke-width: 1.5; stroke-dasharray: 2 4; }
+.two-bus-cost-curve { fill: none; stroke: var(--two-bus-cost); stroke-width: 3; }
+.two-bus-price-a { stroke: var(--two-bus-a); stroke-width: 3; }
+.two-bus-price-b { stroke: var(--two-bus-b); stroke-width: 4; stroke-dasharray: 7 5; }
+.two-bus-cost-dot { fill: var(--two-bus-cost); }
+.two-bus-price-a-dot { fill: var(--two-bus-a); }
+.two-bus-price-b-dot { fill: var(--two-bus-b); }
+.two-bus-cost-dot, .two-bus-price-a-dot, .two-bus-price-b-dot { stroke: white; stroke-width: 1.4; }
+.two-bus-price-open { stroke: var(--two-bus-b); fill: white; stroke-width: 2; }
+.two-bus-price-ring { stroke: var(--two-bus-b); fill: none; stroke-width: 2; }
+.two-bus-plots .two-bus-plot-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .2rem .85rem;
+  padding: 0;
+  margin: 0 0 .45rem;
+  color: #46565d;
+  font-size: .82rem;
+  list-style: none;
+}
+.two-bus-plot-key li { display: inline-flex; align-items: center; gap: .35rem; margin: 0; }
+.two-bus-plot-key i { width: .9rem; border-top: 3px solid; }
+.two-bus-plot-key .two-bus-key-limit { border-top: 2px dashed var(--two-bus-limit); }
+.two-bus-plot-key .two-bus-key-selected { border-top: 2px dotted var(--two-bus-selected); }
+.two-bus-plot-key .two-bus-key-a { border-color: var(--two-bus-a); }
+.two-bus-plot-key .two-bus-key-b { border-top: 4px dashed var(--two-bus-b); }
 @media (min-width: 641px) {
   .two-bus-inputs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (min-width: 1100px) {
   .two-bus-workspace { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); }
+  .two-bus-charts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 640px) {
   .two-bus-lab input[type="number"] { font-size: 16px; }
