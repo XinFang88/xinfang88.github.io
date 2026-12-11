@@ -354,21 +354,29 @@
   .dispatch-result-plots { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .dispatch-loading { grid-column: 1 / -1; }
 }
-@media (max-width: 640px) {
+@media (max-width: 640px), (min-width: 851px) {
   .dispatch-result-plots { gap: 1.05rem; }
   .dispatch-result-plots figcaption { font-size: 1.08rem; }
   .dispatch-result-chart { height: 240px; font-size: 1rem; }
   .dispatch-chart-na { font-size: 1em; }
   .dispatch-result-plots .dispatch-plot-key { font-size: 1rem; }
   .dispatch-plot-swatch { flex-shrink: 0; }
-  .dispatch-loading-axis { display: block; }
   .dispatch-loading-ticks { font-size: 1rem; }
+  .dispatch-result-plots .dispatch-loading-row { font-size: 1rem; }
+  .dispatch-loading-value small { font-size: 1em; }
+}
+@media (min-width: 851px) {
+  .dispatch-loading { --loading-columns: 4.3rem minmax(0, 1fr) 7.6rem; }
+  .dispatch-result-plots .dispatch-loading-row { min-height: 2.6rem; }
+  .dispatch-loading-track { height: .74rem; }
+}
+@media (max-width: 640px) {
+  .dispatch-loading-axis { display: block; }
   .dispatch-result-plots .dispatch-loading-row {
     grid-template-columns: auto minmax(0, 1fr);
     grid-template-areas: "line value" "track track";
     gap: .25rem .65rem;
     padding-block: .45rem;
-    font-size: 1rem;
   }
   .dispatch-loading-label { grid-area: line; }
   .dispatch-loading-track { grid-area: track; height: .74rem; }
@@ -381,7 +389,6 @@
     padding: 0;
     text-align: right;
   }
-  .dispatch-loading-value small { font-size: 1em; }
 }
 @media (max-width: 540px) {
   .dispatch-lab :is(input[type=number], select) { font-size: 16px; }
