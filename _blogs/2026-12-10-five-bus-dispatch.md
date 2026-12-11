@@ -54,7 +54,7 @@ In the plots, the **line limit** is the load where the cost curve bends and Bus 
 The lab starts with the **modified PJM five-bus case** from my [2019 IEEE Transactions on Power Systems paper](https://doi.org/10.1109/TPWRS.2018.2881131). Start with the default solution before changing any numbers:
 
 1. **Find the buses.** A through E are the five connection points. The sine-wave symbols mark thermal generators, the turbine symbols mark wind units, and the arrows on short connections mark loads. B, C, and D each use 450 MW. Wind supplies a fixed 300 MW at B and another 300 MW at C in the starting case.
-2. **Follow the arrows.** They show which way power is flowing. Find the E-to-D line highlighted as *At flow limit*. In **Line flows**, its flow is shown as **&minus;240 MW** because the table lists the line from D to E, opposite to the actual flow.
+2. **Follow the arrows.** The diagram shows each generator's output and the amount of power flowing on each line in MW. The line arrows show the direction. Find the **240 MW** flow from E to D, highlighted as *At flow limit*. The **Line flows** table shows **&minus;240 MW** because it lists D to E as the reference direction.
 3. **Compare the prices.** The dollar values inside the buses are LMPs, in dollars per MWh. Start with **$10 at E** and **$35 at D**. In **Generator dispatch**, see how much the generator at D produces when the network limits are included.
 
 {% include five-bus-dispatch.html %}

@@ -205,6 +205,12 @@
 .dispatch-device-lead, .dispatch-device-mark { fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; }
 .dispatch-load-head, .dispatch-device-label { fill: currentColor; }
 .dispatch-device-label { text-anchor: middle; }
+.dispatch-flow-label { color: #244856; }
+.dispatch-flow-label--limit { color: var(--dispatch-orange); }
+.dispatch-flow-label--open { color: var(--dispatch-muted); }
+.dispatch-flow-label rect { fill: #fff; stroke: currentColor; stroke-width: 1.3; }
+.dispatch-flow-label text { fill: currentColor; text-anchor: middle; }
+.dispatch-flow-lead { stroke: currentColor; stroke-width: 1.5; }
 .dispatch-lab .dispatch-key {
   display: flex;
   flex-wrap: wrap;
