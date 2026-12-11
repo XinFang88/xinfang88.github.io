@@ -1,5 +1,6 @@
 import { MAX_LINES, busName, prepareDispatch, readDispatch } from './model.mjs';
 import { drawNetwork } from './diagram.mjs';
+import { mountDispatchPlots } from './result-plots.mjs';
 
 const lab = document.querySelector('.dispatch-lab');
 const get = key => lab.querySelector(`[data-dispatch-${key}]`);
@@ -13,6 +14,7 @@ const status = lab.querySelector('.dispatch-status');
 const formatNumber = new Intl.NumberFormat('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const format = value => value == null ? '\u2014' : formatNumber.format(Math.abs(value) < 0.005 ? 0 : value);
 const dollars = value => value < 0 ? '-$' + format(-value) : '$' + format(value);
+const updatePlots = mountDispatchPlots(get('plots'), format);
 let worker, pending, answer, version = 0;
 
 const make = (tag, attributes = {}, text) => {
@@ -139,6 +141,7 @@ function renderResult(data, result) {
   }));
   drawNetwork(get('network'), data, result, format);
   results.hidden = false;
+  updatePlots(data, result);
   get('jump').hidden = false;
   get('price-key').hidden = false;
   const count = result.flow.filter(line => line.atLimit).length;

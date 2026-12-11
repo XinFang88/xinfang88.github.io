@@ -77,6 +77,29 @@
       <div><dt>Cost ignoring network</dt><dd data-dispatch-metric="ed"></dd></div>
       <div><dt>Extra cost from network</dt><dd data-dispatch-metric="premium"></dd></div>
     </dl>
+    <div class="dispatch-result-plots" role="group" aria-label="Dispatch plots" data-dispatch-plots>
+      <figure>
+        <figcaption>Generator dispatch</figcaption>
+        <div class="dispatch-result-chart" data-dispatch-plot="generators"></div>
+        <ul class="dispatch-plot-key" aria-label="Generator dispatch series">
+          <li><i class="dispatch-plot-swatch" aria-hidden="true"></i> With network</li>
+          <li><i class="dispatch-plot-swatch dispatch-plot-swatch--ed" aria-hidden="true"></i> Ignoring network (ED)</li>
+        </ul>
+      </figure>
+      <figure>
+        <figcaption>LMP by bus</figcaption>
+        <div class="dispatch-result-chart" data-dispatch-plot="lmp"></div>
+      </figure>
+      <figure class="dispatch-loading">
+        <figcaption>Line loading</figcaption>
+        <div data-dispatch-plot="loading"></div>
+        <ul class="dispatch-plot-key" aria-label="Line loading marks">
+          <li><i class="dispatch-plot-swatch" aria-hidden="true"></i> Flow magnitude (MW)</li>
+          <li><i class="dispatch-plot-swatch dispatch-plot-swatch--rating" aria-hidden="true"></i> Line limit</li>
+          <li><i class="dispatch-plot-swatch dispatch-plot-swatch--limit" aria-hidden="true"></i> At limit</li>
+        </ul>
+      </figure>
+    </div>
     <div class="dispatch-scroll" tabindex="0" role="region" aria-label="Bus prices and power balances">
       <table>
         <caption>Bus prices and power balances</caption>
