@@ -111,15 +111,27 @@ Select **D&ndash;E line outage**. The dashed line is disconnected, not simply gi
 
 The two dispatches are **linear programs**. The LMP is the **dual value** of a bus's balance equation: it measures how the optimized cost changes for a small change in that bus's load. At the point where a different constraint becomes binding, the rate of change can switch and more than one dual price may be valid. A bus with neither generation nor a connection has no price.
 
-```javascript
-const { networkLP, edLP } = prepareDispatch(caseData);
-const network = highs.solve(networkLP, { solver: 'simplex' });
-const copperPlate = highs.solve(edLP, { solver: 'simplex' });
-// The RHS of each balance row is that bus's load in MW.
-const priceAtD = network.Rows.find(row => row.Name === 'balance_4').Dual;
+### Run the full PJM case in Python
+
+The <a href="{{ '/assets/code/pjm_five_bus_dispatch.py' | relative_url }}" download>complete Python program</a> includes every load, generator bid and output bound, line reactance, and line limit. It sets up both optimizations from scratch: first the generator outputs for ED, then generator outputs, bus angles, and line flows for DC OPF. It prints the two dispatches, the line flows, and the five bus prices. No separate data file is needed.
+
+```bash
+python3 -m pip install numpy scipy
+python3 pjm_five_bus_dispatch.py
 ```
 
-The [optimization source]({{ '/assets/js/five-bus-dispatch/model.mjs' | relative_url }}) builds both models and extracts their results. **Download LP model** gives you the network model for the current solved case. Both optimizations run on your device with [HiGHS compiled to WebAssembly](https://github.com/lovasoa/highs-js/tree/v1.8.0); the lab does not send your inputs to a server.
+**Check your run:** The starting case should give an ED cost of **$8,140.00/h** and a network cost of **$10,535.14/h**. The LMPs at A through E should be **$15.83, $23.68, $26.70, $35.00, and $10.00/MWh**, respectively. Try changing Bus D from 450 to 451 MW in `LOAD_MW` to check its $35 price. The program uses [SciPy's HiGHS interface](https://docs.scipy.org/doc/scipy/reference/optimize.linprog-highs.html) to read the bus prices from the balance equations.
+
+<details markdown="1">
+<summary>Show the complete Python program</summary>
+
+```python
+{% include pjm-five-bus-dispatch.py %}
+```
+
+</details>
+
+The interactive lab still runs on your device with [HiGHS compiled to WebAssembly](https://github.com/lovasoa/highs-js/tree/v1.8.0). Its [JavaScript optimization source]({{ '/assets/js/five-bus-dispatch/model.mjs' | relative_url }}) builds the same models for your chosen inputs. In the lab, **Download LP model** gives you the network model for the current solved case.
 
 **Case notes.** Figure 2 and Table II of the [accepted manuscript](https://www.osti.gov/pages/servlets/purl/1492512#page=6) give the network, generator bids and maxima, line limits, and load and wind forecasts. The reactances and system base come from the [Li and Bo benchmark as documented in MATPOWER](https://matpower.org/docs/ref/matpower6.0/case5.html). Thermal minima are set to zero and the fixed wind output has zero modeled bid cost. The A&ndash;C tie is an added experiment. The lab uses [lossless DC optimal power flow](https://matpower.app/manual/matpower/StandardDCOPF.html) and computes ordinary LMPs, not the paper's uncertainty-adjusted prices. It does not model voltage magnitudes, reactive power, forecast errors, reserves, or generator start-up and ramping.
 
