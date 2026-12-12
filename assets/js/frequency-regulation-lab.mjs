@@ -39,13 +39,13 @@ for (const root of document.querySelectorAll('[data-fr-lab]')) {
     const timeLabel = full ? 'over 160 seconds' : 'over the first 10 seconds';
     const frequency = createPlotFrame(chart[0], {
       ...common,
-      description: `Grid frequency ${timeLabel}. Nadir in this window: ${fixed(Math.min(...selected.map(point => point.frequency)))} hertz.`,
+      description: `Grid frequency ${timeLabel}. Lowest frequency in this window: ${fixed(Math.min(...selected.map(point => point.frequency)))} hertz.`,
       yLabel: 'Frequency (Hz)', yTicks: ticks(fMin, fMax, [.025, .05, .1, .2, .5, 1, 2, 5]),
       formatY: x => x.toFixed(3).replace(/0$/, '')
     });
     const power = createPlotFrame(chart[1], {
       ...common,
-      description: `Power contributions ${timeLabel}: kinetic energy release, synchronous droop, inverter output, secondary power and frequency-sensitive load relief.`,
+      description: `Changes in power ${timeLabel}: spinning inertia, generator droop, battery response, secondary response and load relief.`,
       yLabel: 'Change in power (MW)', yTicks: ticks(pMin, pMax, [2, 5, 10, 20, 25, 50, 100])
     });
 
@@ -91,7 +91,7 @@ for (const root of document.querySelectorAll('[data-fr-lab]')) {
       set('final', hz(points.at(-1).frequency));
       const peak = Math.max(...points.map(point => point.inverter));
       find('[data-fr-cap]').textContent =
-        `IBR peak: ${Math.min(peak, grid.inverterLimit).toFixed(1)} MW of ${grid.inverterLimit} MW headroom` +
+        `Peak battery response: ${Math.min(peak, grid.inverterLimit).toFixed(1)} MW of ${grid.inverterLimit} MW available` +
         (peak >= grid.inverterLimit - .01 ? ' (at limit)' : '');
       status.hidden = true;
       results.hidden = false;

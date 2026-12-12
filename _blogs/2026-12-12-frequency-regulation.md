@@ -6,23 +6,37 @@ share: true
 collection: blogs
 permalink: /blogs/frequency-regulation/
 date: 2026-12-12
-excerpt: "Explore how spinning inertia, inverter controls, governor droop, and automatic generation control respond to the same disturbance in an interactive grid model."
+excerpt: "Why does grid frequency fall when demand rises? Start with a simple power balance, then try three kinds of frequency response in an interactive lab."
 ---
 
 {% assign frequency_asset_version = site.time | date: '%s' %}
 <link rel="stylesheet" href="{{ '/assets/css/frequency-regulation.css' | relative_url }}?v={{ frequency_asset_version }}">
 
-A grid is running at **60 Hz** when demand jumps by **50 MW**. Frequency starts to fall before any controller can deliver the full 50 MW. What slows that first drop? What stops it? And why does frequency sometimes settle below 60 Hz even after the grid has found a new balance?
+Suppose a small grid is supplying **100 megawatts (MW)** of power. Then demand jumps to **105 MW**, but the generators have not had time to increase their output. Where do the missing **5 MW** come from?
 
-[Jump to the interactive lab](#frequency-lab), or follow the three responses from the first instant to recovery.
+For a brief moment, the grid draws on energy stored in spinning generator rotors. As they give up energy, they slow down, and grid frequency falls.
 
-## Slow the drop, arrest it, restore frequency
+**Frequency** tells us how often the alternating voltage repeats. At **60 hertz (Hz)**, it repeats 60 times per second. A falling frequency is a sign that the grid needs more power. But **a steady frequency and a frequency of 60 Hz are not the same thing**: the grid can find a new balance and still be below its target.
 
-1. **Inertial response buys time.** As a synchronous generator slows down, its rotor releases stored kinetic energy. More spinning inertia means a shallower initial rate of change of frequency (**RoCoF**) for the same power imbalance. Inertia does not provide sustained power once frequency stops changing.
-2. **Primary response arrests the decline.** A turbine governor increases mechanical power as frequency falls. A suitably configured inverter can likewise raise its electrical output. **Droop** sets the size of that response: a smaller percentage means more power for the same frequency error, until the resource reaches its limit. Primary response can establish a new balance below 60 Hz because the remaining frequency error is what sustains the extra droop power.
-3. **Secondary control restores the target.** Automatic generation control (**AGC**) moves power setpoints so the grid can meet the new demand *at* 60 Hz. As frequency recovers, the droop contribution tapers off and the changed setpoint supplies the sustained increase. In an interconnected grid, AGC also accounts for scheduled power exchanges; the example here models just one area.
+[Jump to the interactive lab](#frequency-lab)
 
-A battery connected through an **inverter-based resource (IBR)** does not release rotor energy automatically. Its inverter can instead be programmed to act on an estimate of RoCoF. This **synthetic inertia** uses stored energy, takes time to respond, and shares the inverter's available capacity with its droop response. The model below is one way to implement it, not a model of every inverter.
+## Three responses to the same power shortage
+
+### 1. Inertia slows the initial drop
+
+A **synchronous generator** has a spinning rotor whose speed follows grid frequency. The stored energy in that rotor acts like a flywheel: it gives up some energy as it slows. For the same shortage, more spinning inertia means frequency starts falling more slowly. This buys time, but does not fill the power shortage indefinitely.
+
+### 2. Primary control helps stop the drop
+
+The generator's **governor** is a controller that tells the turbine to supply more power when frequency is low. Its **droop** setting determines how strongly it responds. For the same drop in frequency, **2% droop asks for more power than 5%**. Primary control can stop the decline, but if the extra power depends on frequency being low, the new balance will be below 60 Hz.
+
+### 3. Secondary control brings frequency back to 60 Hz
+
+**Automatic generation control (AGC)** is a form of secondary control. In this example, it gradually raises the generator's normal power target. That lets the generator keep supplying the extra power even as frequency returns to 60 Hz and the extra power from droop fades.
+
+### Where does the battery fit?
+
+An **inverter** is the electronic interface that connects the battery to the AC grid. That makes the battery an **inverter-based resource (IBR)**. It can be programmed to respond in two ways: **virtual inertia** asks for extra battery power when frequency is falling *fast*, and **droop** asks for extra power when frequency is *below target*. The battery power is real, but unlike the generator's spinning inertia, this response depends on measurements, controls, and available battery power.
 
 ## Frequency-regulation block diagram
 
@@ -30,40 +44,48 @@ A battery connected through an **inverter-based resource (IBR)** does not releas
   <div class="fr-schematic">
     <div class="fr-node fr-node--signal">
       <strong>Frequency measurement</strong>
-      <small>Frequency error &Delta;<i>f</i> and filtered RoCoF</small>
+      <small>How far is frequency from 60 Hz, and how fast is it changing?</small>
     </div>
-    <div class="fr-connector"><b aria-hidden="true">&darr;</b> Three parallel control paths</div>
+    <div class="fr-connector"><b aria-hidden="true">&darr;</b> Three paths respond to the measurements</div>
     <div class="fr-branches">
-      <div class="fr-stage"><strong>Synchronous governor</strong><small>Frequency error &rarr; droop and turbine lag &rarr; primary power</small></div>
-      <div class="fr-stage"><strong>Battery inverter</strong><small>Droop + synthetic inertia &rarr; power limit and inverter lag</small></div>
-      <div class="fr-stage"><strong>Secondary control</strong><small>Integrated frequency error &rarr; synchronous setpoint &rarr; turbine lag</small></div>
+      <div class="fr-stage"><strong>Generator governor</strong><small>Low frequency &rarr; more turbine power</small></div>
+      <div class="fr-stage"><strong>Battery inverter</strong><small>Low or falling frequency &rarr; more battery power, up to its limit</small></div>
+      <div class="fr-stage"><strong>Secondary control</strong><small>Frequency stays low &rarr; raise the generator's power target</small></div>
     </div>
     <div class="fr-connector"><b aria-hidden="true">&darr;</b> Add their power contributions</div>
     <div class="fr-node">
-      <strong>Net power imbalance</strong>
-      <small>Extra generation &minus; load step + relief from frequency-sensitive load</small>
+      <strong>Power balance</strong>
+      <small>Compare the power supplied with the power demanded</small>
     </div>
     <div class="fr-connector" aria-hidden="true"><b>&darr;</b></div>
     <div class="fr-node fr-node--plant">
-      <strong>Grid swing equation</strong>
-      <small>Net imbalance and physical inertia determine how fast frequency changes</small>
+      <strong>Grid frequency changes</strong>
+      <small>A shortage pulls frequency down. Spinning inertia slows that change.</small>
     </div>
-    <div class="fr-connector"><b aria-hidden="true">&uarr;</b> Grid frequency feeds back to the measurement</div>
+    <div class="fr-connector"><b aria-hidden="true">&uarr;</b> Measure the new frequency and repeat</div>
   </div>
-  <figcaption id="fr-diagram-caption">Physical inertia is part of the grid dynamics. Synthetic inertia is a separate feedback path inside the inverter.</figcaption>
+  <figcaption id="fr-diagram-caption">The spinning generator responds physically as it slows down. The three control paths adjust power in response to what they measure.</figcaption>
 </figure>
 
 <h2 id="frequency-lab">Try a 50 MW load increase</h2>
 
-The example uses a **700 MW synchronous generator** and a **300 MW battery inverter**, with **35 MW of available upward battery response**. All power traces show changes from the starting dispatch, not total output. In the default case, frequency initially falls at about **0.54 Hz/s**, reaches **59.75 Hz** around **1.25 s**, and returns close to **60 Hz** when AGC is enabled. With AGC off, it settles near **59.86 Hz**.
+This model has a **700 MW synchronous generator** and a **300 MW battery inverter**. The model limits the battery's contribution to **35 MW of extra power**.
+
+**Start with one switch.** Leave the sliders at their starting values and look at the **Frequency** plot:
+
+1. Find the circle at the lowest point, about **59.75 Hz**. Engineers call this the **nadir**. With AGC on, the line eventually climbs back near **60 Hz**.
+2. Uncheck **Secondary control (AGC)**. The low point is the same, but now the line ends near **59.86 Hz**. The system has stopped falling without getting all the way back to 60 Hz.
+3. Turn AGC back on. On the **Change in power** plot, watch **Secondary response** take over while the extra power from **Generator droop** falls. Those lines show *extra* power relative to the starting point, not the resources' total output.
+
+**Why can the grid balance below 60 Hz?** With AGC off and the default settings, the generator and battery supply about **47.4 MW** of extra power. Some equipment also draws about **2.6 MW less** at the lower frequency. Together they cover the **50 MW** increase. That drop in demand is called **load relief**.
 
 {% include frequency-regulation-lab.html %}
 
-## Three comparisons to try
+## Change one setting at a time
 
-- **Same disturbance, less spinning inertia.** Select **First 10 s** and lower physical inertia from **4 s to 2 s**. The initial decline doubles from about **0.54 to 1.07 Hz/s**, but the primary-only equilibrium stays the same. Then vary the inverter's virtual inertia. It changes the shape of the first few seconds without changing the instantaneous slope in this filtered model.
-- **Smaller droop percentage, stronger primary response.** Turn off AGC and lower both droop settings from **5% to 2%**. Look at the nadir and the equilibrium frequency separately. Next, raise the load step to **100 MW** and check the inverter peak. When it reaches its **35 MW** limit, asking for more does not deliver more power.
-- **Same primary control, with and without AGC.** Reset, select the full response, and toggle secondary control. The traces before **12 s** are identical. Later, secondary power replaces the primary contribution as frequency approaches 60 Hz. At the primary-only equilibrium, the droop devices do not have to supply all 50 MW because some demand eases when frequency is lower.
+- **How fast does frequency fall?** Select **First 10 s** and lower **Physical inertia** from **4 s to 2 s**. The initial drop nearly doubles, from about **0.54 to 1.07 Hz per second**. Engineers call that initial slope the **rate of change of frequency (RoCoF)**.
+- **How much can the battery help?** Select **Reset**, then change **Virtual inertia** from **3 s to 0 s**. The battery still provides droop, but it no longer gives an extra boost based on how fast frequency falls. The low point is deeper, even though the initial drop rate is the same in this model.
+- **Where does frequency settle?** Select **Reset**, turn off AGC, and change **Inverter droop** from **5% to 2%**. Compare **Settling frequency without AGC**. With stronger droop, the battery needs a smaller frequency drop to help cover the shortage. If the battery reaches its 35 MW limit, it cannot deliver more just because the controller asks for it.
 
 <details>
 <summary>Model equations and assumptions</summary>

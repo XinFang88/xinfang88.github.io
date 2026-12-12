@@ -31,9 +31,9 @@
   </form>
   <div class="fr-results" data-fr-results hidden>
     <dl class="fr-metrics" aria-label="Frequency metrics">
-      <div><dt>Initial RoCoF</dt><dd data-fr-metric="rocof"></dd></div>
-      <div><dt>Nadir</dt><dd data-fr-metric="nadir"></dd><dd class="fr-metric-note" data-fr-metric="nadir-time"></dd></div>
-      <div><dt>Primary-only equilibrium</dt><dd data-fr-metric="primary"></dd></div>
+      <div><dt>Initial drop rate</dt><dd data-fr-metric="rocof"></dd></div>
+      <div><dt>Lowest frequency</dt><dd data-fr-metric="nadir"></dd><dd class="fr-metric-note" data-fr-metric="nadir-time"></dd></div>
+      <div><dt>Settling frequency without AGC</dt><dd data-fr-metric="primary"></dd></div>
       <div><dt>Frequency at 160 s</dt><dd data-fr-metric="final"></dd></div>
     </dl>
     <fieldset class="fr-window" aria-label="Plot time window">
@@ -55,10 +55,10 @@
         <div class="fr-chart" data-fr-plot="power"></div>
         <figcaption>
           <ul class="fr-legend">
-            <li><i class="fr-trace--inertia" aria-hidden="true"></i> Kinetic energy release</li>
-            <li><i class="fr-trace--governor" aria-hidden="true"></i> Synchronous droop</li>
-            <li><i class="fr-trace--inverter" aria-hidden="true"></i> IBR output</li>
-            <li><i class="fr-trace--secondary" aria-hidden="true"></i> Secondary power</li>
+            <li><i class="fr-trace--inertia" aria-hidden="true"></i> Spinning inertia</li>
+            <li><i class="fr-trace--governor" aria-hidden="true"></i> Generator droop</li>
+            <li><i class="fr-trace--inverter" aria-hidden="true"></i> Battery response</li>
+            <li><i class="fr-trace--secondary" aria-hidden="true"></i> Secondary response</li>
             <li><i class="fr-trace--loadRelief" aria-hidden="true"></i> Load relief</li>
           </ul>
           <span class="fr-cap" data-fr-cap></span>
