@@ -30,6 +30,42 @@ Start at the lower right with **frequency deviation** (&Delta;<i>f</i>), the dif
   <figcaption>Physical inertia is in the grid block (<i>M</i>), while virtual inertia is in the battery controller (<i>M</i><sub>v</sub>). <i>D</i> represents load relief, and <i>s</i> in the equations is the Laplace variable. Automatic generation control (AGC) starts at 12 s when enabled. <a href="{{ '/assets/images/blog/frequency-control-blocks.svg' | relative_url }}">Open full-size diagram</a>.</figcaption>
 </figure>
 
+<section class="fr-basics" markdown="1">
+
+## Basic equations behind the curves
+
+Use **&Delta;<i>f</i> = <i>f</i> &minus; <i>f</i><sub>0</sub>**, where <i>f</i><sub>0</sub> is 60 Hz. For example, a frequency of 59.9 Hz means &Delta;<i>f</i> = &minus;0.1 Hz. All the power terms below are changes from the starting point.
+
+### 1. Inertia: power imbalance sets the slope
+
+<div class="fr-equation">
+  <div><span>d(&Delta;<i>f</i>)/d<i>t</i> = <i>P</i><sub>net</sub> / <i>M</i>,</span> <span><i>M</i> = 2<i>H</i><sub>sg</sub><i>S</i><sub>sg</sub> / <i>f</i><sub>0</sub></span></div>
+  <div><span><i>P</i><sub>net</sub> = <i>P</i><sub>gov</sub> + <i>P</i><sub>IBR</sub> + <i>P</i><sub>sec</sub></span> <span>&minus; &Delta;<i>P</i><sub>load</sub> &minus; <i>D</i>&Delta;<i>f</i></span></div>
+</div>
+
+<i>P</i><sub>net</sub> is the power left after adding the governor, inverter, and secondary responses and accounting for demand. The term &minus;<i>D</i>&Delta;<i>f</i> is load relief: it is positive when frequency falls and demand eases. <i>H</i><sub>sg</sub> is the generator's inertia constant in seconds, and <i>S</i><sub>sg</sub> is its rating on the model's active-power base.
+
+**Try the numbers.** With <i>H</i><sub>sg</sub> = 4 s and <i>S</i><sub>sg</sub> = 700 MW, <i>M</i> = 2 &times; 4 &times; 700 / 60 = **93.3 MW&middot;s/Hz**. At the first instant after a 50 MW load increase, the shortage is still 50 MW. The initial slope is &minus;50 / 93.3 &asymp; **&minus;0.54 Hz/s**, matching the lab's initial drop rate.
+
+### 2. Primary control: droop turns low frequency into a power request
+
+<div class="fr-equation">
+  <div><span>Droop request = &minus;<i>K</i>&Delta;<i>f</i>,</span> <span><i>K</i> = <i>S</i> / (<i>f</i><sub>0</sub><i>R</i>)</span></div>
+  <div>Battery virtual inertia request = &minus;<i>M</i><sub>v</sub> &times; filtered RoCoF</div>
+</div>
+
+Here <i>S</i> is the resource rating and <i>R</i> is its droop setting as a fraction (5% = 0.05). A smaller <i>R</i> gives a larger gain <i>K</i>. The battery adds the two requests before applying its power limit. Its virtual inertia gain <i>M</i><sub>v</sub> sets how strongly it responds to the measured rate of change of frequency.
+
+### 3. Secondary control: the power request grows while frequency is low
+
+<div class="fr-equation">
+  <div>d<i>P</i><sub>AGC, cmd</sub>/d<i>t</i> = &minus;<i>K</i><sub>i</sub>&Delta;<i>f</i></div>
+</div>
+
+<i>P</i><sub>AGC, cmd</sub> is the extra power AGC requests. When &Delta;<i>f</i> is negative, the request grows. At 60 Hz the rate becomes zero, but the request can stay above zero and keep covering the added load. That is why AGC can restore 60 Hz even after the droop contribution fades.
+
+</section>
+
 ## Three responses to the same power shortage
 
 ### 1. Inertia slows the initial drop
@@ -98,38 +134,6 @@ Under **Compare frequency curves**, select **Virtual inertia on vs. off** and **
 - **How fast does frequency fall?** Select **First 10 s** and lower **Physical inertia** from **4 s to 2 s**. The initial drop nearly doubles, from about **0.54 to 1.07 Hz per second**. Engineers call that initial slope the **rate of change of frequency (RoCoF)**.
 - **How much can the battery help?** Select **Reset**, then change **Virtual inertia** from **3 s to 0 s**. The battery still provides droop, but it no longer gives an extra boost based on how fast frequency falls. The low point is deeper, even though the initial drop rate is the same in this model.
 - **Where does frequency settle?** Select **Reset**, turn off AGC, and change **Inverter droop** from **5% to 2%**. Compare **Settling frequency without AGC**. With stronger droop, the battery needs a smaller frequency drop to help cover the shortage. If the battery reaches its 35 MW limit, it cannot deliver more just because the controller asks for it.
-
-## Basic equations behind the curves
-
-Use **&Delta;<i>f</i> = <i>f</i> &minus; <i>f</i><sub>0</sub>**, where <i>f</i><sub>0</sub> is 60 Hz. For example, a frequency of 59.9 Hz means &Delta;<i>f</i> = &minus;0.1 Hz. All the power terms below are changes from the starting point.
-
-### 1. Inertia: power imbalance sets the slope
-
-<div class="fr-equation">
-  <div>d(&Delta;<i>f</i>)/d<i>t</i> = <i>P</i><sub>net</sub> / <i>M</i>, &nbsp; <i>M</i> = 2<i>H</i><sub>sg</sub><i>S</i><sub>sg</sub> / <i>f</i><sub>0</sub></div>
-  <div><i>P</i><sub>net</sub> = <i>P</i><sub>gov</sub> + <i>P</i><sub>IBR</sub> + <i>P</i><sub>sec</sub> &minus; &Delta;<i>P</i><sub>load</sub> &minus; <i>D</i>&Delta;<i>f</i></div>
-</div>
-
-<i>P</i><sub>net</sub> is the power left after adding the governor, inverter, and secondary responses and accounting for demand. The term &minus;<i>D</i>&Delta;<i>f</i> is load relief: it is positive when frequency falls and demand eases. <i>H</i><sub>sg</sub> is the generator's inertia constant in seconds, and <i>S</i><sub>sg</sub> is its rating on the model's active-power base.
-
-**Try the numbers.** With <i>H</i><sub>sg</sub> = 4 s and <i>S</i><sub>sg</sub> = 700 MW, <i>M</i> = 2 &times; 4 &times; 700 / 60 = **93.3 MW&middot;s/Hz**. At the first instant after a 50 MW load increase, the shortage is still 50 MW. The initial slope is &minus;50 / 93.3 &asymp; **&minus;0.54 Hz/s**, matching the lab's initial drop rate.
-
-### 2. Primary control: droop turns low frequency into a power request
-
-<div class="fr-equation">
-  <div>Droop request = &minus;<i>K</i>&Delta;<i>f</i>, &nbsp; <i>K</i> = <i>S</i> / (<i>f</i><sub>0</sub><i>R</i>)</div>
-  <div>Battery virtual inertia request = &minus;<i>M</i><sub>v</sub> &times; filtered RoCoF</div>
-</div>
-
-Here <i>S</i> is the resource rating and <i>R</i> is its droop setting as a fraction (5% = 0.05). A smaller <i>R</i> gives a larger gain <i>K</i>. The battery adds the two requests before applying its power limit. Its virtual inertia gain <i>M</i><sub>v</sub> sets how strongly it responds to the measured rate of change of frequency.
-
-### 3. Secondary control: the power request grows while frequency is low
-
-<div class="fr-equation">
-  <div>d<i>P</i><sub>AGC, cmd</sub>/d<i>t</i> = &minus;<i>K</i><sub>i</sub>&Delta;<i>f</i></div>
-</div>
-
-<i>P</i><sub>AGC, cmd</sub> is the extra power AGC requests. When &Delta;<i>f</i> is negative, the request grows. At 60 Hz the rate becomes zero, but the request can stay above zero and keep covering the added load. That is why AGC can restore 60 Hz even after the droop contribution fades.
 
 <details>
 <summary>Model equations and assumptions</summary>

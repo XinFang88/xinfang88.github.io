@@ -46,15 +46,18 @@
 .fr-block figcaption, .fr-cap { color: var(--fr-muted); font-size: 15px; margin-top: 8px; }
 .fr-control-figure { display: block; margin: 1.25em auto; max-width: 460px; }
 .fr-control-figure img { display: block; height: auto; margin: 0 auto .6em; }
+.fr-basics { font-size: 20px; }
 .fr-equation {
   margin: .75em 0;
   padding: .5em .75em;
   border-inline-start: 3px solid #54867f;
   background: #f3f7f8;
   color: #192c34;
+  font-size: 22px;
   line-height: 1.65;
   font-variant-numeric: tabular-nums;
 }
+.fr-equation span { display: inline-block; max-width: 100%; }
 
 #frequency-lab { scroll-margin-top: 5rem; }
 .fr-lab { margin: 1.25rem 0 1.75rem; border-top: 2px solid #54867f; font-size: 18px; }
