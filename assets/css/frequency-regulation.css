@@ -186,7 +186,8 @@
 .fr-trace--compare-virtual { color: #117469; stroke-dasharray: 3 4; }
 .fr-trace--compare-spinning { color: #a05218; stroke-dasharray: 13 5 3 5; }
 .fr-trace--inertia { color: #a05218; stroke-dasharray: 7 4; }
-.fr-trace--inverterPrimary { color: #117469; }
+.fr-trace--inverterVirtualInertia { color: #9b3e47; stroke-dasharray: 3 4; }
+.fr-trace--inverterDroop { color: #117469; }
 .fr-trace--generatorSecondary { color: #774587; stroke-dasharray: 10 4; }
 .fr-trace--inverterSecondary { color: #117469; stroke-dasharray: 10 4 3 4; }
 .fr-trace--nominal, .fr-trace--loadRelief { color: #4c6068; stroke-dasharray: 3 4; }
@@ -210,7 +211,7 @@
   vertical-align: middle;
 }
 .fr-legend :is(.fr-trace--generatorSecondary, .fr-trace--inverterSecondary, .fr-trace--inertia, .fr-trace--compare-agc, .fr-trace--compare-spinning) { border-top-style: dashed; }
-.fr-legend :is(.fr-trace--nominal, .fr-trace--marker, .fr-trace--loadRelief, .fr-trace--compare-virtual) { border-top-style: dotted; }
+.fr-legend :is(.fr-trace--nominal, .fr-trace--marker, .fr-trace--loadRelief, .fr-trace--compare-virtual, .fr-trace--inverterVirtualInertia) { border-top-style: dotted; }
 .fr-cap { display: block; color: var(--fr-muted); margin-top: 8px; font-family: system-ui, sans-serif; font-size: 17px; font-weight: 650; }
 
 @media (min-width: 960px) {

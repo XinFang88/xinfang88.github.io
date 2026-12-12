@@ -10,6 +10,7 @@ const noAgc = simulateFrequency({ agc: false });
 const lowInertia = simulateFrequency({ synchronousInertia: 2 });
 const noVirtual = simulateFrequency({ inverterInertia: 0 });
 const strong = simulateFrequency({ synchronousDroop: 2, inverterDroop: 2, agc: false });
+const noBatteryDroop = simulateFrequency({ droopEnabled: false, agc: false });
 
 near(base.initialRoCoF, -50 * 60 / (2 * 4 * grid.synchronousBase));
 near(lowInertia.initialRoCoF, 2 * base.initialRoCoF);
@@ -26,6 +27,11 @@ near(last(noAgc).frequency, noAgc.primaryFrequency);
 near(last(base).frequency, grid.frequency, .001);
 near(last(base).secondary, 50, .15);
 near(last(noAgc).secondary, 0);
+assert.ok(noAgc.points.find(point => point.t >= .5).inverterVirtualInertia > 0);
+assert.ok(last(noAgc).inverterDroop > 0);
+near(last(noAgc).inverterVirtualInertia, 0);
+for (const point of noVirtual.points) near(point.inverterVirtualInertia, 0);
+for (const point of noBatteryDroop.points) near(point.inverterDroop, 0);
 near(last(base).generatorSecondary, 35, .15);
 near(last(base).inverterSecondary, 15, .15);
 const agcIndex = base.points.findIndex(({ t }) => t === grid.agcStart);
@@ -81,6 +87,7 @@ for (const synchronousInertia of [1, 9]) for (const inverterInertia of [0, 8]) {
         assert.ok(point.t > t);
         assert.ok(Math.abs(point.inverter) < grid.inverterLimit + 1e-4);
         near(point.inverter, point.inverterPrimary + point.inverterSecondary);
+        near(point.inverter, point.inverterDroop + point.inverterVirtualInertia + point.inverterSecondary);
         near(point.governor + point.inverter + point.generatorSecondary + point.inertia + point.loadRelief, load);
         t = point.t;
       }
@@ -93,4 +100,4 @@ for (const inverterShare of [0, 50, 100]) for (const agcKp of [0, 1]) for (const
   const result = simulateFrequency({ inverterShare, agcKp, agcKi, synchronousInertia: 1, inverterInertia: 8, load: 100 });
   assert.ok(result.points.every(point => Number.isFinite(point.frequency) && Math.abs(point.inverter) <= grid.inverterLimit + 1e-4));
 }
-console.log('Frequency regulation: PI terms, participation shares, power balance, headroom and frequency recovery passed.');
+console.log('Frequency regulation: PI terms, participation shares, battery power components, headroom and frequency recovery passed.');

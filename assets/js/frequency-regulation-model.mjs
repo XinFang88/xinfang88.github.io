@@ -35,13 +35,17 @@ export function simulateFrequency(settings = {}) {
 
   function dynamics(agc) {
     return (_, state) => {
-      const [df, governor, inverterPrimary, measuredSlope, integratedAce, generatorSecondary, inverterSecondary] = state;
+      const [df, governor, inverterPrimary, measuredSlope, integratedAce, generatorSecondary, inverterSecondary, inverterDroop] = state;
       const rocof = slope(state);
       const request = secondaryRequest(agc, df, integratedAce);
       const generatorRequest = (1 - betaInverter) * request;
-      const batteryPrimaryRequest = -inverterGain * df - virtualMass * measuredSlope;
+      const batteryDroopRequest = -inverterGain * df;
+      const batteryPrimaryRequest = batteryDroopRequest - virtualMass * measuredSlope;
       const batteryPrimary = clip(batteryPrimaryRequest, g.inverterLimit);
       const batteryTotal = clip(batteryPrimaryRequest + betaInverter * request, g.inverterLimit);
+      // Attribute clipped primary power proportionally without changing the combined response.
+      const primaryScale = Math.abs(batteryPrimaryRequest) > g.inverterLimit ?
+        g.inverterLimit / Math.abs(batteryPrimaryRequest) : 1;
       // Track the clipped primary part and the remaining SFR contribution through the same lag.
       return [
         rocof,
@@ -50,7 +54,8 @@ export function simulateFrequency(settings = {}) {
         (rocof - measuredSlope) / g.rocofLag,
         agc ? ace(df) : 0,
         (generatorRequest - generatorSecondary) / g.governorLag,
-        (batteryTotal - batteryPrimary - inverterSecondary) / g.inverterLag
+        (batteryTotal - batteryPrimary - inverterSecondary) / g.inverterLag,
+        (primaryScale * batteryDroopRequest - inverterDroop) / g.inverterLag
       ];
     };
   }
@@ -58,11 +63,12 @@ export function simulateFrequency(settings = {}) {
   const points = [];
   let nadir;
   function record(t, state, agc = false) {
-    const [df, governor, inverterPrimary, , integratedAce, generatorSecondary, inverterSecondary] = state;
+    const [df, governor, inverterPrimary, , integratedAce, generatorSecondary, inverterSecondary, inverterDroop] = state;
     const rocof = slope(state);
     const request = secondaryRequest(agc, df, integratedAce);
     const point = {
       t, frequency: g.frequency + df, rocof, governor, inverterPrimary,
+      inverterDroop, inverterVirtualInertia: inverterPrimary - inverterDroop,
       inverter: inverterPrimary + inverterSecondary, generatorSecondary, inverterSecondary,
       secondary: generatorSecondary + inverterSecondary,
       ace: ace(df), integratedAce, generatorRequest: (1 - betaInverter) * request, inverterRequest: betaInverter * request,
@@ -84,7 +90,7 @@ export function simulateFrequency(settings = {}) {
     return result.y;
   }
 
-  const initial = [0, 0, 0, 0, 0, 0, 0];
+  const initial = [0, 0, 0, 0, 0, 0, 0, 0];
   record(0, initial);
   if (p.agc) {
     // Restart exactly when the secondary controller is enabled.

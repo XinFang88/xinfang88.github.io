@@ -10,7 +10,7 @@ function ticks(min, max, steps) {
   return Array.from({ length: end - start + 1 }, (_, index) => (start + index) * step);
 }
 
-const powerSeries = ['inertia', 'governor', 'inverterPrimary', 'generatorSecondary', 'inverterSecondary', 'loadRelief'];
+const powerSeries = ['inertia', 'governor', 'inverterVirtualInertia', 'inverterDroop', 'generatorSecondary', 'inverterSecondary', 'loadRelief'];
 const units = {
   load: ' MW', synchronousInertia: ' s', inverterInertia: ' s',
   synchronousDroop: '%', inverterDroop: '%', agcKp: '', agcKi: ' s\u207b\u00b9'
@@ -57,7 +57,7 @@ for (const root of document.querySelectorAll('[data-fr-lab]')) {
     });
     const power = createPlotFrame(chart[1], {
       ...common,
-      description: `Changes in power ${timeLabel}: spinning inertia, generator droop, battery droop and virtual inertia, generator secondary, battery secondary and load relief.`,
+      description: `Changes in power ${timeLabel}: spinning inertia, generator droop, battery virtual inertia, battery droop, generator secondary, battery secondary and load relief.`,
       yLabel: 'Change in power (MW)', yTicks: ticks(pMin, pMax, [2, 5, 10, 20, 25, 50, 100])
     });
 
