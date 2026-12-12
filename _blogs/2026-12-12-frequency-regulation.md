@@ -71,14 +71,19 @@ Use **&Delta;<i>f</i> = <i>f</i> &minus; <i>f</i><sub>0</sub>**, where <i>f</i><
 
 **Try the numbers.** With <i>H</i><sub>sg</sub> = 4 s and <i>S</i><sub>sg</sub> = 700 MW, <i>M</i> = 2 &times; 4 &times; 700 / 60 = **93.3 MW&middot;s/Hz**. At the first instant after a 50 MW load increase, the shortage is still 50 MW. The initial slope is &minus;50 / 93.3 &asymp; **&minus;0.54 Hz/s**, matching the lab's initial drop rate.
 
+**Battery virtual inertia.** The battery's virtual inertia gain <i>M</i><sub>v</sub> sets how strongly it responds to the measured rate of change of frequency (RoCoF).
+
+<div class="fr-equation">
+  <div>Battery virtual inertia request = &minus;<i>M</i><sub>v</sub> &times; filtered RoCoF</div>
+</div>
+
 ### 2. Primary control: droop turns low frequency into a power request
 
 <div class="fr-equation">
   <div><span>Droop request = &minus;<i>K</i>&Delta;<i>f</i>,</span> <span><i>K</i> = <i>S</i> / (<i>f</i><sub>0</sub><i>R</i>)</span></div>
-  <div>Battery virtual inertia request = &minus;<i>M</i><sub>v</sub> &times; filtered RoCoF</div>
 </div>
 
-Here <i>S</i> is the resource rating and <i>R</i> is its droop setting as a fraction (5% = 0.05). A smaller <i>R</i> gives a larger gain <i>K</i>. The battery's virtual inertia gain <i>M</i><sub>v</sub> sets how strongly it responds to the measured rate of change of frequency (RoCoF).
+Here <i>S</i> is the resource rating and <i>R</i> is its droop setting as a fraction (5% = 0.05). A smaller <i>R</i> gives a larger gain <i>K</i>.
 
 ### 3. Secondary control: one PI request, two shares
 
