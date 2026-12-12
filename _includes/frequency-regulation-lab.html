@@ -1,0 +1,69 @@
+<section class="fr-lab" data-fr-lab aria-label="Interactive frequency-regulation lab">
+  <p data-fr-status role="status" hidden></p>
+  <noscript><p>JavaScript is required for the live plots. See the default case and its results above.</p></noscript>
+  <form class="fr-form" data-fr-form hidden>
+    <div class="fr-inputs">
+      <fieldset>
+        <legend>Synchronous generator</legend>
+        <label for="fr-sg-h">Physical inertia <output for="fr-sg-h" data-fr-value="synchronousInertia">4 s</output></label>
+        <input id="fr-sg-h" name="synchronousInertia" type="range" min="1" max="9" step="0.5" value="4">
+        <label for="fr-sg-r">Governor droop <output for="fr-sg-r" data-fr-value="synchronousDroop">5%</output></label>
+        <input id="fr-sg-r" name="synchronousDroop" type="range" min="2" max="12" step="0.5" value="5">
+      </fieldset>
+      <fieldset>
+        <legend>Battery inverter (IBR)</legend>
+        <label for="fr-ibr-h">Virtual inertia <output for="fr-ibr-h" data-fr-value="inverterInertia">3 s</output></label>
+        <input id="fr-ibr-h" name="inverterInertia" type="range" min="0" max="8" step="0.5" value="3">
+        <label for="fr-ibr-r">Inverter droop <output for="fr-ibr-r" data-fr-value="inverterDroop">5%</output></label>
+        <input id="fr-ibr-r" name="inverterDroop" type="range" min="2" max="12" step="0.5" value="5">
+      </fieldset>
+    </div>
+    <div class="fr-scenario">
+      <div>
+        <label for="fr-step">Load increase <output for="fr-step" data-fr-value="load">50 MW</output></label>
+        <input id="fr-step" name="load" type="range" min="10" max="100" step="5" value="50">
+      </div>
+      <div class="fr-actions">
+        <label class="fr-check"><input name="agc" type="checkbox" checked> Secondary control (AGC)</label>
+        <button class="fr-reset" type="reset">Reset</button>
+      </div>
+    </div>
+  </form>
+  <div class="fr-results" data-fr-results hidden>
+    <dl class="fr-metrics" aria-label="Frequency metrics">
+      <div><dt>Initial RoCoF</dt><dd data-fr-metric="rocof"></dd></div>
+      <div><dt>Nadir</dt><dd data-fr-metric="nadir"></dd><dd class="fr-metric-note" data-fr-metric="nadir-time"></dd></div>
+      <div><dt>Primary-only equilibrium</dt><dd data-fr-metric="primary"></dd></div>
+      <div><dt>Frequency at 160 s</dt><dd data-fr-metric="final"></dd></div>
+    </dl>
+    <fieldset class="fr-window" aria-label="Plot time window">
+      <label><input type="radio" name="fr-window" value="full" checked><span>Full response</span></label>
+      <label><input type="radio" name="fr-window" value="early"><span>First 10 s</span></label>
+    </fieldset>
+    <div class="fr-charts">
+      <figure>
+        <div class="fr-chart" data-fr-plot="frequency"></div>
+        <figcaption>
+          <ul class="fr-legend">
+            <li><i class="fr-trace--frequency" aria-hidden="true"></i> Grid frequency</li>
+            <li><i class="fr-trace--nominal" aria-hidden="true"></i> 60 Hz reference</li>
+            <li data-fr-agc-key><i class="fr-trace--marker" aria-hidden="true"></i> AGC starts at 12 s</li>
+          </ul>
+        </figcaption>
+      </figure>
+      <figure>
+        <div class="fr-chart" data-fr-plot="power"></div>
+        <figcaption>
+          <ul class="fr-legend">
+            <li><i class="fr-trace--inertia" aria-hidden="true"></i> Kinetic energy release</li>
+            <li><i class="fr-trace--governor" aria-hidden="true"></i> Synchronous droop</li>
+            <li><i class="fr-trace--inverter" aria-hidden="true"></i> IBR output</li>
+            <li><i class="fr-trace--secondary" aria-hidden="true"></i> Secondary power</li>
+            <li><i class="fr-trace--loadRelief" aria-hidden="true"></i> Load relief</li>
+          </ul>
+          <span class="fr-cap" data-fr-cap></span>
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
