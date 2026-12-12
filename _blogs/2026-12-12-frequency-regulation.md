@@ -1,5 +1,5 @@
 ---
-title: "From the First Frequency Dip to 60 Hz Again"
+title: "Anatomy of a Grid Frequency Dip: Inertia, Droop, and AGC"
 layout: single
 author_profile: false
 share: true
