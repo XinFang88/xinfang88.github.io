@@ -10,7 +10,12 @@ function ticks(min, max, steps) {
   return Array.from({ length: end - start + 1 }, (_, index) => (start + index) * step);
 }
 
-const powerSeries = ['inertia', 'governor', 'inverter', 'secondary', 'loadRelief'];
+const powerSeries = ['inertia', 'governor', 'inverterPrimary', 'generatorSecondary', 'inverterSecondary', 'loadRelief'];
+const units = {
+  load: ' MW', synchronousInertia: ' s', inverterInertia: ' s',
+  synchronousDroop: '%', inverterDroop: '%', agcKp: '', agcKi: ' s\u207b\u00b9'
+};
+const participation = percent => `${(percent / 100).toFixed(2)} (${percent}%)`;
 
 for (const root of document.querySelectorAll('[data-fr-lab]')) {
   const find = selector => root.querySelector(selector);
@@ -52,7 +57,7 @@ for (const root of document.querySelectorAll('[data-fr-lab]')) {
     });
     const power = createPlotFrame(chart[1], {
       ...common,
-      description: `Changes in power ${timeLabel}: spinning inertia, generator droop, battery response, secondary response and load relief.`,
+      description: `Changes in power ${timeLabel}: spinning inertia, generator droop, battery droop and virtual inertia, generator secondary, battery secondary and load relief.`,
       yLabel: 'Change in power (MW)', yTicks: ticks(pMin, pMax, [2, 5, 10, 20, 25, 50, 100])
     });
 
@@ -80,12 +85,15 @@ for (const root of document.querySelectorAll('[data-fr-lab]')) {
   function update() {
     const settings = { agc: form.elements.agc.checked };
     for (const input of range) {
-      const units = input.name === 'load' ? ' MW' : input.name.endsWith('Droop') ? '%' : ' s';
-      const message = input.value + units;
-      input.setAttribute('aria-valuetext', message);
-      find(`[data-fr-value="${input.name}"]`).textContent = message;
-      settings[input.name] = input.valueAsNumber;
+      const { name, valueAsNumber } = input;
+      const message = name === 'inverterShare' ? participation(valueAsNumber) :
+        (name === 'agcKp' || name === 'agcKi' ? valueAsNumber.toFixed(2) : input.value) + units[name];
+      input.setAttribute('aria-valuetext', name === 'inverterShare' ?
+        `${valueAsNumber}% inverter, ${100 - valueAsNumber}% generator` : message);
+      find(`[data-fr-value="${name}"]`).textContent = message;
+      settings[name] = valueAsNumber;
     }
+    find('[data-fr-generator-share]').textContent = participation(100 - settings.inverterShare);
     try {
       response = simulateFrequency(settings);
       currentLabel = `Current settings (AGC ${settings.agc ? 'on' : 'off'})`;
@@ -112,11 +120,15 @@ for (const root of document.querySelectorAll('[data-fr-lab]')) {
       set('nadir', hz(nadir.frequency));
       set('nadir-time', 'at ' + nadir.t.toFixed(2) + ' s');
       set('primary', hz(primaryFrequency));
-      set('final', hz(points.at(-1).frequency));
+      const final = points.at(-1);
+      set('final', hz(final.frequency));
       const peak = Math.max(...points.map(point => point.inverter));
       find('[data-fr-cap]').textContent =
         `Peak battery response: ${Math.min(peak, grid.inverterLimit).toFixed(1)} MW of ${grid.inverterLimit} MW available` +
         (peak >= grid.inverterLimit - .01 ? ' (at limit)' : '');
+      find('[data-fr-secondary-summary]').textContent = settings.agc ?
+        `Secondary power at ${grid.duration} s: generator ${final.generatorSecondary.toFixed(1)} MW; battery ${final.inverterSecondary.toFixed(1)} MW.` :
+        'Secondary control is off.';
       status.hidden = true;
       results.hidden = false;
       renderCharts();

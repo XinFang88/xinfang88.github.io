@@ -3,12 +3,13 @@ import { Outcome, Solver } from './elct751/odex-2.0.4.js';
 export const grid = Object.freeze({
   frequency: 60, synchronousBase: 700, inverterBase: 300, damping: 18,
   governorLag: 2.5, inverterLag: 0.18, rocofLag: 0.25, inverterLimit: 35,
-  agcStart: 12, agcGain: 15, duration: 160
+  agcStart: 12, frequencyBias: 5, duration: 160
 });
 
 export const defaults = Object.freeze({
   synchronousInertia: 4, inverterInertia: 3, synchronousDroop: 5,
-  inverterDroop: 5, load: 50, agc: true, droopEnabled: true
+  inverterDroop: 5, load: 50, agc: true, droopEnabled: true,
+  agcKp: 0.5, agcKi: 0.3, inverterShare: 30
 });
 
 const clip = (power, limit) => Math.max(-limit, Math.min(limit, power));
@@ -21,32 +22,50 @@ export function simulateFrequency(settings = {}) {
   const virtualMass = 2 * p.inverterInertia * g.inverterBase / g.frequency;
   const synchronousGain = p.droopEnabled ? droopGain(g.synchronousBase, p.synchronousDroop) : 0;
   const inverterGain = p.droopEnabled ? droopGain(g.inverterBase, p.inverterDroop) : 0;
-  const slope = ([df, governor, inverter, , , secondary]) =>
-    (governor + secondary + inverter - p.load - g.damping * df) / mass;
+  const betaInverter = p.inverterShare / 100;
+  if (!Number.isFinite(betaInverter) || betaInverter < 0 || betaInverter > 1 ||
+      ![p.agcKp, p.agcKi].every(value => Number.isFinite(value) && value >= 0)) {
+    throw new RangeError('Invalid secondary regulation gains or participation share.');
+  }
+  const ace = df => 10 * g.frequencyBias * df;
+  const secondaryRequest = (enabled, df, integratedAce) =>
+    enabled ? -p.agcKp * ace(df) - p.agcKi * integratedAce : 0;
+  const slope = ([df, governor, inverterPrimary, , , generatorSecondary, inverterSecondary]) =>
+    (governor + inverterPrimary + generatorSecondary + inverterSecondary - p.load - g.damping * df) / mass;
 
   function dynamics(agc) {
     return (_, state) => {
-      const [df, governor, inverter, measuredSlope, agcCommand, secondary] = state;
+      const [df, governor, inverterPrimary, measuredSlope, integratedAce, generatorSecondary, inverterSecondary] = state;
       const rocof = slope(state);
-      const inverterCommand = clip(-inverterGain * df - virtualMass * measuredSlope, g.inverterLimit);
+      const request = secondaryRequest(agc, df, integratedAce);
+      const generatorRequest = (1 - betaInverter) * request;
+      const batteryPrimaryRequest = -inverterGain * df - virtualMass * measuredSlope;
+      const batteryPrimary = clip(batteryPrimaryRequest, g.inverterLimit);
+      const batteryTotal = clip(batteryPrimaryRequest + betaInverter * request, g.inverterLimit);
+      // Track the clipped primary part and the remaining SFR contribution through the same lag.
       return [
         rocof,
         (-synchronousGain * df - governor) / g.governorLag,
-        (inverterCommand - inverter) / g.inverterLag,
+        (batteryPrimary - inverterPrimary) / g.inverterLag,
         (rocof - measuredSlope) / g.rocofLag,
-        agc ? -g.agcGain * df : 0,
-        (agcCommand - secondary) / g.governorLag
+        agc ? ace(df) : 0,
+        (generatorRequest - generatorSecondary) / g.governorLag,
+        (batteryTotal - batteryPrimary - inverterSecondary) / g.inverterLag
       ];
     };
   }
 
   const points = [];
   let nadir;
-  function record(t, state) {
-    const [df, governor, inverter, , , secondary] = state;
+  function record(t, state, agc = false) {
+    const [df, governor, inverterPrimary, , integratedAce, generatorSecondary, inverterSecondary] = state;
     const rocof = slope(state);
+    const request = secondaryRequest(agc, df, integratedAce);
     const point = {
-      t, frequency: g.frequency + df, rocof, governor, inverter, secondary,
+      t, frequency: g.frequency + df, rocof, governor, inverterPrimary,
+      inverter: inverterPrimary + inverterSecondary, generatorSecondary, inverterSecondary,
+      secondary: generatorSecondary + inverterSecondary,
+      ace: ace(df), integratedAce, generatorRequest: (1 - betaInverter) * request, inverterRequest: betaInverter * request,
       inertia: -mass * rocof, loadRelief: -g.damping * df
     };
     if (!nadir || point.frequency < nadir.frequency) nadir = point;
@@ -58,14 +77,14 @@ export function simulateFrequency(settings = {}) {
     solver.denseOutput = true;
     solver.absoluteTolerance = solver.relativeTolerance = 1e-8;
     const result = solver.solve(dynamics(agc), start, state, end, solver.grid(0.05, (t, y) => {
-      if (t > points.at(-1).t + 1e-8 && t < end - 1e-8) record(t, y);
+      if (t > points.at(-1).t + 1e-8 && t < end - 1e-8) record(t, y, agc);
     }));
     if (result.outcome !== Outcome.Converged) throw new Error('The frequency model did not converge.');
-    record(end, result.y);
+    record(end, result.y, agc);
     return result.y;
   }
 
-  const initial = [0, 0, 0, 0, 0, 0];
+  const initial = [0, 0, 0, 0, 0, 0, 0];
   record(0, initial);
   if (p.agc) {
     // Restart exactly when the secondary controller is enabled.

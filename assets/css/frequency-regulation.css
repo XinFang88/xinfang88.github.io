@@ -115,6 +115,17 @@
 .fr-actions { display: flex; align-items: center; flex-wrap: wrap; justify-content: space-between; gap: 8px 12px; }
 .fr-check { display: flex; align-items: center; gap: 8px; margin: 0; min-height: 42px; }
 .fr-check input { width: 20px; height: 20px; flex: none; accent-color: var(--fr-teal); }
+.fr-form .fr-sfr-settings { margin-top: 14px; }
+.fr-sfr-shares {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px 16px;
+  line-height: 1.35;
+}
+.fr-form .fr-sfr-shares label:not(.fr-check) { display: block; }
+.fr-sfr-shares output { display: block; margin-top: 4px; }
+.fr-sfr-gains summary { cursor: pointer; font-weight: 650; }
+.fr-sfr-gains .fr-inputs { margin-top: 8px; }
 .fr-reset, .fr-window span {
   font: inherit;
   color: var(--fr-ink);
@@ -175,8 +186,9 @@
 .fr-trace--compare-virtual { color: #117469; stroke-dasharray: 3 4; }
 .fr-trace--compare-spinning { color: #a05218; stroke-dasharray: 13 5 3 5; }
 .fr-trace--inertia { color: #a05218; stroke-dasharray: 7 4; }
-.fr-trace--inverter { color: #117469; }
-.fr-trace--secondary { color: #774587; stroke-dasharray: 10 4; }
+.fr-trace--inverterPrimary { color: #117469; }
+.fr-trace--generatorSecondary { color: #774587; stroke-dasharray: 10 4; }
+.fr-trace--inverterSecondary { color: #117469; stroke-dasharray: 10 4 3 4; }
 .fr-trace--nominal, .fr-trace--loadRelief { color: #4c6068; stroke-dasharray: 3 4; }
 .fr-trace--marker { color: #774587; stroke-dasharray: 3 4; }
 .fr-lab .fr-legend {
@@ -197,7 +209,7 @@
   border-top: 3px solid currentColor;
   vertical-align: middle;
 }
-.fr-legend :is(.fr-trace--secondary, .fr-trace--inertia, .fr-trace--compare-agc, .fr-trace--compare-spinning) { border-top-style: dashed; }
+.fr-legend :is(.fr-trace--generatorSecondary, .fr-trace--inverterSecondary, .fr-trace--inertia, .fr-trace--compare-agc, .fr-trace--compare-spinning) { border-top-style: dashed; }
 .fr-legend :is(.fr-trace--nominal, .fr-trace--marker, .fr-trace--loadRelief, .fr-trace--compare-virtual) { border-top-style: dotted; }
 .fr-cap { display: block; color: var(--fr-muted); margin-top: 8px; font-family: system-ui, sans-serif; font-size: 17px; font-weight: 650; }
 
@@ -213,4 +225,7 @@
 @media (max-width: 600px) {
   .fr-inputs, .fr-scenario { grid-template-columns: minmax(0, 1fr); }
   .fr-chart { height: 280px; }
+}
+@media (max-width: 420px) {
+  .fr-sfr-shares { grid-template-columns: minmax(0, 1fr); }
 }

@@ -1,12 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="360" height="764" viewBox="0 0 360 764" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="798" viewBox="0 0 360 798" role="img" aria-labelledby="title desc">
   <title id="title">Frequency-regulation control block diagram</title>
-  <desc id="desc">The frequency deviation feeds generator droop, secondary integral control, battery droop, and filtered battery virtual inertia. The battery commands add before the power limit and inverter lag. The three delivered power responses add at the power balance, and the load step is subtracted. Grid inertia and load damping determine the resulting frequency deviation, which feeds back to the controllers.</desc>
+  <desc id="desc">Frequency deviation drives the shared secondary PI controller, generator droop, battery droop, and filtered virtual inertia. The PI request is split between the generator and battery. Each resource adds its secondary and primary requests before applying the power lag; the battery also limits its total command. Generator and battery power minus the load increase drive grid frequency, which feeds back to the controllers.</desc>
   <defs>
     <marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="userSpaceOnUse">
       <path d="M0 0L7 3.5 0 7Z" fill="#3b515a"/>
     </marker>
     <marker id="feedback-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="userSpaceOnUse">
       <path d="M0 0L7 3.5 0 7Z" fill="#126b60"/>
+    </marker>
+    <marker id="secondary-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0L7 3.5 0 7Z" fill="#774587"/>
     </marker>
   </defs>
   <style>
@@ -19,74 +22,87 @@
     .directed { marker-end: url(#arrow); }
     .feedback { stroke: #126b60; stroke-dasharray: 5 4; }
     .tap { stroke: #126b60; marker-end: url(#feedback-arrow); }
+    .sfr { stroke: #774587; }
+    .sfr-end { marker-end: url(#secondary-arrow); }
+    .sfr-text { fill: #774587; }
   </style>
 
-  <rect x="1" y="1" width="358" height="762" rx="6" fill="#f5f8fa" stroke="#c5d5da"/>
+  <rect x="1" y="1" width="358" height="796" rx="6" fill="#f5f8fa" stroke="#c5d5da"/>
 
-  <!-- Feedback taps: all four control signals use the same measured frequency. -->
-  <path class="wire feedback" d="M187 724H17V74"/>
-  <path class="wire tap" d="M17 74H43"/>
-  <path class="wire tap" d="M17 161H43"/>
+  <path class="wire feedback" d="M187 759H17V67"/>
+  <path class="wire tap" d="M17 67H43"/>
   <g fill="#126b60">
-    <circle cx="17" cy="161" r="2.5"/>
-    <circle cx="17" cy="284" r="2.5"/>
-    <circle cx="17" cy="356" r="2.5"/>
+    <circle cx="17" cy="204" r="2.5"/>
+    <circle cx="17" cy="380" r="2.5"/>
+    <circle cx="17" cy="442" r="2.5"/>
   </g>
-  <text class="signal feedback-text" x="17" y="62">&#916;f</text>
+  <text class="signal feedback-text" x="17" y="54">&#916;f</text>
 
-  <!-- Synchronous generator's two separately plotted power contributions. -->
-  <rect class="box" x="43" y="44" width="238" height="60" fill="#eaf2fa" stroke="#46779d"/>
-  <text class="name" x="162" y="68">Synchronous governor</text>
-  <text x="162" y="91">&#8722;K<tspan baseline-shift="sub" font-size="11">sg</tspan> / (1 + 2.5s)</text>
-  <path class="wire directed" d="M281 74H345V500H226V540"/>
-  <text class="signal" x="314" y="63">P<tspan baseline-shift="sub" font-size="11">gov</tspan></text>
+  <rect class="box" x="43" y="30" width="263" height="75" fill="#f2edf6" stroke="#875c94"/>
+  <text class="name" x="174" y="54">Secondary PI controller</text>
+  <text x="174" y="76">ACE = 10B &#916;f</text>
+  <text x="174" y="96">u = &#8722;(K<tspan baseline-shift="sub" font-size="11">p</tspan> + K<tspan baseline-shift="sub" font-size="11">i</tspan>/s) ACE</text>
+  <text class="signal sfr-text" x="322" y="55">u</text>
+  <path class="wire sfr" d="M306 67H338V411"/>
 
-  <rect class="box" x="43" y="131" width="238" height="61" fill="#f2edf6" stroke="#875c94"/>
-  <text class="name" x="162" y="155">Secondary control (AGC)</text>
-  <text x="162" y="178">&#8722;K<tspan baseline-shift="sub" font-size="11">i</tspan> / [s(1 + 2.5s)]</text>
-  <path class="wire directed" d="M281 161H327V480H187V540"/>
-  <text class="signal" x="303" y="150">P<tspan baseline-shift="sub" font-size="11">sec</tspan></text>
+  <rect x="34" y="126" width="271" height="170" rx="6" fill="#eaf2fa" stroke="#46779d"/>
+  <text class="name" x="170" y="154">Synchronous generator</text>
+  <rect class="box" x="43" y="179" width="137" height="50" fill="#fff" stroke="#46779d"/>
+  <text class="name" x="111.5" y="200">Governor droop</text>
+  <text x="111.5" y="220">&#8722;K<tspan baseline-shift="sub" font-size="11">sg</tspan></text>
+  <path class="wire tap" d="M17 204H43"/>
+  <path class="wire directed" d="M180 204H198"/>
+  <path class="wire sfr sfr-end" d="M338 204H232"/>
+  <circle cx="338" cy="204" r="2.5" fill="#774587"/>
+  <text class="signal sfr-text" x="274" y="191">&#946;<tspan baseline-shift="sub" font-size="11">sg</tspan> u</text>
+  <circle cx="215" cy="204" r="17" fill="#fff" stroke="#3b515a" stroke-width="1.4"/>
+  <text class="name" x="215" y="210">&#931;</text>
+  <path class="wire directed" d="M215 221V239"/>
+  <rect class="box" x="43" y="239" width="239" height="49" fill="#fff" stroke="#46779d"/>
+  <text class="name" x="162" y="260">Generator power lag</text>
+  <text x="162" y="279">1 / (1 + 2.5s)</text>
+  <path class="wire directed" d="M282 263H320V570H217V583"/>
+  <text class="signal" x="303" y="252">P<tspan baseline-shift="sub" font-size="11">sg</tspan></text>
 
-  <!-- IBR: the two commands add before saturation and actuation. -->
-  <rect x="34" y="216" width="264" height="242" rx="6" fill="#e7f3ef" stroke="#5f9b8f"/>
-  <text class="name" x="166" y="241">Battery inverter (IBR)</text>
-  <rect class="box" x="43" y="257" width="145" height="54" fill="#fff" stroke="#7da79e"/>
-  <text class="name" x="115.5" y="279">Battery droop</text>
-  <text x="115.5" y="301">&#8722;K<tspan baseline-shift="sub" font-size="11">ibr</tspan></text>
-  <rect class="box" x="43" y="329" width="145" height="55" fill="#fff" stroke="#7da79e"/>
-  <text class="name" x="115.5" y="351">Virtual inertia</text>
-  <text x="115.5" y="374">&#8722;M<tspan baseline-shift="sub" font-size="11">v</tspan>s / (1 + 0.25s)</text>
-  <path class="wire tap" d="M17 284H43"/>
-  <path class="wire tap" d="M17 356H43"/>
-  <path class="wire directed" d="M188 284H221V303"/>
-  <path class="wire directed" d="M188 356H221V337"/>
-  <circle cx="221" cy="320" r="17" fill="#fff" stroke="#3b515a" stroke-width="1.4"/>
-  <text class="name" x="221" y="326">&#931;</text>
-  <path class="wire directed" d="M238 320H264V400"/>
-  <rect class="box" x="43" y="400" width="238" height="51" fill="#fff" stroke="#7da79e"/>
-  <text class="name" x="162" y="421">Power limit and inverter lag</text>
-  <text x="162" y="442">&#177;35 MW &#8594; 1/(1 + 0.18s)</text>
-  <path class="wire directed" d="M281 426H309V461H148V540"/>
-  <text class="signal" x="126" y="490">P<tspan baseline-shift="sub" font-size="11">IBR</tspan></text>
+  <rect x="34" y="318" width="271" height="207" rx="6" fill="#e7f3ef" stroke="#5f9b8f"/>
+  <text class="name" x="170" y="344">Battery inverter (IBR)</text>
+  <rect class="box" x="43" y="355" width="145" height="50" fill="#fff" stroke="#7da79e"/>
+  <text class="name" x="115.5" y="375">Battery droop</text>
+  <text x="115.5" y="395">&#8722;K<tspan baseline-shift="sub" font-size="11">ibr</tspan></text>
+  <rect class="box" x="43" y="417" width="145" height="50" fill="#fff" stroke="#7da79e"/>
+  <text class="name" x="115.5" y="437">Virtual inertia</text>
+  <text x="115.5" y="458">&#8722;M<tspan baseline-shift="sub" font-size="11">v</tspan>s / (1 + 0.25s)</text>
+  <path class="wire tap" d="M17 380H43"/>
+  <path class="wire tap" d="M17 442H43"/>
+  <path class="wire directed" d="M188 380H224V394"/>
+  <path class="wire directed" d="M188 442H224V428"/>
+  <path class="wire sfr sfr-end" d="M338 411H325Q320 400 315 411H241"/>
+  <text class="signal sfr-text" x="275" y="398">&#946;<tspan baseline-shift="sub" font-size="11">ibr</tspan> u</text>
+  <circle cx="224" cy="411" r="17" fill="#fff" stroke="#3b515a" stroke-width="1.4"/>
+  <text class="name" x="224" y="417">&#931;</text>
+  <path class="wire directed" d="M207 411H200V475"/>
+  <rect class="box" x="43" y="475" width="239" height="43" fill="#fff" stroke="#7da79e"/>
+  <text class="name" x="162" y="494">Power limit and inverter lag</text>
+  <text x="162" y="512">&#177;35 MW &#8594; 1/(1 + 0.18s)</text>
+  <path class="wire directed" d="M282 499H308V546H157V583"/>
+  <text class="signal" x="132" y="564">P<tspan baseline-shift="sub" font-size="11">IBR</tspan></text>
 
-  <!-- Delivered powers enter positively; the external load step is subtracted. -->
-  <text class="signal" x="57" y="552">Load</text>
-  <text class="signal" x="57" y="570">increase</text>
-  <path class="wire directed" d="M40 581H95"/>
-  <rect class="box" x="95" y="540" width="184" height="63" fill="#fff" stroke="#839ea8"/>
+  <text class="signal" x="57" y="594">Load</text>
+  <text class="signal" x="57" y="612">increase</text>
+  <path class="wire directed" d="M40 624H95"/>
+  <rect class="box" x="95" y="583" width="184" height="61" fill="#fff" stroke="#839ea8"/>
   <g class="signal">
-    <text x="148" y="557">+</text>
-    <text x="187" y="557">+</text>
-    <text x="226" y="557">+</text>
-    <text x="107" y="586">&#8722;</text>
+    <text x="157" y="600">+</text>
+    <text x="217" y="600">+</text>
+    <text x="107" y="629">&#8722;</text>
   </g>
-  <text class="name" x="187" y="583">&#931; Power balance</text>
-  <path class="wire directed" d="M187 603V622"/>
-  <rect class="box" x="95" y="622" width="184" height="63" fill="#e9eef2" stroke="#607c8a"/>
-  <text class="name" x="187" y="648">Grid dynamics</text>
-  <text x="187" y="672">1 / (Ms + D)</text>
-  <path class="wire directed" d="M187 685V724H337"/>
-  <circle cx="187" cy="724" r="3" fill="#126b60"/>
-  <text class="signal" x="265" y="714">&#916;f = f &#8722; 60 Hz</text>
-  <text class="signal feedback-text" x="102" y="747">Frequency feedback</text>
+  <text class="name" x="187" y="625">&#931; Power balance</text>
+  <path class="wire directed" d="M187 644V665"/>
+  <rect class="box" x="95" y="665" width="184" height="59" fill="#e9eef2" stroke="#607c8a"/>
+  <text class="name" x="187" y="689">Grid dynamics</text>
+  <text x="187" y="711">1 / (Ms + D)</text>
+  <path class="wire directed" d="M187 724V759H337"/>
+  <circle cx="187" cy="759" r="3" fill="#126b60"/>
+  <text class="signal" x="265" y="749">&#916;f = f &#8722; 60 Hz</text>
+  <text class="signal feedback-text" x="102" y="782">Frequency feedback</text>
 </svg>

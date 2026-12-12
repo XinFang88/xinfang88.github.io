@@ -28,6 +28,27 @@
         <button class="fr-reset" type="reset">Reset</button>
       </div>
     </div>
+    <fieldset class="fr-sfr-settings">
+      <legend>Secondary regulation (PI)</legend>
+      <div class="fr-sfr-shares">
+        <label for="fr-ibr-share">IBR participation (&beta;<sub>IBR</sub>) <output for="fr-ibr-share" data-fr-value="inverterShare">0.30 (30%)</output></label>
+        <div>Synchronous generator participation (&beta;<sub>sg</sub>) <output for="fr-ibr-share" data-fr-generator-share>0.70 (70%)</output></div>
+      </div>
+      <input id="fr-ibr-share" name="inverterShare" aria-label="IBR share of secondary regulation" type="range" min="0" max="100" step="1" value="30">
+      <details class="fr-sfr-gains">
+        <summary>PI controller gains</summary>
+        <div class="fr-inputs">
+          <div>
+            <label for="fr-agc-kp"><span>Proportional gain (<i>K</i><sub>p</sub>)</span> <output for="fr-agc-kp" data-fr-value="agcKp">0.50</output></label>
+            <input id="fr-agc-kp" name="agcKp" type="range" min="0" max="1" step="0.05" value="0.5">
+          </div>
+          <div>
+            <label for="fr-agc-ki"><span>Integral gain (<i>K</i><sub>i</sub>)</span> <output for="fr-agc-ki" data-fr-value="agcKi">0.30 s<sup>&minus;1</sup></output></label>
+            <input id="fr-agc-ki" name="agcKi" type="range" min="0" max="0.6" step="0.05" value="0.3">
+          </div>
+        </div>
+      </details>
+    </fieldset>
   </form>
   <div class="fr-results" data-fr-results hidden>
     <dl class="fr-metrics" aria-label="Frequency metrics">
@@ -66,11 +87,13 @@
           <ul class="fr-legend">
             <li><i class="fr-trace--inertia" aria-hidden="true"></i> Spinning inertia</li>
             <li><i class="fr-trace--governor" aria-hidden="true"></i> Generator droop</li>
-            <li><i class="fr-trace--inverter" aria-hidden="true"></i> Battery response</li>
-            <li><i class="fr-trace--secondary" aria-hidden="true"></i> Secondary response</li>
+            <li><i class="fr-trace--inverterPrimary" aria-hidden="true"></i> Battery droop and virtual inertia</li>
+            <li><i class="fr-trace--generatorSecondary" aria-hidden="true"></i> Generator secondary</li>
+            <li><i class="fr-trace--inverterSecondary" aria-hidden="true"></i> Battery secondary</li>
             <li><i class="fr-trace--loadRelief" aria-hidden="true"></i> Load relief</li>
           </ul>
           <span class="fr-cap" data-fr-cap></span>
+          <span class="fr-cap" data-fr-secondary-summary></span>
         </figcaption>
       </figure>
     </div>

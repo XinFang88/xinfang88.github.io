@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { grid, simulateFrequency } from '../assets/js/frequency-regulation-model.mjs';
+import { defaults, grid, simulateFrequency } from '../assets/js/frequency-regulation-model.mjs';
 
 const near = (actual, expected, tolerance = 1e-5) =>
   assert.ok(Math.abs(actual - expected) <= tolerance, `${actual} differs from ${expected}`);
@@ -26,9 +26,35 @@ near(last(noAgc).frequency, noAgc.primaryFrequency);
 near(last(base).frequency, grid.frequency, .001);
 near(last(base).secondary, 50, .15);
 near(last(noAgc).secondary, 0);
+near(last(base).generatorSecondary, 35, .15);
+near(last(base).inverterSecondary, 15, .15);
 const agcIndex = base.points.findIndex(({ t }) => t === grid.agcStart);
 for (const point of base.points.slice(0, agcIndex + 1)) near(point.secondary, 0);
 near(base.points[agcIndex].frequency, noAgc.points[agcIndex].frequency);
+
+for (const point of base.points.slice(agcIndex + 1)) {
+  const command = -defaults.agcKp * point.ace - defaults.agcKi * point.integratedAce;
+  near(point.generatorRequest, .7 * command);
+  near(point.inverterRequest, .3 * command);
+}
+const proportionalOnly = simulateFrequency({ agcKi: 0 });
+near(last(proportionalOnly).frequency,
+  grid.frequency - 50 / (grid.damping + (grid.synchronousBase + grid.inverterBase) / (60 * .05) +
+    10 * grid.frequencyBias * defaults.agcKp));
+const integralOnly = simulateFrequency({ agcKp: 0 });
+assert.ok(base.points[agcIndex + 1].generatorRequest > integralOnly.points[agcIndex + 1].generatorRequest);
+
+const generatorOnly = simulateFrequency({ inverterShare: 0 });
+near(last(generatorOnly).inverterSecondary, 0);
+near(last(generatorOnly).generatorSecondary, 50, .15);
+const inverterOnly = simulateFrequency({ inverterShare: 100 });
+near(last(inverterOnly).generatorSecondary, 0);
+near(last(inverterOnly).inverter, grid.inverterLimit);
+assert.ok(last(inverterOnly).inverterRequest > grid.inverterLimit);
+assert.ok(last(inverterOnly).frequency < grid.frequency - .05);
+const smallerStep = simulateFrequency({ inverterShare: 100, load: 20 });
+near(last(smallerStep).frequency, grid.frequency, .001);
+near(last(smallerStep).inverterSecondary, 20, .1);
 
 const capped = simulateFrequency({ load: 100, synchronousDroop: 12, inverterDroop: 2, agc: false });
 near(last(capped).inverter, grid.inverterLimit);
@@ -54,7 +80,8 @@ for (const synchronousInertia of [1, 9]) for (const inverterInertia of [0, 8]) {
       for (const point of result.points) {
         assert.ok(point.t > t);
         assert.ok(Math.abs(point.inverter) < grid.inverterLimit + 1e-4);
-        near(point.governor + point.inverter + point.secondary + point.inertia + point.loadRelief, load);
+        near(point.inverter, point.inverterPrimary + point.inverterSecondary);
+        near(point.governor + point.inverter + point.generatorSecondary + point.inertia + point.loadRelief, load);
         t = point.t;
       }
       if (!agc) near(last(result).frequency, result.primaryFrequency);
@@ -62,4 +89,8 @@ for (const synchronousInertia of [1, 9]) for (const inverterInertia of [0, 8]) {
     }
   }
 }
-console.log('Frequency regulation: initial RoCoF, nadir, primary equilibrium, AGC transition, power balance and headroom passed.');
+for (const inverterShare of [0, 50, 100]) for (const agcKp of [0, 1]) for (const agcKi of [0, .6]) {
+  const result = simulateFrequency({ inverterShare, agcKp, agcKi, synchronousInertia: 1, inverterInertia: 8, load: 100 });
+  assert.ok(result.points.every(point => Number.isFinite(point.frequency) && Math.abs(point.inverter) <= grid.inverterLimit + 1e-4));
+}
+console.log('Frequency regulation: PI terms, participation shares, power balance, headroom and frequency recovery passed.');
