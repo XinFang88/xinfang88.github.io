@@ -234,8 +234,14 @@
   .fr-balance-values span:first-child { grid-column: 2; }
 }
 @media (max-width: 600px) {
+  .fr-article, .fr-basics, .fr-form legend, .fr-sfr-shares { font-size: 21px; }
+  .fr-equation, .fr-sfr-shares output { font-size: 23px; }
+  .fr-article .fr-stage-line li, .fr-control-figure figcaption,
+  .fr-lab, .fr-lab .fr-legend { font-size: 19px; }
+  .fr-jumps, .fr-research-figure figcaption, .fr-metrics dt, .fr-cap { font-size: 18px; }
+  .fr-metrics dd { font-size: 24px; }
   .fr-inputs, .fr-scenario { grid-template-columns: minmax(0, 1fr); }
-  .fr-chart { height: 280px; }
+  .fr-chart { --plot-title-gap: 21px; height: 310px; font-size: 22px; }
 }
 @media (max-width: 420px) {
   .fr-sfr-shares { grid-template-columns: minmax(0, 1fr); }
