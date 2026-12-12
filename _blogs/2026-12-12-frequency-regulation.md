@@ -20,6 +20,16 @@ For a brief moment, the grid draws on energy stored in spinning generator rotors
 
 [Jump to the interactive lab](#frequency-lab)
 
+## Control blocks used in the simulator
+
+Start at the lower right with **frequency deviation** (&Delta;<i>f</i>), the difference between the measured frequency and 60 Hz. Follow the dashed line back to the controllers. The generator uses droop and secondary control; the battery adds its droop and virtual inertia commands, then limits its power. The **&Sigma; power balance** block adds the delivered power and subtracts the extra demand.
+
+<figure class="fr-control-figure">
+  <img src="{{ '/assets/images/blog/frequency-control-blocks.svg' | relative_url }}" width="360" height="764"
+    alt="Control block diagram: frequency feeds the generator governor, AGC, and the battery's droop and virtual inertia. Their delivered power minus the load increase drives the grid's frequency response.">
+  <figcaption>Physical inertia is in the grid block (<i>M</i>), while virtual inertia is in the battery controller (<i>M</i><sub>v</sub>). <i>D</i> represents load relief, and <i>s</i> in the equations is the Laplace variable. Automatic generation control (AGC) starts at 12 s when enabled. <a href="{{ '/assets/images/blog/frequency-control-blocks.svg' | relative_url }}">Open full-size diagram</a>.</figcaption>
+</figure>
+
 ## Three responses to the same power shortage
 
 ### 1. Inertia slows the initial drop
@@ -88,16 +98,6 @@ Under **Compare frequency curves**, select **Virtual inertia on vs. off** and **
 - **How fast does frequency fall?** Select **First 10 s** and lower **Physical inertia** from **4 s to 2 s**. The initial drop nearly doubles, from about **0.54 to 1.07 Hz per second**. Engineers call that initial slope the **rate of change of frequency (RoCoF)**.
 - **How much can the battery help?** Select **Reset**, then change **Virtual inertia** from **3 s to 0 s**. The battery still provides droop, but it no longer gives an extra boost based on how fast frequency falls. The low point is deeper, even though the initial drop rate is the same in this model.
 - **Where does frequency settle?** Select **Reset**, turn off AGC, and change **Inverter droop** from **5% to 2%**. Compare **Settling frequency without AGC**. With stronger droop, the battery needs a smaller frequency drop to help cover the shortage. If the battery reaches its 35 MW limit, it cannot deliver more just because the controller asks for it.
-
-## Control blocks used in the simulator
-
-Start at the lower right with **frequency deviation** (&Delta;<i>f</i>), the difference between the measured frequency and 60 Hz. Follow the dashed line back to the controllers. The generator uses droop and secondary control; the battery adds its droop and virtual inertia commands, then limits its power. The **&Sigma; power balance** block adds the delivered power and subtracts the extra demand.
-
-<figure class="fr-control-figure">
-  <img src="{{ '/assets/images/blog/frequency-control-blocks.svg' | relative_url }}" width="360" height="764"
-    alt="Control block diagram: frequency feeds the generator governor, AGC, and the battery's droop and virtual inertia. Their delivered power minus the load increase drives the grid's frequency response.">
-  <figcaption>Physical inertia is in the grid block (<i>M</i>), while virtual inertia is in the battery controller (<i>M</i><sub>v</sub>). <i>D</i> represents load relief, and <i>s</i> in the equations is the Laplace variable. The AGC path starts at 12 s when enabled. <a href="{{ '/assets/images/blog/frequency-control-blocks.svg' | relative_url }}">Open full-size diagram</a>.</figcaption>
-</figure>
 
 <details>
 <summary>Model equations and assumptions</summary>
