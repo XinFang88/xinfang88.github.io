@@ -20,7 +20,7 @@ When generation and demand are in balance, frequency holds steady. If a generato
 
 Think of the grid as **one large synchronous machine**. Its frequency is tied to the speed of its rotor. When the mechanical power driving the rotor exceeds the electrical load and losses, the rotor speeds up. When that input falls short, the rotor gives up some of its stored energy, slows down, and frequency falls.
 
-In this blog, we will discuss how the system frequency responds to the power imbalance between generation and demand. The interactive example uses a **50 megawatt (MW)** load increase to show how **inertia** slows the initial drop, **primary control** helps stop it, and **secondary control** brings frequency back to its target.
+In this blog, we will discuss how the system frequency responds to the power imbalance between generation and demand. The interactive example uses a **50 megawatt (MW)** load increase to show how **inertia** slows the initial drop, **primary control** helps stop it, and **secondary control** brings frequency back to its target. It also demonstrates how virtual inertia and droop from inverter-based resources (IBRs) affect frequency response.
 
 <nav class="fr-jumps" aria-label="In this article">
   <a href="#control-blocks-used-in-the-simulator">Control diagram</a>
