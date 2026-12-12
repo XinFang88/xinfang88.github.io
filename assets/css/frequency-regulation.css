@@ -213,6 +213,17 @@
 .fr-legend :is(.fr-trace--nominal, .fr-trace--marker, .fr-trace--loadRelief, .fr-trace--compare-virtual) { border-top-style: dotted; }
 .fr-cap { display: block; color: var(--fr-muted); margin-top: 8px; font-family: system-ui, sans-serif; font-size: 17px; font-weight: 650; }
 
+@media (min-width: 960px) {
+  .fr-article, .fr-basics, .fr-guide-title { font-size: 22px; }
+  .fr-article .fr-stage-line li, .fr-control-figure figcaption, .fr-lab { font-size: 20px; }
+  .fr-jumps, .fr-research-figure figcaption, .fr-balance-values,
+  .fr-metrics dt, .fr-lab .fr-legend, .fr-cap { font-size: 19px; }
+  .fr-equation, .fr-balance-values b { font-size: 24px; }
+  .fr-form legend { font-size: 21px; }
+  .fr-metrics dd { font-size: 25px; }
+  .fr-metrics .fr-metric-note { font-size: 18px; }
+  .fr-chart { --plot-title-gap: 21px; height: 350px; font-size: 22px; }
+}
 @media (max-width: 840px) {
   .fr-charts { grid-template-columns: minmax(0, 1fr); }
   .fr-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
