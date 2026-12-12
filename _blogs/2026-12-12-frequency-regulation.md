@@ -33,7 +33,7 @@ In this blog, we will discuss how the system frequency responds to the power imb
 
 <ol class="fr-stage-line" role="list">
   <li><span class="fr-stage-number" aria-hidden="true">01</span><strong>Slow the drop</strong><span><strong>Spinning inertia</strong> draws on stored rotor energy. <strong>Virtual inertia</strong> adds battery power when the inverter detects falling frequency.</span></li>
-  <li><span class="fr-stage-number" aria-hidden="true">02</span><strong>Stop the drop</strong><span>Primary control adds power when frequency is low. This rule is called droop.</span></li>
+  <li><span class="fr-stage-number" aria-hidden="true">02</span><strong>Stop the drop</strong><span><strong>Synchronous generator governor droop</strong> and <strong>IBR droop</strong> both add power when frequency falls below target. This is primary frequency response.</span></li>
   <li><span class="fr-stage-number" aria-hidden="true">03</span><strong>Restore 60 Hz</strong><span>Automatic generation control (AGC) raises power targets to remove the remaining frequency error.</span></li>
 </ol>
 
