@@ -34,6 +34,16 @@ const capped = simulateFrequency({ load: 100, synchronousDroop: 12, inverterDroo
 near(last(capped).inverter, grid.inverterLimit);
 near(last(capped).frequency, capped.primaryFrequency);
 
+const spinning = simulateFrequency({ droopEnabled: false, inverterInertia: 0, agc: false });
+const mass = 2 * 4 * grid.synchronousBase / grid.frequency;
+near(spinning.initialRoCoF, base.initialRoCoF);
+for (const point of spinning.points) {
+  near(point.governor, 0);
+  near(point.inverter, 0);
+  near(point.secondary, 0);
+  near(point.frequency, grid.frequency - 50 / grid.damping * (1 - Math.exp(-grid.damping * point.t / mass)));
+}
+
 for (const synchronousInertia of [1, 9]) for (const inverterInertia of [0, 8]) {
   for (const synchronousDroop of [2, 12]) for (const inverterDroop of [2, 12]) {
     for (const load of [10, 100]) for (const agc of [true, false]) {

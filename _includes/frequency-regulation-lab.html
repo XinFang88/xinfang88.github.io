@@ -40,12 +40,21 @@
       <label><input type="radio" name="fr-window" value="full" checked><span>Full response</span></label>
       <label><input type="radio" name="fr-window" value="early"><span>First 10 s</span></label>
     </fieldset>
+    <fieldset class="fr-comparisons">
+      <legend>Compare frequency curves</legend>
+      <label class="fr-check"><input type="checkbox" value="agc" data-fr-compare checked> AGC on vs. off</label>
+      <label class="fr-check"><input type="checkbox" value="virtual" data-fr-compare> Virtual inertia on vs. off</label>
+      <label class="fr-check"><input type="checkbox" value="spinning" data-fr-compare> Spinning inertia only</label>
+    </fieldset>
     <div class="fr-charts">
       <figure>
         <div class="fr-chart" data-fr-plot="frequency"></div>
         <figcaption>
           <ul class="fr-legend">
-            <li><i class="fr-trace--frequency" aria-hidden="true"></i> Grid frequency</li>
+            <li><i class="fr-trace--frequency" aria-hidden="true"></i> <span data-fr-current-key>Current settings</span></li>
+            <li data-fr-compare-key="agc" hidden><i class="fr-trace--compare-agc" aria-hidden="true"></i> <span></span></li>
+            <li data-fr-compare-key="virtual" hidden><i class="fr-trace--compare-virtual" aria-hidden="true"></i> <span></span></li>
+            <li data-fr-compare-key="spinning" hidden><i class="fr-trace--compare-spinning" aria-hidden="true"></i> <span></span></li>
             <li><i class="fr-trace--nominal" aria-hidden="true"></i> 60 Hz reference</li>
             <li data-fr-agc-key><i class="fr-trace--marker" aria-hidden="true"></i> AGC starts at 12 s</li>
           </ul>

@@ -1,7 +1,7 @@
 import { createPlotFrame } from './elct751/plot-frame.js';
 
 const version = new URL(import.meta.url).search;
-const { grid, simulateFrequency } = await import('./frequency-regulation-model.mjs' + version);
+const { defaults, grid, simulateFrequency } = await import('./frequency-regulation-model.mjs' + version);
 
 function ticks(min, max, steps) {
   const step = steps.find(size => size >= (max - min) / 4) ?? steps.at(-1);
@@ -20,26 +20,33 @@ for (const root of document.querySelectorAll('[data-fr-lab]')) {
   const range = [...form.querySelectorAll('input[type="range"]')];
   const chart = ['frequency', 'power'].map(key => find(`[data-fr-plot="${key}"]`));
   const early = find('[value="early"]');
-  let response, pending, previousBox;
+  const compare = [...root.querySelectorAll('[data-fr-compare]')];
+  let response, comparisons, currentLabel, pending, previousBox;
 
   function renderCharts() {
     if (!response || results.hidden || !chart[0].clientWidth) return;
     previousBox = chart.map(host => `${host.clientWidth}x${host.clientHeight}`).join();
     const full = !early.checked;
-    const selected = full ? response.points : response.points.filter(point => point.t <= 10 + 1e-9);
+    const windowed = points => full ? points : points.filter(point => point.t <= 10 + 1e-9);
+    const selected = windowed(response.points);
     const xTicks = full ? [0, 40, 80, 120, 160] : [0, 2, 4, 6, 8, 10];
-    const agc = form.elements.agc.checked;
+    const agc = form.elements.agc.checked || comparisons.some(curve => curve.agc);
     find('[data-fr-agc-key]').hidden = !agc || !full;
-    const fixed = value => value.toFixed(3);
-    const fMin = Math.min(grid.frequency - .08, ...selected.map(point => point.frequency));
-    const fMax = Math.max(grid.frequency, ...selected.map(point => point.frequency));
+    const curves = [{ trace: 'frequency', label: currentLabel, points: selected },
+      ...comparisons.map(curve => ({ ...curve, points: windowed(curve.points) }))].map(curve => {
+      const values = curve.points.map(point => point.frequency);
+      return { ...curve, min: Math.min(...values), max: Math.max(...values) };
+    });
+    const fMin = Math.min(grid.frequency - .08, ...curves.map(curve => curve.min));
+    const fMax = Math.max(grid.frequency, ...curves.map(curve => curve.max));
     const pMin = Math.min(0, ...selected.flatMap(point => powerSeries.map(key => point[key])));
     const pMax = Math.max(10, ...selected.flatMap(point => powerSeries.map(key => point[key])));
     const common = { xLabel: 'Time (s)', xTicks, gridClass: 'fr-gridline', zeroClass: 'fr-zeroline' };
     const timeLabel = full ? 'over 160 seconds' : 'over the first 10 seconds';
     const frequency = createPlotFrame(chart[0], {
       ...common,
-      description: `Grid frequency ${timeLabel}. Lowest frequency in this window: ${fixed(Math.min(...selected.map(point => point.frequency)))} hertz.`,
+      description: `Grid frequency ${timeLabel}. Lowest frequencies in this window: ${curves.map(
+        curve => `${curve.label}, ${curve.min.toFixed(3)} hertz`).join('; ')}.`,
       yLabel: 'Frequency (Hz)', yTicks: ticks(fMin, fMax, [.025, .05, .1, .2, .5, 1, 2, 5]),
       formatY: x => x.toFixed(3).replace(/0$/, '')
     });
@@ -54,18 +61,18 @@ for (const root of document.querySelectorAll('[data-fr-lab]')) {
     }
     drawReference(frequency, 'nominal', 0, xTicks.at(-1), grid.frequency, grid.frequency);
     if (agc && full) drawReference(frequency, 'marker', grid.agcStart, grid.agcStart, fMin, fMax);
-    // Keep full resolution in the initial swing, even in the 160-second view.
-    const sampled = full ? selected.filter(({ t }, i) => t <= 12 || i % 10 === 0 || i === selected.length - 1) : selected;
-    function drawSeries(frame, key) {
+    function drawSeries(frame, key, points, trace = key) {
+      // Keep full resolution in the initial swing, even in the 160-second view.
+      const sampled = full ? points.filter(({ t }, i) => t <= 12 || i % 10 === 0 || i === points.length - 1) : points;
       const path = sampled.map((point, index) =>
         `${index ? 'L' : 'M'}${frame.x(point.t).toFixed(2)} ${frame.y(point[key]).toFixed(2)}`).join(' ');
-      frame.draw('path', { class: `fr-trace--${key}`, 'data-fr-series': key, d: path });
+      frame.draw('path', { class: `fr-trace--${trace}`, 'data-fr-series': trace, d: path });
     }
-    drawSeries(frequency, 'frequency');
+    curves.forEach(({ points, trace }) => drawSeries(frequency, 'frequency', points, trace));
     if (response.nadir.t <= xTicks.at(-1)) frequency.draw('circle', {
       class: 'fr-nadir-dot', cx: frequency.x(response.nadir.t), cy: frequency.y(response.nadir.frequency), r: 4.5
     });
-    powerSeries.forEach(key => drawSeries(power, key));
+    powerSeries.forEach(key => drawSeries(power, key, selected));
     frequency.show();
     power.show();
   }
@@ -81,6 +88,23 @@ for (const root of document.querySelectorAll('[data-fr-lab]')) {
     }
     try {
       response = simulateFrequency(settings);
+      currentLabel = `Current settings (AGC ${settings.agc ? 'on' : 'off'})`;
+      find('[data-fr-current-key]').textContent = currentLabel;
+      const virtualInertia = settings.inverterInertia === 0 ? defaults.inverterInertia : 0;
+      const options = {
+        agc: { label: settings.agc ? 'Primary only (AGC off)' : 'Same settings (AGC on)', agc: !settings.agc },
+        virtual: { label: `Battery virtual inertia: ${virtualInertia} s`, inverterInertia: virtualInertia },
+        spinning: { label: 'Spinning inertia only', inverterInertia: 0, droopEnabled: false, agc: false }
+      };
+      comparisons = compare.flatMap(input => {
+        const legend = find(`[data-fr-compare-key="${input.value}"]`);
+        legend.hidden = !input.checked;
+        if (!input.checked) return [];
+        const { label, ...overrides } = options[input.value];
+        const alternative = { ...settings, ...overrides };
+        legend.querySelector('span').textContent = label;
+        return [{ trace: 'compare-' + input.value, label, agc: alternative.agc, points: simulateFrequency(alternative).points }];
+      });
       const { points, nadir, initialRoCoF, primaryFrequency } = response;
       const set = (metric, value) => { find(`[data-fr-metric="${metric}"]`).textContent = value; };
       const hz = value => value.toFixed(3) + ' Hz';
@@ -115,8 +139,10 @@ for (const root of document.querySelectorAll('[data-fr-lab]')) {
   form.addEventListener('reset', () => {
     early.checked = false;
     find('[value="full"]').checked = true;
+    compare.forEach(input => { input.checked = input.defaultChecked; });
     schedule();
   });
+  compare.forEach(input => input.addEventListener('change', schedule));
   find('.fr-window').addEventListener('change', renderCharts);
   const resize = new ResizeObserver(() => {
     if (chart.map(host => `${host.clientWidth}x${host.clientHeight}`).join() !== previousBox) renderCharts();

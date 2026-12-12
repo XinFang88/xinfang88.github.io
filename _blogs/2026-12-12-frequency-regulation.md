@@ -71,7 +71,7 @@ An **inverter** is the electronic interface that connects the battery to the AC 
 
 This model has a **700 MW synchronous generator** and a **300 MW battery inverter**. The model limits the battery's contribution to **35 MW of extra power**.
 
-**Start with one switch.** Leave the sliders at their starting values and look at the **Frequency** plot:
+**Start with one switch.** Leave the sliders at their starting values and look at the **Frequency** plot. The solid blue line shows the current settings. The dashed comparison uses the same settings with AGC off, so the two lines overlap until AGC starts at 12 seconds.
 
 1. Find the circle at the lowest point, about **59.75 Hz**. Engineers call this the **nadir**. With AGC on, the line eventually climbs back near **60 Hz**.
 2. Uncheck **Secondary control (AGC)**. The low point is the same, but now the line ends near **59.86 Hz**. The system has stopped falling without getting all the way back to 60 Hz.
@@ -80,6 +80,8 @@ This model has a **700 MW synchronous generator** and a **300 MW battery inverte
 **Why can the grid balance below 60 Hz?** With AGC off and the default settings, the generator and battery supply about **47.4 MW** of extra power. Some equipment also draws about **2.6 MW less** at the lower frequency. Together they cover the **50 MW** increase. That drop in demand is called **load relief**.
 
 {% include frequency-regulation-lab.html %}
+
+Under **Compare frequency curves**, select **Virtual inertia on vs. off** and **First 10 s** to see what the battery changes during the dip. Select **Spinning inertia only** to see what happens when the governor, battery, and AGC do not add power. The model still includes load relief in that comparison. The readouts and power plot always show the current settings, not the comparison cases.
 
 ## Change one setting at a time
 

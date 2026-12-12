@@ -8,7 +8,7 @@ export const grid = Object.freeze({
 
 export const defaults = Object.freeze({
   synchronousInertia: 4, inverterInertia: 3, synchronousDroop: 5,
-  inverterDroop: 5, load: 50, agc: true
+  inverterDroop: 5, load: 50, agc: true, droopEnabled: true
 });
 
 const clip = (power, limit) => Math.max(-limit, Math.min(limit, power));
@@ -19,8 +19,8 @@ export function simulateFrequency(settings = {}) {
   const g = grid;
   const mass = 2 * p.synchronousInertia * g.synchronousBase / g.frequency;
   const virtualMass = 2 * p.inverterInertia * g.inverterBase / g.frequency;
-  const synchronousGain = droopGain(g.synchronousBase, p.synchronousDroop);
-  const inverterGain = droopGain(g.inverterBase, p.inverterDroop);
+  const synchronousGain = p.droopEnabled ? droopGain(g.synchronousBase, p.synchronousDroop) : 0;
+  const inverterGain = p.droopEnabled ? droopGain(g.inverterBase, p.inverterDroop) : 0;
   const slope = ([df, governor, inverter, , , secondary]) =>
     (governor + secondary + inverter - p.load - g.damping * df) / mass;
 
