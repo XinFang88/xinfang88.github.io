@@ -32,7 +32,7 @@ In this blog, we will discuss how the system frequency responds to the power imb
 ## Three responses to the same power shortage
 
 <ol class="fr-stage-line" role="list">
-  <li><span class="fr-stage-number" aria-hidden="true">01</span><strong>Slow the drop</strong><span><strong>Spinning inertia</strong> draws on stored rotor energy. <strong>Virtual inertia</strong> adds battery power when the inverter detects falling frequency.</span></li>
+  <li><span class="fr-stage-number" aria-hidden="true">01</span><strong>Slow the drop</strong><span><strong>Spinning inertia</strong> draws on stored rotor energy. With <strong>virtual inertia</strong>, a suitably controlled IBR can also add power as frequency falls.</span></li>
   <li><span class="fr-stage-number" aria-hidden="true">02</span><strong>Stop the drop</strong><span><strong>Synchronous generator governor droop</strong> and <strong>IBR droop</strong> both add power when frequency falls below target. This is primary frequency response.</span></li>
   <li><span class="fr-stage-number" aria-hidden="true">03</span><strong>Restore 60 Hz</strong><span>Automatic generation control (AGC) raises power targets to remove the remaining frequency error.</span></li>
 </ol>
@@ -41,7 +41,9 @@ In this blog, we will discuss how the system frequency responds to the power imb
 
 ## Control blocks used in the simulator
 
-A synchronous generator releases stored energy as its rotor slows. A battery connects electronically through an inverter and has no rotor tied to grid frequency. Compare the two signals its controller uses: **virtual inertia** responds to *how fast* frequency falls, while **droop** responds to *how far* it falls. Both requests share the battery's power limit.
+A synchronous generator releases stored energy as its rotor slows. An IBR changes its power through inverter controls. A battery is just one example: a suitably controlled wind turbine can also [briefly draw on stored rotor energy](https://docs.nlr.gov/docs/fy20osti/73856.pdf#page=36) to boost its output. IBRs can provide virtual inertia, droop, or secondary regulation, depending on their controls and available power and energy.
+
+The lab uses a **battery inverter** as its IBR example. Its **virtual inertia** responds to *how fast* frequency falls, while **droop** responds to *how far* it falls. These requests, along with secondary regulation, share the battery's power limit.
 
 <figure class="fr-control-figure" id="frequency-regulation-block-diagram">
   <img src="{{ '/assets/images/blog/frequency-control-blocks.svg' | relative_url }}?v={{ frequency_asset_version }}" width="360" height="798"
