@@ -14,9 +14,13 @@ excerpt: "Why does grid frequency fall when demand rises? Start with a simple po
 
 <div class="fr-article" markdown="1">
 
-Suppose a small grid is supplying **100 megawatts (MW)** of power. Then demand jumps to **105 MW**, but the generators have not had time to increase their output. Where do the missing **5 MW** come from?
+**Frequency** is one of the most important quantities in an alternating-current (AC) power system. It tells us how many times the sinusoidal voltage waveform repeats each second. The nominal frequency is **60 hertz (Hz)** in the United States and **50 Hz** in Europe and China.
 
-At first, spinning generators give up some of their stored energy. Their rotors slow down, and grid frequency falls. **Frequency** is how often the alternating voltage repeats: at **60 hertz (Hz)**, it repeats 60 times per second.
+When generation and demand are in balance, frequency holds steady. If a generator unexpectedly disconnects or demand suddenly rises, such as when an AI data center ramps up a training workload, frequency falls. If generation exceeds demand, frequency rises.
+
+Think of the grid as **one large synchronous machine**. Its frequency is tied to the speed of its rotor. When the mechanical power driving the rotor exceeds the electrical load and losses, the rotor speeds up. When that input falls short, the rotor gives up some of its stored energy, slows down, and frequency falls.
+
+In this blog, we will discuss how the system frequency responds to the power imbalance between generation and demand. The interactive example uses a **50 megawatt (MW)** load increase to show how **inertia** slows the initial drop, **primary control** helps stop it, and **secondary control** brings frequency back to its target.
 
 <nav class="fr-jumps" aria-label="In this article">
   <a href="#control-blocks-used-in-the-simulator">Control diagram</a>
