@@ -88,6 +88,25 @@ Here <i>S</i> is the resource rating and <i>R</i> is its droop setting as a frac
 
 <i>P</i><sub>AGC, cmd</sub> is the extra power AGC requests. When &Delta;<i>f</i> is negative, the request grows. At 60 Hz the rate becomes zero, but the request can stay above zero and keep covering the added load. That is why AGC can restore 60 Hz even after the droop contribution fades.
 
+### The published research model
+
+Figure 3 shows the same feedback idea in a more detailed model. Trace the red **secondary frequency regulation (SFR)** loop: a proportional-integral (PI) controller shares the power request between the synchronous generator and the inverter. In the lab equations above, secondary control is simplified to an integral controller that adjusts only the generator.
+
+<figure class="fr-research-figure" id="published-figure-3">
+  <a href="{{ '/assets/images/blog/deng-et-al-2026-epsr-figure-3.png' | relative_url }}" aria-label="Open published Figure 3 at full size">
+    <img src="{{ '/assets/images/blog/deng-et-al-2026-epsr-figure-3.png' | relative_url }}" width="1452" height="657" loading="lazy"
+      alt="Published Figure 3. The red secondary regulation loop feeds both the generator governor and the inverter power response. Their outputs and the load disturbance feed the swing equation.">
+  </a>
+  <figcaption>
+    <strong>Source: Figure 3, p. 4.</strong> Y. Deng, X. Fang, S. Dong, N. Gao, and J. Tan (2026).
+    <a href="https://doi.org/10.1016/j.epsr.2026.113025">Analytical small-signal stability analysis of low-inertia power system frequency response considering secondary frequency regulation</a>.
+    <cite>Electric Power Systems Research</cite>, 258, 113025.
+    &copy; 2026 The Authors. Published by Elsevier B.V. Figure reproduced unchanged under
+    <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND 4.0</a>.
+    <a href="{{ '/assets/images/blog/deng-et-al-2026-epsr-figure-3.png' | relative_url }}">Open full-size Figure 3</a>.
+  </figcaption>
+</figure>
+
 </section>
 
 <h2 id="frequency-lab">Try a 50 MW load increase</h2>

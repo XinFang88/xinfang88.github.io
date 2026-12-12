@@ -67,6 +67,15 @@
   font-variant-numeric: tabular-nums;
 }
 .fr-equation span { display: inline-block; max-width: 100%; }
+.fr-research-figure { display: block; margin: 1em 0 1.5em; }
+.fr-research-figure img { display: block; width: 100%; height: auto; margin: 0; }
+.fr-research-figure figcaption {
+  margin: .7em 0 0;
+  color: var(--fr-muted);
+  font: 400 17px/1.55 system-ui, sans-serif;
+  overflow-wrap: anywhere;
+}
+.fr-research-figure figcaption a { color: var(--fr-teal); }
 .fr-balance-note {
   margin: 1.25em 0;
   padding: 12px 16px;
