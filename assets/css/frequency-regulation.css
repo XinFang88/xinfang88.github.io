@@ -9,6 +9,8 @@
 }
 .fr-article { font-size: 20px; line-height: 1.6; }
 .fr-article h2 { scroll-margin-top: 5rem; }
+.fr-article > details { margin: 1em 0; }
+.fr-article > details summary { color: var(--fr-teal); cursor: pointer; font-weight: 650; }
 .fr-jumps {
   display: flex;
   flex-wrap: wrap;

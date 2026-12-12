@@ -34,14 +34,14 @@ In this blog, we will discuss how the system frequency responds to the power imb
 <ol class="fr-stage-line" role="list">
   <li><span class="fr-stage-number" aria-hidden="true">01</span><strong>Slow the drop</strong><span>Spinning inertia releases stored energy as the generator slows.</span></li>
   <li><span class="fr-stage-number" aria-hidden="true">02</span><strong>Stop the drop</strong><span>Primary control adds power when frequency is low. This rule is called droop.</span></li>
-  <li><span class="fr-stage-number" aria-hidden="true">03</span><strong>Restore 60 Hz</strong><span>Secondary control, or AGC, raises the generator and battery power targets as droop tapers off.</span></li>
+  <li><span class="fr-stage-number" aria-hidden="true">03</span><strong>Restore 60 Hz</strong><span>Automatic generation control (AGC) raises power targets to remove the remaining frequency error.</span></li>
 </ol>
 
-**Stopping the drop is not the same as returning to 60 Hz.** With primary control alone, frequency can settle below the target. The remaining frequency error keeps the extra droop power flowing.
+**Stopping the drop is not the same as returning to 60 Hz.** With primary control alone, frequency can settle below the target. The remaining frequency error keeps the extra droop power flowing. Secondary control can restore the target if enough extra power is available.
 
 ## Control blocks used in the simulator
 
-A synchronous generator's rotor speed is tied to grid frequency. The battery is an **inverter-based resource (IBR)**: it connects electronically, without a spinning rotor. It can deliver **droop** power when frequency is low and **virtual inertia** power when frequency is falling quickly. Both requests share the battery's power limit.
+A synchronous generator releases stored energy as its rotor slows. A battery connects electronically through an inverter and has no rotor tied to grid frequency. Compare the two signals its controller uses: **virtual inertia** responds to *how fast* frequency falls, while **droop** responds to *how far* it falls. Both requests share the battery's power limit.
 
 <figure class="fr-control-figure" id="frequency-regulation-block-diagram">
   <img src="{{ '/assets/images/blog/frequency-control-blocks.svg' | relative_url }}?v={{ frequency_asset_version }}" width="360" height="798"
@@ -49,8 +49,8 @@ A synchronous generator's rotor speed is tied to grid frequency. The battery is 
   <figcaption>
     <strong class="fr-guide-title">Trace the feedback loop</strong>
     <ol class="fr-guide-steps">
-      <li><strong>Measure frequency.</strong> At the lower right, &Delta;<i>f</i> measures how far the grid is from 60 Hz. Follow the dashed line back to the controllers.</li>
-      <li><strong>Request power.</strong> Automatic generation control (AGC) starts at 12 s when enabled. The purple branches allocate its PI request to both resources. The battery adds its share to its droop and virtual inertia requests before limiting its output.</li>
+      <li><strong>Measure frequency.</strong> At the lower right, &Delta;<i>f</i> is the measured frequency minus 60 Hz. Follow the dashed line back to the controllers.</li>
+      <li><strong>Request power.</strong> The proportional-integral (PI) controller uses both the current error and the error accumulated over time. Follow its purple branches to see how generator and battery requests are allocated. In this lab, AGC starts at 12 s when enabled.</li>
       <li><strong>Update frequency.</strong> The &Sigma; block adds the delivered power and subtracts the load increase. The grid block uses physical inertia (<i>M</i>) and load damping (<i>D</i>) to determine the new frequency.</li>
     </ol>
     <div class="fr-guide-note">In the diagram, <i>s</i> is the Laplace variable. The time-domain equations below describe the same blocks.</div>
@@ -62,7 +62,7 @@ A synchronous generator's rotor speed is tied to grid frequency. The battery is 
 
 ## Basic equations behind the curves
 
-Use **&Delta;<i>f</i> = <i>f</i> &minus; <i>f</i><sub>0</sub>**, where <i>f</i><sub>0</sub> is 60 Hz. For example, a frequency of 59.9 Hz means &Delta;<i>f</i> = &minus;0.1 Hz. All the power terms below are changes from the starting point.
+Use **&Delta;<i>f</i> = <i>f</i> &minus; <i>f</i><sub>0</sub>**, where <i>f</i><sub>0</sub> = 60 Hz. At 59.90 Hz, &Delta;<i>f</i> = &minus;0.10 Hz. That same sign carries through the equations: a negative frequency error normally produces a positive power request. All power terms below are changes from the starting point.
 
 ### 1. Inertia: power imbalance sets the slope
 
@@ -81,13 +81,15 @@ Use **&Delta;<i>f</i> = <i>f</i> &minus; <i>f</i><sub>0</sub>**, where <i>f</i><
   <div>Battery virtual inertia request = &minus;<i>M</i><sub>v</sub> &times; filtered RoCoF</div>
 </div>
 
+If frequency stops changing, the virtual inertia request fades to zero, even if frequency is still low. Droop can still respond in that situation.
+
 ### 2. Primary control: droop turns low frequency into a power request
 
 <div class="fr-equation">
   <div><span>Droop request = &minus;<i>K</i>&Delta;<i>f</i>,</span> <span><i>K</i> = <i>S</i> / (<i>f</i><sub>0</sub><i>R</i>)</span></div>
 </div>
 
-Here <i>S</i> is the resource rating and <i>R</i> is its droop setting as a fraction (5% = 0.05). A smaller <i>R</i> gives a larger gain <i>K</i>.
+Here <i>S</i> is the resource's power rating, and <i>R</i> is its droop setting as a fraction (5% = 0.05). A smaller <i>R</i> gives a larger gain <i>K</i>. For the lab's **300 MW battery** at **5% droop**, <i>K</i> = 100 MW/Hz. At 59.90 Hz it requests **10 MW** from droop: &minus;100 &times; (&minus;0.10).
 
 ### 3. Secondary control: one PI request, two shares
 
@@ -99,7 +101,7 @@ Here <i>S</i> is the resource rating and <i>R</i> is its droop setting as a frac
 
 The **area control error (ACE)** measures the frequency error in power units. <i>B</i> sets the scaling. The **proportional** term responds to the error now; the **integral** term adds up the error over time. When frequency recovers to 60 Hz, the proportional term goes to zero, but the integral can still request the extra power the grid needs.
 
-The shares &beta;<sub>sg</sub> and &beta;<sub>IBR</sub> split the **command**, not necessarily the power delivered. The inverter applies its 35 MW limit to the sum of its droop, virtual inertia, and secondary requests.
+The shares &beta;<sub>sg</sub> and &beta;<sub>IBR</sub> split the **command**, not necessarily the power delivered. A **20 MW** command at the default 70/30 split requests **14 MW** from the generator and **6 MW** from the battery. The battery may deliver less: the sum of its droop, virtual inertia, and secondary requests is subject to the same 35 MW limit.
 
 ### The published research model
 
@@ -126,13 +128,13 @@ The lab follows the red **secondary frequency regulation (SFR)** loop in Figure 
 
 The lab pairs a **700 MW synchronous generator** with a **300 MW battery inverter**. The battery can add up to **35 MW** above its starting output in this example.
 
-**Start with one switch.** Leave the sliders at their starting values and toggle **Secondary control (AGC)**. Compare the solid line for your settings with the dashed line for the alternative.
+**Start with one switch.** Select **Reset** to load the defaults. Before changing anything, predict whether AGC will change the lowest frequency, the final frequency, or both. Compare the solid and dashed lines in **Full response**, then toggle **Secondary control (AGC)** to see what changes in the power plot.
 
 {% include frequency-regulation-lab.html %}
 
 ### Read the two plots
 
-**Frequency.** The two curves share the same lowest point, or **nadir**, near **59.75 Hz**. They separate after 12 seconds: with AGC, frequency returns toward **60 Hz**. Without it, frequency settles near **59.86 Hz**.
+**Frequency: read the slope, the dip, and the end.** With the default settings, frequency initially falls at **0.536 Hz/s**. Both curves reach the same lowest point, or **nadir**, near **59.75 Hz**, because AGC has not started yet. After 12 seconds the curves separate: with AGC, frequency returns toward **60 Hz**; without it, frequency settles near **59.86 Hz**.
 
 **Change in power.** Select **First 10 s** to see **Battery virtual inertia** rise during the initial drop. It can briefly go negative as frequency rebounds. **Battery droop** responds to how far frequency has fallen, so it can still supply power after the curve flattens below 60 Hz. In **Full response**, compare **Generator secondary** and **Battery secondary** as AGC takes over. The plot shows changes in power from the starting point.
 
@@ -150,15 +152,27 @@ The lab pairs a **700 MW synchronous generator** with a **300 MW battery inverte
 
 ## Change one setting at a time
 
-1. **Inertia changes the initial slope.** Select **First 10 s** and lower **Physical inertia** from **4 s to 2 s**. The initial drop doubles, from about **0.54 to 1.07 Hz per second**. That slope is the **rate of change of frequency (RoCoF)**.
-2. **Virtual inertia changes the dip.** Select **Reset**, then choose **Virtual inertia on vs. off** and **First 10 s**. Without virtual inertia, the battery still provides droop, but frequency dips lower. In this model the two curves have the same slope at the first instant.
-3. **Droop changes where frequency settles.** Select **Reset**, turn off AGC, and lower **Inverter droop** from **5% to 2%**. Compare **Settling frequency without AGC**. The smaller droop setting asks for more power at the same frequency error, up to the battery's 35 MW limit.
-4. **A large IBR share can hit the battery limit.** Select **Reset** and leave AGC on. The participation factors start at **0.30 for the IBR** and **0.70 for the synchronous generator**. Increase **IBR participation** to **1.00 (100%)**. At a 50 MW load increase, the battery reaches its 35 MW limit before frequency recovers. Lower the load increase to **20 MW** and compare again. The power plot separates what the generator and battery actually deliver.
+Reset before each experiment so that your comparisons start from the same case.
+
+1. **Physical inertia and the initial slope.** Select **First 10 s** and lower **Physical inertia** from **4 s to 2 s**. What happens to **Initial drop rate**?
+2. **Virtual inertia and the nadir.** Select **First 10 s** and check **Virtual inertia on vs. off**. Compare where the two curves dip, then look at **Battery virtual inertia** in the power plot.
+3. **Droop and the final frequency.** Turn off AGC and lower **Inverter droop** from **5% to 2%**. Does **Settling frequency without AGC** move closer to 60 Hz?
+4. **Participation and the power limit.** Leave AGC on and raise **IBR participation** from **0.30 to 1.00**. Check the peak battery response and the frequency at 160 s. Then lower the load increase from **50 MW to 20 MW** and compare again.
+
+<details>
+<summary>Check your predictions</summary>
+<ol>
+  <li><strong>Physical inertia:</strong> Halving it doubles the initial drop rate, from about 0.54 to 1.07 Hz/s.</li>
+  <li><strong>Virtual inertia:</strong> The initial slope is the same in both cases, but without virtual inertia the nadir is about 59.71 Hz instead of 59.75 Hz. The battery control needs time to respond.</li>
+  <li><strong>Droop:</strong> A lower percentage means a stronger response to the same frequency error. The primary-only settling frequency rises from about 59.86 to 59.90 Hz.</li>
+  <li><strong>Participation:</strong> With the full secondary request assigned to the battery, it hits 35 MW after the 50 MW load step. Frequency is still about 59.94 Hz at 160 s. With a 20 MW step, the battery has room to respond and frequency returns close to 60 Hz.</li>
+</ol>
+</details>
 
 For a contrast, select **Spinning inertia only**. The generator's stored energy still slows the first drop and the model still includes load relief, but the governor, battery, and AGC do not add power.
 
 <details>
-<summary>Model equations and assumptions</summary>
+<summary>Model parameters and assumptions</summary>
 <p>The lab solves a single-area power balance. Write <i>x</i> = <i>f</i> &minus; 60 in Hz. The physical coefficient is <i>M</i> = 2<i>H</i><sub>sg</sub><i>S</i><sub>sg</sub>/60 in MW&middot;s/Hz; <i>D</i> is 18 MW/Hz. The plotted kinetic energy release is <span>&minus;<i>M</i> d<i>x</i>/d<i>t</i></span>, not a separate governor command. It can turn negative as the rotor regains energy.</p>
 <p>For each resource, the droop command is <span>&minus;<i>K x</i></span>, with <i>K</i> = <i>S</i>/(60<i>R</i>), where <i>R</i> is a fraction (5% = 0.05) and <i>S</i> is the resource's rating on its active-power base. The battery adds <span>&minus;(2<i>H</i><sub>v</sub><i>S</i><sub>IBR</sub>/60)</span> times the filtered RoCoF to its droop command. The total battery command is clipped at &plusmn;35 MW. The RoCoF filter has a 0.25 s time constant, the inverter a 0.18 s lag, and the synchronous power paths a 2.5 s lag.</p>
 <p>The single-area ACE uses a bias <i>B</i> of 5 MW per 0.1 Hz. The default proportional gain is 0.50, the integral gain is 0.30 s<sup>&minus;1</sup>, and the generator and IBR shares are 70% and 30%. The fixed 12 s activation delay is for illustration. The lab retains a single generator power lag and one battery with filtered virtual inertia rather than the paper's full governor, turbine, grid-forming, and grid-following dynamics. When the combined battery primary request reaches the limit, the plot scales its droop and virtual inertia contributions proportionally. The battery's secondary contribution is the difference between its total limited response and its limited primary response, so the three battery traces add up to its total change in power. There is no automatic reassignment of unmet commands or integrator anti-windup. The primary-only equilibrium includes the inverter limit; the nadir is estimated from samples spaced 0.05 s apart.</p>
