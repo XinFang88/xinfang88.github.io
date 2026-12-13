@@ -6,8 +6,13 @@ date: '2026-06-03'
 venue: 2026 IEEE Power & Energy Society Transmission & Distribution Conference and
   Exposition (T&D)
 publication_type: conference
-paperurl: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=lr3EP0AAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=lr3EP0AAAAAJ:U4n9YNQMCAIC
-citation: P Basnet, X Fang, "Frequency Stability Constrained Capacity Expansion Planning
-  through Virtual Inertia and Droop Capacities Allocation of IBRs," 2026 IEEE Power
-  & Energy Society Transmission & Distribution Conference and Exposition (T&D), 2026.
+paperurl: "https://doi.org/10.1109/TD48022.2026.11562562"
+codeurl: "https://github.com/XinFang88/Capacity_Expansion"
+citation: 'P. Basnet and X. Fang, "Frequency Stability Constrained Capacity Expansion Planning
+  through Virtual Inertia and Droop Capacities Allocation of IBRs," 2026 IEEE/PES Transmission
+  and Distribution Conference and Exposition (T&D), doi: 10.1109/TD48022.2026.11562562.'
 ---
+
+## Code
+
+[View the capacity expansion notebook and framework on GitHub]({{ page.codeurl }}).
