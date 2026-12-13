@@ -3,10 +3,15 @@ title: Inertia Estimation for Stability-Constrained Economic Dispatch of IBR Pen
   Grid
 collection: publications
 date: '2026-06-01'
-venue: IEEE Power and Energy Society International Conference 2026
+venue: 2026 IEEE PES International Meeting (PES IM)
 publication_type: conference
-paperurl: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=lr3EP0AAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=lr3EP0AAAAAJ:BzfGm06jWhQC
-citation: P Basnet, X Fang, "Inertia Estimation for Stability-Constrained Economic
-  Dispatch of IBR Penetrated Grid," IEEE Power and Energy Society International Conference
-  2026, 2026.
+paperurl: "https://doi.org/10.1109/PESIM67009.2026.11438869"
+codeurl: "https://github.com/XinFang88/Inertia_estimation"
+citation: 'P. Basnet and X. Fang, "Inertia Estimation for Stability-Constrained
+  Economic Dispatch of IBR Penetrated Grid," 2026 IEEE PES International Meeting
+  (PES IM), doi: 10.1109/PESIM67009.2026.11438869.'
 ---
+
+## Code
+
+[View the inertia estimation notebook and framework on GitHub]({{ page.codeurl }}).
