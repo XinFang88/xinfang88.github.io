@@ -7,6 +7,8 @@ author_profile: true
 
 {% include base_path %}
 
+December 2026, *Energy Reports* has accepted our review, "[Generation Capacity Expansion Planning for Power Systems with Inverter-Based Resources: From Energy Adequacy to Grid-Support Capability: A Critical Review]({{ '/publications/2026-energy-reports-capacity-expansion-review/' | relative_url }})," by Prasant Basnet, Xin Fang, and Jiazi Zhang. Congratulations to Prasant on leading this work!
+
 11/24/2026, our paper, "[Short-term forecast-augmented surrogate Lyapunov-based real-time dispatch of hybrid power plants in island power systems](https://www.sciencedirect.com/science/article/pii/S2352467726005151)," authored by Yuxin Deng, Xin Fang, and Jin Tan, has been accepted for publication in *Sustainable Energy, Grids and Networks*. Congratulations to the team! Publication details: Article 102633 (2026), [DOI: 10.1016/j.segan.2026.102633](https://doi.org/10.1016/j.segan.2026.102633). [Code on GitHub](https://github.com/XinFang88/Real-time-dispatch-of-Hybrid-Power-Plants-in-Island-Power-Systems).
 
 11/24/2026, congratulations to my student Prasant Basnet on his Ph.D. final defense, "Frequency Stability-Constrained Power System Optimization with High Penetration of Inverter-Based Resources." His research focuses on frequency-stability-constrained optimization for power systems with high penetrations of inverter-based resources.
