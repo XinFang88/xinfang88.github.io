@@ -208,7 +208,7 @@ def highlighted_citation(record: dict[str, str], year: str) -> str:
     if not citation:
         citation = f'{clean_text(record.get("title"))}. {clean_text(record.get("venue"))}. {year}.'
     citation = re.sub(r",\s*,+", ",", citation)
-    citation = re.sub(r",(?=\S)", ", ", citation)
+    citation = re.sub(r',(?=[^\s"])', ", ", citation)
     rendered = html.escape(citation)
     for name in ("Xin Fang", "X. Fang", "X Fang"):
         rendered = rendered.replace(name, f"<b>{name}</b>")
