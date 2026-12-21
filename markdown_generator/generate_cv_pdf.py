@@ -724,6 +724,7 @@ def build_pdf(repo_root: Path, output_path: Path, scholar_citations: int) -> Non
 
     story.extend(section_heading("Selected Awards and Honors", styles))
     awards = [
+        ("2026", "Outstanding Associate Editor, IEEE Transactions on Sustainable Energy (top 10% of associate editors)"),
         (
             "2026",
             "Best Poster Presentation Award, 58th North American Power Symposium (NAPS 58), "
